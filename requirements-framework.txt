@@ -1,0 +1,2 @@
+# Framework validators and regression tests (application dependencies are project-specific)
+PyYAML>=6.0,<7

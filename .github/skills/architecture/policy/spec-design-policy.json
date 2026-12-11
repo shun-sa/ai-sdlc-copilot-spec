@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "profile": "SPEC_DRIVEN_DESIGN",
+  "documents": [
+    {
+      "design_id": "DES-001",
+      "template_key": "system-architecture",
+      "title": "システムアーキテクチャ",
+      "template": ".github/skills/architecture/templates/system-architecture.template.md",
+      "path": "docs/architecture/system-architecture.md",
+      "source_file": "miro-markdown (8).md",
+      "allow_not_applicable": false
+    },
+    {
+      "design_id": "DES-002",
+      "template_key": "technology-stack",
+      "title": "技術スタック",
+      "template": ".github/skills/architecture/templates/technology-stack.template.md",
+      "path": "docs/architecture/technology-stack.md",
+      "source_file": "miro-markdown (9).md",
+      "allow_not_applicable": false
+    },
+    {
+      "design_id": "DES-003",
+      "template_key": "data-model",
+      "title": "データモデル",
+      "template": ".github/skills/architecture/templates/data-model.template.md",
+      "path": "docs/architecture/data-model.md",
+      "source_file": "miro-markdown (2).md",
+      "allow_not_applicable": true
+    },
+    {
+      "design_id": "DES-004",
+      "template_key": "component-design",
+      "title": "コンポーネント設計",
+      "template": ".github/skills/architecture/templates/component-design.template.md",
+      "path": "docs/architecture/component-design.md",
+      "source_file": "miro-markdown (1).md",
+      "allow_not_applicable": true
+    },
+    {
+      "design_id": "DES-005",
+      "template_key": "interface-contract",
+      "title": "インターフェース契約",
+      "template": ".github/skills/architecture/templates/interface-contract.template.md",
+      "path": "docs/architecture/interface-contract.md",
+      "source_file": "miro-markdown (5).md",
+      "allow_not_applicable": true
+    },
+    {
+      "design_id": "DES-006",
+      "template_key": "sequence-diagrams",
+      "title": "シーケンス図",
+      "template": ".github/skills/architecture/templates/sequence-diagrams.template.md",
+      "path": "docs/architecture/sequence-diagrams.md",
+      "source_file": "miro-markdown (7).md",
+      "allow_not_applicable": true
+    },
+    {
+      "design_id": "DES-007",
+      "template_key": "data-flow",
+      "title": "データフロー設計",
+      "template": ".github/skills/architecture/templates/data-flow.template.md",
+      "path": "docs/architecture/data-flow.md",
+      "source_file": "miro-markdown.md",
+      "allow_not_applicable": true
+    },
+    {
+      "design_id": "DES-008",
+      "template_key": "error-handling",
+      "title": "エラー処理設計",
+      "template": ".github/skills/architecture/templates/error-handling.template.md",
+      "path": "docs/architecture/error-handling.md",
+      "source_file": "miro-markdown (3).md",
+      "allow_not_applicable": true
+    },
+    {
+      "design_id": "DES-009",
+      "template_key": "non-functional-design",
+      "title": "非機能設計",
+      "template": ".github/skills/architecture/templates/non-functional-design.template.md",
+      "path": "docs/architecture/non-functional-design.md",
+      "source_file": "miro-markdown (6).md",
+      "allow_not_applicable": true
+    },
+    {
+      "design_id": "DES-010",
+      "template_key": "test-strategy",
+      "title": "テスト戦略",
+      "template": ".github/skills/architecture/templates/test-strategy.template.md",
+      "path": "docs/architecture/test-strategy.md",
+      "source_file": "miro-markdown (10).md",
+      "allow_not_applicable": false
+    },
+    {
+      "design_id": "DES-011",
+      "template_key": "implementation-task-list",
+      "title": "実装タスク",
+      "template": ".github/skills/architecture/templates/implementation-task-list.template.md",
+      "path": "docs/architecture/implementation-task-list.md",
+      "source_file": "miro-markdown (4).md",
+      "allow_not_applicable": false
+    }
+  ]
+}

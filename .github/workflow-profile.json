@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "excluded_phases": [
+    "ADDR"
+  ]
+}

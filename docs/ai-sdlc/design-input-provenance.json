@@ -1,0 +1,15 @@
+{
+  "profile": "SPEC_DRIVEN_DESIGN",
+  "template_scope": "USER_SELECTED_ZIP_ELEVEN_DOCUMENTS",
+  "inputs": [
+    {
+      "name": "miro-markdown (1).zip",
+      "sha256": "e67d797a5d58fc2c864e8c064611c936cf17c84f80712e927b105930563849a0"
+    },
+    {
+      "name": "開発手法による成果物一覧_9月25日時点.xlsx",
+      "sha256": "1189bb87139cc9e6feec4fa5945ea314f564ffbce221416358879abf32f1132e"
+    }
+  ],
+  "mapping_document": "docs/ai-sdlc/design-artifact-map.md"
+}
