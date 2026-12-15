@@ -164,6 +164,30 @@ def run_checker(root: Path, *args: str) -> tuple[int, dict[str, Any]]:
 
 
 class TraceCheckTest(unittest.TestCase):
+    def test_design_ids_do_not_capture_legacy_interface_auxiliary_ids(self) -> None:
+        policy = checker.load_policy(POLICY_PATH)
+        policy["ids"]["design"] = ["DES", "CMP", "DF", "SEQ", "IF", "EC"]
+        rules = checker.IdRules(policy)
+        text = "IF-01-DAT-01 IF-01-EXC-04 IFR-001 IF-001 IF-PAYMENT-02 NFR-SC-01 AC-UC-001-001"
+        self.assertEqual(["IFR-001", "IF-001", "IF-PAYMENT-02", "NFR-SC-01", "AC-UC-001-001"], rules.find(text))
+        self.assertFalse(rules.is_id("IF-01-DAT-01"))
+        self.assertFalse(rules.is_id("IF-01-EXC-04"))
+        self.assertTrue(rules.is_id("IF-001"))
+        self.assertTrue(rules.is_id("IF-PAYMENT-02"))
+
+    def test_requirement_references_keep_real_design_ids_after_auxiliary_filter(self) -> None:
+        policy = checker.load_policy(POLICY_PATH)
+        policy["ids"]["design"] = ["DES", "CMP", "DF", "SEQ", "IF", "EC"]
+        rules = checker.IdRules(policy)
+        text = "| ID | IF名称 | 関連 |\n| --- | --- | --- |\n| IFR-001 | 決済 | FR-001 |\n\n| ID | 項目 |\n| --- | --- |\n| IF-01-DAT-01 | 決済金額 |\n\n- 応答不正はIF-01-EXC-04、設計参照はIF-999。\n"
+        elements, references = checker.parse_document("docs/requirements/external_interface_requirements.md", text, "requirement", rules)
+        self.assertEqual(["IFR-001"], [element.id for element in elements])
+        ids = {identifier for identifier, _ in references}
+        self.assertIn("IF-999", ids)
+        self.assertIn("FR-001", ids)
+        self.assertNotIn("IF-01-DAT-01", ids)
+        self.assertNotIn("IF-01-EXC-04", ids)
+
     def test_compound_acceptance_ids_and_two_digit_requirement_ids(self) -> None:
         policy = checker.load_policy(POLICY_PATH)
         rules = checker.IdRules(policy)

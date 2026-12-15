@@ -40,6 +40,11 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from workflow_profile import check_workspace, configured, context, effective_policy, integration_errors
 
+import sys as _scope_sys
+from pathlib import Path as _ScopePath
+_scope_sys.path.insert(0, str(_ScopePath(__file__).resolve().parents[3]))
+import execution_scope as exec_scope
+
 
 # ============================================================
 # Utility
@@ -914,6 +919,7 @@ def validate_flaky_tests(
 # ============================================================
 
 
+@exec_scope.guard("unit")
 def validate(
     policy_path: Path,
     criteria_dir: Path,
