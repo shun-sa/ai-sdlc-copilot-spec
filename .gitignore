@@ -1,2 +1,8 @@
 */__pycache__/
 *.pyc
+
+# Private dynamic-security credentials and seed requests
+.dast-private/
+
+# Private common test runtime, credentials, original configuration and adapter logs
+.test-private/

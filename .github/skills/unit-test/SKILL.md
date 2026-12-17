@@ -981,3 +981,8 @@ Steeringは事前の提供・承認済み前提/制約だけを記録し、実�
 開始前にvalidate_design.py --check-gateを確認し、registryの11正本・Task・manifestとGateを読みます。
 構造・参照の不足はDESIGN_REQUIREDとして親へ返し、設計/要件/期待値を自身で修正しません。
 この配布物の実効Policyでは設計工程は必須です。ADDRだけを対象外とします。
+
+
+## 共通の試験基盤と監査入力
+
+`docs/ai-sdlc/common-test-foundation.md` を優先適用する。実行入力・原本JUnit・機械事実・Agent判断・現在の全正本packetを束縛し、独立検査と研究対象の生成能力・工程差を維持する。

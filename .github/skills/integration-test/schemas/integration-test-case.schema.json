@@ -54,7 +54,10 @@
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": {"type": "string", "pattern": "^(DES|CMP|DF|SEQ|IF|EC)-[0-9]{2,}$"},
+      "items": {
+        "type": "string",
+        "pattern": "^(DES|CMP|DF|SEQ|IF|EC)-[0-9]{2,}$"
+      },
       "description": "実在する確定設計の文書/要素ID。実行時に実在・非該当でないことを検証する。"
     },
     "test_category": {
@@ -127,6 +130,24 @@
         "minLength": 1
       },
       "description": "順序を保持して実施条件1、実施条件2…へ展開する。"
+    },
+    "dynamic_security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_ids"
+      ],
+      "properties": {
+        "target_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   }
 }

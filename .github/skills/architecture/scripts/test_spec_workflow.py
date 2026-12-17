@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import shutil
 import unittest
 from pathlib import Path
 
@@ -27,6 +28,9 @@ class SpecificationWorkflowTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
         support.setup(self.root)
+        # These legacy snapshot fixtures synthesize pre-foundation evidence. The real design
+        # assurance test below explicitly enables the new contract and exercises its packet binding.
+        (self.root / '.github/test-foundation-policy.json').unlink(missing_ok=True)
         self.reports = self.root / "reports/integration-test"
         self.plan_path = self.reports / "integration-test-plan.json"
         self.evidence_path = self.reports / "integration-test-evidence.json"
@@ -36,11 +40,15 @@ class SpecificationWorkflowTests(unittest.TestCase):
         self.assertEqual(0, result.returncode, (result.stdout + result.stderr).decode("utf-8", errors="replace"))
 
     def real_design_assurance(self):
+        shutil.copyfile(support.SOURCE / '.github/test-foundation-policy.json', self.root / '.github/test-foundation-policy.json')
         self.assertEqual([], design.write_validation(self.root))
+        from evidence_tools import packet
+        input_packet = packet(self.root, 'ARCHITECTURE', 'RUN-SDD-ASSURANCE')
         for kind, fixture in (("quality-review", qfixture), ("security-review", sfixture)):
             folder = self.root / f"reports/{kind}"
             report_path = folder / (kind + "-report.json")
             report = fixture.base_report("ARCHITECTURE")
+            report.update(run_id='RUN-SDD-ASSURANCE', input_packet=input_packet)
             if kind == "security-review":
                 names = fixture.validator.discover_criteria(self.root / f".github/skills/{kind}/criteria", "*.criterion.md")
                 report["criteria_results"] = [{"criterion": name, "applicable": fixture.validator.criterion_scope_applicable(name, "ARCHITECTURE"),

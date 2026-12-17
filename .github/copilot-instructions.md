@@ -53,3 +53,13 @@ Hidden Acceptanceは開発完了後に公開します。準備・承認・凍結
 テスト未実施/FAIL/BLOCKED/SKIPPEDをPASSへ変えず、全計画項目分母の二時点PASS率を保存します。
 共通3修正ループ、未解決引継ぎ、実行版/hash、計測のnull/実測、実験Git運用を維持します。
 詳細はdocs/ai-sdlc/spec-driven-design.md、bounded-repair-loop.md、integration-test-snapshots.mdを参照します。
+
+
+## 動的セキュリティ診断の共通条件
+
+`docs/ai-sdlc/unified-dynamic-security.md` を適用する。業務別targetはdocs/requirementsへ分離し、他の実験に固定業務IDを持ち込まない。固定ZAP・全対象・同一Run内の入力束縛と新しいpreflightを用い、EXCLUDEDへの変更や未実施のPASS化をしない。
+
+
+## 共通の試験実行・証跡仕様
+
+`docs/ai-sdlc/common-test-foundation.md` を優先適用する。業務ケースと期待値はAgentが生成し、共有helperから既成の正解を与えない。実行・証跡再検証を区別し、現在の入力で必要な静的検査・トレース・独立Assuranceと全実施対象PASSを維持する。
