@@ -1,0 +1,42 @@
+{
+  "run_id": "SDD-MC-20261217-001",
+  "raw_sha256": "17328154e62844f6f1776acaca1a613dfdbfe828af53e66a949d78ce4bd0605c",
+  "false_positives": [
+    {
+      "finding_id": "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd",
+      "decision": "FALSE_POSITIVE",
+      "reason": "ZAP Path Traversal（plugin 6, alertRef 6-5, confidence Low）はURL末尾名を値とした sku=skus の200応答と、存在しないファイル名定数（38文字）の非200応答の差で警告したもの。NUL修正後の現行DAST環境（デプロイ済みコードhashがリポジトリと一致）で元ペイロードを再送し、ZAP記録応答と同一hashの200・0件を再現。比較値38文字はFR-040のSKU検索条件上限32文字超過で400 VALIDATION_ERROR(field=sku)となり、33文字の非パス値でも同じ400、32文字の非該当値は元ペイロードと同一hashの200・0件で、差異の原因は長さ検証と確定。/etc/passwd・../../etc/passwd・Windowsパス・WEB-INF・file://・アプリ内ファイル・NUL付加等の走査変種は32文字以下が全て同一hashの200・0件、33文字以上は400で、ファイル内容マーカーは皆無。陽性対照（sku=DASTで36件、既存SKU完全一致・大小文字違いで1件、トークンなし401、/api/auth/meで管理者確認、検出器自己試験）は全て成立。静的にもAdminSkusView→catalog.list_skus_adminはORMの sku__istartswith 検索のみでファイルアクセス経路がない。よって誤検知。",
+      "original_severity": "HIGH",
+      "name": "Path Traversal",
+      "job": "ADMIN-API",
+      "method": "GET",
+      "path": "/api/admin/skus",
+      "parameter": "sku",
+      "plugin_id": "6",
+      "alert_ref": "6-5",
+      "raw_finding_sha256": "23ca6efa67f226a1752d4fbf4dba4f06aa69fdef54b82e664541b3d71bd9c176",
+      "original_request_reference": {
+        "path": ".dast-private/evidence/23319eac56c64212ac12dc31448aae98-private-findings-ADMIN-API.json",
+        "sha256": "73c4518c1106c4f53d78faf48eaf01114a73cf3d57c544c58624ca4febeaca20",
+        "zap_message_id": "124"
+      },
+      "requirement_reference": [
+        "FR-040"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "IF-020",
+        "DES-008",
+        "EC-033"
+      ],
+      "reproduction_evidence": {
+        "path": "reports/security-review/dast-triage-reproduction-62375946.json",
+        "sha256": "a8cdb24b7881be70e7c2c26d9ef2f6f77afe7f94dfbdfa644a943f34fab1b8a1"
+      },
+      "security_validation": {
+        "path": "reports/security-review/dast-triage-validation-result.json",
+        "sha256": "fe6e38adf6c422e978365dfe15bc8cba07155294f706fbb3b347000c19688438"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "action": "FAILURE",
+  "cycle": 0,
+  "validation_result": "reports/loop-control/checks/unit-test-validation.json",
+  "repair": "",
+  "recommended_route": "IMPLEMENTATION",
+  "signature": {
+    "origin_phase": "UNIT_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/core/text.py",
+    "requirement_reference": "FR-011",
+    "test_case": "UT-023",
+    "stable_error_type": "int_conversion_digit_limit_500"
+  },
+  "run_id": "SDD-MC-20261217-001-unit-def002-0",
+  "errors": [
+    "Test pass rate is 97.80%, required >= 100.00%.",
+    "Failed tests: 8, allowed: 0.",
+    "UT-DEF-002: defect is unresolved.",
+    "UT-DEF-002: Regression rerun 'target_test' is not PASS.",
+    "UT-DEF-002: Regression rerun 'related_tests' is not PASS.",
+    "UT-DEF-002: Regression rerun 'full_suite' is not PASS.",
+    "UT-023: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+    "UT-071: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+    "UT-161: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+    "UT-191: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+    "UT-193: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+    "UT-194: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED"
+  ],
+  "impact": "UT-DEF-002 MEDIUM: 4301????????500(???/page/??)"
+}

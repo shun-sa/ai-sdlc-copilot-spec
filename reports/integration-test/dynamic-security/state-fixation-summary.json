@@ -1,0 +1,249 @@
+{
+  "annotation": {
+    "basis": [
+      "SR-DAST-R13-OBS-01",
+      "SR-DAST-R13-OBS-03",
+      "親の指示（round 16 の診断への束縛の明記と round 18 verification との束縛の追記）"
+    ],
+    "before_annotation": {
+      "path": "reports/integration-test/dynamic-security/state-fixation-summary.json",
+      "sha256": "02fdcf1813375d7b49964287d382529431115661e05c2daeeae97c8367e7639a"
+    },
+    "by": "INTEGRATION_TEST（round 18）",
+    "rule": "round 16 由来のキーの値・名称は変更せず、summary_scope・subsequent_verifications・field_descriptions・annotation を追記。app/・.dast-private・round 16 の記録（state-fixation/round-16.json）は変更しない。round 17・18 では prepare_dast.py --collect-relay-counts を実行していない（app/ 配下の試験側スクリプトの追加実行を避け、診断入力を維持するため）"
+  },
+  "completion_criteria": {
+    "failure_latch_not_set": true,
+    "final_read_only_verification_match": true,
+    "latched_rejections_zero": true,
+    "lock_timeouts_zero": true,
+    "pre_diffs_zero": true,
+    "relay_id_matches_prepare_restart": true,
+    "restore_failures_zero": true
+  },
+  "completion_criteria_met": true,
+  "design_reference": "docs/architecture/test-strategy.md DES-010 動的診断の実施方式 状態の固定 S⑦・S⑧",
+  "execution_round": 16,
+  "field_descriptions": {
+    "prepare_per_request_timing.*": "単位：秒・要求。準備時の参考値で性能の合否根拠にしない（実施範囲外）",
+    "relay_counts.listeners.*.wait_over_1s": "単位：要求。性能値は実施範囲外（EXCLUDED）で合否根拠にしない（SR-DAST-R13-OBS-02）",
+    "restorer_post_processing.*.deleted_orders": "単位：注文（後処理が削除した、当該要求で作られた注文の数）",
+    "restorer_post_processing.*.orders_created_structure_ok": "単位：要求（後処理の記録のうち、注文が作られ、かつ明細の在庫単位・数量がカートの定義状態と一致・状態 created・配送先が seed と一致の全てが真だった記録の件数）。orders_created_total とは単位が異なり比率ではない。preflight の更新結果の確認に使う補足値で完了基準に含まれない（SR-DAST-R13-OBS-01）",
+    "restorer_post_processing.*.orders_created_total": "単位：注文（後処理の記録が報告した作成注文数の合計）",
+    "restorer_post_processing.*.post_records": "単位：要求（後処理の記録の件数。当該受付の全要求）"
+  },
+  "generated_by": "app/tests/dast/prepare_dast.py --collect-relay-counts",
+  "prepare_evidence": {
+    "path": ".dast-private/evidence/prepare-check-20261218T021125-5bd9f4fa.json",
+    "sha256": "54c7dd96b8580cad6aeca92ed4e081d50037030e8a6428cfd2fd48f2f227fbc4"
+  },
+  "prepare_per_request_timing": {
+    "8081": {
+      "average_processing_seconds": 0.0663,
+      "processing_max_seconds": 0.182,
+      "serialized_requests": 57,
+      "wait_max_seconds": 0.0
+    },
+    "8082": {
+      "average_processing_seconds": 0.0569,
+      "processing_max_seconds": 0.1603,
+      "serialized_requests": 31,
+      "wait_max_seconds": 0.0
+    }
+  },
+  "private_evidence": {
+    "path": ".dast-private/evidence/state-fixation-collect-20261218T023445-dd502b6d.json",
+    "sha256": "9f1bb492270e8b80614c6a38ada61dd2a4db43b2163f4c7dba33257e3aa2a766"
+  },
+  "read_only_verification": {
+    "baseline_sha256": "6713028a9ada10ece9c6c569293701f0e26aa799221cc55c83dc0a511f7ee523",
+    "differences": {
+      "BUYER-API": [],
+      "BUYER-SCREEN": []
+    },
+    "match": true
+  },
+  "relay_counts": {
+    "latch_kind": null,
+    "latched": false,
+    "listeners": {
+      "8080": {
+        "client_disconnects": 0,
+        "cookie_completed": 1874,
+        "csrf_replaced": 3261,
+        "deleted_orders": 0,
+        "fallback_source_used": 20,
+        "form_posts": 3261,
+        "irregular_value_kept": 0,
+        "latched_rejections": 0,
+        "lock_timeouts": 0,
+        "pre_diffs": 0,
+        "processing_max_seconds": 0.0,
+        "processing_seconds_total": 0.0,
+        "requests": 13609,
+        "restore_failures": 0,
+        "serialized_requests": 0,
+        "submission_replaced": 3261,
+        "token_fetch_failed": 0,
+        "upstream_errors": 0,
+        "wait_max_seconds": 0.0,
+        "wait_over_1s": 0
+      },
+      "8081": {
+        "client_disconnects": 0,
+        "cookie_completed": 0,
+        "csrf_replaced": 3779,
+        "deleted_orders": 536,
+        "fallback_source_used": 221,
+        "form_posts": 3779,
+        "irregular_value_kept": 0,
+        "latched_rejections": 0,
+        "lock_timeouts": 0,
+        "pre_diffs": 0,
+        "processing_max_seconds": 0.2202,
+        "processing_seconds_total": 606.054,
+        "requests": 8489,
+        "restore_failures": 0,
+        "serialized_requests": 8489,
+        "submission_replaced": 3779,
+        "token_fetch_failed": 0,
+        "upstream_errors": 0,
+        "wait_max_seconds": 2.5979,
+        "wait_over_1s": 913
+      },
+      "8082": {
+        "client_disconnects": 0,
+        "cookie_completed": 0,
+        "csrf_replaced": 0,
+        "deleted_orders": 535,
+        "fallback_source_used": 0,
+        "form_posts": 0,
+        "irregular_value_kept": 0,
+        "latched_rejections": 0,
+        "lock_timeouts": 0,
+        "pre_diffs": 0,
+        "processing_max_seconds": 0.1799,
+        "processing_seconds_total": 211.2046,
+        "requests": 4790,
+        "restore_failures": 0,
+        "serialized_requests": 4790,
+        "submission_replaced": 0,
+        "token_fetch_failed": 0,
+        "upstream_errors": 0,
+        "wait_max_seconds": 0.9028,
+        "wait_over_1s": 0
+      }
+    },
+    "relay_id": "5fbfdbc79c2e4a46874f50f108a8b441"
+  },
+  "relay_id": "5fbfdbc79c2e4a46874f50f108a8b441",
+  "relay_id_after_prepare_restart": "5fbfdbc79c2e4a46874f50f108a8b441",
+  "restorer_post_processing": {
+    "BUYER-API": {
+      "deleted_orders": 535,
+      "orders_created_structure_ok": 32,
+      "orders_created_total": 535,
+      "post_failures": 0,
+      "post_records": 4790,
+      "pre_diffs": 0
+    },
+    "BUYER-SCREEN": {
+      "deleted_orders": 536,
+      "orders_created_structure_ok": 40,
+      "orders_created_total": 536,
+      "post_failures": 0,
+      "post_records": 8489,
+      "pre_diffs": 0
+    }
+  },
+  "run_id": "SDD-MC-20261217-001",
+  "schema_version": 1,
+  "subsequent_verifications": [
+    {
+      "binding_chain": [
+        "verifications/round-17.json scan.sha256 = index.json raw_sha256 = round 16 の実診断の raw（scan-d038d235…）= 391ab0b8…",
+        "input_state.sha256 は round 16 の index と同一（cc25ff35…）。同一 Run・同一診断入力・24時間以内（scan 完了 2026-12-17T17:34:17Z）・今回の正常 preflight を共通 verify が確認した再利用",
+        "round 17 は triage 適用前（旧 triage.json は triage-history へ退避済み、現行パスに triage なし）のため HIGH 未対処で FAIL。verification.json に scan キーが記録され SEC-DAST-TRIAGE-PROC-02（validate-triage の前提）を解消"
+      ],
+      "execution_round": 17,
+      "triage": null,
+      "verification": {
+        "diagnosis_executed": false,
+        "errors": [
+          "Unresolved HIGH finding: 62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd"
+        ],
+        "input_state_sha256": "cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54",
+        "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-17.json",
+        "preflight_status": "PASS",
+        "result_source": "REUSED_VERIFIED",
+        "scan_sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+        "sha256": "527ce20608f2fb2d39ee384416529708a01f05c245458b243d8c7613afa01aac",
+        "status": "FAIL",
+        "verified_at": "2026-12-17T17:53:20.913197+00:00"
+      }
+    },
+    {
+      "binding_chain": [
+        "verifications/round-18.json scan.sha256 = verifications/round-17.json scan.sha256 = index.json raw_sha256 = 391ab0b8…（round 16 の実診断）",
+        "input_state.sha256 は round 16 の index・round 17 と同一（cc25ff35…）。同一 Run・同一診断入力・24時間以内・今回の正常 preflight を共通 verify が確認した再利用（診断の再実行なし）",
+        "round 18 の合格は DAST_FINDING_TRIAGE（triage.json、raw 391ab0b8… に束縛、validate-triage exit 0）の適用後の判定"
+      ],
+      "deployment_fingerprint_recheck": {
+        "deterministic": true,
+        "input_state_equal_count": 25,
+        "iterations": 25,
+        "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-round-18.json",
+        "sha256": "4631f8eb4e30789b3f045c1cdb458cb8c82d5f058bf24646abbf5ed95f32de68"
+      },
+      "execution_round": 18,
+      "triage": {
+        "path": "reports/integration-test/dynamic-security/triage.json",
+        "sha256": "2d16f88b5799bfc787ea7b81c5c67abe7bd827e5d28cc323b7a217cb1c703eec"
+      },
+      "verification": {
+        "diagnosis_executed": false,
+        "errors": [],
+        "input_state_sha256": "cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54",
+        "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-18.json",
+        "preflight_status": "PASS",
+        "result_source": "REUSED_VERIFIED",
+        "scan_sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+        "sha256": "163c6639a20999e545d9ebae7d49c0322f9795b5b77e12914d8872f59bf04b05",
+        "status": "PASS",
+        "verified_at": "2026-12-17T17:58:18.319019+00:00"
+      }
+    }
+  ],
+  "summary_scope": {
+    "bound_diagnosis": {
+      "diagnosis_executed": true,
+      "execution_round": 16,
+      "input_state_sha256": "cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54",
+      "scan_completed_at": "2026-12-17T17:34:17.721750+00:00",
+      "scan_sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+      "verification_result_source_at_round_16": "NOT_RUN",
+      "verification_status_at_round_16": "ERROR"
+    },
+    "round_16_record": {
+      "note": "prepare_dast.py --collect-relay-counts --summary が round 16 の実診断後に書いた不変の写し（SecurityReview の DAST_FINDING_TRIAGE の state_fixation_summary_review で CONSISTENT）。本ファイルの round 16 由来のキーはこれと同一値",
+      "path": "reports/integration-test/dynamic-security/state-fixation/SDD-MC-20261217-001/round-16.json",
+      "sha256": "02fdcf1813375d7b49964287d382529431115661e05c2daeeae97c8367e7639a"
+    },
+    "statement": "本要約の relay_counts・restorer_post_processing・read_only_verification・completion_criteria・prepare_evidence・private_evidence・prepare_per_request_timing・verification は round 16 の実診断（diagnosis_executed true、scan 391ab0b8…、入力 cc25ff35…）の状態の固定（DES-010 S⑦・S⑧）の記録であり、round 16 の採取時点の値（verification.status=ERROR・result_source NOT_RUN は stale triage による round 16 の verify の値）。round 17・18 は同じ実診断を REUSED_VERIFIED で検証した round で診断を実行していないため、状態の固定の完了基準の根拠は round 16 の値のまま。round 17・18 との束縛は subsequent_verifications を参照",
+    "verification_at_round_16": {
+      "note": "verification.sha256（af40740a…）は現行の verification.json ではなく verifications/<run>/round-16.json と一致する",
+      "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-16.json",
+      "sha256": "af40740a46f14f060967b9875c24bba1965d68364b8983350ef9426dc4e0d63b"
+    }
+  },
+  "verification": {
+    "diagnosis_executed": true,
+    "input_state_sha256": null,
+    "path": "reports/integration-test/dynamic-security/verification.json",
+    "result_source": "NOT_RUN",
+    "scan_sha256": null,
+    "sha256": "af40740a46f14f060967b9875c24bba1965d68364b8983350ef9426dc4e0d63b",
+    "status": "ERROR"
+  },
+  "workflow_profile": "SPEC_DRIVEN_DESIGN"
+}

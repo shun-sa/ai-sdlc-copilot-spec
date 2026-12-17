@@ -1,0 +1,8 @@
+# trace: DES-002, DES-010
+# Test-only dependencies (pinned). Install only into the test host virtualenv; never into the app image.
+# Install: python -m pip install -r app/requirements.txt -r app/requirements-test.txt
+pytest==8.4.2
+pytest-django==4.11.1
+coverage==7.10.7
+playwright==1.66.0
+tzdata==2026.6

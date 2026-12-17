@@ -1,0 +1,15 @@
+{
+  "revision": "WORKTREE:6da5c5b868a295e8fe946aa003f61762a8026f50380802572f6030936e6a2f23",
+  "git_commit": "cd2b7ee5c14436d7d946be9d3d43eb943ddced28",
+  "input_fingerprint": "6da5c5b868a295e8fe946aa003f61762a8026f50380802572f6030936e6a2f23",
+  "junit_files": [
+    {
+      "path": "reports/integration-test/junit.xml",
+      "sha256": "43b1f54be08db67ca5769bc9aadcb3d7b748c6f6d87a3a52ee305cacbaa30f10"
+    }
+  ],
+  "test_foundation": {
+    "path": "reports/integration-test/scoped-execution.json",
+    "sha256": "b9f5c626844dd8bbe15ce0d347047ed33339c7d11e9bfcc194b37eee28b01d0e"
+  }
+}

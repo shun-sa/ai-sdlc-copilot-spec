@@ -1,0 +1,6 @@
+{# trace: SEQ-003 #}
+{% load mc %}<form class="logout-form" method="post" action="{% url 'web:logout' %}">
+  {% csrf_token %}
+  <input type="hidden" name="submission_token" value="{% submission_token %}">
+  <button type="submit">ログアウト</button>
+</form>

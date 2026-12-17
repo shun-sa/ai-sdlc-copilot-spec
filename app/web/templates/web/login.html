@@ -1,0 +1,26 @@
+{# trace: CMP-001, IF-028, SEQ-002 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block content %}
+<form class="form" method="post" action="{% url 'web:login' %}" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="submission_token" value="{% submission_token %}">
+  <input type="hidden" name="next" value="{{ next }}">
+  {% with error=errors|field_error:"email" %}
+  <div class="field">
+    <label for="login-email">メールアドレス<span class="required">（必須）</span></label>
+    <input type="email" id="login-email" name="email" value="{{ values.email }}" autocomplete="username" required{% if error %} aria-invalid="true" aria-describedby="login-email-error"{% endif %}>
+    {% if error %}<p class="field-error" id="login-email-error">{{ error }}</p>{% endif %}
+  </div>
+  {% endwith %}
+  {% with error=errors|field_error:"password" %}
+  <div class="field">
+    <label for="login-password">パスワード<span class="required">（必須）</span></label>
+    <input type="password" id="login-password" name="password" value="" autocomplete="current-password" required{% if error %} aria-invalid="true" aria-describedby="login-password-error"{% endif %}>
+    {% if error %}<p class="field-error" id="login-password-error">{{ error }}</p>{% endif %}
+  </div>
+  {% endwith %}
+  <div class="actions"><button type="submit">ログイン</button></div>
+</form>
+<p>会員でない方は会員登録してください。<a href="{% url 'web:register' %}">会員登録</a></p>
+{% endblock %}

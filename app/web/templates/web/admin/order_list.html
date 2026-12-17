@@ -1,0 +1,73 @@
+{# trace: CMP-001, IF-028, SEQ-012 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block content %}
+{% include "web/_search_errors.html" %}
+<form class="search-form" method="get" action="{% url 'web:admin-orders' %}" novalidate>
+  {% with error=errors|field_error:"order_number" %}
+  <div class="field">
+    <label for="order-number-query">注文番号</label>
+    <input type="text" id="order-number-query" name="order_number" value="{{ params.order_number }}"{% if error %} aria-invalid="true" aria-describedby="order-number-query-error"{% endif %}>
+    {% if error %}<p class="field-error" id="order-number-query-error">{{ error }}</p>{% endif %}
+  </div>
+  {% endwith %}
+  {% with error=errors|field_error:"status" %}
+  <fieldset class="field"{% if error %} aria-describedby="status-query-error"{% endif %}>
+    <legend>状態</legend>
+    {% for value, label in status_choices %}
+    <span class="checkbox"><input type="checkbox" id="status-{{ value }}" name="status" value="{{ value }}"{% if value in params.status %} checked{% endif %}><label for="status-{{ value }}">{{ label }}</label></span>
+    {% endfor %}
+    {% if error %}<p class="field-error" id="status-query-error">{{ error }}</p>{% endif %}
+  </fieldset>
+  {% endwith %}
+  {% with error=errors|field_error:"ordered_from" %}
+  <div class="field">
+    <label for="ordered-from">注文日（開始）</label>
+    <input type="date" id="ordered-from" name="ordered_from" value="{{ params.ordered_from }}"{% if error %} aria-invalid="true" aria-describedby="ordered-from-error"{% endif %}>
+    {% if error %}<p class="field-error" id="ordered-from-error">{{ error }}</p>{% endif %}
+  </div>
+  {% endwith %}
+  {% with error=errors|field_error:"ordered_to" %}
+  <div class="field">
+    <label for="ordered-to">注文日（終了）</label>
+    <input type="date" id="ordered-to" name="ordered_to" value="{{ params.ordered_to }}"{% if error %} aria-invalid="true" aria-describedby="ordered-to-error"{% endif %}>
+    {% if error %}<p class="field-error" id="ordered-to-error">{{ error }}</p>{% endif %}
+  </div>
+  {% endwith %}
+  {% with error=errors|field_error:"buyer_email" %}
+  <div class="field">
+    <label for="buyer-email-query">購入者メールアドレス</label>
+    <input type="text" id="buyer-email-query" name="buyer_email" value="{{ params.buyer_email }}"{% if error %} aria-invalid="true" aria-describedby="buyer-email-query-error"{% endif %}>
+    {% if error %}<p class="field-error" id="buyer-email-query-error">{{ error }}</p>{% endif %}
+  </div>
+  {% endwith %}
+  <div class="actions">
+    <button type="submit">検索</button>
+    <a href="{% url 'web:admin-orders' %}">条件をクリア</a>
+  </div>
+</form>
+{% if page %}
+  {% if page.results %}
+  <p>全{{ page.total_count }}件（{{ page.start_index }}〜{{ page.end_index }}件目を表示）</p>
+  <table class="list">
+    <thead><tr><th scope="col">注文番号</th><th scope="col">注文日時</th><th scope="col">購入者メールアドレス</th><th scope="col">購入者氏名</th><th scope="col">状態</th><th scope="col">合計（税込）</th><th scope="col">合計点数</th></tr></thead>
+    <tbody>
+      {% for order in page.results %}
+      <tr>
+        <td><a href="{% url 'web:admin-order-detail' order.order_id %}">{{ order.order_number }}</a></td>
+        <td>{{ order.ordered_at|dt }}</td>
+        <td>{{ order.buyer_email }}</td>
+        <td>{{ order.buyer_name }}</td>
+        <td>{{ order.status|status_label }}</td>
+        <td>{{ order.total|yen }}</td>
+        <td>{{ order.total_quantity }}点</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>該当する注文はありません。</p>
+  {% endif %}
+  {% include "web/_pager.html" %}
+{% endif %}
+{% endblock %}

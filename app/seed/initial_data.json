@@ -1,0 +1,45 @@
+{
+  "users": [
+    {"email": "admin1@example.com", "password": "Kanri1Verify2027", "name": "管理 一郎", "role": "admin"},
+    {"email": "admin2@example.com", "password": "Kanri2Check2028x", "name": "管理 二郎", "role": "admin"},
+    {"email": "hanako.sato@example.com", "password": "Kounyu1Pass2027", "name": "佐藤 花子", "role": "buyer"},
+    {"email": "taro.yamada@example.jp", "password": "Kounyu2Pass2027", "name": "山田 太郎", "role": "buyer"}
+  ],
+  "suppliers": [
+    {"code": "SUP-001", "name": "あおば仕入（架空）"},
+    {"code": "SUP-002", "name": "みどり商会（架空）"}
+  ],
+  "categories": [
+    {"code": "kitchen", "name": "キッチン用品", "display_order": 10},
+    {"code": "kitchen-tableware", "name": "食器", "parent_code": "kitchen", "display_order": 10},
+    {"code": "kitchen-mugs", "name": "マグカップ", "parent_code": "kitchen-tableware", "display_order": 10},
+    {"code": "kitchen-cookware", "name": "調理器具", "parent_code": "kitchen", "display_order": 20},
+    {"code": "stationery", "name": "文房具", "display_order": 20},
+    {"code": "stationery-notes", "name": "ノート", "parent_code": "stationery", "display_order": 10},
+    {"code": "interior", "name": "インテリア", "display_order": 30}
+  ],
+  "products": [
+    {"code": "P-0001", "name": "ストーンウェア マグカップ", "description": "厚手で保温性のある陶器のマグカップです。\n容量 350ml。", "category_codes": ["kitchen-mugs"], "registered_at": "2026-11-01T10:00:00+09:00"},
+    {"code": "P-0002", "name": "木製カッティングボード", "description": "オーク材のカッティングボードです。", "category_codes": ["kitchen-cookware"], "registered_at": "2026-11-05T10:00:00+09:00"},
+    {"code": "P-0003", "name": "方眼ノート A5", "description": "5mm 方眼のノートです。", "category_codes": ["stationery-notes"], "registered_at": "2026-11-10T10:00:00+09:00"},
+    {"code": "P-0004", "name": "リネン クッションカバー", "description": "麻100% のクッションカバーです。", "category_codes": ["interior"], "registered_at": "2026-11-15T10:00:00+09:00"},
+    {"code": "P-0005", "name": "限定 ティーポット", "description": "販売準備中の商品です。", "is_published": false, "category_codes": ["kitchen-tableware"], "registered_at": "2026-11-20T10:00:00+09:00"},
+    {"code": "P-0006", "name": "ガラス 保存容器", "description": "密閉できるガラスの保存容器です。", "category_codes": ["kitchen-cookware"], "registered_at": "2026-11-25T10:00:00+09:00"}
+  ],
+  "skus": [
+    {"sku": "MUG-BL-M", "product_code": "P-0001", "supplier_code": "SUP-001", "spec_name": "ブルー／M", "price": 1500, "stock_quantity": 20},
+    {"sku": "MUG-WH-M", "product_code": "P-0001", "supplier_code": "SUP-001", "spec_name": "ホワイト／M", "price": 1500, "stock_quantity": 3},
+    {"sku": "BRD-OAK-L", "product_code": "P-0002", "supplier_code": "SUP-002", "spec_name": "オーク／L", "price": 3200, "stock_quantity": 10},
+    {"sku": "NOTE-A5-GR", "product_code": "P-0003", "supplier_code": "SUP-002", "spec_name": "方眼", "price": 400, "stock_quantity": 100},
+    {"sku": "NOTE-A5-DT", "product_code": "P-0003", "supplier_code": "SUP-002", "spec_name": "ドット", "price": 400, "stock_quantity": 0},
+    {"sku": "CSN-LN-BE", "product_code": "P-0004", "supplier_code": "SUP-001", "spec_name": "ベージュ", "price": 2800, "stock_quantity": 8},
+    {"sku": "TEA-POT-WH", "product_code": "P-0005", "supplier_code": "SUP-001", "spec_name": "ホワイト", "price": 5000, "stock_quantity": 5},
+    {"sku": "JAR-GL-500", "product_code": "P-0006", "supplier_code": "SUP-002", "spec_name": "500ml", "price": 1200, "stock_quantity": 0}
+  ],
+  "coupons": [
+    {"code": "WELCOME10", "name": "初回10%割引（架空）", "discount_type": "percent", "discount_value": 10, "minimum_amount": 3000, "valid_from": "2026-01-01T00:00:00+09:00", "valid_to": "2028-12-31T23:59:59+09:00"},
+    {"code": "SAVE500", "name": "500円引き（架空）", "discount_type": "fixed", "discount_value": 500, "minimum_amount": 0, "valid_from": "2026-01-01T00:00:00+09:00", "valid_to": "2028-12-31T23:59:59+09:00"},
+    {"code": "SPRING2027", "name": "春の1,000円引き（架空）", "discount_type": "fixed", "discount_value": 1000, "minimum_amount": 5000, "valid_from": "2027-04-01T00:00:00+09:00", "valid_to": "2027-04-30T23:59:59+09:00"},
+    {"code": "OLD2025", "name": "終了したクーポン（架空）", "discount_type": "fixed", "discount_value": 300, "valid_from": "2025-01-01T00:00:00+09:00", "valid_to": "2025-12-31T23:59:59+09:00"}
+  ]
+}

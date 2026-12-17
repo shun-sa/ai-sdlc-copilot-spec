@@ -1,0 +1,27 @@
+{
+  "signature": {
+    "origin_phase": "UNIT_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/cart/services.py",
+    "requirement_reference": "FR-021",
+    "test_case": "UT-210",
+    "stable_error_type": "combined_quantity_render_500"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "SDD-MC-20261217-001-unit-def003-0",
+  "validation_result": "reports/loop-control/checks/unit-test-validation.json",
+  "errors": [
+    "Test pass rate is 99.73%, required >= 100.00%.",
+    "Failed tests: 1, allowed: 0.",
+    "UT-DEF-001: Regression rerun 'full_suite' is not PASS.",
+    "UT-DEF-002: Regression rerun 'full_suite' is not PASS.",
+    "UT-DEF-003: defect is unresolved.",
+    "UT-DEF-003: Regression rerun 'target_test' is not PASS.",
+    "UT-DEF-003: Regression rerun 'full_suite' is not PASS.",
+    "UT-210: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED"
+  ],
+  "repair": "",
+  "impact": "UT-DEF-003 LOW(SR-IMPL-001): 4300?????????4301??????ValueError?500???409 QUANTITY_LIMIT_EXCEEDED",
+  "recommended_route": "IMPLEMENTATION"
+}

@@ -1,0 +1,9 @@
+{# trace: CMP-001 #}
+{% if search_error %}
+<div class="messages" role="alert">
+  <p class="message message-error">{{ search_error }}</p>
+  <ul class="message-items">
+    {% for item in search_errors %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}

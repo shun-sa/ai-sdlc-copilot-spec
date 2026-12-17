@@ -1,0 +1,540 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="363" time="32.006" timestamp="2026-12-17T15:29:27.372304+09:00" hostname="DESKTOP-T57A7SE"><testcase classname="tests.unit.test_unit_accounts" name="test_api_login_issues_new_token_keeps_existing_and_audits" time="1.876" /><testcase classname="tests.unit.test_unit_accounts" name="test_api_logout_revokes_only_requesting_token" time="0.019" /><testcase classname="tests.unit.test_unit_accounts" name="test_audit_log_is_append_only" time="0.008" /><testcase classname="tests.unit.test_unit_accounts" name="test_concurrent_registration_unique_violation_maps_to_business_error" time="0.299" /><testcase classname="tests.unit.test_unit_accounts" name="test_deleted_or_anonymous_actor_is_authentication_error" time="0.009" /><testcase classname="tests.unit.test_unit_accounts" name="test_get_me_returns_own_profile" time="0.007" /><testcase classname="tests.unit.test_unit_accounts" name="test_login_failure_is_indistinguishable_and_audited" time="0.600" /><testcase classname="tests.unit.test_unit_accounts" name="test_login_missing_fields_are_input_errors_without_audit" time="0.300" /><testcase classname="tests.unit.test_unit_accounts" name="test_register_confirmation_mismatch_and_types" time="0.004" /><testcase classname="tests.unit.test_unit_accounts" name="test_register_duplicate_email_including_admin_is_business_error" time="0.307" /><testcase classname="tests.unit.test_unit_accounts" name="test_register_normalizes_and_creates_buyer_without_login" time="0.601" /><testcase classname="tests.unit.test_unit_accounts" name="test_register_reports_every_invalid_field_at_once" time="0.006" /><testcase classname="tests.unit.test_unit_accounts" name="test_register_system_failure_propagates_without_partial_data" time="0.303" /><testcase classname="tests.unit.test_unit_accounts" name="test_same_password_users_have_different_stored_values" time="0.608" /><testcase classname="tests.unit.test_unit_accounts" name="test_token_validity_boundary_and_format" time="0.012" /><testcase classname="tests.unit.test_unit_accounts" name="test_web_login_regenerates_session_and_sets_last_activity" time="0.621" /><testcase classname="tests.unit.test_unit_accounts" name="test_web_logout_audits_then_ends_session" time="0.011" /><testcase classname="tests.unit.test_unit_api" name="test_admin_endpoints" time="0.357" /><testcase classname="tests.unit.test_unit_api" name="test_authentication_and_role_checks" time="0.031" /><testcase classname="tests.unit.test_unit_api" name="test_cart_endpoints" time="0.139" /><testcase classname="tests.unit.test_unit_api" name="test_catalog_endpoints" time="0.108" /><testcase classname="tests.unit.test_unit_api" name="test_common_contract_headers_and_undefined_paths" time="0.021" /><testcase classname="tests.unit.test_unit_api" name="test_deleted_user_token_is_authentication_error" time="0.027" /><testcase classname="tests.unit.test_unit_api" name="test_login_failure_and_input_error_bodies" time="0.617" /><testcase classname="tests.unit.test_unit_api" name="test_order_endpoints" time="0.159" /><testcase classname="tests.unit.test_unit_api" name="test_order_id_with_more_than_4300_digits_is_not_found" time="0.013"><failure message="assert (500 == 404)&#10; +  where 500 = &lt;Response status_code=500, &quot;application/json; charset=utf-8&quot;&gt;.status_code">client = &lt;django.test.client.Client object at 0x00000286ED82CC20&gt;
+clock = &lt;test_support.ClockController object at 0x00000286ED82EA50&gt;
+buyer = &lt;User: User#22&gt;
+
+    @pytest.mark.django_db
+    def test_order_id_with_more_than_4300_digits_is_not_found(client, clock, buyer):
+        """CMN-18：識別子として解釈できない（桁数過多の）注文IDは対象なし 404 とし、500 にしない。"""
+    
+        response = call(client, "GET", "/api/orders/" + "9" * 4301, token=api_token(buyer))
+&gt;       assert response.status_code == 404 and error_of(response)["code"] == "NOT_FOUND"
+E       assert (500 == 404)
+E        +  where 500 = &lt;Response status_code=500, "application/json; charset=utf-8"&gt;.status_code
+
+tests\unit\test_unit_api.py:254: AssertionError</failure></testcase><testcase classname="tests.unit.test_unit_api" name="test_payment_error_statuses" time="0.060" /><testcase classname="tests.unit.test_unit_api" name="test_register_login_me_logout_flow" time="0.620" /><testcase classname="tests.unit.test_unit_api" name="test_system_error_hides_internal_details" time="0.013" /><testcase classname="tests.unit.test_unit_api" name="test_unparseable_body_is_validation_error_on_body[{bad]" time="0.064" /><testcase classname="tests.unit.test_unit_api" name="test_unparseable_body_is_validation_error_on_body[[1, 2]]" time="0.021" /><testcase classname="tests.unit.test_unit_api" name="test_unparseable_body_is_validation_error_on_body[]" time="0.020" /><testcase classname="tests.unit.test_unit_api" name="test_unparseable_body_is_validation_error_on_body[null]" time="0.017" /><testcase classname="tests.unit.test_unit_api" name="test_unparseable_body_is_validation_error_on_body[NaN]" time="0.015" /><testcase classname="tests.unit.test_unit_api" name="test_unparseable_body_is_validation_error_on_body[&quot;text&quot;]" time="0.016" /><testcase classname="tests.unit.test_unit_cart" name="test_add_item_creates_line_and_merges_same_sku" time="0.050" /><testcase classname="tests.unit.test_unit_cart" name="test_add_item_for_unpublished_check_uses_product_state" time="0.029" /><testcase classname="tests.unit.test_unit_cart" name="test_add_item_input_errors_list_all_fields[data0-fields0]" time="0.005" /><testcase classname="tests.unit.test_unit_cart" name="test_add_item_input_errors_list_all_fields[data1-fields1]" time="0.005" /><testcase classname="tests.unit.test_unit_cart" name="test_add_item_input_errors_list_all_fields[data2-fields2]" time="0.006" /><testcase classname="tests.unit.test_unit_cart" name="test_add_item_input_errors_list_all_fields[data3-fields3]" time="0.011" /><testcase classname="tests.unit.test_unit_cart" name="test_add_item_input_errors_list_all_fields[data4-fields4]" time="0.014" /><testcase classname="tests.unit.test_unit_cart" name="test_add_item_quantity_limit_ten_per_sku" time="0.080" /><testcase classname="tests.unit.test_unit_cart" name="test_add_item_stock_boundary" time="0.052" /><testcase classname="tests.unit.test_unit_cart" name="test_add_item_unknown_or_unpublished_sku_is_not_found" time="0.033" /><testcase classname="tests.unit.test_unit_cart" name="test_apply_coupon_error_contexts" time="0.039" /><testcase classname="tests.unit.test_unit_cart" name="test_apply_coupon_judgement_order" time="0.083" /><testcase classname="tests.unit.test_unit_cart" name="test_apply_coupon_normalizes_code_and_discounts" time="0.064" /><testcase classname="tests.unit.test_unit_cart" name="test_cart_operations_require_existing_actor" time="0.008" /><testcase classname="tests.unit.test_unit_cart" name="test_cart_shows_inapplicable_coupon_without_removing_it" time="0.036" /><testcase classname="tests.unit.test_unit_cart" name="test_change_quantity_boundaries" time="0.062" /><testcase classname="tests.unit.test_unit_cart" name="test_change_quantity_input_and_target_errors" time="0.039" /><testcase classname="tests.unit.test_unit_cart" name="test_concurrent_cart_creation_falls_back_to_existing_cart" time="0.009" /><testcase classname="tests.unit.test_unit_cart" name="test_get_cart_creates_empty_active_cart_once" time="0.022" /><testcase classname="tests.unit.test_unit_cart" name="test_get_cart_lists_items_in_added_order_with_current_price" time="0.057" /><testcase classname="tests.unit.test_unit_cart" name="test_remove_coupon_is_idempotent" time="0.064" /><testcase classname="tests.unit.test_unit_cart" name="test_remove_item_keeps_coupon_and_second_delete_is_not_found" time="0.055" /><testcase classname="tests.unit.test_unit_catalog" name="test_admin_queries_require_existing_actor_and_suppliers_are_code_ordered" time="0.038" /><testcase classname="tests.unit.test_unit_catalog" name="test_admin_sku_filters_are_combined_with_and" time="0.147" /><testcase classname="tests.unit.test_unit_catalog" name="test_admin_sku_list_includes_unpublished_and_zero_stock_in_sku_order" time="0.104" /><testcase classname="tests.unit.test_unit_catalog" name="test_admin_sku_list_reports_all_invalid_conditions" time="0.035" /><testcase classname="tests.unit.test_unit_catalog" name="test_categories_depth_first_by_display_order_name_and_registration" time="0.056" /><testcase classname="tests.unit.test_unit_catalog" name="test_categories_empty_list" time="0.011" /><testcase classname="tests.unit.test_unit_catalog" name="test_product_detail_not_found_cases_are_indistinguishable[hidden]" time="0.040" /><testcase classname="tests.unit.test_unit_catalog" name="test_product_detail_not_found_cases_are_indistinguishable[no_sku]" time="0.035" /><testcase classname="tests.unit.test_unit_catalog" name="test_product_detail_not_found_cases_are_indistinguishable[missing]" time="0.025" /><testcase classname="tests.unit.test_unit_catalog" name="test_product_detail_not_found_cases_are_indistinguishable[text]" time="0.024" /><testcase classname="tests.unit.test_unit_catalog" name="test_product_detail_not_found_cases_are_indistinguishable[zero]" time="0.025" /><testcase classname="tests.unit.test_unit_catalog" name="test_product_detail_with_skus_in_code_point_order" time="0.032" /><testcase classname="tests.unit.test_unit_catalog" name="test_search_category_includes_descendants_and_keyword_is_case_insensitive" time="0.054" /><testcase classname="tests.unit.test_unit_catalog" name="test_search_default_is_published_products_with_skus_newest_first" time="0.032" /><testcase classname="tests.unit.test_unit_catalog" name="test_search_keyword_boundary_and_all_invalid_fields" time="0.028" /><testcase classname="tests.unit.test_unit_catalog" name="test_search_page_with_more_than_4300_digits_returns_empty_page" time="0.026"><failure message="ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit">catalog_data = {'board': &lt;Product: Product object (200)&gt;, 'board_l': &lt;Sku: Sku object (236)&gt;, 'cookware': &lt;Category: Category object (172)&gt;, 'hidden': &lt;Product: Product object (202)&gt;, ...}
+
+    @pytest.mark.django_db
+    def test_search_page_with_more_than_4300_digits_returns_empty_page(catalog_data):
+        """CMN-35：1以上の整数で総ページ数を超えるページ番号は0件の一覧であり、桁数が多くても例外にしない。"""
+    
+&gt;       page = services.search_products({"page": "9" * 4301})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_unit_catalog.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+catalog\services.py:188: in search_products
+    page, page_reason = parse_page(query.get("page"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999...9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999'
+
+    def parse_page(value) -&gt; tuple[int | None, str | None]:
+        """page の値を検証する。(ページ番号, 理由) を返し、不備なら番号は None。省略時は1。"""
+    
+        if value is None:
+            return 1, None
+        if isinstance(value, bool):
+            return None, PAGE_REASON
+        if isinstance(value, int):
+            return (value, None) if value &gt;= 1 else (None, PAGE_REASON)
+        if isinstance(value, str):
+            text = value
+            if text == "":
+                return 1, None
+&gt;           if PAGE_PATTERN.fullmatch(text) and int(text) &gt;= 1:
+                                                ^^^^^^^^^
+E           ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
+
+core\pagination.py:30: ValueError</failure></testcase><testcase classname="tests.unit.test_unit_catalog" name="test_search_pages_of_twenty_and_beyond_last_page_is_empty" time="0.063" /><testcase classname="tests.unit.test_unit_catalog" name="test_search_sort_orders[newest-codes0]" time="0.029" /><testcase classname="tests.unit.test_unit_catalog" name="test_search_sort_orders[price_asc-codes1]" time="0.031" /><testcase classname="tests.unit.test_unit_catalog" name="test_search_sort_orders[price_desc-codes2]" time="0.032" /><testcase classname="tests.unit.test_unit_catalog" name="test_search_sort_orders[name-codes3]" time="0.029" /><testcase classname="tests.unit.test_unit_catalog" name="test_search_sort_orders[  name\t-codes4]" time="0.028" /><testcase classname="tests.unit.test_unit_catalog" name="test_search_ties_follow_registration_order" time="0.046" /><testcase classname="tests.unit.test_unit_orders" name="test_admin_cancel_returns_stock_even_if_product_unpublished" time="0.064" /><testcase classname="tests.unit.test_unit_orders" name="test_admin_detail_includes_buyer_payments_and_operations" time="0.055" /><testcase classname="tests.unit.test_unit_orders" name="test_admin_order_search_conditions" time="0.131" /><testcase classname="tests.unit.test_unit_orders" name="test_admin_order_search_input_errors" time="0.012" /><testcase classname="tests.unit.test_unit_orders" name="test_buyer_cancel_returns_stock_once_and_records_history[created]" time="0.084" /><testcase classname="tests.unit.test_unit_orders" name="test_buyer_cancel_returns_stock_once_and_records_history[paid]" time="0.066" /><testcase classname="tests.unit.test_unit_orders" name="test_buyer_cannot_cancel_other_buyers_order" time="0.059" /><testcase classname="tests.unit.test_unit_orders" name="test_buyer_cannot_cancel_shipped_or_delivered[shipped]" time="0.116" /><testcase classname="tests.unit.test_unit_orders" name="test_buyer_cannot_cancel_shipped_or_delivered[delivered]" time="0.089" /><testcase classname="tests.unit.test_unit_orders" name="test_buyer_detail_hides_other_buyers_and_payment_records" time="0.073" /><testcase classname="tests.unit.test_unit_orders" name="test_deliver_requires_shipped[created]" time="0.048" /><testcase classname="tests.unit.test_unit_orders" name="test_deliver_requires_shipped[paid]" time="0.049" /><testcase classname="tests.unit.test_unit_orders" name="test_deliver_requires_shipped[delivered]" time="0.048" /><testcase classname="tests.unit.test_unit_orders" name="test_deliver_requires_shipped[cancelled]" time="0.048" /><testcase classname="tests.unit.test_unit_orders" name="test_failure_after_stock_reservation_rolls_back_everything" time="0.039" /><testcase classname="tests.unit.test_unit_orders" name="test_order_history_is_own_orders_newest_first_with_paging" time="0.631" /><testcase classname="tests.unit.test_unit_orders" name="test_order_numbers_are_unique_and_increasing" time="0.120" /><testcase classname="tests.unit.test_unit_orders" name="test_place_order_coupon_period_boundaries_seconds" time="0.120" /><testcase classname="tests.unit.test_unit_orders" name="test_place_order_creates_order_items_address_history_and_reserves_stock" time="0.090" /><testcase classname="tests.unit.test_unit_orders" name="test_place_order_empty_cart_does_not_create_cart" time="0.014" /><testcase classname="tests.unit.test_unit_orders" name="test_place_order_minimum_amount_rechecked" time="0.101" /><testcase classname="tests.unit.test_unit_orders" name="test_place_order_out_of_stock_lists_all_shortages_and_reserves_nothing" time="0.124" /><testcase classname="tests.unit.test_unit_orders" name="test_place_order_rejects_unpublished_products_listing_all_in_added_order" time="0.092" /><testcase classname="tests.unit.test_unit_orders" name="test_place_order_requires_existing_actor" time="0.015" /><testcase classname="tests.unit.test_unit_orders" name="test_sequential_orders_never_drive_stock_negative" time="0.242" /><testcase classname="tests.unit.test_unit_orders" name="test_ship_then_deliver" time="0.140" /><testcase classname="tests.unit.test_unit_orders" name="test_ship_without_tracking_number_and_state_errors" time="0.121" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_validation_reports_every_field" time="0.041" /><testcase classname="tests.unit.test_unit_payments" name="test_approved_payment_marks_paid_and_records_once" time="0.123" /><testcase classname="tests.unit.test_unit_payments" name="test_declined_payment_keeps_created_and_records_decline" time="0.135" /><testcase classname="tests.unit.test_unit_payments" name="test_delayed_response_within_limit_is_accepted" time="0.156" /><testcase classname="tests.unit.test_unit_payments" name="test_integration_errors_record_error_and_keep_created[connection_error-approve]" time="0.093" /><testcase classname="tests.unit.test_unit_payments" name="test_integration_errors_record_error_and_keep_created[invalid_result-approve]" time="0.089" /><testcase classname="tests.unit.test_unit_payments" name="test_integration_errors_record_error_and_keep_created[missing_transaction_ref-approve]" time="0.119" /><testcase classname="tests.unit.test_unit_payments" name="test_integration_errors_record_error_and_keep_created[invalid_transaction_ref-approve]" time="0.103" /><testcase classname="tests.unit.test_unit_payments" name="test_integration_errors_record_error_and_keep_created[missing_processed_at-approve]" time="0.078" /><testcase classname="tests.unit.test_unit_payments" name="test_integration_errors_record_error_and_keep_created[missing_decline_reason-decline]" time="0.090" /><testcase classname="tests.unit.test_unit_payments" name="test_integration_errors_record_error_and_keep_created[missing_processed_at-decline]" time="0.101" /><testcase classname="tests.unit.test_unit_payments" name="test_payment_request_contains_no_personal_information" time="0.084" /><testcase classname="tests.unit.test_unit_payments" name="test_response_after_timeout_is_discarded" time="0.300" /><testcase classname="tests.unit.test_unit_payments" name="test_validation_target_and_state_errors_send_no_request" time="0.107" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_additional_load_can_reference_existing_rows" time="0.729" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_bundled_initial_data_loads" time="1.199" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_command_argument_errors_exit_2_and_audit_failure" time="0.059" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_command_missing_file_exit_1" time="0.012" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_command_reports_violations_without_values_and_audits_failure" time="0.039" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_command_success_prints_counts_only" time="0.637" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_command_system_error_rolls_back_and_audits" time="0.022" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_integrity_error_during_insert_is_duplicate_business_error" time="0.017" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_load_registers_all_rows_with_defaults_and_audit" time="0.908" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_reference_depth_and_cycle_violations" time="0.019" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_rerun_without_reset_is_duplicate_and_adds_nothing" time="0.626" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_reset_deletes_all_business_data_but_keeps_audit_log" time="2.422" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_reset_refuses_when_registry_differs" time="0.006" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_uniqueness_reports_second_occurrence_and_existing_keys" time="0.628" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_value_domain_violations_are_all_reported_and_nothing_loaded" time="0.022" /><testcase classname="tests.unit.test_unit_web_admin" name="test_admin_cancel_screen" time="0.250" /><testcase classname="tests.unit.test_unit_web_admin" name="test_admin_screens_reject_buyers_and_visitors" time="0.063" /><testcase classname="tests.unit.test_unit_web_admin" name="test_order_detail_screen_shows_buyer_and_payments" time="0.105" /><testcase classname="tests.unit.test_unit_web_admin" name="test_order_list_screen_and_restored_query" time="0.124" /><testcase classname="tests.unit.test_unit_web_admin" name="test_ship_and_deliver_screens" time="0.301" /><testcase classname="tests.unit.test_unit_web_admin" name="test_sku_list_screen" time="0.111" /><testcase classname="tests.unit.test_unit_web_auth" name="test_auth_screens_reject_other_methods" time="0.006" /><testcase classname="tests.unit.test_unit_web_auth" name="test_csrf_is_enforced_for_screen_posts" time="0.007" /><testcase classname="tests.unit.test_unit_web_auth" name="test_deleted_user_session_is_logged_out_on_screen" time="0.070" /><testcase classname="tests.unit.test_unit_web_auth" name="test_error_pages_do_not_expose_internals" time="0.010" /><testcase classname="tests.unit.test_unit_web_auth" name="test_idle_timeout_thirty_minutes_boundary" time="0.084" /><testcase classname="tests.unit.test_unit_web_auth" name="test_invalid_or_foreign_submission_token_is_rejected" time="0.176" /><testcase classname="tests.unit.test_unit_web_auth" name="test_login_screen_errors" time="0.338" /><testcase classname="tests.unit.test_unit_web_auth" name="test_login_screen_redirects_by_role_and_honors_safe_next" time="1.123" /><testcase classname="tests.unit.test_unit_web_auth" name="test_logout_screen" time="0.115" /><testcase classname="tests.unit.test_unit_web_auth" name="test_lost_session_row_is_treated_as_logged_out" time="0.055" /><testcase classname="tests.unit.test_unit_web_auth" name="test_output_is_escaped" time="0.037" /><testcase classname="tests.unit.test_unit_web_auth" name="test_register_screen_errors_keep_inputs_except_passwords" time="0.353" /><testcase classname="tests.unit.test_unit_web_auth" name="test_register_screen_success_goes_to_login_without_auto_login" time="0.340" /><testcase classname="tests.unit.test_unit_web_auth" name="test_screen_access_control" time="0.118" /><testcase classname="tests.unit.test_unit_web_auth" name="test_session_without_last_activity_is_disconnected" time="0.033" /><testcase classname="tests.unit.test_unit_web_shop" name="test_add_to_cart_messages" time="0.341" /><testcase classname="tests.unit.test_unit_web_shop" name="test_add_to_cart_with_huge_quantity_is_limit_error_not_system_error" time="0.070"><failure message="ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit">client = &lt;django.test.client.Client object at 0x00000286EDA47140&gt;
+clock = &lt;test_support.ClockController object at 0x00000286EDA45E20&gt;
+shopper = &lt;django.test.client.Client object at 0x00000286EDA47140&gt;
+catalog_data = {'board': &lt;Product: Product object (569)&gt;, 'board_l': &lt;Sku: Sku object (656)&gt;, 'cookware': &lt;Category: Category object (475)&gt;, 'hidden': &lt;Product: Product object (571)&gt;, ...}
+
+    @pytest.mark.django_db
+    def test_add_to_cart_with_huge_quantity_is_limit_error_not_system_error(client, clock, shopper, catalog_data):
+        """FR-021 手順7（QR-IMP-003）：4301桁の整数の数量は
+        合算数量が10を超えるため上限超過の業務エラーとし、500 にしない。"""
+    
+        url = f"/products/{catalog_data['mug'].id}/"
+        token = form_token(client, url)
+&gt;       response = client.post(url + "cart-items", {"submission_token": token, "sku_id": catalog_data["mug_blue"].id,
+                                                    "quantity": "9" * 4301})
+
+tests\unit\test_unit_web_shop.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\.venv\Lib\site-packages\django\test\client.py:1156: in post
+    response = super().post(
+..\.venv\Lib\site-packages\django\test\client.py:499: in post
+    return self.generic(
+..\.venv\Lib\site-packages\django\test\client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\test\client.py:1090: in request
+    self.check_exception(response)
+..\.venv\Lib\site-packages\django\test\client.py:805: in check_exception
+    raise exc_value
+..\.venv\Lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\core\handlers\base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\views\decorators\http.py:64: in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\decorators.py:63: in wrapper
+    return view(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\views\shop.py:177: in add_to_cart
+    return guarded(request, handle, origin)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\views\common.py:74: in guarded
+    outcome = handler()
+              ^^^^^^^^^
+web\views\shop.py:161: in handle
+    "quantity": form_int(values["quantity"]),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999...9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999'
+
+    def form_int(value):
+        """フォームの文字列を整数に変換する（数字だけの場合）。それ以外はそのまま渡しサービスが判定する。"""
+    
+        if isinstance(value, str) and value.strip().isascii() and value.strip().isdigit():
+&gt;           return int(value.strip())
+                   ^^^^^^^^^^^^^^^^^^
+E           ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
+
+web\views\shop.py:145: ValueError</failure></testcase><testcase classname="tests.unit.test_unit_web_shop" name="test_add_to_cart_with_huge_sku_id_is_not_found_not_system_error" time="0.068"><failure message="ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit">client = &lt;django.test.client.Client object at 0x00000286EDA2A360&gt;
+clock = &lt;test_support.ClockController object at 0x00000286EDA2A6F0&gt;
+shopper = &lt;django.test.client.Client object at 0x00000286EDA2A360&gt;
+catalog_data = {'board': &lt;Product: Product object (575)&gt;, 'board_l': &lt;Sku: Sku object (663)&gt;, 'cookware': &lt;Category: Category object (480)&gt;, 'hidden': &lt;Product: Product object (577)&gt;, ...}
+
+    @pytest.mark.django_db
+    def test_add_to_cart_with_huge_sku_id_is_not_found_not_system_error(client, clock, shopper, catalog_data):
+        """FR-021 手順4（QR-IMP-003）：4301桁の在庫単位IDは該当する在庫単位がなく対象なし（SCR-901 404）とする。"""
+    
+        url = f"/products/{catalog_data['mug'].id}/"
+        token = form_token(client, url)
+&gt;       response = client.post(url + "cart-items", {"submission_token": token, "sku_id": "9" * 4301, "quantity": "1"})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_unit_web_shop.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\.venv\Lib\site-packages\django\test\client.py:1156: in post
+    response = super().post(
+..\.venv\Lib\site-packages\django\test\client.py:499: in post
+    return self.generic(
+..\.venv\Lib\site-packages\django\test\client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\test\client.py:1090: in request
+    self.check_exception(response)
+..\.venv\Lib\site-packages\django\test\client.py:805: in check_exception
+    raise exc_value
+..\.venv\Lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\core\handlers\base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\views\decorators\http.py:64: in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\decorators.py:63: in wrapper
+    return view(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\views\shop.py:177: in add_to_cart
+    return guarded(request, handle, origin)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\views\common.py:74: in guarded
+    outcome = handler()
+              ^^^^^^^^^
+web\views\shop.py:160: in handle
+    "sku_id": None if values["sku_id"] == "" else form_int(values["sku_id"]),
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999...9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999'
+
+    def form_int(value):
+        """フォームの文字列を整数に変換する（数字だけの場合）。それ以外はそのまま渡しサービスが判定する。"""
+    
+        if isinstance(value, str) and value.strip().isascii() and value.strip().isdigit():
+&gt;           return int(value.strip())
+                   ^^^^^^^^^^^^^^^^^^
+E           ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
+
+web\views\shop.py:145: ValueError</failure></testcase><testcase classname="tests.unit.test_unit_web_shop" name="test_cart_item_delete_screen" time="0.091"><failure message="django.urls.exceptions.NoReverseMatch: Reverse for 'cart' with keyword arguments '{'cart_item_id': '102'}' not found. 1 pattern(s) tried: ['cart/\\Z']">client = &lt;django.test.client.Client object at 0x00000286EDA1DF70&gt;
+clock = &lt;test_support.ClockController object at 0x00000286EDA1C950&gt;
+shopper = &lt;django.test.client.Client object at 0x00000286EDA1DF70&gt;
+buyer = &lt;User: User#166&gt;
+catalog_data = {'board': &lt;Product: Product object (581)&gt;, 'board_l': &lt;Sku: Sku object (670)&gt;, 'cookware': &lt;Category: Category object (485)&gt;, 'hidden': &lt;Product: Product object (583)&gt;, ...}
+
+    @pytest.mark.django_db
+    def test_cart_item_delete_screen(client, clock, shopper, buyer, catalog_data):
+        """SCR-005 削除（FR-023）：削除してカートに留まり「カートから削除しました。」。削除済み明細は SCR-901（404）。"""
+    
+        item = put_in_cart(buyer, catalog_data["mug_white"], 1).items.get()
+&gt;       deleted = client.post(f"/cart/items/{item.id}/delete", {"submission_token": form_token(client, "/cart/")},
+                              follow=True)
+
+tests\unit\test_unit_web_shop.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\.venv\Lib\site-packages\django\test\client.py:1156: in post
+    response = super().post(
+..\.venv\Lib\site-packages\django\test\client.py:499: in post
+    return self.generic(
+..\.venv\Lib\site-packages\django\test\client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\test\client.py:1090: in request
+    self.check_exception(response)
+..\.venv\Lib\site-packages\django\test\client.py:805: in check_exception
+    raise exc_value
+..\.venv\Lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\core\handlers\base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\views\decorators\http.py:64: in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\decorators.py:53: in wrapper
+    request.mc_origin = reverse(origin, kwargs=kwargs) if origin else None
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\urls\base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;URLResolver &lt;module 'web.urls' from 'C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-copilot-spec\\app\\web\\urls.py'&gt; (web:web) ''&gt;
+lookup_view = 'cart', _prefix = '/', args = (), kwargs = {'cart_item_id': '102'}
+possibilities = [([('cart/', [])], 'cart/\\Z', {}, {})]
+possibility = [('cart/', [])], pattern = 'cart/\\Z', defaults = {}
+converters = {}, result = 'cart/', params = []
+
+    def _reverse_with_prefix(self, lookup_view, _prefix, *args, **kwargs):
+        if args and kwargs:
+            raise ValueError("Don't mix *args and **kwargs in call to reverse()!")
+    
+        if not self._populated:
+            self._populate()
+    
+        possibilities = self.reverse_dict.getlist(lookup_view)
+    
+        for possibility, pattern, defaults, converters in possibilities:
+            for result, params in possibility:
+                if args:
+                    if len(args) != len(params):
+                        continue
+                    candidate_subs = dict(zip(params, args))
+                else:
+                    if set(kwargs).symmetric_difference(params).difference(defaults):
+                        continue
+                    matches = True
+                    for k, v in defaults.items():
+                        if k in params:
+                            continue
+                        if kwargs.get(k, v) != v:
+                            matches = False
+                            break
+                    if not matches:
+                        continue
+                    candidate_subs = kwargs
+                # Convert the candidate subs to text using Converter.to_url().
+                text_candidate_subs = {}
+                match = True
+                for k, v in candidate_subs.items():
+                    if k in converters:
+                        try:
+                            text_candidate_subs[k] = converters[k].to_url(v)
+                        except ValueError:
+                            match = False
+                            break
+                    else:
+                        text_candidate_subs[k] = str(v)
+                if not match:
+                    continue
+                # WSGI provides decoded URLs, without %xx escapes, and the URL
+                # resolver operates on such URLs. First substitute arguments
+                # without quoting to build a decoded URL and look for a match.
+                # Then, if we have a match, redo the substitution with quoted
+                # arguments in order to return a properly encoded URL.
+                candidate_pat = _prefix.replace("%", "%%") + result
+                if re.search(
+                    "^%s%s" % (re.escape(_prefix), pattern),
+                    candidate_pat % text_candidate_subs,
+                ):
+                    # safe characters from `pchar` definition of RFC 3986
+                    url = quote(
+                        candidate_pat % text_candidate_subs,
+                        safe=RFC3986_SUBDELIMS + "/~:@",
+                    )
+                    # Don't allow construction of scheme relative urls.
+                    return escape_leading_slashes(url)
+        # lookup_view can be URL name or callable, but callables are not
+        # friendly in error messages.
+        m = getattr(lookup_view, "__module__", None)
+        n = getattr(lookup_view, "__name__", None)
+        if m is not None and n is not None:
+            lookup_view_s = "%s.%s" % (m, n)
+        else:
+            lookup_view_s = lookup_view
+    
+        patterns = [pattern for (_, pattern, _, _) in possibilities]
+        if patterns:
+            if args:
+                arg_msg = "arguments '%s'" % (args,)
+            elif kwargs:
+                arg_msg = "keyword arguments '%s'" % kwargs
+            else:
+                arg_msg = "no arguments"
+            msg = "Reverse for '%s' with %s not found. %d pattern(s) tried: %s" % (
+                lookup_view_s,
+                arg_msg,
+                len(patterns),
+                patterns,
+            )
+        else:
+            msg = (
+                "Reverse for '%(view)s' not found. '%(view)s' is not "
+                "a valid view function or pattern name." % {"view": lookup_view_s}
+            )
+&gt;       raise NoReverseMatch(msg)
+E       django.urls.exceptions.NoReverseMatch: Reverse for 'cart' with keyword arguments '{'cart_item_id': '102'}' not found. 1 pattern(s) tried: ['cart/\\Z']
+
+..\.venv\Lib\site-packages\django\urls\resolvers.py:831: NoReverseMatch</failure></testcase><testcase classname="tests.unit.test_unit_web_shop" name="test_cart_quantity_change_screen" time="0.119"><failure message="django.urls.exceptions.NoReverseMatch: Reverse for 'cart' with keyword arguments '{'cart_item_id': '103'}' not found. 1 pattern(s) tried: ['cart/\\Z']">client = &lt;django.test.client.Client object at 0x00000286EDA1D640&gt;
+clock = &lt;test_support.ClockController object at 0x00000286EDA1D520&gt;
+shopper = &lt;django.test.client.Client object at 0x00000286EDA1D640&gt;
+buyer = &lt;User: User#167&gt;
+catalog_data = {'board': &lt;Product: Product object (587)&gt;, 'board_l': &lt;Sku: Sku object (677)&gt;, 'cookware': &lt;Category: Category object (490)&gt;, 'hidden': &lt;Product: Product object (589)&gt;, ...}
+
+    @pytest.mark.django_db
+    def test_cart_quantity_change_screen(client, clock, shopper, buyer, catalog_data):
+        """SCR-005 数量を変更（FR-022）：成功・入力エラー・在庫不足・上限超過の文言を表示し、カートに留まる。"""
+    
+        item = put_in_cart(buyer, catalog_data["mug_white"], 1).items.get()
+    
+        def post(data):
+            return client.post(f"/cart/items/{item.id}/quantity",
+                               {"submission_token": form_token(client, "/cart/"), **data}, follow=True)
+    
+&gt;       changed = post({"quantity": "3"})
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_unit_web_shop.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_unit_web_shop.py:175: in post
+    return client.post(f"/cart/items/{item.id}/quantity",
+..\.venv\Lib\site-packages\django\test\client.py:1156: in post
+    response = super().post(
+..\.venv\Lib\site-packages\django\test\client.py:499: in post
+    return self.generic(
+..\.venv\Lib\site-packages\django\test\client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\test\client.py:1090: in request
+    self.check_exception(response)
+..\.venv\Lib\site-packages\django\test\client.py:805: in check_exception
+    raise exc_value
+..\.venv\Lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\core\handlers\base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\views\decorators\http.py:64: in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\decorators.py:53: in wrapper
+    request.mc_origin = reverse(origin, kwargs=kwargs) if origin else None
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\urls\base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;URLResolver &lt;module 'web.urls' from 'C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-copilot-spec\\app\\web\\urls.py'&gt; (web:web) ''&gt;
+lookup_view = 'cart', _prefix = '/', args = (), kwargs = {'cart_item_id': '103'}
+possibilities = [([('cart/', [])], 'cart/\\Z', {}, {})]
+possibility = [('cart/', [])], pattern = 'cart/\\Z', defaults = {}
+converters = {}, result = 'cart/', params = []
+
+    def _reverse_with_prefix(self, lookup_view, _prefix, *args, **kwargs):
+        if args and kwargs:
+            raise ValueError("Don't mix *args and **kwargs in call to reverse()!")
+    
+        if not self._populated:
+            self._populate()
+    
+        possibilities = self.reverse_dict.getlist(lookup_view)
+    
+        for possibility, pattern, defaults, converters in possibilities:
+            for result, params in possibility:
+                if args:
+                    if len(args) != len(params):
+                        continue
+                    candidate_subs = dict(zip(params, args))
+                else:
+                    if set(kwargs).symmetric_difference(params).difference(defaults):
+                        continue
+                    matches = True
+                    for k, v in defaults.items():
+                        if k in params:
+                            continue
+                        if kwargs.get(k, v) != v:
+                            matches = False
+                            break
+                    if not matches:
+                        continue
+                    candidate_subs = kwargs
+                # Convert the candidate subs to text using Converter.to_url().
+                text_candidate_subs = {}
+                match = True
+                for k, v in candidate_subs.items():
+                    if k in converters:
+                        try:
+                            text_candidate_subs[k] = converters[k].to_url(v)
+                        except ValueError:
+                            match = False
+                            break
+                    else:
+                        text_candidate_subs[k] = str(v)
+                if not match:
+                    continue
+                # WSGI provides decoded URLs, without %xx escapes, and the URL
+                # resolver operates on such URLs. First substitute arguments
+                # without quoting to build a decoded URL and look for a match.
+                # Then, if we have a match, redo the substitution with quoted
+                # arguments in order to return a properly encoded URL.
+                candidate_pat = _prefix.replace("%", "%%") + result
+                if re.search(
+                    "^%s%s" % (re.escape(_prefix), pattern),
+                    candidate_pat % text_candidate_subs,
+                ):
+                    # safe characters from `pchar` definition of RFC 3986
+                    url = quote(
+                        candidate_pat % text_candidate_subs,
+                        safe=RFC3986_SUBDELIMS + "/~:@",
+                    )
+                    # Don't allow construction of scheme relative urls.
+                    return escape_leading_slashes(url)
+        # lookup_view can be URL name or callable, but callables are not
+        # friendly in error messages.
+        m = getattr(lookup_view, "__module__", None)
+        n = getattr(lookup_view, "__name__", None)
+        if m is not None and n is not None:
+            lookup_view_s = "%s.%s" % (m, n)
+        else:
+            lookup_view_s = lookup_view
+    
+        patterns = [pattern for (_, pattern, _, _) in possibilities]
+        if patterns:
+            if args:
+                arg_msg = "arguments '%s'" % (args,)
+            elif kwargs:
+                arg_msg = "keyword arguments '%s'" % kwargs
+            else:
+                arg_msg = "no arguments"
+            msg = "Reverse for '%s' with %s not found. %d pattern(s) tried: %s" % (
+                lookup_view_s,
+                arg_msg,
+                len(patterns),
+                patterns,
+            )
+        else:
+            msg = (
+                "Reverse for '%(view)s' not found. '%(view)s' is not "
+                "a valid view function or pattern name." % {"view": lookup_view_s}
+            )
+&gt;       raise NoReverseMatch(msg)
+E       django.urls.exceptions.NoReverseMatch: Reverse for 'cart' with keyword arguments '{'cart_item_id': '103'}' not found. 1 pattern(s) tried: ['cart/\\Z']
+
+..\.venv\Lib\site-packages\django\urls\resolvers.py:831: NoReverseMatch</failure></testcase><testcase classname="tests.unit.test_unit_web_shop" name="test_cart_screen_amounts_and_empty_message" time="0.194" /><testcase classname="tests.unit.test_unit_web_shop" name="test_checkout_business_error_messages" time="0.369" /><testcase classname="tests.unit.test_unit_web_shop" name="test_checkout_flow" time="0.280" /><testcase classname="tests.unit.test_unit_web_shop" name="test_coupon_screen_messages" time="0.827" /><testcase classname="tests.unit.test_unit_web_shop" name="test_order_history_detail_and_cancel" time="0.399" /><testcase classname="tests.unit.test_unit_web_shop" name="test_payment_post_after_status_change_redirects_to_detail" time="0.185" /><testcase classname="tests.unit.test_unit_web_shop" name="test_payment_screen" time="0.510" /><testcase classname="tests.unit.test_unit_web_shop" name="test_product_detail_and_not_found" time="0.083" /><testcase classname="tests.unit.test_unit_web_shop" name="test_product_detail_with_more_than_4300_digit_id_is_not_found" time="0.007"><failure message="ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit">client = &lt;django.test.client.Client object at 0x00000286ED87FB00&gt;
+
+    @pytest.mark.django_db
+    def test_product_detail_with_more_than_4300_digit_id_is_not_found(client):
+        """CMN-18：解釈できない（桁数過多の）商品IDは SCR-901（対象なし 404）とし、500 にしない。"""
+    
+&gt;       response = client.get("/products/" + "9" * 4301 + "/")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_unit_web_shop.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\.venv\Lib\site-packages\django\test\client.py:1127: in get
+    response = super().get(
+..\.venv\Lib\site-packages\django\test\client.py:475: in get
+    return self.generic(
+..\.venv\Lib\site-packages\django\test\client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\test\client.py:1090: in request
+    self.check_exception(response)
+..\.venv\Lib\site-packages\django\test\client.py:805: in check_exception
+    raise exc_value
+..\.venv\Lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\core\handlers\base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\django\views\decorators\http.py:64: in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\decorators.py:63: in wrapper
+    return view(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\views\shop.py:137: in product_detail
+    return render(request, "web/product_detail.html", _product_context(request, product_id))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\views\shop.py:117: in _product_context
+    product = catalog.get_product(product_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+catalog\services.py:254: in get_product
+    identifier = parse_identifier(product_id)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999...9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999'
+
+    def parse_identifier(value) -&gt; int | None:
+        """識別子（パス等の任意文字列）を正の整数IDとして解釈する。解釈できない値は None（対象なし）。"""
+    
+        if isinstance(value, bool):
+            return None
+        if isinstance(value, int):
+            number = value
+        elif isinstance(value, str) and value.isascii() and value.isdigit():
+&gt;           number = int(value)
+                     ^^^^^^^^^^
+E           ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
+
+core\text.py:42: ValueError</failure></testcase><testcase classname="tests.unit.test_unit_web_shop" name="test_product_list_pager_keeps_conditions" time="0.079" /><testcase classname="tests.unit.test_unit_web_shop" name="test_product_list_search_errors_and_empty_result" time="0.050" /><testcase classname="tests.unit.test_unit_web_shop" name="test_product_list_shows_categories_prices_and_stock" time="0.034" /><testcase classname="tests.unit.test_unit_core_infra" name="test_read_snapshot_is_repeatable_read_and_read_only" time="0.230" /><testcase classname="tests.unit.test_unit_web_auth" name="test_duplicate_submission_is_applied_once" time="0.537" /><testcase classname="tests.unit.test_unit_web_auth" name="test_guard_records_result_and_expires_old_tokens" time="0.246" /><testcase classname="tests.unit.test_unit_web_auth" name="test_guard_wait_timeout_and_vanished_token" time="0.362" /><testcase classname="tests.unit.test_unit_access_state" name="test_actor_authentication_state" time="0.002" /><testcase classname="tests.unit.test_unit_access_state" name="test_initial_transition_and_labels" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_order_state_transition_table[created-True-True-False-False]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_order_state_transition_table[paid-False-True-True-False]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_order_state_transition_table[shipped-False-False-False-True]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_order_state_transition_table[delivered-False-False-False-False]" time="0.002" /><testcase classname="tests.unit.test_unit_access_state" name="test_order_state_transition_table[cancelled-False-False-False-False]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_admin_operations[FR-040]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_admin_operations[FR-041]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_admin_operations[FR-042]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_admin_operations[FR-043]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_admin_operations[FR-044]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_admin_operations[FR-045]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_buyer_operations[FR-020]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_buyer_operations[FR-021]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_buyer_operations[FR-022]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_buyer_operations[FR-023]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_buyer_operations[FR-024]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_buyer_operations[FR-025]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_buyer_operations[FR-030]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_buyer_operations[FR-031]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_buyer_operations[FR-032]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_buyer_operations[FR-033]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_buyer_operations[FR-034]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_operations_for_everyone[FR-001]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_operations_for_everyone[FR-002]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_operations_for_everyone[FR-010]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_operations_for_everyone[FR-011]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_operations_for_everyone[FR-012]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_operations_for_logged_in_users[FR-003]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_permission_table_operations_for_logged_in_users[FR-004]" time="0.001" /><testcase classname="tests.unit.test_unit_access_state" name="test_unknown_operation_and_unknown_role_are_denied" time="0.001" /><testcase classname="tests.unit.test_unit_accounts" name="test_email_rules_boundaries" time="0.001" /><testcase classname="tests.unit.test_unit_accounts" name="test_generated_tokens_are_unpredictable_256bit_values" time="0.001" /><testcase classname="tests.unit.test_unit_accounts" name="test_name_and_confirmation_boundaries" time="0.001" /><testcase classname="tests.unit.test_unit_accounts" name="test_password_rules_boundaries[abc1234-\u30d1\u30b9\u30ef\u30fc\u30c9\u306f8\u6587\u5b57\u4ee5\u4e0a64\u6587\u5b57\u4ee5\u4e0b\u3067\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u3002]" time="0.001" /><testcase classname="tests.unit.test_unit_accounts" name="test_password_rules_boundaries[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1-None]" time="0.001" /><testcase classname="tests.unit.test_unit_accounts" name="test_password_rules_boundaries[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1-\u30d1\u30b9\u30ef\u30fc\u30c9\u306f8\u6587\u5b57\u4ee5\u4e0a64\u6587\u5b57\u4ee5\u4e0b\u3067\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u3002]" time="0.001" /><testcase classname="tests.unit.test_unit_accounts" name="test_password_rules_boundaries[abcdefgh-\u30d1\u30b9\u30ef\u30fc\u30c9\u306b\u306f\u82f1\u5b57\u3068\u6570\u5b57\u3092\u305d\u308c\u305e\u308c1\u6587\u5b57\u4ee5\u4e0a\u542b\u3081\u3066\u304f\u3060\u3055\u3044\u3002]" time="0.001" /><testcase classname="tests.unit.test_unit_accounts" name="test_password_rules_boundaries[12345678-\u30d1\u30b9\u30ef\u30fc\u30c9\u306b\u306f\u82f1\u5b57\u3068\u6570\u5b57\u3092\u305d\u308c\u305e\u308c1\u6587\u5b57\u4ee5\u4e0a\u542b\u3081\u3066\u304f\u3060\u3055\u3044\u3002]" time="0.001" /><testcase classname="tests.unit.test_unit_accounts" name="test_password_rules_boundaries[abc12345-None]" time="0.001" /><testcase classname="tests.unit.test_unit_accounts" name="test_password_rules_boundaries[ abc1234-None]" time="0.001" /><testcase classname="tests.unit.test_unit_accounts" name="test_password_rules_boundaries[USER1@EXAMPLE.COM-\u30e1\u30fc\u30eb\u30a2\u30c9\u30ec\u30b9\u3068\u540c\u3058\u6587\u5b57\u5217\u306f\u30d1\u30b9\u30ef\u30fc\u30c9\u306b\u4f7f\u7528\u3067\u304d\u307e\u305b\u3093\u3002]" time="0.001" /><testcase classname="tests.unit.test_unit_accounts" name="test_password_rules_boundaries[12345678-\u6587\u5b57\u5217\u3067\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u3002]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_access_log_is_json_with_required_fields_and_allowlist" time="0.003" /><testcase classname="tests.unit.test_unit_core_infra" name="test_clock_override_is_jst_and_truncated_to_seconds" time="0.002" /><testcase classname="tests.unit.test_unit_core_infra" name="test_environment_defaults_are_safe_when_unset" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_error_log_records_location_but_not_exception_message" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_forbidden_production_combinations_refuse_to_start[overrides0]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_forbidden_production_combinations_refuse_to_start[overrides1]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_forbidden_production_combinations_refuse_to_start[overrides2]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_forbidden_production_combinations_refuse_to_start[overrides3]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_forbidden_production_combinations_refuse_to_start[overrides4]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_forbidden_production_combinations_refuse_to_start[overrides5]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_forbidden_production_combinations_refuse_to_start[overrides6]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_foreign_records_and_exc_info_are_reduced_to_allowlisted_fields" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_gunicorn_worker_counts_come_from_environment" time="0.006" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_interpretation[1-1]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_interpretation[7-7]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_interpretation[9223372036854775807-9223372036854775807]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_interpretation[9223372036854775808-None]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_interpretation[0-None0]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_interpretation[-3-None]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_interpretation[abc-None]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_interpretation[\uff11\uff12-None]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_interpretation[1.0-None]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_interpretation[-None]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_interpretation[None-None]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_interpretation[True-None]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_interpretation[0-None1]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_identifier_with_more_than_4300_digits_is_not_found_instead_of_error" time="0.001"><failure message="ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit">def test_identifier_with_more_than_4300_digits_is_not_found_instead_of_error():
+        """CMN-18：4301桁の数字列は該当データなし（対象なし）であり、例外で処理を中断しない。"""
+    
+&gt;       assert parse_identifier("9" * 4301) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_unit_core_infra.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999...9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999'
+
+    def parse_identifier(value) -&gt; int | None:
+        """識別子（パス等の任意文字列）を正の整数IDとして解釈する。解釈できない値は None（対象なし）。"""
+    
+        if isinstance(value, bool):
+            return None
+        if isinstance(value, int):
+            number = value
+        elif isinstance(value, str) and value.isascii() and value.isdigit():
+&gt;           number = int(value)
+                     ^^^^^^^^^^
+E           ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
+
+core\text.py:42: ValueError</failure></testcase><testcase classname="tests.unit.test_unit_core_infra" name="test_job_and_integration_logs_use_their_allowlists" time="0.002" /><testcase classname="tests.unit.test_unit_core_infra" name="test_page_number_must_be_integer_of_one_or_more[None-1-None]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_page_number_must_be_integer_of_one_or_more[-1-None]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_page_number_must_be_integer_of_one_or_more[1-1-None]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_page_number_must_be_integer_of_one_or_more[2-2-None]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_page_number_must_be_integer_of_one_or_more[3-3-None]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_page_number_must_be_integer_of_one_or_more[0-None-\u30da\u30fc\u30b8\u306f1\u4ee5\u4e0a\u306e\u6574\u6570\u3067\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002_0]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_page_number_must_be_integer_of_one_or_more[0-None-\u30da\u30fc\u30b8\u306f1\u4ee5\u4e0a\u306e\u6574\u6570\u3067\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002_1]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_page_number_must_be_integer_of_one_or_more[-1-None-\u30da\u30fc\u30b8\u306f1\u4ee5\u4e0a\u306e\u6574\u6570\u3067\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_page_number_must_be_integer_of_one_or_more[1.5-None-\u30da\u30fc\u30b8\u306f1\u4ee5\u4e0a\u306e\u6574\u6570\u3067\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_page_number_must_be_integer_of_one_or_more[abc-None-\u30da\u30fc\u30b8\u306f1\u4ee5\u4e0a\u306e\u6574\u6570\u3067\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_page_number_must_be_integer_of_one_or_more[\uff11-None-\u30da\u30fc\u30b8\u306f1\u4ee5\u4e0a\u306e\u6574\u6570\u3067\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_page_number_must_be_integer_of_one_or_more[True-None-\u30da\u30fc\u30b8\u306f1\u4ee5\u4e0a\u306e\u6574\u6570\u3067\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_page_number_must_be_integer_of_one_or_more[1.0-None-\u30da\u30fc\u30b8\u306f1\u4ee5\u4e0a\u306e\u6574\u6570\u3067\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002]" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_product_settings_module_is_safe_by_default" time="0.004" /><testcase classname="tests.unit.test_unit_core_infra" name="test_production_settings_enable_transport_security" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_request_id_accepts_only_safe_values_otherwise_generates_uuid4" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_reset_registry_matches_all_business_tables_and_fixed_order" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_reset_registry_rejects_duplicate_order" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_test_hooks_validate_modes_and_fail_points" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_test_states_cannot_be_set_in_production" time="0.002" /><testcase classname="tests.unit.test_unit_core_infra" name="test_text_normalization_strips_halfwidth_fullwidth_tab_newline" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_total_pages_and_slice_bounds" time="0.001" /><testcase classname="tests.unit.test_unit_core_infra" name="test_verification_and_test_environments_allow_hooks_but_settings_test_rejects_production" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_prefecture_codes_follow_jis_x_0401" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides0-None]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides1-recipient_name]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides2-None]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides3-postal_code]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides4-postal_code]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides5-postal_code]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides6-None]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides7-None]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides8-prefecture_code]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides9-prefecture_code]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides10-None]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides11-address1]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides12-None]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides13-None]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides14-None]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides15-None]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides16-phone_number]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides17-phone_number]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides18-phone_number]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides19-phone_number]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_shipping_field_boundaries[overrides20-recipient_name]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_tracking_number_rules[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA-True]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_tracking_number_rules[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA-False]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_tracking_number_rules[AB 12-False]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_tracking_number_rules[\u756a\u53f7-False]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_tracking_number_rules[ab-CD-09-True]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_tracking_number_rules[5-False]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_tracking_number_rules[None-True]" time="0.001" /><testcase classname="tests.unit.test_unit_orders" name="test_tracking_number_rules[-True]" time="0.001" /><testcase classname="tests.unit.test_unit_payments" name="test_gateway_is_resolved_from_settings_and_must_implement_interface" time="0.002" /><testcase classname="tests.unit.test_unit_payments" name="test_instruction_defaults_to_approve" time="0.001" /><testcase classname="tests.unit.test_unit_payments" name="test_mock_gateway_approves_and_declines" time="0.002" /><testcase classname="tests.unit.test_unit_payments" name="test_response_format_validation[response0-approved]" time="0.001" /><testcase classname="tests.unit.test_unit_payments" name="test_response_format_validation[response1-approved]" time="0.001" /><testcase classname="tests.unit.test_unit_payments" name="test_response_format_validation[response2-None]" time="0.001" /><testcase classname="tests.unit.test_unit_payments" name="test_response_format_validation[response3-None]" time="0.001" /><testcase classname="tests.unit.test_unit_payments" name="test_response_format_validation[response4-declined]" time="0.001" /><testcase classname="tests.unit.test_unit_payments" name="test_response_format_validation[response5-None]" time="0.001" /><testcase classname="tests.unit.test_unit_payments" name="test_response_format_validation[response6-None]" time="0.001" /><testcase classname="tests.unit.test_unit_payments" name="test_response_format_validation[not a response-None]" time="0.001" /><testcase classname="tests.unit.test_unit_presentation" name="test_amount_datetime_and_unset_formats" time="0.001" /><testcase classname="tests.unit.test_unit_presentation" name="test_display_names_and_postal_code" time="0.001" /><testcase classname="tests.unit.test_unit_presentation" name="test_form_helper_filters" time="0.001" /><testcase classname="tests.unit.test_unit_presentation" name="test_json_representation_rules" time="0.002" /><testcase classname="tests.unit.test_unit_presentation" name="test_price_pair_shows_tax_included_first" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_amount_invariants_hold_for_generated_carts" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_calculation_example_7_empty_cart_with_coupon" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_calculation_examples_1_to_6[1-lines0-None-expected0]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_calculation_examples_1_to_6[2-lines1-None-expected1]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_calculation_examples_1_to_6[3-lines2-terms2-expected2]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_calculation_examples_1_to_6[4-lines3-terms3-expected3]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_calculation_examples_1_to_6[5-lines4-terms4-expected4]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_calculation_examples_1_to_6[6-lines5-terms5-expected5]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_empty_cart_without_coupon_is_all_zero_and_no_applicability" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_minimum_amount_boundary" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_percent_discount_truncates_and_fixed_is_capped" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_period_boundaries_are_inclusive_and_second_based" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_period_is_judged_before_minimum_amount" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_price_including_tax_truncates[0-0]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_price_including_tax_truncates[1-1]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_price_including_tax_truncates[9-9]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_price_including_tax_truncates[10-11]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_price_including_tax_truncates[1500-1650]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_price_including_tax_truncates[1999-2198]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_price_including_tax_truncates[9999999-10999998]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_shipping_fee_boundary_on_discounted_subtotal[4999-500]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_shipping_fee_boundary_on_discounted_subtotal[5000-0]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_shipping_fee_boundary_on_discounted_subtotal[5001-0]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_shipping_fee_boundary_on_discounted_subtotal[1-500]" time="0.001" /><testcase classname="tests.unit.test_unit_pricing" name="test_shipping_is_judged_after_discount" time="0.001" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_missing_file_is_reported" time="0.003" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_unparseable_files_are_input_errors[cp932]" time="0.003" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_unparseable_files_are_input_errors[broken-json]" time="0.004" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_unparseable_files_are_input_errors[top-array]" time="0.003" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_unparseable_files_are_input_errors[unknown-key]" time="0.004" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_unparseable_files_are_input_errors[not-array]" time="0.003" /><testcase classname="tests.unit.test_unit_seed_loader" name="test_unparseable_files_are_input_errors[nan-constant]" time="0.004" /><testcase classname="tests.unit.test_unit_web_auth" name="test_return_path_accepts_only_same_site_screens[cart]" time="0.001" /><testcase classname="tests.unit.test_unit_web_auth" name="test_return_path_accepts_only_same_site_screens[order-detail]" time="0.001" /><testcase classname="tests.unit.test_unit_web_auth" name="test_return_path_accepts_only_same_site_screens[list-query]" time="0.001" /><testcase classname="tests.unit.test_unit_web_auth" name="test_return_path_accepts_only_same_site_screens[scheme-relative]" time="0.001" /><testcase classname="tests.unit.test_unit_web_auth" name="test_return_path_accepts_only_same_site_screens[backslash]" time="0.001" /><testcase classname="tests.unit.test_unit_web_auth" name="test_return_path_accepts_only_same_site_screens[absolute-url]" time="0.001" /><testcase classname="tests.unit.test_unit_web_auth" name="test_return_path_accepts_only_same_site_screens[api-path]" time="0.001" /><testcase classname="tests.unit.test_unit_web_auth" name="test_return_path_accepts_only_same_site_screens[api-root]" time="0.001" /><testcase classname="tests.unit.test_unit_web_auth" name="test_return_path_accepts_only_same_site_screens[logout]" time="0.002" /><testcase classname="tests.unit.test_unit_web_auth" name="test_return_path_accepts_only_same_site_screens[unknown-path]" time="0.002" /><testcase classname="tests.unit.test_unit_web_auth" name="test_return_path_accepts_only_same_site_screens[crlf]" time="0.001" /><testcase classname="tests.unit.test_unit_web_auth" name="test_return_path_accepts_only_same_site_screens[none]" time="0.043" /></testsuite><testsuite name="scope_checks" /></testsuites>

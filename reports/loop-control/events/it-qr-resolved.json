@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "DESIGN_REQUIRED",
+    "artifact": "docs/architecture/test-strategy.md",
+    "requirement_reference": "NFR-SC-29",
+    "test_case": "IT-176",
+    "stable_error_type": "dast_fixture_state_interference"
+  },
+  "action": "RESOLVED",
+  "cycle": 2,
+  "run_id": "SDD-MC-20261217-001-it-qr-2",
+  "validation_result": "reports/loop-control/checks/integration-test-quality.json",
+  "repair": "cycle2: DES-010 ????????????????????Integration?????????round13?????(SQLi 0?)?HIGH Path Traversal?Security triage?FALSE_POSITIVE?round14???PASS?INTEGRATION_TEST Q/S/T PASS",
+  "impact": "??",
+  "recommended_route": "ARCHITECTURE"
+}

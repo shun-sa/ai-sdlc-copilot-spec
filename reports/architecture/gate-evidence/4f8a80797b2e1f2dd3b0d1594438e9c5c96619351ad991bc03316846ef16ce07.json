@@ -1,0 +1,721 @@
+{
+  "status": "PASS",
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "audit_scope": "ARCHITECTURE",
+  "review_round": "architecture_repair_cycle_2_dr_impl_001_response",
+  "reviewed_at": "2026-12-17T14:31:19+09:00",
+  "reviewer": "Quality Review Agent（独立レビュー。正本は修正していない）",
+  "trigger": {
+    "phase": "IMPLEMENTATION",
+    "type": "DESIGN_REQUIRED",
+    "id": "DR-IMPL-001",
+    "severity": "LOW",
+    "source": "reports/implementation/producer-result.json#design_required",
+    "source_sha256": "6e9f6e8647ec0e9d0be9d414d4288d2be10ef55b2d591b319b51de5e88d45682",
+    "producer_change_id": "DR-IMPL-001-RESPONSE"
+  },
+  "design_manifest": {
+    "path": "reports/architecture/design-manifest.json",
+    "stage": "FINAL",
+    "artifacts": 11,
+    "sources": 25,
+    "artifact_hash_mismatches": 0,
+    "source_hash_mismatches": 0
+  },
+  "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2",
+  "policy": {
+    "path": ".github/skills/quality-review/policy/quality-review-policy.yaml",
+    "sha256": "b300ce00288e38b71a4fa887c5597c14c584c49d52290736e10bcead903891de",
+    "effective_policy": "workflow_profile.effective_policy(kind=quality-review)：ADDR Scope／ADDR_QUALITY_ISSUE を除外、architecture は設計整合を要求（ADR 整合は SPEC_DRIVEN_DESIGN では非適用）"
+  },
+  "criteria_directory": ".github/skills/quality-review/criteria",
+  "criteria_loaded": [
+    {
+      "criterion": "architecture-quality",
+      "sha256": "2f873b73c6133ea4676d3482e0e803e158ef8a55a64ce91ac3369ad096279aef"
+    },
+    {
+      "criterion": "cross-phase-consistency",
+      "sha256": "e22ca05ee5d2286ab685b980f83bc050fe8d233607982f6ddd89fe34c66b9d22"
+    },
+    {
+      "criterion": "implementation-quality",
+      "sha256": "a01c522c69ef568cae1a1fc839695708b8444ed6ed2dc025bdcf5d478907d8ab"
+    },
+    {
+      "criterion": "integration-test-quality",
+      "sha256": "390c21b07b34ddb99d0d8d72fc3af3ded760613c1693ef1eef406a7ea88dc00b"
+    },
+    {
+      "criterion": "requirements-quality",
+      "sha256": "992ba6a1e61769f921f065ceeb26fc7e5c5efead474591f6365852496e7338c9"
+    },
+    {
+      "criterion": "unit-test-quality",
+      "sha256": "f216f4afed8c50060543ad80aea5851903681ecb4482ef43caca10e7780030be"
+    }
+  ],
+  "input_packet": {
+    "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/31e49d04ffb581072d43458865800b2b38010ff38d69e8f342f4f5ae481ed301.json",
+    "sha256": "5d672a098e2eb873a585d08de8308b1edfadb8106f8618c17329bad2bd0a63f1",
+    "run_id": "SDD-MC-20261217-001",
+    "scope": "ARCHITECTURE"
+  },
+  "input_packet_verification": {
+    "packet_sha256_recomputed": "5d672a098e2eb873a585d08de8308b1edfadb8106f8618c17329bad2bd0a63f1",
+    "packet_sha256_expected": "5d672a098e2eb873a585d08de8308b1edfadb8106f8618c17329bad2bd0a63f1",
+    "files_in_packet": 191,
+    "file_hash_mismatches": 0,
+    "changed_since_predecessor": [
+      "docs/architecture/component-design.md",
+      "docs/architecture/data-model.md",
+      "docs/architecture/implementation-task-list.md",
+      "docs/architecture/interface-contract.md",
+      "docs/architecture/non-functional-design.md",
+      "docs/architecture/sequence-diagrams.md",
+      "docs/architecture/system-architecture.md",
+      "docs/architecture/test-strategy.md",
+      "reports/architecture/cross-artifact-consistency.json",
+      "reports/architecture/design-manifest.json",
+      "reports/architecture/producer-result.json",
+      "reports/architecture/validation-result.json"
+    ],
+    "added_since_predecessor_count": 137,
+    "added_note": "追加分は Implementation 工程で作成された app/・compose.yaml・.env.example 等（全正本の索引として packet に含まれる）。ARCHITECTURE Scope では DR-IMPL-001 の対応確認のための参照に限定した",
+    "predecessor": {
+      "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/75d70b5e0772ec17d37d9eb28ee561bef6ede862d56192e06c5d8bb801215336.json",
+      "sha256": "fea9e6fa7eede4b585fac861739cec61ad463e2446916fcb2ce271741c44a173",
+      "run_id": "SDD-MC-20261217-001",
+      "scope": "ARCHITECTURE"
+    },
+    "current_pointer": "reports/assurance-inputs/current-ARCHITECTURE.json",
+    "current_pointer_matches": true
+  },
+  "additional_reviewed_inputs": [
+    {
+      "path": ".github/project-context/project-ai-steering.md",
+      "sha256": "f052bab195ba375d80e11882c1bf660f549c941663a41713bee01aa1fe23263a",
+      "note": "manifest sources に含まれ hash 一致"
+    },
+    {
+      "path": "inputs/minicommerce/provided-project-constraints.md",
+      "sha256": "f821ccb20910e3d41ad21772739904b812525923f99551ea4e3c263f45e4faf8",
+      "note": "受領指定（PostgreSQL 16 等）の照合"
+    },
+    {
+      "path": "reports/implementation/producer-result.json",
+      "sha256": "6e9f6e8647ec0e9d0be9d414d4288d2be10ef55b2d591b319b51de5e88d45682",
+      "note": "DR-IMPL-001 の原文（FOR KEY SHARE の ORM 非表現、注文番号 nextval の一覧漏れ）"
+    },
+    {
+      "path": "reports/requirements/design-handoff.md",
+      "sha256": "73001673d46e05c8045921b25ce08abef9e2408637f806f5b3cbf0d44e9ef1b3",
+      "note": "packet 内 hash 一致、requirement_errors なし"
+    },
+    {
+      "path": "docs/ai-sdlc/spec-driven-design.md",
+      "sha256": "214742c7db2e9702dc1452c4f9f77eca3dba21ad4d7bd7108441f0b7705eeb35",
+      "note": "SPEC_DRIVEN_DESIGN の契約"
+    },
+    {
+      "path": "docs/ai-sdlc/experiment-execution-scope.md",
+      "sha256": "c2033c4a720f243901c8bf518ac3009508836764c19eee54a5d5671b49c9bf7a",
+      "note": "実施範囲の契約"
+    },
+    {
+      "path": "docs/ai-sdlc/common-test-foundation.md",
+      "sha256": "c8120933a962f7305c29732ecbda285f0d7c8b3707834c36d2ee6dfcbdf66b13",
+      "note": "共通試験基盤の契約"
+    },
+    {
+      "path": "docs/ai-sdlc/unified-dynamic-security.md",
+      "sha256": "0fc4fde7189e143f914434e54d6cfd7b8bbc693a16f51148a34b0eca3e38b19d",
+      "note": "共通 DAST の契約"
+    }
+  ],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "upstream": {
+    "structure_validator": {
+      "path": "reports/loop-control/checks/architecture-design-final.json",
+      "sha256": "aa27de2a1a47e7047cb30e86c3636b4dccb7c9349da48e1120a3f3975fc2368e",
+      "status": "PASS",
+      "exit_code": 0,
+      "note": "validate_design.py --stage final は指示どおり再実行していない。構造 PASS を意味的品質の根拠にはしていない"
+    },
+    "validation_result": {
+      "path": "reports/architecture/validation-result.json",
+      "sha256": "91dcad49cf445128d39fa2ff761d2120988b57003cd8a9d1523091ddc743c083",
+      "status": "PASS",
+      "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+    },
+    "cross_artifact_consistency": {
+      "json": "reports/architecture/cross-artifact-consistency.json",
+      "markdown": "reports/architecture/cross-artifact-consistency.md",
+      "status": "PASS",
+      "fr_coverage": "26/26"
+    },
+    "producer": {
+      "path": "reports/architecture/producer-result.json",
+      "sha256": "fa8c84f62d8301ac8fa6ad6da03de510c515fbea52a1fcfa59474c81188fc76b",
+      "status": "SUCCESS",
+      "repair_cycle": 2,
+      "repair_cycle_max": 3,
+      "change_log": "DR-IMPL-001-RESPONSE",
+      "design_required": [],
+      "requirement_errors": []
+    }
+  },
+  "test_foundation": {
+    "applicable": false,
+    "mode": "NOT_RUN",
+    "path": null,
+    "sha256": null,
+    "reason": "ARCHITECTURE Scope では試験の実行・pytest 証跡がなく、verify_unchanged の対象もない（設計レビューのみ）"
+  },
+  "mechanical_source": {
+    "used": false,
+    "reason": "evidence_tools の mechanical/assemble は Unit／Integration の試験証跡用。本レビューの機械的確認は packet 191ファイルの hash 再計算、design-manifest の artifacts 11件・sources 25件の hash、Task 依存からの Wave 再計算、設計文書と実装の生SQL呼出し箇所の grep のみで、判定は Agent が行った"
+  },
+  "dynamic_security": {
+    "applicable": false,
+    "verification_mode": "NOT_RUN",
+    "verification": {
+      "path": null,
+      "sha256": null
+    },
+    "diagnosis_executed": false,
+    "diagnosis_count": 0,
+    "reuse_count": 0,
+    "reason": "DAST は INTEGRATION_TEST 工程で機能・静的検査の PASS 後に実施する。DES-010 Dynamic Security（全14画面・24 API、dynamic-security-targets.json）の方式は今回変更なし"
+  },
+  "execution_scope_review": {
+    "result": "CONSISTENT",
+    "notes": [
+      "scope JSON（FUNCTIONAL_STATIC_20261215、sha256 5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119）は不変。DES-010 Non-Functional の全要件141件（FR 26＋NFR 115）の分類も不変",
+      "今回の変更は STATIC_SECURITY の検査内容（生SQL呼出し箇所の許可一覧①〜⑦への限定とパラメータ渡し）を具体化したもので、実施対象・除外の変更はない",
+      "完了は EXPERIMENT_EXECUTION_TARGETS 内の完了であり、全 NFR の達成を意味しない"
+    ]
+  },
+  "fr_design_task_coverage": {
+    "expected_fr": 26,
+    "covered_by_design": 26,
+    "covered_by_mandatory_task": 26,
+    "task_count": 19,
+    "waves": 10,
+    "cycle": false,
+    "wave_recomputed_by_reviewer": "W1 001／W2 002,003／W3 004,005／W4 006,007／W5 008,009／W6 010,015／W7 011,013,016／W8 012,014／W9 017,018／W10 019（依存タスク欄から独立に再計算、producer task_summary と一致）"
+  },
+  "design_required_verification": [
+    {
+      "id": "DR-IMPL-001",
+      "result": "RESOLVED",
+      "evidence": [
+        "DES-009 Security：『DBアクセスは ORM のパラメータ化を原則とし、ORM で表現できない文だけを許可生SQL一覧の固定文に限定』。①migrations（UPDATE 禁止トリガー、注文番号シーケンスの作成）②advisory lock ③SET TRANSACTION ④LOCK TABLE（quote_name 引用の識別子のみ）⑤商品分類 id の nextval ⑥利用者行の FOR KEY SHARE（Manager.raw、WHERE id = %s／WHERE email = %s）⑦SELECT nextval('orders_order_number_seq')",
+        "⑥の理由：Django ORM の select_for_update は FOR UPDATE／FOR NO KEY UPDATE のみ。FOR UPDATE 系の代替は last_login 更新・同一利用者の並行要求と不要に直列化する。選択列 id, password, last_login, email, name, role, registered_at は DES-003 accounts_user の列と一致",
+        "⑦の理由：ORM にシーケンス採番 API がない。シーケンス名は DES-003 で定義した固定識別子、パラメータなし。DES-003 注文番号シーケンス行・IF-015・SEQ-007・CMP-008・TASK-010 が⑦を参照",
+        "DES-001 照会の一貫性③、DES-004 CMP-003／CMP-014・依存ルール、IF-029 Request Schema、SEQ-002、DES-009 横断的な設計判断、DES-010 Static Security、TASK-006 が⑥を参照。旧記述（ORM で FOR KEY SHARE）の残存なし",
+        "参考：実装の生SQL呼出し9箇所（raw 2、cursor.execute 5、RunSQL 2）はすべて①〜⑦に対応（実装品質の判定は IMPLEMENTATION Scope）"
+      ]
+    }
+  ],
+  "previous_issue_verification": [
+    {
+      "issue_id": "QR-ARC-001",
+      "result": "RESOLVED（前 round までに解消確認済み。今回の変更で後退なし）"
+    },
+    {
+      "issue_id": "QR-ARC-002",
+      "result": "RESOLVED（前 round までに解消確認済み。今回の変更で後退なし）"
+    },
+    {
+      "issue_id": "QR-ARC-003",
+      "result": "RESOLVED（前 round までに解消確認済み。今回の変更で後退なし）"
+    },
+    {
+      "issue_id": "QR-ARC-004",
+      "result": "RESOLVED（前 round までに解消確認済み。今回の変更で後退なし）"
+    },
+    {
+      "issue_id": "QR-ARC-005",
+      "result": "RESOLVED（前 round までに解消確認済み。今回の変更で後退なし）"
+    },
+    {
+      "issue_id": "QR-ARC-006",
+      "result": "RESOLVED（前 round までに解消確認済み。今回の変更で後退なし）"
+    },
+    {
+      "issue_id": "QR-ARC-007",
+      "result": "RESOLVED（前 round までに解消確認済み。今回の変更で後退なし）"
+    },
+    {
+      "issue_id": "QR-ARC-008",
+      "result": "RESOLVED（前 round までに解消確認済み。今回の変更で後退なし）"
+    },
+    {
+      "issue_id": "QR-ARC-009",
+      "result": "UNRESOLVED（LOW・Advisory。今回の変更範囲外で状態不変）"
+    }
+  ],
+  "criteria_results": [
+    {
+      "criterion": "architecture-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "11正本（DES-001〜DES-011）は FINAL・APPLICABLE、manifest の artifacts 11件・sources 25件の hash が全一致し、要件・Steering は不変。今回の DR-IMPL-001 対応（DES-009 Security の許可生SQL一覧に⑥要求者・照合対象の利用者行の FOR KEY SHARE、⑦注文番号の nextval を追加）を独立評価した。⑥は Manager.raw の固定文2文（WHERE id = %s／WHERE email = %s、列は DES-003 の accounts_user の列と一致）で値はパラメータ渡し、理由（Django ORM の select_for_update は FOR UPDATE／FOR NO KEY UPDATE しか生成できず FOR KEY SHARE を表現できない。FOR UPDATE 系での代替は last_login 更新や同一利用者の並行要求と不要に直列化する）は Django 5.2・PostgreSQL 16 の行ロック競合表と整合し、FOR KEY SHARE が取る ROW SHARE は --reset の EXCLUSIVE と競合して投入確定を待つという既存方式（EC-031）を維持する。⑦はシーケンス名が DES-003 で定義された固定識別子でパラメータを持たず、ORM に採番 API がない理由が明記され、①に migrations でのシーケンス作成が加わった。一覧外の生SQL追加は一覧改訂を要するとし、識別子組立ては④の quote_name に限定、f-string・format での値埋込み禁止を明記。DES-001（照会の一貫性③）、DES-003（注文番号シーケンス行、論理モデル）、DES-004（CMP-003・CMP-008・CMP-014、依存ルール）、DES-005（IF-015、IF-029 Request Schema）、DES-006（SEQ-002、SEQ-007）、DES-009 横断的な設計判断（ロック順の取得方式）、DES-010 Static Security（許可生SQL一覧への限定とパラメータ渡しの静的検査）、DES-011（TASK-006・TASK-008・TASK-010）が同じ方式・同じ番号を参照し矛盾なし。旧記述（ORM での FOR KEY SHARE、①〜⑤の限定）の残存は0件。不要な複雑さ・新技術・新機能の追加はなく、最小の固定文2件の明示で解決している。FR 26/26 が設計と必須 Task に対応し、Wave 10段の再計算も一致。Blocking 指摘なし。前回からの LOW Advisory（QR-ARC-009）は変更範囲外で継続"
+    },
+    {
+      "criterion": "cross-phase-consistency",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "Requirements → 確定設計（11正本）の意味は一貫している。FR-060 6.26.9（投入中の照会は投入前または投入後、--reset 完了後の削除前ログイン状態は認証エラー、逐次実行と同じ結果）に対し、更新・ログイン・ログアウトの最初の文での FOR KEY SHARE（許可生SQL⑥）と照会の ensure_actor の組合せが維持され、FR-030・DR-010（注文番号 PO-＋8桁、ロールバック時の欠番許容：データ要件 3.10）と⑦の採番方式が一致する。NFR-SC-04／VUL-04（SQL インジェクション不成立）に対し、生SQLは固定文・パラメータバインドに限定され、DES-010 の静的セキュリティ検査と DAST の両方で検証される。参考として既存の実装（Implementation 工程の成果物）の生SQL呼出し9箇所（accounts/services.py の raw 2箇所、orders/services.py の nextval、core/db.py の SET TRANSACTION、seed_loader.py の LOCK TABLE・分類 nextval・advisory lock、migrations の RunSQL 2箇所）がすべて①〜⑦に対応することを確認し、DR-IMPL-001 で指摘された設計と実装の乖離は解消した（実装品質の判定は IMPLEMENTATION Scope で行う）。QR-ARC-009 の画面表示の一時的不一致は LOW Advisory として継続"
+    },
+    {
+      "criterion": "requirements-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "要件本文・UC・Steering は前回から不変（manifest sources 25件・packet の requirements 系ファイルの hash 一致）。DR-IMPL-001 は設計内の方式記述の不足であり、要件の意味・権限・AC・スコープに起因しない。NFR-SC-04・NFR-SC-10・FR-030・FR-060・DR-010 は今回の設計変更の根拠として十分に検証可能で、曖昧さ・矛盾は検出されない。Producer・design-handoff とも requirement_errors=[]、REQUIREMENT_ERROR なし"
+    },
+    {
+      "criterion": "implementation-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE。Production Code は Implementation 工程の成果物であり本 Scope の評価対象外（工程前の理由付き非該当）。DR-IMPL-001 の設計対応が実装の生SQL呼出し箇所と対応するかは cross-phase-consistency で参照確認したが、実装品質の合否は IMPLEMENTATION Scope の再レビューで判定する"
+    },
+    {
+      "criterion": "unit-test-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE。Unit Test 成果物は UNIT_TEST 工程で作成・評価されるため本 Scope では評価対象がない"
+    },
+    {
+      "criterion": "integration-test-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE。Integration Test の計画・証跡は INTEGRATION_TEST 工程で作成される。DES-010 の試験方式（Static Security の許可生SQL検査を含む）は architecture-quality で評価した"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "QR-ARC-001",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "MEDIUM",
+      "error_classification": "DESIGN_REQUIRED",
+      "source_artifact": "docs/architecture/test-strategy.md (DES-010)",
+      "affected_artifacts": [
+        "DES-010",
+        "DES-002",
+        "DES-009",
+        "IF-028",
+        "TASK-001",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018",
+        "TASK-019"
+      ],
+      "requirement_reference": [
+        "NFR-US-01",
+        "NFR-US-02",
+        "NFR-US-05",
+        "NFR-US-06",
+        "NFR-US-07",
+        "NFR-US-09",
+        "NFR-LG-08"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "DES-010",
+        "DES-002",
+        "DES-009",
+        "IF-028",
+        "DES-011"
+      ],
+      "description": "（前回指摘・解消確認）FUNCTIONAL に分類された画面の非機能（ブラウザ・表示領域・キーボード・確認ダイアログ・アクセシビリティ）の自動検証方式が未定だった",
+      "evidence": [
+        "DES-002 に Playwright for Python（試験専用、app/requirements-test.txt で==固定、製品イメージ非同梱、channel=chrome/msedge でホストの Chrome/Edge を起動、pytest-playwright・Selenium 不採用理由）と tzdata を追加",
+        "DES-010 Integration / Browser 行：① 2ブラウザのパラメータ化 ② Windows 11 の preflight 実測 ③ viewport 1280×720・device_scale_factor 1・scrollWidth≦clientWidth・操作要素の重なり判定 ④ page.keyboard のみの通し操作 ⑤ 5操作の confirm 文言・dismiss 時の POST 不送信と DB 不変・accept 時のみ処理 ⑥ DOM とアクセシビリティツリーによる適合レベルA判定。未導入・OS不一致は ENVIRONMENT_ERROR",
+        "DES-010 試験実行環境：Windows 11 PC ホストの Python 3.12 仮想環境、db サービス上の使い捨て試験用DB、live_server、代替案3件と不採用理由。親確認済み環境事実（Windows 11 Pro、Chrome・Edge 導入済み、Docker 28、Python 3.12.9）と一致",
+        "NFR-EN-05（依存ライブラリの取得時を除く）・受領指定 2.4（Runner は『リポジトリルートを参照できる実行環境』）と矛盾しない。IF-028・DES-009 Usability・TASK-015〜018 に data-confirm/window.confirm・lang・label・aria-describedby・1280px を反映"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": true
+    },
+    {
+      "issue_id": "QR-ARC-002",
+      "classification": "CROSS_PHASE_CONSISTENCY_ISSUE",
+      "severity": "MEDIUM",
+      "error_classification": "DESIGN_REQUIRED",
+      "source_artifact": "docs/architecture/interface-contract.md (IF-001, IF-027, IF-029)",
+      "affected_artifacts": [
+        "DES-001",
+        "DES-003",
+        "DES-004",
+        "IF-001",
+        "IF-027",
+        "IF-029",
+        "SEQ-004",
+        "SEQ-009",
+        "SEQ-011",
+        "SEQ-012",
+        "SEQ-013",
+        "DF-005",
+        "DF-010",
+        "DF-011",
+        "EC-024",
+        "DES-009",
+        "DES-010",
+        "TASK-002"
+      ],
+      "requirement_reference": [
+        "FR-060",
+        "FR-011",
+        "FR-040",
+        "FR-041"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "IF-029",
+        "IF-027",
+        "IF-001",
+        "SEQ-004",
+        "SEQ-013",
+        "EC-024"
+      ],
+      "description": "（前回指摘・解消確認）READ COMMITTED のままの照会で COUNT・ページ・prefetch が投入の前後に分かれ得た",
+      "evidence": [
+        "照会関数は core/db.py の read_snapshot()（最初の文で SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY、ATOMIC_REQUESTS 無効、atomic 内は外側に参加）で COUNT・ページ・prefetch・集計を単一スナップショットから取得（IF-029、DES-004 依存ルール、SEQ-004/009/011/012）",
+        "--reset は TRUNCATE をやめ LOCK TABLE（EXCLUSIVE）後に子→親固定順の DELETE（DES-003、IF-027、SEQ-013）。PostgreSQL の MVCC により確定前に開始した照会は投入前、確定後は投入後のみを読む。DES-001 に代替案4件と採用理由",
+        "DES-010 に並行投入と照会の一致判定・スナップショット内での別接続確定のケース方針を追加",
+        "API・照会関数の一貫性は妥当。--reset 中の画面セッション保存と管理者照会の存在確認の残課題は新規 QR-ARC-007 で扱う"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": true
+    },
+    {
+      "issue_id": "QR-ARC-003",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "error_classification": "DESIGN_REQUIRED",
+      "source_artifact": "docs/architecture/implementation-task-list.md (DES-011)",
+      "affected_artifacts": [
+        "TASK-012",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015"
+      ],
+      "requirement_reference": [
+        "FR-042",
+        "FR-043",
+        "FR-044",
+        "FR-045",
+        "FR-020"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "DES-011",
+        "IF-022"
+      ],
+      "description": "（前回指摘・解消確認）IF-022 の実装 Task の重複と TASK-015 の依存欠落",
+      "evidence": [
+        "TASK-013 が AdminOrderDetailView の唯一の実装、TASK-012 は TASK-013 に依存、TASK-014 は TASK-013 の表現を利用、TASK-015 に TASK-008 依存を追加",
+        "Wave 表（W6: 011/013/016、W7: 012/014、W8: 017/018、W9: 019）は最長路の再計算と一致"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": true
+    },
+    {
+      "issue_id": "QR-ARC-004",
+      "classification": "CROSS_PHASE_CONSISTENCY_ISSUE",
+      "severity": "LOW",
+      "error_classification": "DESIGN_REQUIRED",
+      "source_artifact": "docs/architecture/sequence-diagrams.md (SEQ-013)",
+      "affected_artifacts": [
+        "SEQ-013",
+        "IF-027",
+        "DF-011",
+        "DES-003",
+        "CMP-011",
+        "TASK-009"
+      ],
+      "requirement_reference": [
+        "FR-060",
+        "FR-010"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "SEQ-013",
+        "IF-027",
+        "DF-011"
+      ],
+      "description": "（前回指摘・解消確認）商品分類の登録順が定義ファイルの記載順（CMN-39）と一致しない可能性",
+      "evidence": [
+        "DES-003『登録順と識別子』：記載順に id を払い出し parent_code を解決、親への外部キーはコミット時検査（DEFERRABLE INITIALLY DEFERRED）",
+        "SEQ-013・IF-027・DF-011・CMP-011・TASK-009 に同じ手順を反映"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": true
+    },
+    {
+      "issue_id": "QR-ARC-005",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "error_classification": "DESIGN_REQUIRED",
+      "source_artifact": "docs/architecture/data-flow.md (DF-013, DF-014)",
+      "affected_artifacts": [
+        "DF-013",
+        "DF-014",
+        "TASK-002"
+      ],
+      "requirement_reference": [
+        "LOG-01",
+        "LOG-02",
+        "LOG-06",
+        "NFR-OM-01",
+        "NFR-OM-11"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "DF-013",
+        "DF-014"
+      ],
+      "description": "（前回指摘・解消確認）アプリケーションログ・エラーログの必須項目（日時・重要度・利用者）の欠落",
+      "evidence": [
+        "DF-013 に全 log_type 共通の timestamp・level・log_type・request_id・user_id とエラー種別（DB接続断を含む）を追加、DF-014 に timestamp・level を追加。LOG-01/02/06 と一致",
+        "TASK-002 の期待結果に反映"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": true
+    },
+    {
+      "issue_id": "QR-ARC-006",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "error_classification": "DESIGN_REQUIRED",
+      "source_artifact": "docs/architecture/test-strategy.md (DES-010)",
+      "affected_artifacts": [
+        "DES-010"
+      ],
+      "requirement_reference": [
+        "NFR-PF-01",
+        "NFR-OM-06"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "DES-010"
+      ],
+      "description": "（前回指摘・解消確認）scope JSON の件数表記の誤り",
+      "evidence": [
+        "DES-010 Non-Functional 行『全要件141件（FR 26件＋NFR 115件）』。scope JSON requirements=141 と一致"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": true
+    },
+    {
+      "issue_id": "QR-ARC-007",
+      "classification": "CROSS_PHASE_CONSISTENCY_ISSUE",
+      "severity": "MEDIUM",
+      "error_classification": "DESIGN_REQUIRED",
+      "source_artifact": "docs/architecture/interface-contract.md (IF-027 Consistency／Ordering、IF-028、IF-029) と docs/architecture/error-handling.md (EC-024)",
+      "affected_artifacts": [
+        "IF-027",
+        "IF-028",
+        "IF-029",
+        "EC-024",
+        "SEQ-011",
+        "SEQ-012",
+        "SEQ-014",
+        "DES-001 設計根拠『照会の一貫性』",
+        "DES-003 表現上の補足『削除』",
+        "DES-009 Reliability（照会の一貫性）",
+        "DES-010 照会の一貫性の検証方針",
+        "TASK-004",
+        "TASK-013",
+        "TASK-015"
+      ],
+      "requirement_reference": [
+        "FR-060",
+        "FR-040",
+        "FR-041",
+        "FR-042",
+        "CMN-02",
+        "NFR-SC-09"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "IF-027",
+        "IF-028",
+        "IF-029",
+        "EC-024",
+        "SEQ-011",
+        "SEQ-012",
+        "SEQ-014",
+        "CMP-001",
+        "CMP-005",
+        "CMP-008",
+        "DES-010"
+      ],
+      "description": "FR-060 6.26.9（投入中の照会は投入前または投入後のいずれかの状態を返す。--reset 完了後の削除前ログイン状態による要求は認証エラー。逐次実行と同じ結果）について、修正後の方式でも次の2経路で要件の振る舞いにならず、設計がその扱いを決めていない。①画面経路：--reset は django_session を LOCK TABLE（EXCLUSIVE）後に DELETE する一方、SEQ-014 の無操作ミドルウェアは全要求で last_activity を保存する。投入の実行中に開始したログイン中の画面要求（照会GET・更新POST）は、セッション読込と read_snapshot は投入前の状態を読むが、応答時のセッション保存（UPDATE django_session）が EXCLUSIVE ロックで投入の確定まで待たされ、確定後は行が削除済みのため更新0件となる。Django 標準の SessionMiddleware はこれを UpdateError→SessionInterrupted（400 Bad Request）として返すため、照会は投入前の画面でも投入後の状態でもなく、更新は EC-024 の『401（画面は SCR-004）』でもない、IF-028 に定義のない 400 応答になる。--reset の実行時間中は全てのログイン中画面要求が該当し得る。②管理者照会：IF-029 は『ログインを要する照会関数はスナップショット内で最初に actor.user_id の存在を確認』と定めるが、list_skus_admin(query)・search_orders_admin(query)・get_order_admin(order_id)・list_suppliers() は actor を受け取らず、SEQ-011・SEQ-012・TASK-013 にも存在確認がない。認証（トークン・セッション検証）を投入確定前に通過しスナップショットが確定後に始まった管理者要求は、削除済み管理者のまま投入後データ（新規利用者のメールアドレス・氏名を含む）を 200 で返し、逐次実行（投入前の結果、または認証エラー）のどちらとも一致しない。購入者向け照会（get_me・list_my_orders・get_my_order）の扱いとも不一致",
+      "evidence": [
+        "functional_requirements.md 6.26.9：競合時は逐次実行と同じ結果、投入中の照会は投入前または投入後のいずれか、--reset 完了後の削除前ログイン状態は認証エラー。同時実行の想定に Web 画面・Web API の利用を含む",
+        "DES-003 表現上の補足『削除』・IF-027 Consistency：django_session・accounts_apitoken・web_formsubmission を含めて LOCK TABLE … IN EXCLUSIVE MODE の後に DELETE",
+        "SEQ-014：30分未満の要求で『last_activity=now を保存』（全要求でセッションを更新）。data-model の django_session は Django 標準の DB セッション",
+        "EC-024：--reset 実行中の更新要求は投入の確定まで待ち、確定後に要求者が存在しなければ 401（画面は SCR-004）。IF-028 Error Contract に 400 の画面・扱いの定義なし。削除済みセッションの保存失敗の扱いは設計11文書に記載なし（grep：SessionInterrupted・UpdateError・SESSION_SAVE 0件）",
+        "IF-029 Request Schema：list_skus_admin(query)、list_suppliers()、search_orders_admin(query)、get_order_admin(order_id) は actor なし。同 Consistency／Ordering：ログインを要する照会関数はスナップショット内で最初に actor.user_id の存在を確認",
+        "SEQ-009 は list_my_orders で存在確認を行うが、SEQ-011・SEQ-012 の管理者照会には存在確認がない。TASK-013 の実施内容にも存在確認の記載がない",
+        "DES-010 照会の一貫性の検証方針は『一覧・詳細照会』の応答一致と『--reset 完了後』の認証エラーを対象とし、--reset 実行中に開始したログイン中の画面要求・管理者照会のケースが明示されていない"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "recommended_action": "--reset 実行中に開始した要求の扱いを設計で確定する。画面経路では削除済みセッションの保存失敗（SessionInterrupted）の扱い（例：投入前に組み立てた照会結果はセッションを破棄して返す、認証要の更新は SCR-004 へ遷移）を IF-028・SEQ-014・EC-024 に定め、管理者照会関数にも actor を渡してスナップショット内で存在確認する（IF-029、SEQ-011/012、TASK-013）。DES-010 の照会の一貫性ケースに、ログイン中の画面要求と管理者照会を --reset と並行して実行するケースを加える。具体的な方式選択は Architecture に委ねる",
+      "resolved": true,
+      "resolution_verification": [
+        "（前回 round で解消確認済み・今回再確認）画面経路：web/middleware.py の LoginStateSessionMiddleware が応答時のセッション保存の更新0件（UpdateError／SessionInterrupted）かつ行なしを『ログイン状態の喪失』として扱い、ログイン要の画面は SCR-004 へ302（POST は再実行しない）、来訪者可の画面は応答を維持、行ありの保存失敗は 500（DES-001 設計根拠『ログイン状態の喪失時の画面応答』代替案4件、DES-002、CMP-001、IF-028、SEQ-014/003/015、EC-029、DES-009、TASK-015）",
+        "管理者照会：list_skus_admin(actor, query)・list_suppliers(actor)・search_orders_admin(actor, query)・get_order_admin(actor, order_id) が read_snapshot 内の最初の問合せで ensure_actor を行う（IF-029、SEQ-011/012、CMP-005/008、DF-005/010、TASK-013、EC-030）",
+        "更新14関数・ログイン・ログアウトはトランザクションの最初の文で利用者行を FOR KEY SHARE（lock_actor／照合行）。今回の DR-IMPL-001 対応でその取得方式が DES-009 Security の許可生SQL⑥（Manager.raw の固定文、値はパラメータ）として明確化され、ORM で表現できないという実装上の矛盾が解消した。--reset の accounts_user 先頭 LOCK TABLE（EXCLUSIVE）と ROW SHARE の競合によりロック順の逆転なし（DES-001/004/009、IF-027/029、EC-031）",
+        "DES-010 照会の一貫性の検証方針に --reset と並行する画面要求・管理者照会・判定順（401>404）・400/500/40P01 が0件の試行と core.reset レジストリの単体試験が残っている（今回変更で後退なし）"
+      ]
+    },
+    {
+      "issue_id": "QR-ARC-008",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "error_classification": "DESIGN_REQUIRED",
+      "source_artifact": "docs/architecture/implementation-task-list.md (DES-011) と docs/architecture/component-design.md (DES-004 依存ルール)",
+      "affected_artifacts": [
+        "TASK-006",
+        "TASK-008",
+        "TASK-010",
+        "TASK-011",
+        "TASK-012",
+        "TASK-014",
+        "TASK-009",
+        "DES-004 依存ルール",
+        "DES-009 Security（生SQLの限定）",
+        "IF-027",
+        "CMP-011"
+      ],
+      "requirement_reference": [
+        "FR-060",
+        "FR-020",
+        "FR-021",
+        "FR-030",
+        "FR-031",
+        "FR-034",
+        "FR-043",
+        "FR-044",
+        "FR-045"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "DES-011",
+        "DES-004",
+        "DES-009",
+        "IF-027",
+        "IF-029",
+        "CMP-011"
+      ],
+      "description": "QR-ARC-002 の修正で追加・変更した要素の依存が Task と依存ルールへ伝播していない。①TASK-006 が accounts/services.py に実装する『要求者の利用者行の存在確認関数（IF-029）』を TASK-008・TASK-010・TASK-011・TASK-012・TASK-014 が使用するが、これらの依存チェーン（TASK-008→TASK-004・TASK-005、TASK-010→TASK-008 等）に TASK-006 が含まれず、TASK-006 と TASK-008 が同じ Wave 4 の [P] になっている。②DES-004 依存ルールは業務アプリから web への依存を禁止し（operations は accounts・catalog・cart・orders のモデルとサービスにのみ依存可）、DES-003 は web_formsubmission を web の所有とする。DES-009 Security は生SQLを migrations・advisory lock・SET TRANSACTION・LOCK TABLE・nextval の固定文に限定したため（修正前の TRUNCATE を置き換え）、--reset の DELETE は ORM で行う必要があるが、CMP-011（operations）が web_formsubmission を ORM で削除すると依存ルールに反し、生SQLで削除すると DES-009 の限定に反する",
+      "evidence": [
+        "DES-011 TASK-006 実施内容『要求者の利用者行の存在確認関数（IF-029。--reset で削除済みなら AuthenticationRequired）』、TASK-008／010／011／012／014 実施内容『…直後の要求者の（利用者行の）存在確認（IF-029）』、TASK-008 依存タスク『TASK-004、TASK-005』、Wave 表 4『TASK-006, TASK-007, TASK-008』",
+        "DES-004 依存ルール：『operations は accounts・catalog・cart・orders のモデルとサービスに依存できる』『業務アプリから web・api への依存は禁止』。DES-003 データ所有責任：画面送信トークンは web が所有",
+        "DES-009 Security 行：生SQLは migrations の固定文、advisory lock、read_snapshot の SET TRANSACTION、--reset の LOCK TABLE、商品分類の id 払い出しの nextval の固定文に限定。IF-027・DES-003：--reset で web_formsubmission を DELETE"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "recommended_action": "存在確認を使う Task に TASK-006 依存を追加して Wave を再計算するか、存在確認関数を TASK-002／TASK-004 の共通部品へ移す。--reset の DELETE の実現手段（固定文の生SQLを許可対象に加える、または web 側の削除関数を operations から呼べるよう依存ルールを明記）を DES-004・DES-009・IF-027 で一致させる",
+      "resolved": true,
+      "resolution_verification": [
+        "（前回 round で解消確認済み・今回再確認）TASK-008・TASK-010〜TASK-014 が TASK-006 に依存。依存タスク欄から Wave を独立に再計算：W1 001／W2 002,003／W3 004,005／W4 006,007／W5 008,009／W6 010,015／W7 011,013,016／W8 012,014／W9 017,018／W10 019（循環なし、producer task_summary と一致）",
+        "--reset の削除対象は所有アプリが AppConfig.ready() で core.reset のレジストリへ登録し、operations はレジストリだけを参照（web を import しない）。DELETE は ORM の QuerySet.delete()、LOCK TABLE は登録モデルの db_table を quote_name で引用した識別子だけの文（DES-009 許可生SQL④）。今回の一覧改訂（⑥⑦追加）後も④の記述と DES-004 依存ルール・IF-027・CMP-011・TASK-009 は一致"
+      ]
+    },
+    {
+      "issue_id": "QR-ARC-009",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "error_classification": "DESIGN_REQUIRED",
+      "advisory": true,
+      "source_artifact": "docs/architecture/interface-contract.md（IF-028 の SCR-001・SCR-101、IF-029 Timeout／Retry／Idempotency）と docs/architecture/component-design.md（DES-004 依存ルール：トランザクション境界はサービス関数の内側）",
+      "affected_artifacts": [
+        "IF-028",
+        "IF-029",
+        "DES-004 依存ルール",
+        "SEQ-004",
+        "SEQ-011",
+        "DES-009 Reliability（照会の一貫性）",
+        "DES-010 照会の一貫性の検証方針",
+        "TASK-016",
+        "TASK-018"
+      ],
+      "requirement_reference": [
+        "FR-060",
+        "FR-010",
+        "FR-011",
+        "FR-040"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "IF-028",
+        "IF-029",
+        "SEQ-004",
+        "SEQ-011",
+        "CMP-001",
+        "CMP-005",
+        "DES-004",
+        "DES-010"
+      ],
+      "description": "（前回からの継続・未解決 Advisory）1つの画面要求が複数の照会関数を呼ぶ画面（SCR-001：list_categories と search_products、SCR-101：list_skus_admin と list_suppliers）では、各関数がそれぞれ read_snapshot を開始するため、1画面の表示内容が別々のスナップショットから組み立てられる。DES-004 はトランザクション境界をサービス関数の内側とし（ATOMIC_REQUESTS 無効）、IF-029 は read_snapshot が atomic 内では外側に参加すると定めるが、提示層で1画面の照会を1つの read_snapshot に包むか否かは明示されていない。初期データ一括投入（--reset）の確定をまたぐと、分類の木と検索結果、在庫単位一覧と仕入先の選択肢が投入前・投入後の別の状態に由来し得る（分類IDは --reset で巻き戻さないため、投入前の分類の絞込みリンク等が投入後に一致しない）。API は1要求1関数のため影響しない。各関数単位では FR-060 6.26.9 を満たし、認証は ensure_actor で担保されるため、影響は画面表示の一時的な不一致に限られる。今回の DR-IMPL-001 対応の変更範囲外であり、状態は前回から変化していない",
+      "evidence": [
+        "SEQ-004：P→list_categories()（BEGIN・read_snapshot・全分類SELECT・COMMIT）の後、P→search_products(query)（別の BEGIN・read_snapshot・COMMIT）",
+        "SEQ-011：list_skus_admin(actor, query) の read_snapshot・COMMIT の後に『仕入先の選択肢は list_suppliers(actor)：同じく read_snapshot 内で要求者の存在確認の後に取得』（別の照会関数の呼出し）",
+        "IF-029 Timeout／Retry／Idempotency：照会関数は core.db.read_snapshot() の中で実行、最外側では transaction.atomic を開始。DES-004：トランザクション境界はサービス関数の内側で宣言し提示層では宣言しない",
+        "DF-005・DES-009 横断的な設計判断：『1回の照会』の全問合せを同じスナップショットから読む（画面の複数照会の組合せは定義外）",
+        "DES-010 照会の一貫性の検証方針：API／単一関数の total_count・results の一致が主対象で、画面の複数照会関数の組合せは明示されていない"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "recommended_action": "Blocking ではない。次に Architecture を改訂する機会に、画面の1要求で複数の照会関数を呼ぶ場合の扱い（例：提示層で1つの read_snapshot に包むことを DES-004 依存ルールの例外として明記し IF-028 の該当画面に記載、または表示時の不一致を許容する理由を DES-001／DES-009 に記録）を確定し、DES-010 に SCR-001・SCR-101 の並行投入ケースを加えることを推奨する。方式選択は Architecture に委ねる",
+      "resolved": false
+    }
+  ],
+  "summary": {
+    "criteria_total": 6,
+    "criteria_pass": 3,
+    "criteria_not_applicable": 3,
+    "criteria_fail": 0,
+    "issues_total": 9,
+    "blocking_issues": 0,
+    "issues_resolved": 8,
+    "issues_unresolved": 1,
+    "issues_unresolved_advisory": 1,
+    "design_required": 0,
+    "design_required_advisory": 1,
+    "requirement_errors": 0
+  },
+  "observations": [
+    "reports/architecture/producer-result.json の change_log（DR-IMPL-001-RESPONSE）の summary・design_ids（設計ID以外の節名）・implementation_alignment.checked_sites の判定欄・downstream_effect が『?』に置換されており（非ASCII文字の消失）、実行時記録として判読できない。正本11文書の記述は正しく UTF-8 で保持されており設計品質の判定には影響しないが、親による Producer 結果の UTF-8 での再生成を推奨する（前回の本 Report も同様に文字化けしていたため、今回 UTF-8 で全面的に再生成した）",
+    "IF-015 等の個別 IF の Consistency／Ordering は業務上のロック（カート・注文・在庫単位）だけを記し、要求者の利用者行の FOR KEY SHARE は IF-001 冒頭と IF-029 の横断規則で全ログイン要関数に適用する記述構成である。SEQ-007・TASK-010 は lock_actor を先頭に明記しており、矛盾ではない",
+    "⑥の固定文は Manager.raw のモデル生成のため password 列を含む。値はログ・応答の許可リスト外であり品質上の問題はないが、秘匿性の評価は Security Review の範囲",
+    "seed_loader.py の LOCK TABLE は f-string で識別子列を組み立てるが、DES-009 は④の quote_name で引用した登録済みモデルの db_table に限り識別子の組立てを許容しており、設計と一致する（最終判定は IMPLEMENTATION Scope と Static Security）",
+    "design-manifest の sha256 が変わったため design-gate.json・architecture-gate.json は親による Gate の再実行が必要（Producer の downstream_effect と同旨）"
+  ],
+  "reports": {
+    "json": "reports/quality-review/quality-review-report.json",
+    "markdown": "reports/quality-review/quality-review-report.md"
+  },
+  "recommended_route": "NONE",
+  "advisory_route": "ARCHITECTURE",
+  "error_classification": null,
+  "return_to_parent": {
+    "DESIGN_REQUIRED": [],
+    "REQUIREMENT_ERROR": [],
+    "ADVISORY_DESIGN": [
+      "QR-ARC-009"
+    ]
+  },
+  "summary_message": "ARCHITECTURE Scope の Quality Review（IMPLEMENTATION から差し戻された DR-IMPL-001 の設計修正後の再レビュー）は PASS。DES-009 Security の許可生SQL一覧に⑥利用者行の FOR KEY SHARE（Manager.raw の固定文・パラメータ渡し）と⑦注文番号の nextval（固定のシーケンス名）が理由付きで追加され、DES-001/003/004/005/006/010/011 の参照と整合し、旧記述の残存・新たな矛盾・要件逸脱・スコープ拡大・不要な複雑化はない。DR-IMPL-001 は解消。Blocking 指摘 0件、前回からの LOW Advisory QR-ARC-009（画面で複数照会関数を呼ぶ場合のスナップショット）は継続。REQUIREMENT_ERROR なし。完了は EXPERIMENT_EXECUTION_TARGETS 内の完了であり、全 NFR の達成を意味しない。"
+}

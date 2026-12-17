@@ -6,10 +6,10 @@
 | --- | --- |
 | 文書ID | `DOC-PROJECT-AI-STEERING-001` |
 | 対象プロジェクト | MiniCommerce |
-| バージョン | 1.4 |
+| バージョン | 1.5 |
 | ステータス | DRAFT |
 | Owner | MiniCommerce 要件定義チーム |
-| 最終更新日 | 2026-12-15 |
+| 最終更新日 | 2026-12-17 |
 
 ## 2. Project Context
 
@@ -32,7 +32,7 @@
 | UI Requirements | `docs/requirements/ui_report_requirements.md` | 画面・帳票要件レイアウト/一覧。画面（SCR-xxx）の Source of Truth（帳票は該当なし） |
 | Use Case Index | `docs/requirements/use-case-user-story-index.md` | US/UC一覧（US-001〜US-020、UC-001〜UC-013） |
 | Use Case Details | `docs/requirements/use-cases/` | Flow / Acceptance Criteria（UC-001〜UC-013） |
-| Glossary | `docs/requirements/glossary.md` | 用語定義（TERM-001〜TERM-053） |
+| Glossary | `docs/requirements/glossary.md` | 用語定義（TERM-001〜TERM-057。TERM-042・TERM-047は廃止済み） |
 | Implementation FR Scope | `docs/requirements/expected-fr.txt` | 機能一覧にある26件を維持。優先度は機能要件正本を参照 |
 | Provided Project Constraints | `inputs/minicommerce/provided-project-constraints.md` | 受領Steeringに既にあったAPI表現・実行条件等の入力。新たな設計結果・Agent作業記録ではない |
 
@@ -105,9 +105,9 @@
 
 | Question ID | 未確認事項 | 影響 | 確認先 | 状態 |
 | --- | --- | --- | --- | --- |
-| OQ-PJ-001 | 本番基盤の指定は未確定 | 本番の構成・監視・バックアップ方式。本リリースのDocker Compose実装には影響しない | 将来の商用運用の検討事項。今回の実験ではENV-01・MOCK・架空データ・実出荷なしを適用し、追加の決定待ちにしない | 対象外（本比較実験）。将来の実運用で確認 |
-| OQ-PJ-002 | 将来の実決済サービスと接続条件は未確定 | 将来のREAL化。本リリースのMOCKは変更しない | 将来の商用運用の検討事項。今回の実験ではENV-01・MOCK・架空データ・実出荷なしを適用し、追加の決定待ちにしない | 対象外（本比較実験）。将来の実運用で確認 |
-| OQ-PJ-003 | 本番のHTTPS終端条件は未確定 | 本番TLS 1.2以上の実現。検証環境でHTTP可という要求は維持 | 将来の商用運用の検討事項。今回の実験ではENV-01・MOCK・架空データ・実出荷なしを適用し、追加の決定待ちにしない | 対象外（本比較実験）。将来の実運用で確認 |
+| OQ-PJ-001 | 本番基盤の指定は未確定 | 本番の構成・監視・バックアップ方式。本リリースのDocker Compose実装には影響しない | 将来の商用運用の検討事項。今回の実験ではENV-01・MOCK・架空データ・実出荷なしを適用し、追加の決定待ちにしない | OPEN（将来の実運用で確認。本比較実験は要件の仮決め ASM-REQ-02 を適用し判断待ちにしない） |
+| OQ-PJ-002 | 将来の実決済サービスと接続条件は未確定 | 将来のREAL化。本リリースのMOCKは変更しない | 将来の商用運用の検討事項。今回の実験ではENV-01・MOCK・架空データ・実出荷なしを適用し、追加の決定待ちにしない | OPEN（将来の実運用で確認。本比較実験は要件の仮決め ASM-REQ-01 を適用し判断待ちにしない） |
+| OQ-PJ-003 | 本番のHTTPS終端条件は未確定 | 本番TLS 1.2以上の実現。検証環境でHTTP可という要求は維持 | 将来の商用運用の検討事項。今回の実験ではENV-01・MOCK・架空データ・実出荷なしを適用し、追加の決定待ちにしない | OPEN（将来の実運用で確認。本比較実験は要件の仮決め ASM-REQ-02 を適用し判断待ちにしない） |
 
 ### 8.2 Change Notes
 
@@ -118,5 +118,5 @@
 | 2026-12-12 | 現行8章構成へ再配置。主ID・添付内参照を整合 | 業務上の要求を維持し、別資料に依存せず後続が具体化できる状態にする | docs/requirements/requirements.md、inputs/minicommerce/provided-project-constraints.md |
 | 2026-12-13 | 比較用の共通入力に整理。受領済み補足条件の参照先を入力資料へ変更 | 要件定義Agentの作業記録を事前投入せず、既存情報を保持する | inputs/minicommerce/provided-project-constraints.md |
 | 2026-12-14 | カート生成条件・検証用途・対象外IDを共通要件と整合 | 要件定義時の3点の判断待ちを解消し、全環境で同じ要件を使用する | docs/requirements/business_requirements.md、docs/requirements/data_requirements.md、docs/requirements/functional_requirements.md |
-
-- 2026-12-15：3環境共通の試験実施範囲を固定。対象外はEXCLUDEDで記録し、実施対象100%PASSと全計画PASS率を区別する。
+| 2026-12-15 | 3環境共通の試験実施範囲を固定。対象外はEXCLUDEDで記録し、実施対象100%PASSと全計画PASS率を区別する（表外の箇条書きから本表へ移設） | 比較実験の試験実施範囲の固定 | docs/requirements/test-execution-scope.json |
+| 2026-12-17 | 用語IDの範囲を用語集の実在IDへ整合。8.1の状態をOPENとし、本比較実験で適用する要件の仮決めIDを付記 | Requirements工程の再実施（人レビュー未実施のため要件の確認事項は仮決めで進める指示） | reports/requirements/input-mapping.md |

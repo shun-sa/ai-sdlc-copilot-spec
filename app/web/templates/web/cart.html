@@ -1,0 +1,87 @@
+{# trace: CMP-001, IF-028, SEQ-005, SEQ-006 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block content %}
+{% if cart.items %}
+<table class="list cart-items">
+  <thead>
+    <tr><th scope="col">商品名</th><th scope="col">規格名</th><th scope="col">SKU</th><th scope="col">単価</th><th scope="col">数量</th><th scope="col">明細金額</th><th scope="col">在庫数量</th><th scope="col">操作</th></tr>
+  </thead>
+  <tbody>
+    {% for item in cart.items %}
+    {% with error=item_errors|field_error:item.cart_item_id kept=quantity_values|value_for:item.cart_item_id %}
+    <tr>
+      <td><a href="{% url 'web:product-detail' item.product_id %}">{{ item.product_name }}</a></td>
+      <td>{{ item.spec_name }}</td>
+      <td>{{ item.sku }}</td>
+      <td>{{ item.unit_price|price_pair }}</td>
+      <td>
+        <form class="inline-form" method="post" action="{% url 'web:cart-item-quantity' item.cart_item_id %}" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="submission_token" value="{% submission_token %}">
+          <label for="quantity-{{ item.cart_item_id }}">数量<span class="required">（必須）</span></label>
+          <input type="number" id="quantity-{{ item.cart_item_id }}" name="quantity" min="1" step="1" inputmode="numeric" value="{% if kept is not None %}{{ kept }}{% else %}{{ item.quantity }}{% endif %}"{% if error %} aria-invalid="true" aria-describedby="quantity-{{ item.cart_item_id }}-error"{% endif %}>
+          <button type="submit">数量を変更</button>
+          {% if error %}<p class="field-error" id="quantity-{{ item.cart_item_id }}-error">{{ error }}</p>{% endif %}
+        </form>
+        {% if item.quantity > item.stock_quantity %}<p class="warning">在庫が不足しています（現在の在庫数量：{{ item.stock_quantity }}個）。数量を変更してください。</p>{% endif %}
+      </td>
+      <td>{{ item.line_amount|yen }}（税抜）</td>
+      <td>{{ item.stock_quantity }}個</td>
+      <td>
+        <form class="inline-form" method="post" action="{% url 'web:cart-item-delete' item.cart_item_id %}" data-confirm="{{ item.product_name }}（{{ item.spec_name }}）をカートから削除します。よろしいですか？">
+          {% csrf_token %}
+          <input type="hidden" name="submission_token" value="{% submission_token %}">
+          <button type="submit">削除</button>
+        </form>
+      </td>
+    </tr>
+    {% endwith %}
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>カートに商品がありません。</p>
+{% endif %}
+<p>合計点数：{{ cart.total_quantity }}点</p>
+
+<section class="coupon">
+  <h2>クーポン</h2>
+  {% if cart.coupon %}
+  <dl class="props">
+    <dt>クーポンコード</dt><dd>{{ cart.coupon.coupon_code }}</dd>
+    <dt>クーポン名</dt><dd>{{ cart.coupon.coupon_name }}</dd>
+    <dt>割引内容</dt><dd>{{ cart.coupon|discount_text }}</dd>
+    <dt>最低購入金額</dt><dd>{% if cart.coupon.minimum_amount %}小計{{ cart.coupon.minimum_amount|yen }}以上で利用可{% else %}条件なし{% endif %}</dd>
+    <dt>有効期間</dt><dd>{{ cart.coupon.valid_from|dt }} 〜 {{ cart.coupon.valid_to|dt }}</dd>
+    <dt>適用状況</dt>
+    <dd>{% if cart.coupon.is_applicable %}適用中{% else %}適用条件を満たしていません（{{ cart.coupon.inapplicable_reason|inapplicable_reason }}）。このままでは注文を確定できません。クーポンを解除するか、条件を満たしてください。{% endif %}</dd>
+  </dl>
+  <form class="inline-form" method="post" action="{% url 'web:cart-coupon-delete' %}">
+    {% csrf_token %}
+    <input type="hidden" name="submission_token" value="{% submission_token %}">
+    <button type="submit">解除する</button>
+  </form>
+  {% else %}
+  <form class="inline-form" method="post" action="{% url 'web:cart-coupon' %}" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="submission_token" value="{% submission_token %}">
+    <label for="coupon-code">クーポンコード</label>
+    <input type="text" id="coupon-code" name="coupon_code" value="{{ coupon_value }}"{% if coupon_error %} aria-invalid="true" aria-describedby="coupon-code-error"{% endif %}>
+    <button type="submit">適用する</button>
+    {% if coupon_error %}<p class="field-error" id="coupon-code-error">{{ coupon_error }}</p>{% endif %}
+  </form>
+  {% endif %}
+</section>
+
+<section class="amount-section">
+  <h2>金額</h2>
+  {% include "web/_amounts.html" with amounts=cart.amounts %}
+  <p>割引後小計が5,000円以上の場合、送料は無料です（5,000円未満は送料500円）。</p>
+  {% if cart.items %}<p>在庫は注文確定時に確保します。価格は注文確定時点の価格で確定します。</p>{% endif %}
+</section>
+<p class="actions">
+  {% if cart.items %}<a class="button-link" href="{% url 'web:checkout' %}">注文手続きへ進む</a>{% endif %}
+  <a href="{% url 'web:product-list' %}">買い物を続ける</a>
+</p>
+{% endblock %}

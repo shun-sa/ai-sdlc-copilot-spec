@@ -1,0 +1,27 @@
+{
+  "source": "coverage.py JSON (same execution, branch=True)",
+  "coverage_version": "7.10.7",
+  "total": {
+    "statements": {
+      "total": 3969,
+      "covered": 3902,
+      "pct": 98.31
+    },
+    "branches": {
+      "total": 878,
+      "covered": 830,
+      "pct": 94.53
+    },
+    "functions": {
+      "total": 356,
+      "covered": 349,
+      "pct": 98.03
+    },
+    "lines": {
+      "total": 3969,
+      "covered": 3902,
+      "pct": 98.31
+    }
+  },
+  "measured_files": 85
+}

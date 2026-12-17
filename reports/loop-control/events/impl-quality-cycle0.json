@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "IMPLEMENTATION",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/core/pagination.py",
+    "requirement_reference": "FR-011",
+    "test_case": "",
+    "stable_error_type": "pagination_offset_overflow"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "SDD-MC-20261217-001-impl-qr-0",
+  "validation_result": "reports/loop-control/checks/implementation-quality.json",
+  "repair": "",
+  "impact": "QR-IMP-001: ?????????page?OFFSET?bigint???500?FR-011/032/040/041?CMN-35?IF-001?EC-014??",
+  "recommended_route": "IMPLEMENTATION"
+}

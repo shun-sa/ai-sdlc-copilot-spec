@@ -1,0 +1,12 @@
+{# trace: CMP-001 #}
+{% load mc %}
+<table class="amounts">
+  <tbody>
+    <tr><th scope="row">小計（税抜）</th><td>{{ amounts.subtotal|yen }}</td></tr>
+    <tr><th scope="row">割引額</th><td>{{ amounts.discount_amount|yen }}</td></tr>
+    <tr><th scope="row">割引後小計</th><td>{{ amounts.discounted_subtotal|yen }}</td></tr>
+    <tr><th scope="row">送料</th><td>{{ amounts.shipping_fee|yen }}</td></tr>
+    <tr><th scope="row">消費税額</th><td>{{ amounts.tax_amount|yen }}</td></tr>
+    <tr class="total"><th scope="row">合計（税込）</th><td>{{ amounts.total|yen }}</td></tr>
+  </tbody>
+</table>

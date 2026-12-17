@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "DESIGN_REQUIRED",
+    "artifact": "docs/architecture/test-strategy.md",
+    "requirement_reference": "NFR-SC-29",
+    "test_case": "IT-176",
+    "stable_error_type": "dast_fixture_state_interference"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "SDD-MC-20261217-001-it-qr-0",
+  "validation_result": "reports/loop-control/checks/integration-test-quality.json",
+  "repair": "",
+  "impact": "QR-IT-001: DAST?checkout?????????????????????????????HIGH SQLi(recipient_name, round7/9)???????????",
+  "recommended_route": "ARCHITECTURE"
+}

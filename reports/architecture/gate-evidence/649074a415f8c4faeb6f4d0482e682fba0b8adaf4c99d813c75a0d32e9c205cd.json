@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "audit_scope": "ARCHITECTURE",
+  "method": "inline-annotation",
+  "source_baseline_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+  "errors": [],
+  "warnings": [],
+  "issues": [],
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "excluded_checks": {
+    "C02": "EXCLUDED_BY_PROFILE",
+    "C03": "EXCLUDED_BY_PROFILE",
+    "C09": "EXCLUDED_BY_PROFILE"
+  },
+  "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+  "report_sha256": "1b1113c0e1b3f2ac945aeeeed6f1523a4e4fdef3dcd69e80cafcb25124d77da2",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  }
+}

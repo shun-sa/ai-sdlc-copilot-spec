@@ -1,0 +1,43 @@
+{
+  "status": "FAIL",
+  "audit_scope": "ARCHITECTURE",
+  "method": "inline-annotation",
+  "source_baseline_sha256": "d9650546b9dddcf0e4ac38d4e0ac449de912c67c5510aa223769f698dc3cbe1a",
+  "errors": [
+    "[C01] docs/architecture/test-strategy.md:47: AC-UC-001 はどの成果物にも定義されていません。（差し戻し先: ARCHITECTURE）",
+    "[C01] docs/architecture/test-strategy.md:47: AC-UC-013 はどの成果物にも定義されていません。（差し戻し先: ARCHITECTURE）"
+  ],
+  "warnings": [],
+  "issues": [
+    {
+      "check": "C01",
+      "level": "FAIL",
+      "classification": "INVALID_REQUIREMENT_REFERENCE",
+      "location": "docs/architecture/test-strategy.md:47",
+      "message": "AC-UC-001 はどの成果物にも定義されていません。",
+      "route": "ARCHITECTURE"
+    },
+    {
+      "check": "C01",
+      "level": "FAIL",
+      "classification": "INVALID_REQUIREMENT_REFERENCE",
+      "location": "docs/architecture/test-strategy.md:47",
+      "message": "AC-UC-013 はどの成果物にも定義されていません。",
+      "route": "ARCHITECTURE"
+    }
+  ],
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "excluded_checks": {
+    "C02": "EXCLUDED_BY_PROFILE",
+    "C03": "EXCLUDED_BY_PROFILE",
+    "C09": "EXCLUDED_BY_PROFILE"
+  },
+  "design_manifest_sha256": "d9650546b9dddcf0e4ac38d4e0ac449de912c67c5510aa223769f698dc3cbe1a",
+  "report_sha256": "f0086b2f3343f044eb9c3f322a18dc9196501c4651947acc6a555bb7109c0099",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  }
+}

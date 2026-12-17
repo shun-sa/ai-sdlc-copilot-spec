@@ -1,0 +1,15 @@
+{
+  "run_id": "SDD-MC-20261217-001",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "case_id": "UT-221",
+  "decision": {
+    "category": "FUNCTIONAL",
+    "basis_requirement_id": "FR-002",
+    "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+  }
+}

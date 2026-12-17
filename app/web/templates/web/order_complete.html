@@ -1,0 +1,16 @@
+{# trace: CMP-001, IF-028, SEQ-007 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block content %}
+<p class="complete-message">ご注文を受け付けました。</p>
+<dl class="props">
+  <dt>注文番号</dt><dd>{{ order.order_number }}</dd>
+  <dt>合計（税込）</dt><dd>{{ order.amounts.total|yen }}</dd>
+  <dt>注文状態</dt><dd>{{ order.status|status_label }}</dd>
+</dl>
+{% if order.can_pay %}<p>お支払いの完了後に出荷します。</p>{% endif %}
+<p class="actions">
+  {% if order.can_pay %}<a class="button-link" href="{% url 'web:order-payment' order.order_id %}">支払へ進む</a>{% endif %}
+  <a href="{% url 'web:order-detail' order.order_id %}">注文詳細を見る</a>
+</p>
+{% endblock %}

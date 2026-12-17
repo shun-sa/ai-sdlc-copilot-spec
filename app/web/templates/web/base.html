@@ -1,0 +1,70 @@
+{# trace: CMP-001, IF-028 #}
+{% load static %}<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}｜MiniCommerce</title>
+<link rel="stylesheet" href="{% static 'web/app.css' %}">
+<script src="{% static 'web/app.js' %}" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <p class="verification-notice" role="note">{{ verification_notice }}</p>
+  <nav class="global-nav" aria-label="共通メニュー">
+    {% if nav_admin %}
+      <a class="site-name" href="{% url 'web:admin-orders' %}">{{ site_name }}</a>
+      <ul class="nav-links">
+        <li><a href="{% url 'web:admin-skus' %}">在庫単位一覧</a></li>
+        <li><a href="{% url 'web:admin-orders' %}">注文一覧</a></li>
+      </ul>
+      <div class="nav-user">
+        <span class="user-name">{{ current_user_name }}さん</span>
+        {% include "web/_logout_form.html" %}
+      </div>
+    {% else %}
+      <a class="site-name" href="{% url 'web:product-list' %}">{{ site_name }}</a>
+      <form class="keyword-search" method="get" action="{% url 'web:product-list' %}" role="search">
+        <label for="header-keyword">キーワード</label>
+        <input type="search" id="header-keyword" name="keyword" value="{{ header_keyword }}">
+        {% if header_category_id %}<input type="hidden" name="category_id" value="{{ header_category_id }}">{% endif %}
+        {% if header_sort %}<input type="hidden" name="sort" value="{{ header_sort }}">{% endif %}
+        <button type="submit">検索</button>
+      </form>
+      <ul class="nav-links">
+        <li><a href="{% url 'web:cart' %}">{% if nav_buyer %}カート（{{ cart_total_quantity }}点）{% else %}カート{% endif %}</a></li>
+        <li><a href="{% url 'web:order-list' %}">注文履歴</a></li>
+        {% if nav_visitor %}<li><a href="{% url 'web:login' %}">ログイン</a></li>{% endif %}
+      </ul>
+      {% if nav_buyer %}
+      <div class="nav-user">
+        <span class="user-name">{{ current_user_name }}さん</span>
+        {% include "web/_logout_form.html" %}
+      </div>
+      {% endif %}
+    {% endif %}
+  </nav>
+</header>
+<main class="content" id="main">
+  <h1>{% block heading %}{{ page_title }}{% endblock %}</h1>
+  {% if messages %}
+  <div class="messages" role="status" aria-live="polite">
+    {% for message in messages %}
+    <p class="message message-{{ message.level_tag }}">{{ message }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if page_error %}
+  <div class="messages" role="alert">
+    <p class="message message-error">{{ page_error }}</p>
+    {% if page_error_items %}
+    <ul class="message-items">
+      {% for item in page_error_items %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

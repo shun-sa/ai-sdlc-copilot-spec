@@ -1,0 +1,52 @@
+{
+  "status": "FAIL",
+  "audit_scope": "FULL",
+  "method": "inline-annotation",
+  "source_baseline_sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce",
+  "errors": [
+    "[C01] docs/requirements/test-execution-scope.json: Dynamic source/adapter/configuration/deployed input changed（差し戻し先: INTEGRATION_TEST）",
+    "[C11] reports/traceability/traceability-report.json: 正本から再生成した内容と一致しません。（差し戻し先: TRACEABILITY_REGENERATE）",
+    "[C11] reports/traceability/traceability-report.md: 正本から再生成した内容と一致しません。（差し戻し先: TRACEABILITY_REGENERATE）"
+  ],
+  "warnings": [],
+  "issues": [
+    {
+      "check": "C01",
+      "level": "FAIL",
+      "classification": "EXECUTION_SCOPE_INVALID",
+      "location": "docs/requirements/test-execution-scope.json",
+      "message": "Dynamic source/adapter/configuration/deployed input changed",
+      "route": "INTEGRATION_TEST"
+    },
+    {
+      "check": "C11",
+      "level": "FAIL",
+      "classification": "DERIVED_ARTIFACT_OUTDATED",
+      "location": "reports/traceability/traceability-report.json",
+      "message": "正本から再生成した内容と一致しません。",
+      "route": "TRACEABILITY_REGENERATE"
+    },
+    {
+      "check": "C11",
+      "level": "FAIL",
+      "classification": "DERIVED_ARTIFACT_OUTDATED",
+      "location": "reports/traceability/traceability-report.md",
+      "message": "正本から再生成した内容と一致しません。",
+      "route": "TRACEABILITY_REGENERATE"
+    }
+  ],
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "excluded_checks": {
+    "C02": "EXCLUDED_BY_PROFILE",
+    "C03": "EXCLUDED_BY_PROFILE",
+    "C09": "EXCLUDED_BY_PROFILE"
+  },
+  "design_manifest_sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce",
+  "report_sha256": "72fab2fc72df1eac1c2b26218fb38b32f37906cc088c246443727c20ad7fb7a5",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "SDD-MC-20261217-001",
+  "sdlc_completed_at": "2026-12-17T18:44:04.514711+00:00",
+  "status": "COMPLETE",
+  "measurement_window": {
+    "start_phase": "ARCHITECTURE",
+    "excluded_phases": [
+      "ADDR"
+    ],
+    "start": "2026-12-17T02:56:20.320543+00:00",
+    "end": "2026-12-17T18:27:07.727174+00:00",
+    "elapsed_seconds": 55847.406631,
+    "integration_result": "PASS",
+    "quality_pass_elapsed_seconds": 55847.406631,
+    "finalized": true,
+    "unallocated_seconds": 4.092144,
+    "clock_anomalies": []
+  }
+}

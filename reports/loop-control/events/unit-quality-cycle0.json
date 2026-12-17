@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "UNIT_TEST",
+    "classification": "TEST_ERROR",
+    "artifact": "app/tests/unit",
+    "requirement_reference": "FR-030",
+    "test_case": "",
+    "stable_error_type": "unit_test_coverage_gap"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "SDD-MC-20261217-001-unit-qr-0",
+  "validation_result": "reports/loop-control/checks/unit-test-quality.json",
+  "repair": "",
+  "impact": "QR-UT-001: FR-030 E-030-06/SCR-006-OP01(??10??????)???????",
+  "recommended_route": "UNIT_TEST"
+}

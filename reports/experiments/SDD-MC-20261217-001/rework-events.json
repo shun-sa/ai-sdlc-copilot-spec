@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "event_id": "architecture-visit-2",
+      "timestamp": "2026-12-17T05:22:37.373575+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "IMPLEMENTATION",
+      "to_phase": "ARCHITECTURE",
+      "classification": "DESIGN_REQUIRED",
+      "reason": "DES-009 raw SQL allow-list lacks FOR KEY SHARE and order-number nextval",
+      "trigger_agent": "Implementation",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "implementation-visit-3",
+      "timestamp": "2026-12-17T06:34:40.478516+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "UNIT_TEST",
+      "to_phase": "IMPLEMENTATION",
+      "classification": "IMPLEMENTATION_ERROR",
+      "reason": "UT-DEF-001 cart screen 500, UT-DEF-002 int digit limit 500",
+      "trigger_agent": "UnitTest",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "implementation-visit-4",
+      "timestamp": "2026-12-17T07:01:49.122759+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "UNIT_TEST",
+      "to_phase": "IMPLEMENTATION",
+      "classification": "IMPLEMENTATION_ERROR",
+      "reason": "UT-DEF-003 combined quantity 4301 digits render 500",
+      "trigger_agent": "UnitTest",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "architecture-visit-3",
+      "timestamp": "2026-12-17T09:17:17.046945+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "INTEGRATION_TEST",
+      "to_phase": "ARCHITECTURE",
+      "classification": "DESIGN_REQUIRED",
+      "reason": "DS-IT-01 DAST form token seed undefined",
+      "trigger_agent": "IntegrationTest",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "implementation-visit-5",
+      "timestamp": "2026-12-17T11:01:30.491654+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "INTEGRATION_TEST",
+      "to_phase": "IMPLEMENTATION",
+      "classification": "IMPLEMENTATION_ERROR",
+      "reason": "NUL char in search input causes 500 (SEC-DAST-TRIAGE-OBS-01); tests copied into product image (SR-ARC-DAST-001)",
+      "trigger_agent": "SecurityReview",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "architecture-visit-4",
+      "timestamp": "2026-12-17T11:33:04.186220+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "IMPLEMENTATION",
+      "to_phase": "ARCHITECTURE",
+      "classification": "DESIGN_REQUIRED",
+      "reason": "QR-IMP-006 NUL input handling rule undefined",
+      "trigger_agent": "QualityReview",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "architecture-visit-5",
+      "timestamp": "2026-12-17T14:08:08.405541+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "INTEGRATION_TEST",
+      "to_phase": "ARCHITECTURE",
+      "classification": "DESIGN_REQUIRED",
+      "reason": "QR-IT-001 DAST fixture cart state interference",
+      "trigger_agent": "QualityReview",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "integration-test-visit-5",
+      "timestamp": "2026-12-17T16:53:46.088483+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "FINAL_ASSURANCE",
+      "to_phase": "INTEGRATION_TEST",
+      "classification": "ENVIRONMENT_ERROR",
+      "reason": "TR-FULL-001 DAST deployment fingerprint nondeterministic (restorer mounts order)",
+      "trigger_agent": "TraceabilityAuditor",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "unit-test-visit-5",
+      "timestamp": "2026-12-17T18:09:07.530342+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "INTEGRATION_TEST",
+      "to_phase": "UNIT_TEST",
+      "classification": "TEST_ERROR",
+      "reason": "TR-FULL-003 unit execution evidence not bound to current inputs",
+      "trigger_agent": "TraceabilityAuditor",
+      "minor_refactoring": false
+    }
+  ]
+}

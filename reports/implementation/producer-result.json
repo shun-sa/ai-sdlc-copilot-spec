@@ -1,0 +1,1812 @@
+{
+  "status": "SUCCESS",
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "phase": "IMPLEMENTATION",
+  "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+  "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+  "generated_at": "2026-12-17T21:03:33+09:00",
+  "tasks": {
+    "completed": [
+      "TASK-001",
+      "TASK-002",
+      "TASK-003",
+      "TASK-004",
+      "TASK-005",
+      "TASK-006",
+      "TASK-007",
+      "TASK-008",
+      "TASK-009",
+      "TASK-010",
+      "TASK-011",
+      "TASK-012",
+      "TASK-013",
+      "TASK-014",
+      "TASK-015",
+      "TASK-016",
+      "TASK-017",
+      "TASK-018",
+      "TASK-019"
+    ],
+    "incomplete": []
+  },
+  "requirement_coverage": {
+    "expected_fr_count": 26,
+    "implemented": 26,
+    "items": [
+      {
+        "requirement_id": "FR-001",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "accounts.services.register",
+          "api.views.RegisterView",
+          "web.views.auth.register_view"
+        ]
+      },
+      {
+        "requirement_id": "FR-002",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "accounts.services.login_api/login_web",
+          "api.views.LoginView",
+          "web.views.auth.login_view"
+        ]
+      },
+      {
+        "requirement_id": "FR-003",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "accounts.services.logout_api/logout_web",
+          "api.views.LogoutView",
+          "web.views.auth.logout_view"
+        ]
+      },
+      {
+        "requirement_id": "FR-004",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "accounts.services.get_me",
+          "api.views.MeView",
+          "web.context_processors.common"
+        ]
+      },
+      {
+        "requirement_id": "FR-010",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "catalog.services.list_categories",
+          "api.views.CategoriesView",
+          "web.views.shop.product_list"
+        ]
+      },
+      {
+        "requirement_id": "FR-011",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "catalog.services.search_products",
+          "api.views.ProductsView",
+          "web.views.shop.product_list"
+        ]
+      },
+      {
+        "requirement_id": "FR-012",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "catalog.services.get_product",
+          "api.views.ProductDetailView",
+          "web.views.shop.product_detail"
+        ]
+      },
+      {
+        "requirement_id": "FR-020",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "cart.services.get_cart",
+          "api.views.CartView",
+          "web.views.shop.cart_view"
+        ]
+      },
+      {
+        "requirement_id": "FR-021",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "cart.services.add_item",
+          "api.views.CartItemsView",
+          "web.views.shop.add_to_cart"
+        ]
+      },
+      {
+        "requirement_id": "FR-022",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "cart.services.change_quantity",
+          "api.views.CartItemView.patch",
+          "web.views.shop.change_quantity"
+        ]
+      },
+      {
+        "requirement_id": "FR-023",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "cart.services.remove_item",
+          "api.views.CartItemView.delete",
+          "web.views.shop.remove_item"
+        ]
+      },
+      {
+        "requirement_id": "FR-024",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "cart.services.apply_coupon",
+          "api.views.CouponView.post",
+          "web.views.shop.apply_coupon"
+        ]
+      },
+      {
+        "requirement_id": "FR-025",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "cart.services.remove_coupon",
+          "api.views.CouponView.delete",
+          "web.views.shop.remove_coupon"
+        ]
+      },
+      {
+        "requirement_id": "FR-026",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "pricing.calculator.calculate/price_incl_tax",
+          "cart.services.build_view",
+          "orders.services.place_order"
+        ]
+      },
+      {
+        "requirement_id": "FR-030",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "orders.services.place_order",
+          "api.views.OrdersView.post",
+          "web.views.orders.checkout"
+        ]
+      },
+      {
+        "requirement_id": "FR-031",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "payments.services.pay",
+          "payments.gateway/mock",
+          "api.views.PaymentView",
+          "web.views.orders.payment"
+        ]
+      },
+      {
+        "requirement_id": "FR-032",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "orders.services.list_my_orders",
+          "api.views.OrdersView.get",
+          "web.views.orders.order_list"
+        ]
+      },
+      {
+        "requirement_id": "FR-033",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "orders.services.get_my_order",
+          "api.views.OrderDetailView",
+          "web.views.orders.order_detail/order_complete"
+        ]
+      },
+      {
+        "requirement_id": "FR-034",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "orders.services.cancel_my_order",
+          "api.views.OrderCancelView",
+          "web.views.orders.cancel_order"
+        ]
+      },
+      {
+        "requirement_id": "FR-040",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "catalog.services.list_skus_admin/list_suppliers",
+          "api.views.AdminSkusView",
+          "web.views.admin.sku_list"
+        ]
+      },
+      {
+        "requirement_id": "FR-041",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "orders.services.search_orders_admin",
+          "api.views.AdminOrdersView",
+          "web.views.admin.order_list"
+        ]
+      },
+      {
+        "requirement_id": "FR-042",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "orders.services.get_order_admin/build_admin_detail",
+          "api.views.AdminOrderDetailView",
+          "web.views.admin.order_detail"
+        ]
+      },
+      {
+        "requirement_id": "FR-043",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "orders.services.ship_order",
+          "api.views.AdminShipmentView",
+          "web.views.admin.ship"
+        ]
+      },
+      {
+        "requirement_id": "FR-044",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "orders.services.deliver_order",
+          "api.views.AdminDeliveryView",
+          "web.views.admin.deliver"
+        ]
+      },
+      {
+        "requirement_id": "FR-045",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "orders.services.cancel_order_admin",
+          "api.views.AdminCancelView",
+          "web.views.admin.cancel"
+        ]
+      },
+      {
+        "requirement_id": "FR-060",
+        "status": "IMPLEMENTED",
+        "locations": [
+          "operations.seed_loader.load",
+          "operations.management.commands.load_initial_data"
+        ]
+      }
+    ]
+  },
+  "changed_files": [
+    ".env.example",
+    ".gitignore",
+    "README.md",
+    "app/.dockerignore",
+    "app/Dockerfile",
+    "app/accounts/__init__.py",
+    "app/accounts/apps.py",
+    "app/accounts/audit.py",
+    "app/accounts/migrations/0001_initial.py",
+    "app/accounts/migrations/0002_auditlog_no_update.py",
+    "app/accounts/migrations/__init__.py",
+    "app/accounts/models.py",
+    "app/accounts/services.py",
+    "app/accounts/tokens.py",
+    "app/accounts/validators.py",
+    "app/api/__init__.py",
+    "app/api/apps.py",
+    "app/api/authentication.py",
+    "app/api/exception_handler.py",
+    "app/api/negotiation.py",
+    "app/api/permissions.py",
+    "app/api/presenters.py",
+    "app/api/renderers.py",
+    "app/api/urls.py",
+    "app/api/views.py",
+    "app/cart/__init__.py",
+    "app/cart/apps.py",
+    "app/cart/migrations/0001_initial.py",
+    "app/cart/migrations/__init__.py",
+    "app/cart/models.py",
+    "app/cart/services.py",
+    "app/catalog/__init__.py",
+    "app/catalog/apps.py",
+    "app/catalog/migrations/0001_initial.py",
+    "app/catalog/migrations/__init__.py",
+    "app/catalog/models.py",
+    "app/catalog/services.py",
+    "app/config/__init__.py",
+    "app/config/gunicorn.py",
+    "app/config/settings.py",
+    "app/config/settings_base.py",
+    "app/config/settings_test.py",
+    "app/config/urls.py",
+    "app/config/wsgi.py",
+    "app/core/__init__.py",
+    "app/core/access.py",
+    "app/core/apps.py",
+    "app/core/clock.py",
+    "app/core/db.py",
+    "app/core/envconfig.py",
+    "app/core/errors.py",
+    "app/core/logging.py",
+    "app/core/middleware.py",
+    "app/core/pagination.py",
+    "app/core/requestctx.py",
+    "app/core/reset.py",
+    "app/core/testhooks.py",
+    "app/core/text.py",
+    "app/manage.py",
+    "app/operations/__init__.py",
+    "app/operations/apps.py",
+    "app/operations/management/__init__.py",
+    "app/operations/management/commands/__init__.py",
+    "app/operations/management/commands/load_initial_data.py",
+    "app/operations/seed_loader.py",
+    "app/orders/__init__.py",
+    "app/orders/apps.py",
+    "app/orders/migrations/0001_initial.py",
+    "app/orders/migrations/0002_order_number_seq_history_no_update.py",
+    "app/orders/migrations/__init__.py",
+    "app/orders/models.py",
+    "app/orders/prefectures.py",
+    "app/orders/services.py",
+    "app/orders/state_machine.py",
+    "app/payments/__init__.py",
+    "app/payments/apps.py",
+    "app/payments/gateway.py",
+    "app/payments/mock.py",
+    "app/payments/services.py",
+    "app/pricing/__init__.py",
+    "app/pricing/apps.py",
+    "app/pricing/calculator.py",
+    "app/pyproject.toml",
+    "app/pytest.ini",
+    "app/requirements-test.txt",
+    "app/requirements.txt",
+    "app/seed/initial_data.json",
+    "app/web/__init__.py",
+    "app/web/apps.py",
+    "app/web/context_processors.py",
+    "app/web/decorators.py",
+    "app/web/formatting.py",
+    "app/web/middleware.py",
+    "app/web/migrations/0001_initial.py",
+    "app/web/migrations/__init__.py",
+    "app/web/models.py",
+    "app/web/static/web/app.css",
+    "app/web/static/web/app.js",
+    "app/web/submission_guard.py",
+    "app/web/templates/web/_amounts.html",
+    "app/web/templates/web/_logout_form.html",
+    "app/web/templates/web/_order_body.html",
+    "app/web/templates/web/_pager.html",
+    "app/web/templates/web/_search_errors.html",
+    "app/web/templates/web/admin/order_detail.html",
+    "app/web/templates/web/admin/order_list.html",
+    "app/web/templates/web/admin/sku_list.html",
+    "app/web/templates/web/base.html",
+    "app/web/templates/web/cart.html",
+    "app/web/templates/web/checkout.html",
+    "app/web/templates/web/error.html",
+    "app/web/templates/web/login.html",
+    "app/web/templates/web/order_complete.html",
+    "app/web/templates/web/order_detail.html",
+    "app/web/templates/web/order_list.html",
+    "app/web/templates/web/payment.html",
+    "app/web/templates/web/product_detail.html",
+    "app/web/templates/web/product_list.html",
+    "app/web/templates/web/register.html",
+    "app/web/templatetags/__init__.py",
+    "app/web/templatetags/mc.py",
+    "app/web/urls.py",
+    "app/web/views/__init__.py",
+    "app/web/views/admin.py",
+    "app/web/views/auth.py",
+    "app/web/views/common.py",
+    "app/web/views/errors.py",
+    "app/web/views/orders.py",
+    "app/web/views/shop.py",
+    "compose.yaml"
+  ],
+  "build": {
+    "commands": [
+      "docker compose build",
+      "docker compose up -d (with temporary port override 18000/15432; see environment_notes)",
+      "docker compose exec app python manage.py migrate",
+      "docker compose exec app python manage.py makemigrations --check --dry-run",
+      "docker compose exec app python manage.py load_initial_data seed/initial_data.json --reset"
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unit_test_repair_cycle_1": {
+      "commands": [
+        "docker compose -f compose.yaml -f reports/loop-control/env/ports.override.yaml up -d --build app"
+      ],
+      "exit_codes": [
+        0
+      ]
+    },
+    "unit_test_def003_repair_cycle_1": {
+      "commands": [
+        "docker compose -f compose.yaml -f reports/loop-control/env/ports.override.yaml up -d --build app"
+      ],
+      "exit_codes": [
+        0
+      ]
+    },
+    "integration_dast_repair_cycle_1": {
+      "commands": [
+        "docker compose -f compose.yaml -f reports/loop-control/env/ports.override.yaml up -d --build app",
+        "docker exec ai-sdlc-copilot-spec-app-1 python manage.py migrate --check"
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "image_check": "/app/tests・pytest.ini・requirements-test.txt 不在、seed/initial_data.json あり"
+    },
+    "nul_design_repair_cycle_1": {
+      "commands": [
+        "docker compose -f compose.yaml -f reports/loop-control/env/ports.override.yaml up -d --build app"
+      ],
+      "exit_codes": [
+        0
+      ]
+    }
+  },
+  "lint": {
+    "commands": [
+      "docker compose exec app ruff check .",
+      "docker compose exec app python manage.py check",
+      "ruff check . (host .venv, app/)"
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "findings": 0,
+    "type_check": "NOT_CONFIGURED (no type checker is specified by DES-002; ruff + manage.py check used)",
+    "repair_cycle_1": {
+      "commands": [
+        "docker compose exec -T app ruff check .",
+        "docker compose exec -T app python manage.py check"
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "findings": 0
+    },
+    "unit_test_repair_cycle_1": {
+      "commands": [
+        "ruff check . (host .venv, app/)",
+        "python manage.py check (host .venv, app/)"
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "findings": 0
+    },
+    "unit_test_def003_repair_cycle_1": {
+      "commands": [
+        "ruff check . (host .venv, app/)",
+        "python manage.py check (host .venv, app/)"
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "findings": 0
+    },
+    "integration_dast_repair_cycle_1": {
+      "commands": [
+        "ruff check .（host .venv、app/）",
+        "python manage.py check",
+        "python manage.py makemigrations --check --dry-run",
+        "docker exec ai-sdlc-copilot-spec-app-1 ruff check ."
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "findings": 0
+    },
+    "nul_design_repair_cycle_1": {
+      "commands": [
+        "ruff check .（host .venv、app/）",
+        "python manage.py check",
+        "python manage.py makemigrations --check --dry-run",
+        "docker exec ai-sdlc-copilot-spec-app-1 ruff check .",
+        "docker exec ai-sdlc-copilot-spec-app-1 python manage.py check"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "findings": 0
+    }
+  },
+  "smoke": {
+    "base_url": "http://127.0.0.1:18000 (host port override of 8000)",
+    "api_flow_checks": {
+      "total": 55,
+      "failed": 0
+    },
+    "screen_flow_checks": {
+      "total": 33,
+      "failed": 0
+    },
+    "in_process_hook_checks": {
+      "total": 18,
+      "failed": 0,
+      "settings": "config.settings_test",
+      "db": "throwaway test_minicommerce on compose db"
+    },
+    "seed_exit_codes": {
+      "--reset": 0,
+      "no_args": 2,
+      "unknown_option": 2,
+      "rerun_without_reset": 1,
+      "violations": 1,
+      "missing_file": 1
+    },
+    "logs": {
+      "lines": 163,
+      "non_json": 0,
+      "error_lines": 0,
+      "pii_hits": 0
+    },
+    "repair_cycle_1": {
+      "total": 21,
+      "failed": 0,
+      "script": "temporary, deleted",
+      "checks": [
+        {
+          "check": "GET /api/products?page=99999999999999999999 (FR-011/IF-007)",
+          "before": 500,
+          "after": 200,
+          "result": "results=[], page=99999999999999999999, total_count=5, total_pages=1"
+        },
+        {
+          "check": "GET /?page=99999999999999999999 (SCR-001)",
+          "before": 500,
+          "after": 200,
+          "result": "200、「該当する商品はありません。」を表示"
+        },
+        {
+          "check": "GET /api/products?page=<4000桁>",
+          "after": 200,
+          "result": "results=[]、page は要求値のまま"
+        },
+        {
+          "check": "GET /api/products?page=461168601842738791 / page=2",
+          "after": 200,
+          "result": "results=[]"
+        },
+        {
+          "check": "GET /api/products?page=1 (regression)",
+          "after": 200,
+          "result": "results=5"
+        },
+        {
+          "check": "GET /api/products?page=0,-1,1.5,abc,' 1'",
+          "after": 400,
+          "result": "VALIDATION_ERROR field=page"
+        },
+        {
+          "check": "GET /api/orders?page=BIG (FR-032/IF-017, buyer token)",
+          "after": 200,
+          "result": "results=[], page=要求値, total_count=2"
+        },
+        {
+          "check": "GET /api/orders?page=0 (buyer)",
+          "after": 400,
+          "result": "VALIDATION_ERROR field=page"
+        },
+        {
+          "check": "GET /orders/?page=BIG (SCR-009, buyer session)",
+          "after": 200,
+          "result": "200、「注文履歴はありません。」を表示（0件の一覧）"
+        },
+        {
+          "check": "GET /api/admin/skus?page=BIG (FR-040/IF-020, admin token)",
+          "after": 200,
+          "result": "results=[], total_count=8"
+        },
+        {
+          "check": "GET /api/admin/orders?page=BIG (FR-041/IF-021, admin token)",
+          "after": 200,
+          "result": "results=[], total_count=3"
+        },
+        {
+          "check": "GET /api/admin/skus?page=abc / /api/admin/orders?page=-1",
+          "after": 400,
+          "result": "VALIDATION_ERROR field=page"
+        },
+        {
+          "check": "GET /admin/skus/?page=BIG, /admin/orders/?page=BIG (SCR-101/102, admin session)",
+          "after": 200,
+          "result": "200、0件の一覧を表示（SCR-901 なし）"
+        }
+      ]
+    },
+    "unit_test_repair_cycle_1": {
+      "base_url": "http://127.0.0.1:18000",
+      "checks": "GET /api/products?page=<3000桁> 200、GET /api/orders/<3000桁>（未ログイン）401、GET /products/<3000桁>/ 404、GET / 200、GET /cart/（未ログイン）302",
+      "error_log_hits": 0
+    },
+    "nul_design_repair_cycle_1": {
+      "base_url": "http://127.0.0.1:18000",
+      "checks": "GET /api/products?keyword=a%00&page=2 → 200 空ページ、?page=1%00 → 400、GET /?keyword=%00 → 200",
+      "temporary_verification": "リポジトリ外の一時 pytest 12ケース PASS（使い捨てDB）、実行後に削除"
+    }
+  },
+  "regression": {
+    "command": "python .github/scripts/run_framework_tests.py",
+    "exit_code": 0,
+    "result": "746 tests PASS",
+    "existing_app_tests": "none (app/tests not yet created; test code is UNIT_TEST/INTEGRATION_TEST scope)",
+    "repair_cycle_1": {
+      "command": "python .github/scripts/run_framework_tests.py",
+      "exit_code": 0,
+      "result": "746 tests PASS"
+    },
+    "unit_test_repair_cycle_1": {
+      "command": "python .github/scripts/run_framework_tests.py",
+      "exit_code": 0,
+      "result": "746 tests PASS",
+      "app_unit_tests": "実施対象209ケースの明示ノード 363 passed / failed 0（reports/unit-test/ 非更新の確認実行）"
+    },
+    "unit_test_def003_repair_cycle_1": {
+      "command": "python .github/scripts/run_framework_tests.py",
+      "exit_code": 0,
+      "result": "746 tests PASS",
+      "app_unit_tests": "実施対象210ケースの明示ノード 364 passed / failed 0（UT-210 を含む。reports/unit-test/ 非更新の確認実行）"
+    },
+    "integration_dast_repair_cycle_1": {
+      "command": "python .github/scripts/run_framework_tests.py",
+      "exit_code": 0,
+      "result": "746 tests PASS",
+      "app_unit_tests": "実施対象220明示ノード 375 passed / 0 failed（reports/unit-test は変更なし）",
+      "app_integration_tests": "関連18明示ノード 18 passed / 0 failed（reports/integration-test は変更なし）"
+    },
+    "nul_design_repair_cycle_1": {
+      "command": "pytest 明示ノード（reports/unit-test/scoped-command-spec.json case_nodes 全220、リポジトリ外一時ランナー）",
+      "exit_code": 0,
+      "result": "375 passed",
+      "reports_written": false
+    }
+  },
+  "traceability_self_check": {
+    "method": "trace_check.Auditor in-memory (scope IMPLEMENTATION, no report files written)",
+    "code_files": 106,
+    "issues": 0,
+    "repair_cycle_1": {
+      "method": "trace_check.Auditor in-memory (scope IMPLEMENTATION)",
+      "issues": 0
+    },
+    "unit_test_repair_cycle_1": {
+      "method": "trace_check.Auditor in-memory (scope IMPLEMENTATION)",
+      "issues": 0
+    },
+    "unit_test_def003_repair_cycle_1": {
+      "method": "trace_check.Auditor in-memory (scope IMPLEMENTATION)",
+      "issues": 0
+    },
+    "integration_dast_repair_cycle_1": {
+      "method": "trace_check.Auditor in-memory (scope IMPLEMENTATION)",
+      "issues": 0
+    },
+    "nul_design_repair_cycle_1": {
+      "method": "trace_check.Auditor in-memory (scope IMPLEMENTATION)",
+      "issues": 0
+    }
+  },
+  "dependency_audit": {
+    "tool": "pip-audit + OSV",
+    "fixed": "djangorestframework 3.16.1 -> 3.18.3 (GHSA-33wh-fxxf-88vv, GHSA-3547-9m27-7rxg, GHSA-xw6w-gcfp-cf8m HIGH; 2 MODERATE)",
+    "remaining": [
+      {
+        "package": "pytest==8.4.2",
+        "id": "GHSA-6w46-j5rx-g56g / CVE-2025-71176",
+        "severity": "MODERATE",
+        "cvss_v3_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:L",
+        "cvss_base": 6.8,
+        "scope": "test-only (not in app image)",
+        "reason_kept": "DES-002 pins pytest 8系; fix only in 9.0.3; below NFR-SC-11 threshold (CVSS 7.0)"
+      }
+    ]
+  },
+  "db_testability": {
+    "connection_settings_externalized": true,
+    "test_db": "pytest-django creates/destroys a separate DB via config.settings_test (verified with throwaway test_minicommerce)",
+    "schema_reproducible": "Django migrations incl. RunSQL (sequence, triggers)",
+    "no_production_dependency": true,
+    "note": "On the Windows host use DB_HOST=127.0.0.1 (localhost resolves to ::1 first and connects slowly to the 127.0.0.1-only port binding)"
+  },
+  "design_required": [
+    {
+      "id": "DR-IMPL-001",
+      "status": "RESOLVED",
+      "blocking": false,
+      "resolution": "DR-IMPL-001: Architectureで解消済み",
+      "resolved_by": "ARCHITECTURE DR-IMPL-001-RESPONSE (DES-009 Security 許可生SQL⑥ FOR KEY SHARE・⑦ 注文番号nextval を明記、DES-001/003/004/005/006/010/011 整合。ARCHITECTURE再Assurance全PASS、設計Gate再生成)",
+      "implementation_impact": "なし（既存実装が改訂後の⑥⑦の固定文・パラメータ方式と一致）",
+      "design_refs": [
+        "DES-009 Security",
+        "DES-005 IF-029",
+        "DES-003",
+        "DES-006 SEQ-007"
+      ]
+    }
+  ],
+  "requirement_errors": [],
+  "assumptions": [
+    "Logout POST /logout/ and register/login POSTs use the same submission-token guard; an invalid/missing submission token is answered with 403 SCR-901 (same as CSRF failure).",
+    "Web SCR-008: a missing mock_instruction form value is treated as an input error ('模擬決済の結果を選択してください。'), while the API treats an omitted value as approve (IF-016).",
+    "Unknown management options (including abbreviations such as --force for Django's --force-color) are argument errors (exit 2) because argparse abbreviations are disabled for load_initial_data.",
+    "SCR-102 search conditions are kept in the session key admin_orders_query to restore them from SCR-103 '注文一覧へ戻る' (SCR-102-NT03)."
+  ],
+  "environment_notes": [
+    "Local .env (git-ignored) was generated with random secrets for the verification run; the compose project ai-sdlc-copilot-spec is left running for the next phase.",
+    "Host ports 18000/15432 are provided by reports/loop-control/env/ports.override.yaml (docker compose -f compose.yaml -f reports/loop-control/env/ports.override.yaml ...); compose.yaml itself keeps 8000:8000 and 127.0.0.1:5432:5432 as designed."
+  ],
+  "delegation_required": [
+    {
+      "item": "Unit/Integration test code, scoped-command-spec, coverage, browser (Playwright) cases",
+      "owner": "UNIT_TEST / INTEGRATION_TEST"
+    },
+    {
+      "item": "Independent Quality/Security/Traceability assurance (implementation SUCCESS does not replace it)",
+      "owner": "SDLCOrchestrator"
+    }
+  ],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "errors": [],
+  "design_sync": {
+    "checked_at": "2026-12-17T21:03:33+09:00",
+    "trigger": "QR-IMP-006-RESPONSE（ARCHITECTURE: DES-008 NUL（U+0000）を含む入力の扱い EC-032〜EC-037、DES-004/005/006/007/009/010/011 更新）",
+    "documents_reviewed": [
+      "DES-004 component-design.md",
+      "DES-005 interface-contract.md",
+      "DES-006 sequence-diagrams.md",
+      "DES-007 data-flow.md",
+      "DES-008 error-handling.md",
+      "DES-009 non-functional-design.md",
+      "DES-010 test-strategy.md",
+      "DES-011 implementation-task-list.md"
+    ],
+    "differences": [],
+    "result": "production_code_changes_for_implementation の全項目を実装し、確定設計と一致。",
+    "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+    "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c"
+  },
+  "code_changed_in_this_revalidation": true,
+  "repair_cycle": 1,
+  "repairs": [
+    {
+      "repair_cycle": 1,
+      "max_repair_cycles": 3,
+      "resolved_issue": "UNRESOLVED-ee1cacbc3512c0f1",
+      "review_issue": "QR-IMP-001",
+      "classification": "IMPLEMENTATION_ERROR",
+      "requirements": [
+        "FR-011",
+        "FR-032",
+        "FR-040",
+        "FR-041",
+        "CMN-35",
+        "UI-13",
+        "UI-30"
+      ],
+      "design_refs": [
+        "IF-001",
+        "IF-007",
+        "IF-017",
+        "IF-020",
+        "IF-021",
+        "EC-014",
+        "CMP-013"
+      ],
+      "design_changed": false,
+      "requirements_changed": false,
+      "test_expectations_changed": false,
+      "changes": [
+        {
+          "file": "app/core/pagination.py",
+          "lines": "1, 16, 35, 53, 58-67",
+          "change": "bounds(page, page_size, total_count) を追加し、取得範囲を総件数の範囲内に収める（offset=min((page-1)*page_size, total_count)、end=min(offset+page_size, total_count)）。page が total_pages を超える場合は開始＝終了となりスライスは空で、LIMIT/OFFSET を発行しない（OFFSET が bigint の範囲を超える値を DB へ渡さない）。parse_page は従来どおり ^[0-9]+$ かつ1以上を有効、省略・空文字は1。ファイル先頭の trace に CMP-013, IF-001, EC-014 を記載し、関数単位の trace も付与（C06）。"
+        },
+        {
+          "file": "app/catalog/services.py",
+          "lines": "230, 350",
+          "change": "search_products（FR-011/IF-007）と list_skus_admin（FR-040/IF-020）で bounds を total 取得後に使用。"
+        },
+        {
+          "file": "app/orders/services.py",
+          "lines": "471, 622",
+          "change": "list_my_orders（FR-032/IF-017）と search_orders_admin（FR-041/IF-021）で bounds を total 取得後に使用。"
+        }
+      ],
+      "reviewed_no_change": [
+        "app/api/presenters.py:41 page は要求値の int をそのまま JSON number として返す（変更不要。200、4000桁でも可）。",
+        "app/web/views/common.py:89-114 pager：page>total_pages のとき numbers は空、next=None、last/first/prev は有効なページへのリンク（10**20 でも例外なし）。",
+        "app/web/templates/web/*.html：start_index/end_index は results が空なら0・0で表示に問題なし（SCR-001/009/101/102 を確認）。",
+        "parse_page の int 変換：gunicorn の要求行上限（limit_request_line 既定4094バイト）により、Python の int 変換上限（4300桁）を超える page はHTTP では届かない（5000桁は gunicorn が 400 を返し、app の 500 にはならない）。"
+      ],
+      "commands": [
+        {
+          "command": "docker compose -f compose.yaml -f reports/loop-control/env/ports.override.yaml up -d --build app",
+          "exit_code": 0
+        },
+        {
+          "command": "docker compose ... exec -T app ruff check .",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "docker compose ... exec -T app python manage.py check",
+          "exit_code": 0,
+          "result": "System check identified no issues (0 silenced)."
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation"
+        },
+        {
+          "command": "trace_check.Auditor(scope=IMPLEMENTATION) in-memory (no report files written)",
+          "exit_code": 0,
+          "result": "issues 0"
+        },
+        {
+          "command": "python .github/scripts/run_framework_tests.py",
+          "exit_code": 0,
+          "result": "746 tests PASS"
+        },
+        {
+          "command": "temporary verification script (%TEMP%/qrimp001/verify.py, deleted after use) against http://localhost:18000",
+          "exit_code": 0,
+          "result": "21/21 checks OK"
+        },
+        {
+          "command": "docker compose ... exec -T app python manage.py shell (pager/bounds の確認)",
+          "exit_code": 0,
+          "result": "bounds(10**20,20,100)=(100,100), bounds(6,20,100)=(100,100), bounds(5,20,100)=(80,100), bounds(1,20,0)=(0,0); pager current=10**20 numbers=[] next=None"
+        },
+        {
+          "command": "docker compose ... logs app --since (検証開始時刻) | error/Traceback/INTERNAL_ERROR",
+          "exit_code": 0,
+          "result": "0 hits"
+        }
+      ],
+      "runtime_checks": [
+        {
+          "check": "GET /api/products?page=99999999999999999999 (FR-011/IF-007)",
+          "before": 500,
+          "after": 200,
+          "result": "results=[], page=99999999999999999999, total_count=5, total_pages=1"
+        },
+        {
+          "check": "GET /?page=99999999999999999999 (SCR-001)",
+          "before": 500,
+          "after": 200,
+          "result": "200、「該当する商品はありません。」を表示"
+        },
+        {
+          "check": "GET /api/products?page=<4000桁>",
+          "after": 200,
+          "result": "results=[]、page は要求値のまま"
+        },
+        {
+          "check": "GET /api/products?page=461168601842738791 / page=2",
+          "after": 200,
+          "result": "results=[]"
+        },
+        {
+          "check": "GET /api/products?page=1 (regression)",
+          "after": 200,
+          "result": "results=5"
+        },
+        {
+          "check": "GET /api/products?page=0,-1,1.5,abc,' 1'",
+          "after": 400,
+          "result": "VALIDATION_ERROR field=page"
+        },
+        {
+          "check": "GET /api/orders?page=BIG (FR-032/IF-017, buyer token)",
+          "after": 200,
+          "result": "results=[], page=要求値, total_count=2"
+        },
+        {
+          "check": "GET /api/orders?page=0 (buyer)",
+          "after": 400,
+          "result": "VALIDATION_ERROR field=page"
+        },
+        {
+          "check": "GET /orders/?page=BIG (SCR-009, buyer session)",
+          "after": 200,
+          "result": "200、「注文履歴はありません。」を表示（0件の一覧）"
+        },
+        {
+          "check": "GET /api/admin/skus?page=BIG (FR-040/IF-020, admin token)",
+          "after": 200,
+          "result": "results=[], total_count=8"
+        },
+        {
+          "check": "GET /api/admin/orders?page=BIG (FR-041/IF-021, admin token)",
+          "after": 200,
+          "result": "results=[], total_count=3"
+        },
+        {
+          "check": "GET /api/admin/skus?page=abc / /api/admin/orders?page=-1",
+          "after": 400,
+          "result": "VALIDATION_ERROR field=page"
+        },
+        {
+          "check": "GET /admin/skus/?page=BIG, /admin/orders/?page=BIG (SCR-101/102, admin session)",
+          "after": 200,
+          "result": "200、0件の一覧を表示（SCR-901 なし）"
+        }
+      ],
+      "residual_notes": [
+        "5000桁以上の page は gunicorn の要求行上限で HTTP 400（gunicorn の応答）となり、アプリには届かない。アプリ内の page 処理は桁数によらず 500 にならない。"
+      ],
+      "completed_at": "2026-12-17T14:50:30+09:00"
+    },
+    {
+      "repair_cycle": 1,
+      "max_repair_cycles": 3,
+      "loop": "UNIT_TEST → IMPLEMENTATION",
+      "source_phase": "UNIT_TEST",
+      "source_reports": [
+        "reports/unit-test/error-report.json",
+        "reports/unit-test/producer-result.json"
+      ],
+      "resolved_issues": [
+        "UNRESOLVED-4daab1ef63ab8259",
+        "UNRESOLVED-88831486af74fb03"
+      ],
+      "defects": [
+        {
+          "defect_id": "UT-DEF-001",
+          "unresolved_id": "UNRESOLVED-4daab1ef63ab8259",
+          "severity": "HIGH",
+          "classification": "IMPLEMENTATION_ERROR",
+          "failed_cases": [
+            "UT-196",
+            "UT-197"
+          ],
+          "requirements": [
+            "FR-022",
+            "FR-023",
+            "SCR-005"
+          ],
+          "design_refs": [
+            "IF-028",
+            "CMP-004",
+            "CMP-001",
+            "SEQ-005"
+          ],
+          "root_cause": "app/web/decorators.py:53（修正前）の元画面URL逆引きが、引数を取らない web:cart に操作URLの cart_item_id を渡して NoReverseMatch となり、数量変更・削除が常に500。",
+          "fix_summary": "元画面URLが引数を取らない場合は引数なしで逆引き（origin_path）。エラー時はカート画面を再表示し、成功時は /cart/ へリダイレクトして更新後のカートを表示する。"
+        },
+        {
+          "defect_id": "UT-DEF-002",
+          "unresolved_id": "UNRESOLVED-88831486af74fb03",
+          "severity": "MEDIUM",
+          "classification": "IMPLEMENTATION_ERROR",
+          "related_review_issue": "QR-IMP-003",
+          "failed_cases": [
+            "UT-023",
+            "UT-071",
+            "UT-161",
+            "UT-191",
+            "UT-193",
+            "UT-194"
+          ],
+          "requirements": [
+            "FR-011",
+            "FR-012",
+            "FR-021",
+            "FR-022",
+            "FR-033",
+            "CMN-18",
+            "CMN-35",
+            "SCR-002",
+            "SCR-901"
+          ],
+          "design_refs": [
+            "CMP-013",
+            "IF-001",
+            "IF-007",
+            "IF-008",
+            "IF-010",
+            "IF-011",
+            "IF-018",
+            "IF-028",
+            "EC-014",
+            "SEQ-005"
+          ],
+          "root_cause": "4301桁以上の数字列を int() で変換し、Python の整数変換上限で ValueError→500（修正前の core/text.py:42、core/pagination.py:30、web/views/shop.py:145）。",
+          "fix_summary": "int 変換前に桁数で分類する。識別子は19桁超を対象なし、ページ番号・画面の数量/在庫単位ID・API JSON の整数は変換上限超を OVERSIZED_INT（DBの整数上限＋1）とし、既存の判定（総ページ数超過の0件一覧・上限超過・対象なし）に委ねる。"
+        }
+      ],
+      "design_changed": false,
+      "requirements_changed": false,
+      "test_expectations_changed": false,
+      "changes": [
+        {
+          "file": "app/web/decorators.py",
+          "lines": "14, 45-58, 69",
+          "issue": "UT-DEF-001",
+          "change": "origin_path(origin, kwargs) を追加（trace: CMP-004）。POST 操作の元画面URLの逆引きで、操作URLの引数（注文ID等）を元画面URLも取る場合はそれを渡し、元画面URLが引数を取らない場合（SCR-005 カートの数量変更・削除：/cart/items/<cart_item_id>/... の元画面は /cart/）は引数なしで逆引きする。screen() は reverse(origin, kwargs=kwargs) の代わりに origin_path を使う。web:cart へ cart_item_id を渡して NoReverseMatch→500 になっていた不具合を解消。"
+        },
+        {
+          "file": "app/core/text.py",
+          "lines": "6, 9-11, 37-55, 58-70",
+          "issue": "UT-DEF-002",
+          "change": "is_digits()・digits_to_int() と OVERSIZED_INT（MAX_DB_ID＋1）を追加。digits_to_int は先頭0を除いた桁数が sys.get_int_max_str_digits()（既定4300桁）を超える場合はint 変換せず OVERSIZED_INT を返す。parse_identifier は先頭0を除いた桁数が MAX_DB_ID の桁数（19）を超える数字列を変換前に None（対象なし、CMN-18）とする。"
+        },
+        {
+          "file": "app/core/pagination.py",
+          "lines": "10, 31-36",
+          "issue": "UT-DEF-002",
+          "change": "parse_page の数字列変換を digits_to_int に変更。4301桁以上のページ番号も1以上の整数として受け付け、総ページ数超過の0件の一覧になる（CMN-35、EC-014）。"
+        },
+        {
+          "file": "app/web/views/shop.py",
+          "lines": "13, 141-151",
+          "issue": "UT-DEF-002",
+          "change": "form_int（SCR-002 カートに入れる・SCR-005 数量変更の在庫単位ID・数量）の変換を is_digits/digits_to_int に変更。4301桁以上は OVERSIZED_INT となり、在庫単位IDは該当なし（FR-021 手順4、SCR-901 404）、数量は上限超過（FR-021 手順7・FR-022、QUANTITY_LIMIT_EXCEEDED）としてサービスが既存の判定・コードで処理する。"
+        },
+        {
+          "file": "app/api/views.py",
+          "lines": "21, 35-41, 54",
+          "issue": "UT-DEF-002（API入口の横断確認）",
+          "change": "json_body の json.loads に parse_int=_parse_int を指定。JSON 本文の4301桁以上の整数は従来 ValueError→本文解釈不能の入力エラー（field=body）だったが、画面と同じく OVERSIZED_INT（負数は符号付き）として扱い、sku_id は対象なし（NOT_FOUND）、quantity は上限超過（QUANTITY_LIMIT_EXCEEDED）になる。4300桁以下の整数の値は従来と同一。"
+        }
+      ],
+      "reviewed_no_change": [
+        "API パス識別子（products/<product_id>、cart/items/<cart_item_id>、orders/<order_id>、admin/orders/<order_id>）：すべて catalog/cart/orders サービスの parse_identifier 経由で対象なし（修正済み）。",
+        "画面パス識別子（SCR-002 商品詳細、SCR-005 明細操作、注文詳細・支払・キャンセル、管理者注文詳細・出荷・配達完了・キャンセル）：同じく parse_identifier 経由。",
+        "一覧の page（FR-011/032/040/041、API・画面とも）：parse_page 経由（修正済み）。category_id・supplier_id の検索条件は parse_identifier 経由。",
+        "app/operations/seed_loader.py:137 初期データ投入の JSON：4301桁以上の整数は ValueError を捕捉して定義ファイルの形式エラー（SeedError、終了コード1）とする既存動作で、500・異常終了にならないため変更なし。",
+        "その他の int() 呼出し（core/middleware.py・core/requestctx.py・accounts/services.py・orders/services.py:341・config/gunicorn.py 等）は外部入力の数字列を変換しない。",
+        "POST 操作の origin 指定（auth FR-003→web:product-list、orders FR-030→web:checkout、FR-031→web:order-payment、FR-034→web:order-detail、admin FR-043〜045→web:admin-order-detail）：引数の有無が操作URLと一致するため従来と同じパスを返す。"
+      ],
+      "verification_test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_cart_quantity_change_screen (UT-196)",
+        "tests/unit/test_unit_web_shop.py::test_cart_item_delete_screen (UT-197)",
+        "tests/unit/test_unit_core_infra.py::test_identifier_with_more_than_4300_digits_is_not_found_instead_of_error (UT-023)",
+        "tests/unit/test_unit_catalog.py::test_search_page_with_more_than_4300_digits_returns_empty_page (UT-071)",
+        "tests/unit/test_unit_api.py::test_order_id_with_more_than_4300_digits_is_not_found (UT-161)",
+        "tests/unit/test_unit_web_shop.py::test_product_detail_with_more_than_4300_digit_id_is_not_found (UT-191)",
+        "tests/unit/test_unit_web_shop.py::test_add_to_cart_with_huge_quantity_is_limit_error_not_system_error (UT-193)",
+        "tests/unit/test_unit_web_shop.py::test_add_to_cart_with_huge_sku_id_is_not_found_not_system_error (UT-194)"
+      ],
+      "verification_note": "正式な試験実行・記録は UNIT_TEST Agent が行う。本確認では reports/unit-test/ を変更していない（junit 出力なし）。",
+      "commands": [
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation"
+        },
+        {
+          "command": "pytest（.venv、app/、config.settings_test、DB_HOST=127.0.0.1 DB_PORT=15432、test_support.pytest_plugin）失敗8ノードの明示指定・junit出力なし",
+          "exit_code": 0,
+          "result": "8 passed"
+        },
+        {
+          "command": "pytest（同上）reports/unit-test/scoped-command-spec.json の実施対象209ケースの明示ノード（除外ケースは収集しない）・junit出力なし",
+          "exit_code": 0,
+          "result": "363 passed（パラメータ展開込み）、failed 0"
+        },
+        {
+          "command": "ruff check .（.venv、app/）",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "python manage.py check（.venv、app/）",
+          "exit_code": 0,
+          "result": "System check identified no issues (0 silenced)."
+        },
+        {
+          "command": "docker compose -f compose.yaml -f reports/loop-control/env/ports.override.yaml up -d --build app",
+          "exit_code": 0,
+          "result": "app Built / Recreated / Started（db Healthy）"
+        },
+        {
+          "command": "trace_check.Auditor(scope=IMPLEMENTATION) in-memory（レポート出力なし）",
+          "exit_code": 0,
+          "result": "issues 0"
+        },
+        {
+          "command": "python .github/scripts/run_framework_tests.py",
+          "exit_code": 0,
+          "result": "746 tests PASS"
+        },
+        {
+          "command": "django.setup 後の変換確認スクリプト（一時実行、ファイル残さず）",
+          "exit_code": 0,
+          "result": "JSON 4301桁→OVERSIZED_INT／負数→-OVERSIZED_INT／12→12、parse_page('9'*4301)=OVERSIZED_INT・'0'*5000+'1'→1・'0'→入力エラー・'9'*4300→そのまま、parse_identifier('9'*4301)=None・'0'*30+'5'→5・MAX_DB_ID→MAX_DB_ID・MAX_DB_ID+1→None、form_int(' 3 ')=3・'abc'/'１２'は文字列のまま、pager(page=OVERSIZED_INT,total_pages=2) numbers=[] next=None last=/?page=2"
+        },
+        {
+          "command": "curl（稼働コンテナ http://127.0.0.1:18000、読取りのみ）",
+          "exit_code": 0,
+          "result": "GET /api/products?page=<3000桁> 200、GET /api/orders/<3000桁>（未ログイン）401、GET /products/<3000桁>/ 404、GET / 200、GET /cart/（未ログイン）302"
+        },
+        {
+          "command": "docker logs ai-sdlc-copilot-spec-app-1 --since 15m | Traceback/INTERNAL_ERROR/level ERROR",
+          "exit_code": 0,
+          "result": "0 hits"
+        }
+      ],
+      "residual_notes": [
+        "4301桁以上のページ番号の結果の page は要求値をそのまま返せない（Python の整数→文字列変換上限）ため OVERSIZED_INT（9223372036854775808）を返す。4300桁以下は従来どおり要求値。HTTP 経由では gunicorn の要求行上限（4094バイト）により該当値はアプリに届かない。",
+        "API の JSON 本文で4301桁以上の整数の quantity は QUANTITY_LIMIT_EXCEEDED となり、details.requested_quantity は OVERSIZED_INT＋現在数量で表す（要求値そのものは表現不能）。"
+      ],
+      "completed_at": "2026-12-17T15:50:00+09:00"
+    },
+    {
+      "repair_cycle": 1,
+      "max_repair_cycles": 3,
+      "loop": "UNIT_TEST → IMPLEMENTATION",
+      "source_phase": "UNIT_TEST",
+      "source_reports": [
+        "reports/unit-test/error-report.json",
+        "reports/security-review/security-review-report.md"
+      ],
+      "resolved_issues": [
+        "UNRESOLVED-8f384ff537d4ccc5"
+      ],
+      "defects": [
+        {
+          "defect_id": "UT-DEF-003",
+          "unresolved_id": "UNRESOLVED-8f384ff537d4ccc5",
+          "related_review_issue": "SR-IMPL-001",
+          "severity": "MEDIUM",
+          "classification": "IMPLEMENTATION_ERROR",
+          "failed_cases": [
+            "UT-210"
+          ],
+          "requirements": [
+            "FR-021",
+            "FR-022",
+            "SCR-002",
+            "SCR-005"
+          ],
+          "design_refs": [
+            "IF-001",
+            "IF-010",
+            "IF-011",
+            "CMP-002",
+            "CMP-013",
+            "DES-009"
+          ],
+          "root_cause": "既存1個の在庫単位に4300桁の数量を追加すると合算数量が4301桁となり、業務判定（409 QUANTITY_LIMIT_EXCEEDED）は正しいが、DRF JSONRenderer（json.dumps）の int→str 変換が Python の桁数上限（4300桁）で ValueError となり 500 を返していた（app/api/renderers.py:7 の既定エンコーダ）。",
+          "fix_summary": "レンダラのエンコーダを有界な大整数変換付き（BoundedIntJSONEncoder）にし、上限超過の整数だけを int_to_digits（上限の2倍の桁数まで、全体設定は変更しない）で正確な JSON 数値として出力する。"
+        }
+      ],
+      "design_changed": false,
+      "requirements_changed": false,
+      "test_expectations_changed": false,
+      "changes": [
+        {
+          "file": "app/core/text.py",
+          "lines": "58-77",
+          "issue": "UT-DEF-003",
+          "change": "int_to_digits(value) を追加（trace: CMP-013 のファイル注釈）。整数変換上限（sys.get_int_max_str_digits、既定4300桁）以下は str() で変換し、上限超過時だけ divmod(abs(value), 10**limit) で上位・下位に分け、上限内の変換2回で正確な10進数字列を返す。上限の2倍（8600桁）を超える値は ValueError とし無制限の変換をしない。sys.set_int_max_str_digits による全体設定の変更はしない。"
+        },
+        {
+          "file": "app/api/renderers.py",
+          "lines": "1-60（14-30 _replace_oversized_ints、33-53 BoundedIntJSONEncoder、57-60 Utf8JSONRenderer.encoder_class）",
+          "issue": "UT-DEF-003",
+          "change": "BoundedIntJSONEncoder（DRF JSONEncoder の派生、trace: IF-001, IF-010）を追加し Utf8JSONRenderer.encoder_class に設定。通常は標準の変換を使い、変換上限による ValueError の場合だけ、上限超過の整数を一意な置換文字列（uuid4）へ差し替えてJSON 化し、その文字列を int_to_digits の数字列（JSON の数値）へ戻す。置換対象が無い ValueError（NaN 等）は再送出。これにより FR-021 E-021-05／IF-010 の 409 QUANTITY_LIMIT_EXCEEDED の context.requested_quantity に合算数量（既存1＋(10^4300−1)＝10^4300、4301桁）を正確な数値で返し、500 にしない。業務判定・カート不変は従来どおりcart/services.py の判定（変更なし）で保証。"
+        }
+      ],
+      "reviewed_no_change": [
+        "app/cart/services.py:205-212 add_item：合算 current+quantity と上限判定は正しい（数量は digits_to_int／_parse_int で4300桁以下、4301桁以上は OVERSIZED_INT のため合算は高々4301桁）。_limit_error（:152）は正確な合算値を context に保持する設計どおりで変更不要。",
+        "app/cart/services.py:249 change_quantity（FR-022、IF-011）：requested_quantity は入力数量そのもの（4300桁以下）で str 変換可能。応答はレンダラ経由のため上限超過値があっても同じ有界変換が適用される。",
+        "app/web/views/shop.py:30-38 cart_error_message（SCR-002 カートに入れる・SCR-005 数量変更）：画面文言は current_quantity（10以下）と stock_quantity だけを表示し requested_quantity を文字列化しないため同種の問題なし（UT-195 等で確認済み）。",
+        "app/web/views/orders.py:51-60、app/orders/services.py:367-390（FR-030）：数量は DB 保存値（10以下）のため対象外。",
+        "app/api/exception_handler.py：4xx の業務エラーは applog.application(process, 'error', code) でコードだけを記録し context を文字列化しないためログ出力で例外にならない。"
+      ],
+      "verification_test_nodes": [
+        "tests/unit/test_unit_api.py::test_add_with_4300_digit_quantity_whose_combined_quantity_has_4301_digits_is_limit_error"
+      ],
+      "verification_note": "正式な試験実行・記録は UNIT_TEST Agent が行う。本確認では reports/unit-test/ を変更していない（junit 出力なし）。",
+      "commands": [
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation"
+        },
+        {
+          "command": "pytest（.venv、config.settings_test、DB 127.0.0.1:15432、test_support.pytest_plugin）tests/unit/test_unit_api.py::test_add_with_4300_digit_quantity_whose_combined_quantity_has_4301_digits_is_limit_error -v",
+          "exit_code": 0,
+          "result": "1 passed（UT-210）"
+        },
+        {
+          "command": "pytest 明示ノード（scoped-command-spec の case_nodes のうち test_unit_api.py・cart 関連・core_infra の64ノード）",
+          "exit_code": 0,
+          "result": "103 passed / 0 failed"
+        },
+        {
+          "command": "pytest 明示ノード（scoped-command-spec の実施対象 case_nodes 全210ノード、除外ケースは収集しない）",
+          "exit_code": 0,
+          "result": "364 passed / 0 failed"
+        },
+        {
+          "command": "python -（int_to_digits・Utf8JSONRenderer の有界変換確認：10^4300 正確、8601桁は ValueError、indent 指定時も数値出力、sys.get_int_max_str_digits()=4300 不変）",
+          "exit_code": 0,
+          "result": "OK"
+        },
+        {
+          "command": "ruff check .（host .venv、app/）",
+          "exit_code": 0,
+          "result": "All checks passed!（0件）"
+        },
+        {
+          "command": "python manage.py check（host .venv、app/、config.settings_test）",
+          "exit_code": 0,
+          "result": "System check identified no issues"
+        },
+        {
+          "command": "docker compose -f compose.yaml -f reports/loop-control/env/ports.override.yaml up -d --build app",
+          "exit_code": 0,
+          "result": "app 再作成・起動。コンテナ内に BoundedIntJSONEncoder・int_to_digits を確認、GET http://127.0.0.1:18000/api/categories 200"
+        },
+        {
+          "command": "trace_check.Auditor in-memory（scope IMPLEMENTATION、Report 書込みなし）",
+          "exit_code": 0,
+          "result": "issues 0"
+        },
+        {
+          "command": "python .github/scripts/run_framework_tests.py",
+          "exit_code": 0,
+          "result": "746 tests PASS"
+        }
+      ],
+      "residual_notes": [
+        "4301桁以上の数量入力は従来どおり OVERSIZED_INT（DB 整数上限＋1）として扱うため、その場合の requested_quantity は 既存数量＋OVERSIZED_INT（UT-DEF-002 の確定方式）であり本修正で変更していない。",
+        "独立 Quality/Security/Traceability の再検査は親（SDLCOrchestrator）の判断で実施すること。実装 SUCCESS は工程品質 PASS を代替しない。"
+      ],
+      "completed_at": "2026-12-17T16:10:00+09:00"
+    },
+    {
+      "repair_cycle": 1,
+      "max_repair_cycles": 3,
+      "loop": "INTEGRATION_TEST → IMPLEMENTATION",
+      "source_phase": "INTEGRATION_TEST",
+      "source_reports": [
+        "reports/security-review/dast-triage-report.json",
+        "reports/security-review/security-review-report.json"
+      ],
+      "resolved_issues": [
+        "SEC-DAST-TRIAGE-OBS-01",
+        "SR-ARC-DAST-001"
+      ],
+      "defects": [
+        {
+          "defect_id": "SEC-DAST-TRIAGE-OBS-01",
+          "source": "reports/security-review/dast-triage-report.json",
+          "severity": "LOW",
+          "classification": "IMPLEMENTATION_ERROR",
+          "requirements": [
+            "NFR-SC-04",
+            "FR-001",
+            "FR-002",
+            "FR-011",
+            "FR-021",
+            "FR-022",
+            "FR-024",
+            "FR-030",
+            "FR-031",
+            "FR-032",
+            "FR-040",
+            "FR-041",
+            "FR-043",
+            "FR-060"
+          ],
+          "design_refs": [
+            "DES-008",
+            "DF-004",
+            "IF-001",
+            "IF-027",
+            "IF-028",
+            "IF-029",
+            "CMP-013",
+            "EC-025"
+          ],
+          "root_cause": "NUL 文字（U+0000）を含む文字列入力が検証を通過して DB（PostgreSQL は text に NUL 不可）へ渡り、DataError で 500 INTERNAL_ERROR になっていた（catalog.search_products の keyword icontains、list_skus_admin の sku/product_name、login の email（FOR KEY SHARE の生SQL）、register の name、配送先の recipient_name/address1/address2、管理者注文検索の buyer_email、初期データ投入の文字列項目、引用符付き Cookie の8進エスケープで生じるセッションキー）。",
+          "fix_summary": "core.text に NUL 判定 has_nul と共通の項目検証 reject_nul（理由「使用できない文字が含まれています。」）を追加し、各サービスの入力検証の先頭で全テキスト入力項目に適用（DB の問合せ・登録より前に ValidationError → API 400 VALIDATION_ERROR（該当 field）／画面は項目近傍の入力エラー表示）。初期データ投入は同じ理由の違反として全件報告。セッション Cookie の NUL は存在しないセッションと同じ扱い（新しい未ログインのセッション）。"
+        },
+        {
+          "defect_id": "SR-ARC-DAST-001",
+          "source": "reports/security-review/security-review-report.json",
+          "severity": "LOW",
+          "classification": "IMPLEMENTATION_ERROR",
+          "requirements": [
+            "NFR-SC-29"
+          ],
+          "design_refs": [
+            "DES-002"
+          ],
+          "root_cause": "app/Dockerfile の COPY . /app で app/tests（DAST 中継・診断準備・診断資格情報定義・試験コード）が製品イメージに含まれていた。",
+          "fix_summary": "app/.dockerignore に tests・tests/**・pytest.ini・requirements-test.txt・.ruff_cache を追加（seed/ は残す）。"
+        }
+      ],
+      "design_changed": false,
+      "requirements_changed": false,
+      "test_expectations_changed": false,
+      "changes": [
+        {
+          "file": "app/core/text.py",
+          "lines": "12-14, 21-43",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "NUL 定数・REASON_INVALID_CHAR「使用できない文字が含まれています。」・has_nul(value)（文字列／文字列の配列）・reject_nul(errors, data, names)（項目ごとに最初の理由として追加）を追加。ファイル注釈 CMP-013。"
+        },
+        {
+          "file": "app/accounts/validators.py",
+          "lines": "1, 8, 41-48, 59-68, 78-83",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "email_reason／password_reason／name_reason が NUL を含む値に REASON_INVALID_CHAR を返す（会員登録と初期データ投入で共通）。trace: CMP-003, DES-008。"
+        },
+        {
+          "file": "app/accounts/services.py",
+          "lines": "1, 23, 94, 114-115, 135, 144-151",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "register の password_confirmation、login（API・画面共通の _login_input）の email・password で NUL を入力エラーにし、FOR KEY SHARE の生SQLへ渡さない。"
+        },
+        {
+          "file": "app/catalog/services.py",
+          "lines": "1, 20, 180-185, 206, 309, 322, 332",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "search_products（category_id・keyword・sort・page）と list_skus_admin（sku・product_name・supplier_id・low_stock_only・page。要求者確認の後）に reject_nul。"
+        },
+        {
+          "file": "app/cart/services.py",
+          "lines": "1, 21, 187-192, 238-243, 282-289",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "add_item（sku_id・quantity）、change_quantity（quantity）、apply_coupon（coupon_code）に reject_nul。"
+        },
+        {
+          "file": "app/orders/services.py",
+          "lines": "1, 29, 38-39, 291-296, 457-469, 587-594, 652-656",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "配送先6項目（SHIPPING_FIELDS）、list_my_orders（page）、search_orders_admin（ADMIN_ORDER_QUERY_FIELDS。status の配列要素を含む）、出荷登録の tracking_number に reject_nul。"
+        },
+        {
+          "file": "app/payments/services.py",
+          "lines": "1, 26, 40-49",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "支払の mock_instruction に reject_nul。"
+        },
+        {
+          "file": "app/operations/seed_loader.py",
+          "lines": "1, 27, 158, 177-182, 289-299",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "_Checker.text（全文字列項目）と products.description で NUL を違反（使用できない文字が含まれています。）として全件報告し、何も登録しない（終了コード1）。email・password は validators で同じ理由。"
+        },
+        {
+          "file": "app/web/middleware.py",
+          "lines": "1, 23, 41-50",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "LoginStateSessionMiddleware.process_request：セッション Cookie のキーが NUL を含む場合（引用符付き Cookie の \\000）は DB に問い合わせず存在しないセッションと同じ扱い（未ログインの新しいセッション）。"
+        },
+        {
+          "file": "app/web/views/auth.py",
+          "lines": "1, 37, 44",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "safe_next が NUL を含む戻り先を破棄（EC-025 の戻り先検証に追加）。"
+        },
+        {
+          "file": "app/.dockerignore",
+          "lines": "11-18",
+          "issue": "SR-ARC-DAST-001",
+          "change": "tests・tests/**・pytest.ini・requirements-test.txt・.ruff_cache を除外（DES-002：試験専用物を製品イメージに含めない）。seed/ は残す。"
+        }
+      ],
+      "input_paths_reviewed": [
+        "API クエリ: /api/products（category_id・keyword・sort・page）、/api/orders（page）、/api/admin/skus（sku・product_name・supplier_id・low_stock_only・page）、/api/admin/orders（order_number・status[]・ordered_from・ordered_to・buyer_email・page）",
+        "API JSON 本文: register（email・password・password_confirmation・name）、login（email・password）、cart/items（sku_id・quantity）、cart/items/{id} PATCH（quantity）、cart/coupon（coupon_code）、orders POST（配送先6項目）、payment（mock_instruction）、admin shipment（tracking_number）",
+        "画面フォーム・クエリ: SCR-001 検索（keyword・category_id・sort・page）、SCR-003 会員登録、SCR-004 ログイン（next を含む）、SCR-002 カートに入れる、SCR-005 数量変更・クーポン、SCR-006 注文確定（配送先）、SCR-008 支払、SCR-007 注文履歴 page、SCR-101 在庫単位一覧、SCR-102 注文一覧、SCR-103 出荷登録（画面は同じサービス関数を呼ぶため同じ検証）",
+        "初期データ一括投入（IF-027）: users・suppliers・categories・products（description・category_codes を含む）・skus・coupons の全文字列項目",
+        "パス引数（product_id・cart_item_id・order_id）: parse_identifier で解釈不能＝対象なし 404（EC-015 のとおり、変更なし）",
+        "ヘッダー・Cookie: Authorization（トークン形式の正規表現で拒否、変更なし）、X-Request-ID（EC-026、変更なし）、csrftoken（Django の形式検証で 403、変更なし）、sessionid（NUL は新しいセッション扱いに修正）"
+      ],
+      "commands": [
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94"
+        },
+        {
+          "command": "curl（修正前の稼働コンテナ）GET /api/products?keyword=%00・?keyword=a%00b・/?keyword=%00",
+          "exit_code": 0,
+          "result": "500・500・500（再現）。sort=%00 は 400"
+        },
+        {
+          "command": "pytest 明示ノード（.venv、config.settings_test、DB 127.0.0.1:15432、test_support.pytest_plugin、選択ガード付き。reports/unit-test の scoped-command-spec の実施対象 case_nodes 全220ノード、junit 出力なし）",
+          "exit_code": 0,
+          "result": "375 passed / 0 failed（パラメータ展開込み）"
+        },
+        {
+          "command": "pytest 明示ノード（reports/integration-test の scoped-command-spec のうち入力検証・インジェクション・XSS・エラー応答・初期データ違反・認可行列の18ノード、junit 出力なし）",
+          "exit_code": 0,
+          "result": "18 passed / 0 failed"
+        },
+        {
+          "command": "一時検証テスト（リポジトリ外 %TEMP%、ファイル残さず）：API・画面・初期データ投入・Cookie の NUL 入力",
+          "exit_code": 0,
+          "result": "7 passed（API の全テキスト入力項目で 400 VALIDATION_ERROR・該当 field・理由「使用できない文字が含まれています。」、画面は 200 で項目近傍に入力エラー表示、load_initial_data は違反全件・終了コード1・未登録、sessionid の NUL は 200）"
+        },
+        {
+          "command": "ruff check .（host .venv、app/）",
+          "exit_code": 0,
+          "result": "All checks passed!（0件）"
+        },
+        {
+          "command": "python manage.py check（host .venv、app/、config.settings_test）",
+          "exit_code": 0,
+          "result": "System check identified no issues (0 silenced)."
+        },
+        {
+          "command": "python manage.py makemigrations --check --dry-run（host .venv、app/）",
+          "exit_code": 0,
+          "result": "No changes detected"
+        },
+        {
+          "command": "docker compose -f compose.yaml -f reports/loop-control/env/ports.override.yaml up -d --build app",
+          "exit_code": 0,
+          "result": "app Built / Recreated / Started（db Healthy）。起動時の migrate・collectstatic（49ファイル）・gunicorn 正常"
+        },
+        {
+          "command": "docker exec ai-sdlc-copilot-spec-app-1 test -e /app/tests",
+          "exit_code": 1,
+          "result": "/app/tests 不在（期待どおり）。ls /app：tests・pytest.ini・requirements-test.txt なし、seed/initial_data.json あり"
+        },
+        {
+          "command": "docker exec ai-sdlc-copilot-spec-app-1 python manage.py migrate --check／ruff check .／python manage.py help load_initial_data",
+          "exit_code": 0,
+          "result": "0／All checks passed!／0"
+        },
+        {
+          "command": "curl（再構築後 http://127.0.0.1:18000）",
+          "exit_code": 0,
+          "result": "GET /api/products?keyword=%00 400（field=keyword）、?keyword=a%00b 400、?sort=%00 400、?category_id=1%00 400、/?keyword=%00 200（入力エラー表示）、POST /api/auth/login email NUL 400、POST /api/auth/register name NUL 400（未登録）、管理者トークンで /api/admin/skus?sku=%00・product_name・/api/admin/orders?buyer_email・status 400、正常系 /api/products?keyword=mug・/・/api/categories・/register/・/login/・/static/web/app.css 200、Cookie sessionid=\"\\000…\" 200"
+        },
+        {
+          "command": "docker logs ai-sdlc-copilot-spec-app-1 --since 5m | Traceback/INTERNAL_ERROR/level ERROR/DataError",
+          "exit_code": 0,
+          "result": "0 hits"
+        },
+        {
+          "command": "trace_check.Auditor in-memory（scope IMPLEMENTATION、Report 書込みなし）",
+          "exit_code": 0,
+          "result": "issues 0"
+        },
+        {
+          "command": "python .github/scripts/run_framework_tests.py",
+          "exit_code": 0,
+          "result": "746 tests PASS"
+        }
+      ],
+      "residual_notes": [
+        "API・画面の NUL 入力の理由は全項目共通の「使用できない文字が含まれています。」（初期データ投入の既存の違反理由と同じ文言）。NUL 以外の制御文字は従来どおり各項目の規則で判定（DB は保存可能）。",
+        "画面検証のため稼働環境（compose の dev DB）で admin1 の API ログイン・ログアウトを1回実施（監査ログ login/logout 各1件追加）。register の NUL 検証は 400 で未登録。",
+        "正式な試験実行・記録は UNIT_TEST／INTEGRATION_TEST Agent が行う。本確認では reports/unit-test/・reports/integration-test/ を変更していない（junit 出力なし）。",
+        "独立 Quality/Security/Traceability の再検査と DAST 再実行は親（SDLCOrchestrator）の判断で実施すること。実装 SUCCESS は工程品質 PASS を代替しない。"
+      ],
+      "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+      "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+      "completed_at": "2026-12-17T20:17:00+09:00"
+    },
+    {
+      "repair_cycle": 1,
+      "max_repair_cycles": 3,
+      "loop": "QUALITY/SECURITY REVIEW → ARCHITECTURE（QR-IMP-006 DESIGN_REQUIRED 応答）→ IMPLEMENTATION",
+      "source_phase": "ARCHITECTURE",
+      "source_reports": [
+        "reports/quality-review/quality-review-report.md",
+        "reports/architecture/producer-result.json（change_log QR-IMP-006-RESPONSE、design_required_repair.production_code_changes_for_implementation）"
+      ],
+      "parent_issue": "UNRESOLVED-636f4a99f1d19cd9",
+      "resolved_issues": [
+        "QR-IMP-005",
+        "SR-IMP-NUL-001"
+      ],
+      "defects": [
+        {
+          "defect_id": "QR-IMP-005",
+          "classification": "IMPLEMENTATION_ERROR（確定設計 DES-008 NUL 区分への不一致）",
+          "requirements": [
+            "NFR-SC-04",
+            "NFR-SC-16",
+            "NFR-SC-22",
+            "FR-001",
+            "FR-002",
+            "FR-011",
+            "FR-021",
+            "FR-022",
+            "FR-024",
+            "FR-030",
+            "FR-031",
+            "FR-032",
+            "FR-040",
+            "FR-041",
+            "FR-043",
+            "FR-060"
+          ],
+          "design_refs": [
+            "DES-008",
+            "EC-032",
+            "EC-033",
+            "EC-034",
+            "EC-035",
+            "EC-036",
+            "EC-037",
+            "DES-005",
+            "IF-002",
+            "IF-003",
+            "IF-007",
+            "IF-010",
+            "IF-011",
+            "IF-013",
+            "IF-015",
+            "IF-016",
+            "IF-017",
+            "IF-020",
+            "IF-021",
+            "IF-023",
+            "IF-027",
+            "IF-028",
+            "IF-029",
+            "SEQ-002",
+            "SEQ-004",
+            "SEQ-005",
+            "SEQ-006",
+            "SEQ-007",
+            "SEQ-008",
+            "SEQ-009",
+            "SEQ-011",
+            "SEQ-012",
+            "SEQ-013",
+            "DF-004",
+            "CMP-013",
+            "DES-009",
+            "DES-011"
+          ],
+          "root_cause": "前回修正の reject_nul が全テキスト項目を要件判定より先に一律文言で入力エラー化しており、ログイン（FR-002：認証失敗＋監査）、検索条件（要件上は0件）、形式項目の確定文言、パスワード（要件外の条件）と不一致。",
+          "fix_summary": "DES-008「NUL（U+0000）を含む入力の扱い」EC-032〜EC-037 の区分どおりに実装（ログインは照会なし認証失敗、検索は照会なし0件、形式項目は既存判定、保存自由文字列は要件判定後の項目別文言、初期データは文字種違反、パスワードは判定なし、ヘッダー等は現行）。"
+        },
+        {
+          "defect_id": "SR-IMP-NUL-001",
+          "classification": "IMPLEMENTATION_ERROR（確定設計 DES-008 NUL 区分への不一致）",
+          "requirements": [
+            "NFR-SC-04",
+            "NFR-SC-16",
+            "NFR-SC-22",
+            "FR-001",
+            "FR-002",
+            "FR-011",
+            "FR-021",
+            "FR-022",
+            "FR-024",
+            "FR-030",
+            "FR-031",
+            "FR-032",
+            "FR-040",
+            "FR-041",
+            "FR-043",
+            "FR-060"
+          ],
+          "design_refs": [
+            "DES-008",
+            "EC-032",
+            "EC-033",
+            "EC-034",
+            "EC-035",
+            "EC-036",
+            "EC-037",
+            "DES-005",
+            "IF-002",
+            "IF-003",
+            "IF-007",
+            "IF-010",
+            "IF-011",
+            "IF-013",
+            "IF-015",
+            "IF-016",
+            "IF-017",
+            "IF-020",
+            "IF-021",
+            "IF-023",
+            "IF-027",
+            "IF-028",
+            "IF-029",
+            "SEQ-002",
+            "SEQ-004",
+            "SEQ-005",
+            "SEQ-006",
+            "SEQ-007",
+            "SEQ-008",
+            "SEQ-009",
+            "SEQ-011",
+            "SEQ-012",
+            "SEQ-013",
+            "DF-004",
+            "CMP-013",
+            "DES-009",
+            "DES-011"
+          ],
+          "root_cause": "前回修正の reject_nul が全テキスト項目を要件判定より先に一律文言で入力エラー化しており、ログイン（FR-002：認証失敗＋監査）、検索条件（要件上は0件）、形式項目の確定文言、パスワード（要件外の条件）と不一致。",
+          "fix_summary": "DES-008「NUL（U+0000）を含む入力の扱い」EC-032〜EC-037 の区分どおりに実装（ログインは照会なし認証失敗、検索は照会なし0件、形式項目は既存判定、保存自由文字列は要件判定後の項目別文言、初期データは文字種違反、パスワードは判定なし、ヘッダー等は現行）。"
+        }
+      ],
+      "design_changed": false,
+      "requirements_changed": false,
+      "test_expectations_changed": false,
+      "changes": [
+        {
+          "file": "app/core/text.py",
+          "lines": "1, 12-14, 17-35, 各関数直前の trace",
+          "change": "REASON_INVALID_CHAR（一律文言）と reject_nul（一律の先行入力エラー化）を削除。has_nul は判定のみ（文字列・文字列配列の要素）。ファイル先頭注釈に DES-008・EC-032/033/035/037 を追加し、複数IDのため全関数に trace: CMP-013 を付与（C06）。"
+        },
+        {
+          "file": "app/accounts/validators.py",
+          "lines": "1, 8, 31, 42-56, 61-79, 81-93",
+          "change": "email_reason の NUL 判定を削除し EMAIL_PATTERN の形式違反（EC-034）に委譲。password_reason の NUL 判定を削除（EC-036、会員登録・初期データ共通）。name_reason は型→未入力→文字数の後に NUL を判定し『氏名に使用できない文字が含まれています。』（EC-035）。"
+        },
+        {
+          "file": "app/accounts/services.py",
+          "lines": "1, 94-118, 137-155, 157-165, 183-184, 201-202",
+          "change": "register の password_confirmation の NUL 判定を削除（EC-036）。_login_input の email・password の NUL による 400 を削除（未入力判定のみ）。_lock_user_by_email は正規化後 email が NUL を含む場合 FOR KEY SHARE を発行せず None → 既存の _verify（ダミー照合）→ _login_failed（監査 login_failure user_id=None、独立トランザクション）→ 401 INVALID_CREDENTIALS（API・画面共通、EC-032）。"
+        },
+        {
+          "file": "app/catalog/services.py",
+          "lines": "1, 20, 180-216, 315-352",
+          "change": "reject_nul を削除。search_products は既存の入力判定・raise_if_any の後、keyword が NUL を含めば商品を照会せず Page([], page, 20, 0, 0)（EC-033）。list_skus_admin は ensure_actor・既存判定の後、sku／product_name が NUL を含めば Page([], page, 50, 0, 0)（EC-033）。category_id・sort・page・supplier_id・low_stock_only は既存判定のみ（EC-034）。"
+        },
+        {
+          "file": "app/orders/services.py",
+          "lines": "1-2, 29, 36-38（未使用定数削除）, 55-57, 293-333, 469-478, 601-631, 672-677",
+          "change": "reject_nul と未使用となった SHIPPING_FIELDS・ADMIN_ORDER_QUERY_FIELDS を削除。_validate_shipping は recipient_name・address1・address2 を型→未入力→文字数の後に NUL 判定し項目別文言（受取人氏名／住所1（市区町村・番地）／住所2（建物名・部屋番号）に使用できない文字が含まれています。、EC-035）。search_orders_admin は ensure_actor・既存判定の後 buyer_email が NUL を含めば照会せず0件（EC-033）。list_my_orders の page、_tracking_number は既存判定のみ（EC-034）。ファイル先頭注釈を2行に分割（E501）。"
+        },
+        {
+          "file": "app/cart/services.py",
+          "lines": "1, 21, 187-199, 240-249, 286-296",
+          "change": "add_item（sku_id・quantity）、change_quantity（quantity）、apply_coupon（coupon_code）の reject_nul を削除し既存判定と既存文言のみ（EC-034）。"
+        },
+        {
+          "file": "app/payments/services.py",
+          "lines": "1, 26, 40-52",
+          "change": "_instruction の reject_nul を削除し既存の選択肢判定『模擬決済の結果を選択してください。』のみ（EC-034）。"
+        },
+        {
+          "file": "app/operations/seed_loader.py",
+          "lines": "1, 27, 68-70, 159-201, 257-280, 283-299, 301-342, 344-359",
+          "change": "R_CHARS『使用できない文字が含まれています。』を seed_loader 側で保持。_Checker.text は必須→型→文字数→（pattern 指定はパターン判定、pattern なしの自由文字列は NUL を文字種違反、EC-035）の順。利用者区分・割引方式は choice=True で NUL を判定せず既存の選択肢判定（EC-034）。_product の description は型→文字数の後に NUL（EC-035）。分類コード配列の NUL は既存のパターン違反とし参照判定に使わない。_user の password は validators.password_reason（NUL 判定なし、EC-036）、email は形式違反（EC-034）とし NUL を含む値は一意性判定に使わない。"
+        },
+        {
+          "file": "app/web/middleware.py",
+          "lines": "1, 41",
+          "change": "挙動変更なし。セッションキーの NUL を未ログイン扱いにする process_request に EC-037 の注釈を付与。"
+        },
+        {
+          "file": "app/web/views/auth.py",
+          "lines": "1, 37-40, 90",
+          "change": "挙動変更なし。safe_next（NUL を含む next を破棄）に EC-037、login_view（InvalidCredentials の既存表示経路でメール保持）に EC-032 の注釈を付与。"
+        }
+      ],
+      "input_paths_reviewed": [
+        "docs/architecture/error-handling.md（DES-008 NUL 節・EC-032〜EC-037）",
+        "docs/architecture/interface-contract.md（IF-001〜IF-029 Validation）",
+        "docs/architecture/sequence-diagrams.md（SEQ-001/002/004/007/011/012/013）",
+        "docs/architecture/component-design.md（CMP-013）",
+        "docs/architecture/data-flow.md（DF-004）",
+        "docs/architecture/non-functional-design.md（Security 行）",
+        "docs/architecture/implementation-task-list.md（TASK-002・006〜011・013〜018）",
+        "reports/architecture/producer-result.json"
+      ],
+      "commands": [
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation"
+        },
+        {
+          "command": "ruff check .（host .venv、app/）",
+          "exit_code": 0,
+          "result": "All checks passed!（0件）"
+        },
+        {
+          "command": "python manage.py check（host .venv、config.settings_test、DB_HOST=127.0.0.1、DB_PORT=15432）",
+          "exit_code": 0,
+          "result": "System check identified no issues (0 silenced)."
+        },
+        {
+          "command": "python manage.py makemigrations --check --dry-run",
+          "exit_code": 0,
+          "result": "No changes detected"
+        },
+        {
+          "command": "pytest（reports/unit-test/scoped-command-spec.json の case_nodes 全220ノードを明示指定、test_support.pytest_plugin、unit 用 runtime 環境変数、リポジトリ外の一時ランナー。reports/unit-test・reports/integration-test は未変更）",
+          "exit_code": 0,
+          "result": "375 passed（修正後・注釈更新後の2回とも）"
+        },
+        {
+          "command": "pytest（リポジトリ外の一時確認スクリプト12ケース、使い捨てDB test_minicommerce_nulchk。実行後に削除）",
+          "exit_code": 0,
+          "result": "12 passed：ログイン email NUL→401 INVALID_CREDENTIALS＋監査 login_failure（user_id=None）1件（API3パターン・画面はSCR-004認証失敗文言＋メール保持）、email NUL＋password 未入力→400・監査なし、パスワード NUL→要件条件のみ（登録201・同パスワードでログイン200・長さ不足は長さ理由のみ）、検索 keyword/sku/product_name/buyer_email NUL→200 空ページ（page=要求値、401/403 の順序維持、他項目不備・文字数超過は既存400）、形式項目（category_id・sort・page・sku_id・quantity・coupon_code・postal_code・prefecture_code・phone_number・mock_instruction・tracking_number・order_number・status・ordered_from・supplier_id・low_stock_only・会員登録email）→既存文言400、氏名・受取人氏名・住所1・住所2 NUL→項目別文言400（未入力・文字数超過はその理由優先、注文0件）、初期データ（自由文字列→文字種違反、コード→パターン違反、role・discount_type→既存選択肢文言、日時→既存日時文言、password NUL は違反なしで投入しハッシュ照合可）"
+        },
+        {
+          "command": "trace_check.Auditor in-memory（scope IMPLEMENTATION、レポート非出力）",
+          "exit_code": 0,
+          "result": "issues 0"
+        },
+        {
+          "command": "docker compose -f compose.yaml -f reports/loop-control/env/ports.override.yaml up -d --build app",
+          "exit_code": 0,
+          "result": "ai-sdlc-copilot-spec-app-1 Recreated/Started（mc-dast-* は停止せず稼働継続）"
+        },
+        {
+          "command": "docker exec ai-sdlc-copilot-spec-app-1 ruff check . / python manage.py check",
+          "exit_code": 0,
+          "result": "All checks passed! / no issues"
+        },
+        {
+          "command": "GET http://127.0.0.1:18000/api/products?keyword=a%00&page=2 ／ ?page=1%00 ／ /?keyword=%00",
+          "exit_code": 0,
+          "result": "200 {results:[],page:2,page_size:20,total_count:0,total_pages:0} ／ 400 ／ SCR-001 200（読取りのみ。検証環境DBへの書込みなし）"
+        }
+      ],
+      "residual_notes": [
+        "Django forms・DRF CharField は経路に挟まず、画面と API は同じサービス関数の判定を使う。",
+        "web/views（SCR-001/004/006/101/102 等）は既存の表示経路で要件どおりとなり変更不要（検証済み）。",
+        "実装 SUCCESS は独立 Quality/Security/Traceability と Unit/Integration の該当ケース・DAST 再診断を代替しない。完了は EXPERIMENT_EXECUTION_TARGETS 内の完了であり全NFR達成ではない。"
+      ],
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+      "completed_at": "2026-12-17T21:03:33+09:00"
+    }
+  ],
+  "resolved_issues": [
+    "UNRESOLVED-4daab1ef63ab8259",
+    "UNRESOLVED-88831486af74fb03",
+    "UNRESOLVED-ee1cacbc3512c0f1",
+    "UNRESOLVED-8f384ff537d4ccc5",
+    "SEC-DAST-TRIAGE-OBS-01",
+    "SR-ARC-DAST-001",
+    "QR-IMP-005",
+    "SR-IMP-NUL-001",
+    "UNRESOLVED-636f4a99f1d19cd9"
+  ],
+  "current_repair": {
+    "loop": "QUALITY/SECURITY REVIEW → ARCHITECTURE（QR-IMP-006 DESIGN_REQUIRED 応答）→ IMPLEMENTATION",
+    "repair_cycle": 1,
+    "max_repair_cycles": 3,
+    "parent_issue": "UNRESOLVED-636f4a99f1d19cd9",
+    "resolved_issues": [
+      "QR-IMP-005",
+      "SR-IMP-NUL-001"
+    ],
+    "unresolved_issues": []
+  },
+  "unresolved_issues": []
+}

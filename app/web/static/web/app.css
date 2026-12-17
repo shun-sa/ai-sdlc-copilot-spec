@@ -1,0 +1,105 @@
+/* trace: CMP-001 */
+/* PC 向けの1種類のレイアウト。表示幅1280pxで横スクロールが出ないよう上限幅を固定する（NFR-US-02）。 */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0;
+  font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+  color: #1a1a1a;
+  background: #ffffff;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+a { color: #0b57a4; }
+a:focus, button:focus, input:focus, select:focus, textarea:focus {
+  outline: 3px solid #f5a623;
+  outline-offset: 2px;
+}
+.site-header { background: #f2f5f8; border-bottom: 1px solid #c9d3dd; }
+.verification-notice {
+  margin: 0;
+  padding: 6px 16px;
+  background: #fff4d6;
+  color: #5a4300;
+  font-weight: bold;
+  border-bottom: 1px solid #e6cf8f;
+}
+.global-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+.site-name { font-size: 1.4rem; font-weight: bold; text-decoration: none; color: #1a1a1a; }
+.nav-links { list-style: none; display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; }
+.nav-user { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.keyword-search { display: flex; align-items: center; gap: 6px; }
+.keyword-search input { width: 220px; }
+.logout-form { margin: 0; }
+.content { max-width: 1200px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.6rem; margin: 8px 0 16px; }
+h2 { font-size: 1.25rem; margin: 20px 0 8px; }
+h3 { font-size: 1.1rem; margin: 16px 0 8px; }
+.messages { margin: 0 0 16px; }
+.message { margin: 4px 0; padding: 8px 12px; border-left: 6px solid #5c7c99; background: #eef3f7; }
+.message-success { border-left-color: #2e7d32; background: #edf7ee; }
+.message-error { border-left-color: #c62828; background: #fdeeee; }
+.message-warning { border-left-color: #b26a00; background: #fff5e6; }
+.message-items { margin: 4px 0 0 24px; }
+.warning, .notice { padding: 6px 10px; background: #fff5e6; border-left: 6px solid #b26a00; }
+.field { margin: 0 0 12px; }
+.field label, .field legend { display: block; font-weight: bold; }
+.field input[type="text"], .field input[type="email"], .field input[type="password"],
+.field input[type="tel"], .field input[type="number"], .field input[type="date"], .field select {
+  width: 100%;
+  max-width: 480px;
+  padding: 6px 8px;
+  font-size: 1rem;
+}
+.field-hint { margin: 2px 0; color: #444; font-size: 0.9rem; }
+.field-error { margin: 2px 0; color: #b00020; font-weight: bold; }
+.field-error::before { content: "入力エラー："; }
+.required, .optional { font-weight: normal; font-size: 0.9rem; margin-left: 4px; }
+fieldset { border: 1px solid #c9d3dd; padding: 8px 12px; margin: 0 0 12px; }
+.checkbox { display: inline-flex; align-items: center; gap: 4px; margin-right: 12px; }
+.radio { display: flex; align-items: center; gap: 6px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0; }
+button, .button-link {
+  display: inline-block;
+  padding: 6px 16px;
+  font-size: 1rem;
+  border: 1px solid #0b57a4;
+  background: #0b57a4;
+  color: #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+}
+button[disabled] { background: #8a9aa9; border-color: #8a9aa9; cursor: not-allowed; }
+.inline-form { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.inline-form input[type="number"] { width: 72px; }
+.inline-form input[type="text"] { width: 200px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; }
+th, td { border: 1px solid #c9d3dd; padding: 6px 8px; text-align: left; vertical-align: top; }
+thead th { background: #eef3f7; }
+.amounts { width: auto; min-width: 360px; }
+.amounts td { text-align: right; }
+.amounts .total { font-weight: bold; }
+.props { display: grid; grid-template-columns: 200px 1fr; gap: 4px 12px; margin: 8px 0 16px; }
+.props dt { font-weight: bold; }
+.props dd { margin: 0; }
+.description { white-space: normal; }
+.layout-two { display: grid; grid-template-columns: 240px 1fr; gap: 24px; }
+.category-tree { list-style: none; margin: 0; padding: 0; }
+.category-tree .depth-1 { padding-left: 16px; }
+.category-tree .depth-2 { padding-left: 32px; }
+.sort-form { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.search-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-bottom: 16px; }
+.search-form .actions { grid-column: 1 / -1; }
+.pager ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 4px 0; }
+.pager-status { margin: 0; }
+.complete-message { font-size: 1.2rem; font-weight: bold; }
+.admin-actions { align-items: flex-start; }

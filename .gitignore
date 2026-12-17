@@ -1,5 +1,13 @@
 */__pycache__/
+**/__pycache__/
 *.pyc
+
+# MiniCommerce: secrets and local runtime outputs (NFR-SC-07)
+.env
+app/staticfiles/
+app/.coverage
+app/.pytest_cache/
+.venv/
 
 # Private dynamic-security credentials and seed requests
 .dast-private/

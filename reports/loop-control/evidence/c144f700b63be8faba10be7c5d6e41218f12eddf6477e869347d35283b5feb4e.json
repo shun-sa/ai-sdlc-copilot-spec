@@ -1,0 +1,43 @@
+{
+  "source_baseline_sha256": null,
+  "status": "FAIL",
+  "audit_scope": "UNIT_TEST",
+  "criteria": {
+    "discovered": [
+      "architecture-quality",
+      "cross-phase-consistency",
+      "implementation-quality",
+      "integration-test-quality",
+      "requirements-quality",
+      "unit-test-quality"
+    ],
+    "total": 6,
+    "pass": 4,
+    "not_applicable": 1,
+    "fail": 1
+  },
+  "issues": {
+    "total": 4,
+    "unresolved": 4,
+    "blocking": 1
+  },
+  "errors": [
+    "Applicable criterion is not PASS: unit-test-quality",
+    "Unresolved blocking Quality Review Issue(s): 1"
+  ],
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2",
+  "report_sha256": "d7126c27d5f8262a5c3f3c2a7d90ab085f87827a01a1186a1281c0d1629bc291",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "input_packet": {
+    "path": "reports/assurance-inputs/SDD-MC-20261217-001/UNIT_TEST/revisions/c37c6e4a73c098e0dd9ccda34bef44a4b069690512bea646b365a47bc7df7560.json",
+    "sha256": "6f8af868904ac5bdc27d5a3fbe43594539143e7908b0368b56c06e3dbf71c75c",
+    "run_id": "SDD-MC-20261217-001",
+    "scope": "UNIT_TEST"
+  }
+}

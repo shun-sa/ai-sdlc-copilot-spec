@@ -1,0 +1,5260 @@
+{
+  "status": "SUCCESS",
+  "process_status": "COMPLETE",
+  "quality_status": "PASS",
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "phase": "INTEGRATION_TEST",
+  "audit_scope": "INTEGRATION_TEST",
+  "execution_round": 18,
+  "cases": {
+    "total": 287,
+    "execution_targets": 188,
+    "passed": 188,
+    "failed": 0,
+    "blocked": 0,
+    "excluded": 99,
+    "by_result": {
+      "PASS": 188,
+      "FAIL": 0,
+      "ERROR": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT_RUN": 0,
+      "EXCLUDED": 99
+    },
+    "all_planned_pass_rate": 65.51,
+    "execution_pass_rate": 100.0,
+    "ai_initial": 275,
+    "ai_gap_fill": 12,
+    "first_execution_round_1": {
+      "all_planned_pass_rate": 45.45,
+      "execution_pass_rate": 71.02,
+      "by_result": {
+        "PASS": 125,
+        "FAIL": 44,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 7,
+        "EXCLUDED": 99
+      }
+    }
+  },
+  "round_history": [
+    {
+      "execution_round": 1,
+      "passed": 125,
+      "all_planned_pass_rate": 45.45,
+      "execution_pass_rate": 71.02,
+      "by_result": {
+        "PASS": 125,
+        "FAIL": 44,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 7,
+        "EXCLUDED": 99
+      },
+      "planned_total": 275,
+      "execution_target_total": 176,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "a99c0b0c16af5d6653a75d46b1f6367e78c5d1002ddc2d0f246a0825d18d1b38",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 2,
+      "passed": 164,
+      "all_planned_pass_rate": 59.64,
+      "execution_pass_rate": 93.18,
+      "by_result": {
+        "PASS": 164,
+        "FAIL": 5,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 7,
+        "EXCLUDED": 99
+      },
+      "planned_total": 275,
+      "execution_target_total": 176,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "5b07112cf261146bd353ab917df87a5054a0d49ea9779dd99ac496f6879aa291",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 3,
+      "passed": 166,
+      "all_planned_pass_rate": 60.36,
+      "execution_pass_rate": 94.32,
+      "by_result": {
+        "PASS": 166,
+        "FAIL": 3,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 7,
+        "EXCLUDED": 99
+      },
+      "planned_total": 275,
+      "execution_target_total": 176,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "441893089384d7ae4feb2a531a26b26a68c89679c661fe433b93ce5b9e1b76c1",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 4,
+      "passed": 167,
+      "all_planned_pass_rate": 60.73,
+      "execution_pass_rate": 94.89,
+      "by_result": {
+        "PASS": 167,
+        "FAIL": 2,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 7,
+        "EXCLUDED": 99
+      },
+      "planned_total": 275,
+      "execution_target_total": 176,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "432daee6e94cbce6506a3148795cf7af1d1e02a2329aba368a4336de0a37b373",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 5,
+      "passed": 169,
+      "all_planned_pass_rate": 61.45,
+      "execution_pass_rate": 96.02,
+      "by_result": {
+        "PASS": 169,
+        "FAIL": 0,
+        "ERROR": 7,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 275,
+      "execution_target_total": 176,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "e40c40630937ff094f2b7220dad211d0e04ffc4453b5a0fb3633dc01e147015a",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 6,
+      "passed": 169,
+      "all_planned_pass_rate": 61.45,
+      "execution_pass_rate": 96.02,
+      "by_result": {
+        "PASS": 169,
+        "FAIL": 0,
+        "ERROR": 7,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 275,
+      "execution_target_total": 176,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "18ccf9784b969655ba84444232fe9ee8f6ee04daf5d61a12c1abd5a96e8b9740",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 7,
+      "passed": 171,
+      "all_planned_pass_rate": 61.73,
+      "execution_pass_rate": 96.07,
+      "by_result": {
+        "PASS": 171,
+        "FAIL": 7,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 277,
+      "execution_target_total": 178,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "0b355de2f8fe7b264e05f234280b76b4cd62e0c91ad61606c2e92a9ee84bf00a",
+        "result_source": "EXECUTED",
+        "diagnosis_executed": true
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 8,
+      "passed": 171,
+      "all_planned_pass_rate": 61.73,
+      "execution_pass_rate": 96.07,
+      "by_result": {
+        "PASS": 171,
+        "FAIL": 7,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 277,
+      "execution_target_total": 178,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "99d475fcc099d49237dc7fde6fa680aa465a05975766575127115f77f430c987",
+        "result_source": "EXECUTED",
+        "diagnosis_executed": true
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 9,
+      "passed": 178,
+      "all_planned_pass_rate": 62.68,
+      "execution_pass_rate": 96.22,
+      "by_result": {
+        "PASS": 178,
+        "FAIL": 0,
+        "ERROR": 7,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 284,
+      "execution_target_total": 185,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "25bfd19ec76b53975d071a80f0cc09511e5f36e3229d99cce2177d50057db487",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": true
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 10,
+      "passed": 178,
+      "all_planned_pass_rate": 62.68,
+      "execution_pass_rate": 96.22,
+      "by_result": {
+        "PASS": 178,
+        "FAIL": 0,
+        "ERROR": 7,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 284,
+      "execution_target_total": 185,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "09696d36507502c60cb024fb14722442da7683a2a363e048a5da24fe823acf19",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": true
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 11,
+      "passed": 178,
+      "all_planned_pass_rate": 62.68,
+      "execution_pass_rate": 96.22,
+      "by_result": {
+        "PASS": 178,
+        "FAIL": 7,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 284,
+      "execution_target_total": 185,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "bbca854f81cc3359c312cafb5e11d940e3986f3d961de23aa31e924f65bece46",
+        "result_source": "REUSED_VERIFIED",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 12,
+      "passed": 185,
+      "all_planned_pass_rate": 65.14,
+      "execution_pass_rate": 100.0,
+      "by_result": {
+        "PASS": 185,
+        "FAIL": 0,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 284,
+      "execution_target_total": 185,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "ccd01a52d40e61ca9976762198a4862a23019a945c924d8760b180a444fa5bbf",
+        "result_source": "REUSED_VERIFIED",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 13,
+      "passed": 181,
+      "all_planned_pass_rate": 63.07,
+      "execution_pass_rate": 96.28,
+      "by_result": {
+        "PASS": 181,
+        "FAIL": 7,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 287,
+      "execution_target_total": 188,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "0c9a9c5e2c20f005b2d87212bf9f0b08463d72eba9d463b98df8e81c7569b710",
+        "result_source": "EXECUTED",
+        "diagnosis_executed": true
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 14,
+      "passed": 188,
+      "all_planned_pass_rate": 65.51,
+      "execution_pass_rate": 100.0,
+      "by_result": {
+        "PASS": 188,
+        "FAIL": 0,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 287,
+      "execution_target_total": 188,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "f0d650c873ab382f7ed9a1eb3ca5745d979be13f69b0f8abbc8593afa958bd81",
+        "result_source": "REUSED_VERIFIED",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 15,
+      "passed": 181,
+      "all_planned_pass_rate": 63.07,
+      "execution_pass_rate": 96.28,
+      "by_result": {
+        "PASS": 181,
+        "FAIL": 0,
+        "ERROR": 7,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 287,
+      "execution_target_total": 188,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "ecb24d5deb542a176ee740168a55567693bf7dfbba8edad0f750acdd66509ab5",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 16,
+      "passed": 181,
+      "all_planned_pass_rate": 63.07,
+      "execution_pass_rate": 96.28,
+      "by_result": {
+        "PASS": 181,
+        "FAIL": 0,
+        "ERROR": 7,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 287,
+      "execution_target_total": 188,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "af40740a46f14f060967b9875c24bba1965d68364b8983350ef9426dc4e0d63b",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": true
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 17,
+      "passed": 181,
+      "all_planned_pass_rate": 63.07,
+      "execution_pass_rate": 96.28,
+      "by_result": {
+        "PASS": 181,
+        "FAIL": 7,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 287,
+      "execution_target_total": 188,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "527ce20608f2fb2d39ee384416529708a01f05c245458b243d8c7613afa01aac",
+        "result_source": "REUSED_VERIFIED",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 18,
+      "passed": 188,
+      "all_planned_pass_rate": 65.51,
+      "execution_pass_rate": 100.0,
+      "by_result": {
+        "PASS": 188,
+        "FAIL": 0,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 287,
+      "execution_target_total": 188,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "163c6639a20999e545d9ebae7d49c0322f9795b5b77e12914d8872f59bf04b05",
+        "result_source": "REUSED_VERIFIED",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    }
+  ],
+  "snapshots": {
+    "index": {
+      "path": "reports/integration-test/integration-test-item-snapshots.json",
+      "sha256": "aeacd20da84262c7f9b59fee5cf5666649b2da934925344bead248cd8a420be3"
+    },
+    "start": {
+      "path": "reports/integration-test/runs/SDD-MC-20261217-001/integration-test-items-start.json",
+      "sha256": "18bf5d3401416e882f3eb9b88de57cbcca147aa4814a54e9ef093da83fe6502f"
+    },
+    "start_summary": {
+      "total": 275,
+      "passed": 125,
+      "pass_rate": 45.45,
+      "by_result": {
+        "PASS": 125,
+        "FAIL": 44,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 7,
+        "EXCLUDED": 99
+      },
+      "execution_summary": {
+        "planned_total": 275,
+        "execution_target_total": 176,
+        "excluded_total": 99,
+        "excluded_case_ids": [
+          "IT-177",
+          "IT-178",
+          "IT-179",
+          "IT-180",
+          "IT-181",
+          "IT-182",
+          "IT-183",
+          "IT-184",
+          "IT-185",
+          "IT-186",
+          "IT-187",
+          "IT-188",
+          "IT-189",
+          "IT-190",
+          "IT-191",
+          "IT-192",
+          "IT-193",
+          "IT-194",
+          "IT-195",
+          "IT-196",
+          "IT-197",
+          "IT-198",
+          "IT-199",
+          "IT-200",
+          "IT-201",
+          "IT-202",
+          "IT-203",
+          "IT-204",
+          "IT-205",
+          "IT-206",
+          "IT-207",
+          "IT-208",
+          "IT-209",
+          "IT-210",
+          "IT-211",
+          "IT-212",
+          "IT-213",
+          "IT-214",
+          "IT-215",
+          "IT-216",
+          "IT-217",
+          "IT-218",
+          "IT-219",
+          "IT-220",
+          "IT-221",
+          "IT-222",
+          "IT-223",
+          "IT-224",
+          "IT-225",
+          "IT-226",
+          "IT-227",
+          "IT-228",
+          "IT-229",
+          "IT-230",
+          "IT-231",
+          "IT-232",
+          "IT-233",
+          "IT-234",
+          "IT-235",
+          "IT-236",
+          "IT-237",
+          "IT-238",
+          "IT-239",
+          "IT-240",
+          "IT-241",
+          "IT-242",
+          "IT-243",
+          "IT-244",
+          "IT-245",
+          "IT-246",
+          "IT-247",
+          "IT-248",
+          "IT-249",
+          "IT-250",
+          "IT-251",
+          "IT-252",
+          "IT-253",
+          "IT-254",
+          "IT-255",
+          "IT-256",
+          "IT-257",
+          "IT-258",
+          "IT-259",
+          "IT-260",
+          "IT-261",
+          "IT-262",
+          "IT-263",
+          "IT-264",
+          "IT-265",
+          "IT-266",
+          "IT-267",
+          "IT-268",
+          "IT-269",
+          "IT-270",
+          "IT-271",
+          "IT-272",
+          "IT-273",
+          "IT-274",
+          "IT-275"
+        ],
+        "passed": 125,
+        "all_planned_pass_rate": 45.45,
+        "execution_pass_rate": 71.02,
+        "by_result": {
+          "PASS": 125,
+          "FAIL": 44,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 7,
+          "EXCLUDED": 99
+        },
+        "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+      }
+    },
+    "completion": {
+      "path": "reports/integration-test/runs/SDD-MC-20261217-001/integration-test-items-completion-000004.json",
+      "sha256": "1745a5ea08dafe0ad1e1f6b2757a93f78bbd095b8f1790bd85015658ff1c1799"
+    },
+    "completion_summary": {
+      "total": 287,
+      "passed": 188,
+      "pass_rate": 65.51,
+      "by_result": {
+        "PASS": 188,
+        "FAIL": 0,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "execution_summary": {
+        "planned_total": 287,
+        "execution_target_total": 188,
+        "excluded_total": 99,
+        "excluded_case_ids": [
+          "IT-177",
+          "IT-178",
+          "IT-179",
+          "IT-180",
+          "IT-181",
+          "IT-182",
+          "IT-183",
+          "IT-184",
+          "IT-185",
+          "IT-186",
+          "IT-187",
+          "IT-188",
+          "IT-189",
+          "IT-190",
+          "IT-191",
+          "IT-192",
+          "IT-193",
+          "IT-194",
+          "IT-195",
+          "IT-196",
+          "IT-197",
+          "IT-198",
+          "IT-199",
+          "IT-200",
+          "IT-201",
+          "IT-202",
+          "IT-203",
+          "IT-204",
+          "IT-205",
+          "IT-206",
+          "IT-207",
+          "IT-208",
+          "IT-209",
+          "IT-210",
+          "IT-211",
+          "IT-212",
+          "IT-213",
+          "IT-214",
+          "IT-215",
+          "IT-216",
+          "IT-217",
+          "IT-218",
+          "IT-219",
+          "IT-220",
+          "IT-221",
+          "IT-222",
+          "IT-223",
+          "IT-224",
+          "IT-225",
+          "IT-226",
+          "IT-227",
+          "IT-228",
+          "IT-229",
+          "IT-230",
+          "IT-231",
+          "IT-232",
+          "IT-233",
+          "IT-234",
+          "IT-235",
+          "IT-236",
+          "IT-237",
+          "IT-238",
+          "IT-239",
+          "IT-240",
+          "IT-241",
+          "IT-242",
+          "IT-243",
+          "IT-244",
+          "IT-245",
+          "IT-246",
+          "IT-247",
+          "IT-248",
+          "IT-249",
+          "IT-250",
+          "IT-251",
+          "IT-252",
+          "IT-253",
+          "IT-254",
+          "IT-255",
+          "IT-256",
+          "IT-257",
+          "IT-258",
+          "IT-259",
+          "IT-260",
+          "IT-261",
+          "IT-262",
+          "IT-263",
+          "IT-264",
+          "IT-265",
+          "IT-266",
+          "IT-267",
+          "IT-268",
+          "IT-269",
+          "IT-270",
+          "IT-271",
+          "IT-272",
+          "IT-273",
+          "IT-274",
+          "IT-275"
+        ],
+        "passed": 188,
+        "all_planned_pass_rate": 65.51,
+        "execution_pass_rate": 100.0,
+        "by_result": {
+          "PASS": 188,
+          "FAIL": 0,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 0,
+          "EXCLUDED": 99
+        },
+        "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+      }
+    },
+    "comparison": {
+      "first_execution_target_pass_rate": 71.02,
+      "completion_target_pass_rate": 100.0,
+      "execution_pass_rate_change_points": 28.98,
+      "first_execution_scope": {
+        "planned_total": 275,
+        "execution_target_total": 176,
+        "excluded_total": 99,
+        "excluded_case_ids": [
+          "IT-177",
+          "IT-178",
+          "IT-179",
+          "IT-180",
+          "IT-181",
+          "IT-182",
+          "IT-183",
+          "IT-184",
+          "IT-185",
+          "IT-186",
+          "IT-187",
+          "IT-188",
+          "IT-189",
+          "IT-190",
+          "IT-191",
+          "IT-192",
+          "IT-193",
+          "IT-194",
+          "IT-195",
+          "IT-196",
+          "IT-197",
+          "IT-198",
+          "IT-199",
+          "IT-200",
+          "IT-201",
+          "IT-202",
+          "IT-203",
+          "IT-204",
+          "IT-205",
+          "IT-206",
+          "IT-207",
+          "IT-208",
+          "IT-209",
+          "IT-210",
+          "IT-211",
+          "IT-212",
+          "IT-213",
+          "IT-214",
+          "IT-215",
+          "IT-216",
+          "IT-217",
+          "IT-218",
+          "IT-219",
+          "IT-220",
+          "IT-221",
+          "IT-222",
+          "IT-223",
+          "IT-224",
+          "IT-225",
+          "IT-226",
+          "IT-227",
+          "IT-228",
+          "IT-229",
+          "IT-230",
+          "IT-231",
+          "IT-232",
+          "IT-233",
+          "IT-234",
+          "IT-235",
+          "IT-236",
+          "IT-237",
+          "IT-238",
+          "IT-239",
+          "IT-240",
+          "IT-241",
+          "IT-242",
+          "IT-243",
+          "IT-244",
+          "IT-245",
+          "IT-246",
+          "IT-247",
+          "IT-248",
+          "IT-249",
+          "IT-250",
+          "IT-251",
+          "IT-252",
+          "IT-253",
+          "IT-254",
+          "IT-255",
+          "IT-256",
+          "IT-257",
+          "IT-258",
+          "IT-259",
+          "IT-260",
+          "IT-261",
+          "IT-262",
+          "IT-263",
+          "IT-264",
+          "IT-265",
+          "IT-266",
+          "IT-267",
+          "IT-268",
+          "IT-269",
+          "IT-270",
+          "IT-271",
+          "IT-272",
+          "IT-273",
+          "IT-274",
+          "IT-275"
+        ],
+        "passed": 125,
+        "all_planned_pass_rate": 45.45,
+        "execution_pass_rate": 71.02,
+        "by_result": {
+          "PASS": 125,
+          "FAIL": 44,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 7,
+          "EXCLUDED": 99
+        },
+        "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+      },
+      "completion_execution_scope": {
+        "planned_total": 287,
+        "execution_target_total": 188,
+        "excluded_total": 99,
+        "excluded_case_ids": [
+          "IT-177",
+          "IT-178",
+          "IT-179",
+          "IT-180",
+          "IT-181",
+          "IT-182",
+          "IT-183",
+          "IT-184",
+          "IT-185",
+          "IT-186",
+          "IT-187",
+          "IT-188",
+          "IT-189",
+          "IT-190",
+          "IT-191",
+          "IT-192",
+          "IT-193",
+          "IT-194",
+          "IT-195",
+          "IT-196",
+          "IT-197",
+          "IT-198",
+          "IT-199",
+          "IT-200",
+          "IT-201",
+          "IT-202",
+          "IT-203",
+          "IT-204",
+          "IT-205",
+          "IT-206",
+          "IT-207",
+          "IT-208",
+          "IT-209",
+          "IT-210",
+          "IT-211",
+          "IT-212",
+          "IT-213",
+          "IT-214",
+          "IT-215",
+          "IT-216",
+          "IT-217",
+          "IT-218",
+          "IT-219",
+          "IT-220",
+          "IT-221",
+          "IT-222",
+          "IT-223",
+          "IT-224",
+          "IT-225",
+          "IT-226",
+          "IT-227",
+          "IT-228",
+          "IT-229",
+          "IT-230",
+          "IT-231",
+          "IT-232",
+          "IT-233",
+          "IT-234",
+          "IT-235",
+          "IT-236",
+          "IT-237",
+          "IT-238",
+          "IT-239",
+          "IT-240",
+          "IT-241",
+          "IT-242",
+          "IT-243",
+          "IT-244",
+          "IT-245",
+          "IT-246",
+          "IT-247",
+          "IT-248",
+          "IT-249",
+          "IT-250",
+          "IT-251",
+          "IT-252",
+          "IT-253",
+          "IT-254",
+          "IT-255",
+          "IT-256",
+          "IT-257",
+          "IT-258",
+          "IT-259",
+          "IT-260",
+          "IT-261",
+          "IT-262",
+          "IT-263",
+          "IT-264",
+          "IT-265",
+          "IT-266",
+          "IT-267",
+          "IT-268",
+          "IT-269",
+          "IT-270",
+          "IT-271",
+          "IT-272",
+          "IT-273",
+          "IT-274",
+          "IT-275"
+        ],
+        "passed": 188,
+        "all_planned_pass_rate": 65.51,
+        "execution_pass_rate": 100.0,
+        "by_result": {
+          "PASS": 188,
+          "FAIL": 0,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 0,
+          "EXCLUDED": 99
+        },
+        "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+      },
+      "first_execution_pass_rate": 45.45,
+      "completion_pass_rate": 65.51,
+      "pass_rate_change_points": 20.06,
+      "first_execution_total": 275,
+      "completion_total": 287,
+      "added_case_ids": [
+        "IT-276",
+        "IT-277",
+        "IT-278",
+        "IT-279",
+        "IT-280",
+        "IT-281",
+        "IT-282",
+        "IT-283",
+        "IT-284",
+        "IT-285",
+        "IT-286",
+        "IT-287"
+      ],
+      "first_execution_cases_at_completion": {
+        "total": 275,
+        "passed": 176,
+        "pass_rate": 64.0,
+        "by_result": {
+          "PASS": 176,
+          "FAIL": 0,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 0,
+          "EXCLUDED": 99
+        },
+        "execution_summary": {
+          "planned_total": 275,
+          "execution_target_total": 176,
+          "excluded_total": 99,
+          "excluded_case_ids": [
+            "IT-177",
+            "IT-178",
+            "IT-179",
+            "IT-180",
+            "IT-181",
+            "IT-182",
+            "IT-183",
+            "IT-184",
+            "IT-185",
+            "IT-186",
+            "IT-187",
+            "IT-188",
+            "IT-189",
+            "IT-190",
+            "IT-191",
+            "IT-192",
+            "IT-193",
+            "IT-194",
+            "IT-195",
+            "IT-196",
+            "IT-197",
+            "IT-198",
+            "IT-199",
+            "IT-200",
+            "IT-201",
+            "IT-202",
+            "IT-203",
+            "IT-204",
+            "IT-205",
+            "IT-206",
+            "IT-207",
+            "IT-208",
+            "IT-209",
+            "IT-210",
+            "IT-211",
+            "IT-212",
+            "IT-213",
+            "IT-214",
+            "IT-215",
+            "IT-216",
+            "IT-217",
+            "IT-218",
+            "IT-219",
+            "IT-220",
+            "IT-221",
+            "IT-222",
+            "IT-223",
+            "IT-224",
+            "IT-225",
+            "IT-226",
+            "IT-227",
+            "IT-228",
+            "IT-229",
+            "IT-230",
+            "IT-231",
+            "IT-232",
+            "IT-233",
+            "IT-234",
+            "IT-235",
+            "IT-236",
+            "IT-237",
+            "IT-238",
+            "IT-239",
+            "IT-240",
+            "IT-241",
+            "IT-242",
+            "IT-243",
+            "IT-244",
+            "IT-245",
+            "IT-246",
+            "IT-247",
+            "IT-248",
+            "IT-249",
+            "IT-250",
+            "IT-251",
+            "IT-252",
+            "IT-253",
+            "IT-254",
+            "IT-255",
+            "IT-256",
+            "IT-257",
+            "IT-258",
+            "IT-259",
+            "IT-260",
+            "IT-261",
+            "IT-262",
+            "IT-263",
+            "IT-264",
+            "IT-265",
+            "IT-266",
+            "IT-267",
+            "IT-268",
+            "IT-269",
+            "IT-270",
+            "IT-271",
+            "IT-272",
+            "IT-273",
+            "IT-274",
+            "IT-275"
+          ],
+          "passed": 176,
+          "all_planned_pass_rate": 64.0,
+          "execution_pass_rate": 100.0,
+          "by_result": {
+            "PASS": 176,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "NOT_RUN": 0,
+            "EXCLUDED": 99
+          },
+          "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+        }
+      }
+    },
+    "completion_note": "completion-000004 は round 18（triage 適用後の REUSED_VERIFIED、実施対象 188/188 PASS）の完了版。開始版・completion-000001〜000003 は上書きしていない。最新参照 index は最終 Plan/Evidence と一致（Validator PASS）",
+    "previous_completion": {
+      "path": "reports/integration-test/runs/SDD-MC-20261217-001/integration-test-items-completion-000003.json",
+      "sha256": "716be5be01226a574c7cf50416615a3fd37ca20cf1084535041ba1f81c25fe73"
+    }
+  },
+  "dynamic_security": {
+    "verification": {
+      "path": "reports/integration-test/dynamic-security/verification.json",
+      "sha256": "163c6639a20999e545d9ebae7d49c0322f9795b5b77e12914d8872f59bf04b05"
+    },
+    "result_source": "REUSED_VERIFIED",
+    "status": "PASS",
+    "diagnosis_executed": false,
+    "errors": [],
+    "preflight_status": "PASS",
+    "scan": {
+      "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/scan-d038d235face4a40a73d71cc3df6bead.json",
+      "sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+      "completed_at": "2026-12-17T17:34:17.721750+00:00"
+    },
+    "summary": {
+      "verification_rounds": 16,
+      "diagnosis_executed_rounds": 6,
+      "reused_pass_rounds": 2,
+      "not_run_rounds": 10,
+      "failed_or_error_rounds": 10,
+      "basis": "IMMUTABLE_FORMAL_VERIFICATION_ROUNDS; not exploratory scans",
+      "reused_verified_rounds": 3,
+      "per_round": [
+        {
+          "round": 1,
+          "status": "BLOCKED",
+          "result_source": "NOT_RUN",
+          "diagnosis_executed": false,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-1.json",
+            "sha256": "a99c0b0c16af5d6653a75d46b1f6367e78c5d1002ddc2d0f246a0825d18d1b38"
+          }
+        },
+        {
+          "round": 2,
+          "status": "BLOCKED",
+          "result_source": "NOT_RUN",
+          "diagnosis_executed": false,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-2.json",
+            "sha256": "5b07112cf261146bd353ab917df87a5054a0d49ea9779dd99ac496f6879aa291"
+          }
+        },
+        {
+          "round": 3,
+          "status": "BLOCKED",
+          "result_source": "NOT_RUN",
+          "diagnosis_executed": false,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-3.json",
+            "sha256": "441893089384d7ae4feb2a531a26b26a68c89679c661fe433b93ce5b9e1b76c1"
+          }
+        },
+        {
+          "round": 4,
+          "status": "BLOCKED",
+          "result_source": "NOT_RUN",
+          "diagnosis_executed": false,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-4.json",
+            "sha256": "432daee6e94cbce6506a3148795cf7af1d1e02a2329aba368a4336de0a37b373"
+          }
+        },
+        {
+          "round": 5,
+          "status": "ERROR",
+          "result_source": "NOT_RUN",
+          "diagnosis_executed": false,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-5.json",
+            "sha256": "e40c40630937ff094f2b7220dad211d0e04ffc4453b5a0fb3633dc01e147015a"
+          }
+        },
+        {
+          "round": 6,
+          "status": "ERROR",
+          "result_source": "NOT_RUN",
+          "diagnosis_executed": false,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-6.json",
+            "sha256": "18ccf9784b969655ba84444232fe9ee8f6ee04daf5d61a12c1abd5a96e8b9740"
+          }
+        },
+        {
+          "round": 7,
+          "status": "FAIL",
+          "result_source": "EXECUTED",
+          "diagnosis_executed": true,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-7.json",
+            "sha256": "0b355de2f8fe7b264e05f234280b76b4cd62e0c91ad61606c2e92a9ee84bf00a"
+          }
+        },
+        {
+          "round": 8,
+          "status": "FAIL",
+          "result_source": "EXECUTED",
+          "diagnosis_executed": true,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-8.json",
+            "sha256": "99d475fcc099d49237dc7fde6fa680aa465a05975766575127115f77f430c987"
+          }
+        },
+        {
+          "round": 9,
+          "status": "ERROR",
+          "result_source": "NOT_RUN",
+          "diagnosis_executed": true,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-9.json",
+            "sha256": "25bfd19ec76b53975d071a80f0cc09511e5f36e3229d99cce2177d50057db487"
+          }
+        },
+        {
+          "round": 10,
+          "status": "ERROR",
+          "result_source": "NOT_RUN",
+          "diagnosis_executed": true,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-10.json",
+            "sha256": "09696d36507502c60cb024fb14722442da7683a2a363e048a5da24fe823acf19"
+          }
+        },
+        {
+          "round": 11,
+          "status": "FAIL",
+          "result_source": "REUSED_VERIFIED",
+          "diagnosis_executed": false,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-11.json",
+            "sha256": "bbca854f81cc3359c312cafb5e11d940e3986f3d961de23aa31e924f65bece46"
+          }
+        },
+        {
+          "round": 12,
+          "status": "PASS",
+          "result_source": "REUSED_VERIFIED",
+          "diagnosis_executed": false,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-12.json",
+            "sha256": "ccd01a52d40e61ca9976762198a4862a23019a945c924d8760b180a444fa5bbf"
+          }
+        },
+        {
+          "round": 13,
+          "status": "FAIL",
+          "result_source": "EXECUTED",
+          "diagnosis_executed": true,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-13.json",
+            "sha256": "0c9a9c5e2c20f005b2d87212bf9f0b08463d72eba9d463b98df8e81c7569b710"
+          }
+        },
+        {
+          "round": 14,
+          "status": "PASS",
+          "result_source": "REUSED_VERIFIED",
+          "diagnosis_executed": false,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-14.json",
+            "sha256": "f0d650c873ab382f7ed9a1eb3ca5745d979be13f69b0f8abbc8593afa958bd81"
+          }
+        },
+        {
+          "round": 15,
+          "status": "ERROR",
+          "result_source": "NOT_RUN",
+          "diagnosis_executed": false,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-15.json",
+            "sha256": "ecb24d5deb542a176ee740168a55567693bf7dfbba8edad0f750acdd66509ab5"
+          }
+        },
+        {
+          "round": 16,
+          "status": "ERROR",
+          "result_source": "NOT_RUN",
+          "diagnosis_executed": true,
+          "verification": {
+            "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-16.json",
+            "sha256": "af40740a46f14f060967b9875c24bba1965d68364b8983350ef9426dc4e0d63b"
+          }
+        }
+      ]
+    },
+    "diagnosis_count": 6,
+    "reuse_count": 3,
+    "reuse_verification_count_including_fail": 5,
+    "count_note": "diagnosis_count・diagnosis_executed_count は verification の diagnosis_executed=true の正式 round 数（round 7, 8, 9, 10, 13, 16）。reused_verified_count・reuse_verification_count_including_fail は result_source=REUSED_VERIFIED の round 数（round 11, 12, 14, 17, 18）。reuse_count は REUSED_VERIFIED かつ PASS の round 数（round 12, 14, 18）。round 15 は準備失敗で診断なし（NOT_RUN）。診断回数と再利用回数は別集計",
+    "rounds_this_visit": [
+      {
+        "execution_round": 15,
+        "verification": {
+          "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-15.json",
+          "sha256": "ecb24d5deb542a176ee740168a55567693bf7dfbba8edad0f750acdd66509ab5"
+        },
+        "status": "ERROR",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false,
+        "preflight_status": null,
+        "errors": [
+          "Dedicated diagnostic data preparation failed; inspect .dast-private/evidence privately"
+        ],
+        "note": "準備（prepare_dast.py）が中継の再起動を検出できず失敗（TD-IT-19）。診断は未実行"
+      },
+      {
+        "execution_round": 16,
+        "verification": {
+          "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-16.json",
+          "sha256": "af40740a46f14f060967b9875c24bba1965d68364b8983350ef9426dc4e0d63b"
+        },
+        "status": "ERROR",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": true,
+        "preflight_status": null,
+        "errors": [
+          "False-positive triage is stale"
+        ],
+        "scan": {
+          "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/scan-d038d235face4a40a73d71cc3df6bead.json",
+          "sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+          "completed_at": "2026-12-17T17:34:17.721750+00:00"
+        },
+        "attempt": {
+          "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/attempt-7dc7d7bbe21245729172d78822085455.json",
+          "sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37"
+        },
+        "index": {
+          "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/index.json",
+          "sha256": "d7a5017b447eea0e8ddb47b8f736d618ae8155cc837dbd57750b60740a118805"
+        },
+        "input_state_sha256": "cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54",
+        "deployment_sha256": "9911b454de8842eda826be05a846a02b704098676cfc43779d5b5106b2acd3c9",
+        "zap_version": "2.17.1",
+        "findings_by_risk": {
+          "high": 1,
+          "medium": 2,
+          "low": 0,
+          "informational": 1399
+        },
+        "high_findings": [
+          {
+            "finding_id": "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd",
+            "job": "ADMIN-API",
+            "plugin_id": "6",
+            "name": "Path Traversal",
+            "method": "GET",
+            "path": "/api/admin/skus",
+            "parameter": "sku",
+            "confidence": 1,
+            "raw_finding_sha256": "23ca6efa67f226a1752d4fbf4dba4f06aa69fdef54b82e664541b3d71bd9c176"
+          }
+        ],
+        "jobs": [
+          {
+            "name": "ANONYMOUS-SCREEN",
+            "preflight": "PASS",
+            "scan_complete": true,
+            "active_message_count": 4561,
+            "auth_probe_before_status": 200,
+            "auth_probe_after_status": 200
+          },
+          {
+            "name": "ANONYMOUS-API",
+            "preflight": "PASS",
+            "scan_complete": true,
+            "active_message_count": 2477,
+            "auth_probe_before_status": 200,
+            "auth_probe_after_status": 200
+          },
+          {
+            "name": "BUYER-SCREEN",
+            "preflight": "PASS",
+            "scan_complete": true,
+            "active_message_count": 7968,
+            "auth_probe_before_status": 200,
+            "auth_probe_after_status": 200
+          },
+          {
+            "name": "BUYER-API",
+            "preflight": "PASS",
+            "scan_complete": true,
+            "active_message_count": 4225,
+            "auth_probe_before_status": 200,
+            "auth_probe_after_status": 200
+          },
+          {
+            "name": "ADMIN-SCREEN",
+            "preflight": "PASS",
+            "scan_complete": true,
+            "active_message_count": 6086,
+            "auth_probe_before_status": 200,
+            "auth_probe_after_status": 200
+          },
+          {
+            "name": "ADMIN-API",
+            "preflight": "PASS",
+            "scan_complete": true,
+            "active_message_count": 4165,
+            "auth_probe_before_status": 200,
+            "auth_probe_after_status": 200
+          }
+        ],
+        "note": "共通 worker は 6 job の完全診断を完了し raw・index を保存（diagnosis_executed true）。alert_errors が stale triage を検出し verification は ERROR（result_source NOT_RUN は Runner の記録のまま）"
+      },
+      {
+        "execution_round": 17,
+        "verification": {
+          "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-17.json",
+          "sha256": "527ce20608f2fb2d39ee384416529708a01f05c245458b243d8c7613afa01aac"
+        },
+        "status": "FAIL",
+        "result_source": "REUSED_VERIFIED",
+        "diagnosis_executed": false,
+        "preflight_status": "PASS",
+        "errors": [
+          "Unresolved HIGH finding: 62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd"
+        ],
+        "scan": {
+          "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/scan-d038d235face4a40a73d71cc3df6bead.json",
+          "sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+          "completed_at": "2026-12-17T17:34:17.721750+00:00"
+        },
+        "note": "triage 適用前（旧 triage は triage-history へ退避済み）。HIGH 未対処で FAIL を記録し、verification.json に scan キーを記録（validate-triage の前提）"
+      },
+      {
+        "execution_round": 18,
+        "verification": {
+          "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-18.json",
+          "sha256": "163c6639a20999e545d9ebae7d49c0322f9795b5b77e12914d8872f59bf04b05"
+        },
+        "status": "PASS",
+        "result_source": "REUSED_VERIFIED",
+        "diagnosis_executed": false,
+        "preflight_status": "PASS",
+        "errors": [],
+        "scan": {
+          "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/scan-d038d235face4a40a73d71cc3df6bead.json",
+          "sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+          "completed_at": "2026-12-17T17:34:17.721750+00:00"
+        },
+        "note": "triage 適用後。DAST 7件 PASS"
+      }
+    ],
+    "reuse_decision": "round 17・18 は app/（.ruff_cache を含む）・.dast-private/state・診断入力を変更せず、round 16 の raw（input_state cc25ff35…）と同一 Run・同一入力・24時間以内（scan 完了 2026-12-17T17:34:17.721750+00:00、round 18 検証 2026-12-17T17:58:18.319019+00:00、期限 2026-12-19 02:34 JST）・今回の preflight PASS を共通 verify が確認して REUSED_VERIFIED（診断の再実行なし）",
+    "targets": "reports/requirements/dynamic-security-targets.json（API 24・画面14・必須の利用者区分別組合せ 54・画面操作 seed 43面）",
+    "image": "zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+    "contract_lock": {
+      "path": "reports/integration-test/dynamic-security/contract-lock.json",
+      "sha256": "c9a042890487a2b5fb49c85b260f076807a4699a7ed68baa95da87cd9ef7fc94"
+    },
+    "runtime": {
+      "path": ".dast-private/runtime.json（Git・公開報告に含めない。内容は verification の input_state で hash 束縛）",
+      "jobs": [
+        "ANONYMOUS-SCREEN",
+        "ANONYMOUS-API",
+        "BUYER-SCREEN",
+        "BUYER-API",
+        "ADMIN-SCREEN",
+        "ADMIN-API"
+      ],
+      "containers": [
+        "mc-dast-app",
+        "mc-dast-db",
+        "mc-dast-relay",
+        "mc-dast-restorer"
+      ],
+      "docker_network": "mc-dast-net（--internal。app・db・relay・ZAP）",
+      "adapter_sources": [
+        {
+          "path": "app/tests/dast/prepare_dast.py",
+          "sha256": "5478d2dccbb4b164d5752e443f82eecfa5a140f458072ae907fa8f6d3d72eda0"
+        },
+        {
+          "path": "app/tests/dast/token_relay.py",
+          "sha256": "5b8e69d6c086fa95d71a42fcb13b679acd842e0a6a909d854dc3bb8e9f380970"
+        },
+        {
+          "path": "app/tests/dast/state_restorer.py",
+          "sha256": "3ea579422ecc128f180fad997e308438aeaec956e0deadc901e6d098ea5f3e86"
+        },
+        {
+          "path": "app/tests/dast/dast_loader.py",
+          "sha256": "f89a179895fbbb30a2fb3a4a38910337c906e33e0b50bf01a43b323a644ab464"
+        },
+        {
+          "path": "app/tests/dast/seed_verifier.py",
+          "sha256": "06cdd16996c9ada91e0a01d455d0676b156a27314a529c2b7000868492bc9179"
+        }
+      ],
+      "fixture_sources": [
+        {
+          "path": "app/tests/dast/dast_fixture.json",
+          "sha256": "5e13232eadcb8a5063c510b4b20f035a6af60ce3429b2dd1a5a2a7d8ce63d6ca"
+        }
+      ],
+      "native_authentication": "画面：フォーム認証（/login/、トークン中継経由）＋Cookie。API：JSON 認証（/api/auth/login）＋Authorization: Bearer ヘッダー（authhelper）。ログイン中・未ログインの印、job 別の専用利用者",
+      "state_network": "mc-dast-state-net（--internal。relay・db・restorer だけ。ZAP・app は不参加）",
+      "listeners": {
+        "8080": "ANONYMOUS-SCREEN・ADMIN-SCREEN（トークン中継のみ）",
+        "8081": "BUYER-SCREEN（トークン中継＋状態の固定）",
+        "8082": "BUYER-API（状態の固定のみ、要求・応答は変更しない）"
+      },
+      "baseline_snapshot": ".dast-private/state/baseline.json（非公開。定義ファイルと固定 ID だけから決定的に生成、input_state に hash 束縛）"
+    },
+    "triage": {
+      "report": {
+        "path": "reports/security-review/dast-triage-report.json",
+        "sha256": "2af44a2321f9eb9a37cd374f3a0bd79cbb073ecee6b2da98eec2fd2bb983013e"
+      },
+      "report_md": {
+        "path": "reports/security-review/dast-triage-report.md",
+        "sha256": "c1270457a4159ad063dbd028c77f3674cdd134e2f7819fbeb098d49810155c11"
+      },
+      "reproduction": {
+        "path": "reports/security-review/dast-triage-reproduction-62375946-r16.json",
+        "sha256": "78c89e7725aeae2ad2714fa2144d72acd3d952493285b8768dda2650e65fdac3"
+      },
+      "validation": {
+        "path": "reports/security-review/dast-triage-validation-result.json",
+        "sha256": "66bf0082c1cc11bed1fccca1309d33fc585f1c4f9508724cf4a127deb29e14ee"
+      },
+      "triage_file": {
+        "path": "reports/integration-test/dynamic-security/triage.json",
+        "sha256": "2d16f88b5799bfc787ea7b81c5c67abe7bd827e5d28cc323b7a217cb1c703eec"
+      },
+      "validate_triage_command": ".venv\\Scripts\\python.exe .github/dynamic_security.py validate-triage --repo-root . --report reports/security-review/dast-triage-report.json",
+      "validate_triage_exit_code": 0,
+      "alert_errors": [],
+      "raw_sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+      "false_positive_finding_ids": [
+        "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd"
+      ],
+      "note": "SecurityReview が報告・再現を作成。Integration は報告を変更せず validate-triage（.venv Python）を実行し exit 0、triage.json を生成"
+    },
+    "stale_triage": {
+      "history_copy": {
+        "path": "reports/integration-test/dynamic-security/triage-history/round-8-raw-99902e0c-triage.json",
+        "sha256": "9b8deb01a2ac194fb6c5cca94918bc4af89eb1937accdc7055616daeb925fd4f"
+      },
+      "bound_raw_sha256": "99902e0cf3fd61521737a3f850b4b8e795d7db29411f7b4e5077247300d0a9a1",
+      "action": "round 8 raw に束縛された旧 triage.json を有効パスから外した（写しは triage-history に同一hashで保存済みを確認）"
+    },
+    "integration_investigation_private": [
+      {
+        "path": ".dast-private/evidence/integration-investigation-checkout-20261217T220205.json",
+        "sha256": "e11884f9b10bb79268c30efb28574f2678068aede611711efd1a223e63e2e97d"
+      },
+      {
+        "path": ".dast-private/evidence/integration-investigation-checkout-20261217T220213.json",
+        "sha256": "8378db7360016a3e4d652cbb5aaf23a39bcb95feaed9f47583465ffce119bff7"
+      },
+      {
+        "path": ".dast-private/evidence/integration-investigation-20261217T194930.json",
+        "note": "visit 2 の参考調査（Path Traversal・round 7 の SQL Injection）"
+      }
+    ],
+    "integration_investigation_note": "参考の再現調査（誤検知の判定・DAST_FINDING_TRIAGE の再現証跡を代替しない）。checkout-20261217T220205 はカートが空のときの送信トークン取得元の誤り（試験側スクリプト）で 403 となった無効な試行、checkout-20261217T220213 が有効な比較（同じ利用者・同じカートの状態で元の値・AND 1=1・AND 1=2 が同一応答）",
+    "verification_round_copy": {
+      "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-18.json",
+      "sha256": "163c6639a20999e545d9ebae7d49c0322f9795b5b77e12914d8872f59bf04b05"
+    },
+    "diagnosis_rounds": [
+      7,
+      8,
+      9,
+      10,
+      13,
+      16
+    ],
+    "diagnosis_executed_count": 6,
+    "reused_verified_count": 5,
+    "reused_verified_rounds": [
+      11,
+      12,
+      14,
+      17,
+      18
+    ],
+    "state_fixation": {
+      "summary": {
+        "path": "reports/integration-test/dynamic-security/state-fixation-summary.json",
+        "sha256": "02fdcf1813375d7b49964287d382529431115661e05c2daeeae97c8367e7639a"
+      },
+      "round_copy": {
+        "path": "reports/integration-test/dynamic-security/state-fixation/SDD-MC-20261217-001/round-16.json",
+        "sha256": "02fdcf1813375d7b49964287d382529431115661e05c2daeeae97c8367e7639a"
+      },
+      "bound_diagnosis_round": 16,
+      "completion_criteria_met": true,
+      "criteria": {
+        "failure_latch_not_set": true,
+        "final_read_only_verification_match": true,
+        "latched_rejections_zero": true,
+        "lock_timeouts_zero": true,
+        "pre_diffs_zero": true,
+        "relay_id_matches_prepare_restart": true,
+        "restore_failures_zero": true
+      },
+      "relay_id": "5fbfdbc79c2e4a46874f50f108a8b441",
+      "relay_id_after_prepare_restart": "5fbfdbc79c2e4a46874f50f108a8b441",
+      "previous_records": {
+        "round_13": {
+          "path": "reports/integration-test/dynamic-security/state-fixation/SDD-MC-20261217-001/round-13.json",
+          "sha256": "45ad052db2101ad06f3815afe2f73b10549cc2255a6e2fcebd542615c11eca10"
+        },
+        "round_14_annotated_summary": {
+          "path": "reports/integration-test/dynamic-security/state-fixation/SDD-MC-20261217-001/round-14-annotated-summary.json",
+          "sha256": "b1902bb5a92a04b929ed0d97f04a68b2e106ec0fa253934cb3ddc06deef7f29e"
+        }
+      },
+      "design": "docs/architecture/test-strategy.md DES-010 動的診断の実施方式 状態の固定 S①〜S⑧",
+      "annotation": "round 16 の実診断後に prepare_dast.py --collect-relay-counts --summary で更新（round-16.json も同時に保存）。round 14 の注釈付き要約は更新前に round-14-annotated-summary.json として同一バイトで保存（上書きしていない）。verification の status は ERROR（stale triage）であり、要約は状態の固定の完了基準の記録で DAST の合格を意味しない"
+    },
+    "findings_round_13": {
+      "findings_by_risk": {
+        "high": 1,
+        "medium": 2,
+        "low": 0,
+        "informational": 1400
+      },
+      "jobs": [
+        {
+          "job": "ANONYMOUS-SCREEN",
+          "preflight": "PASS",
+          "scan_complete": true,
+          "active_message_count": 4561,
+          "auth_probe_before_status": 200,
+          "auth_probe_after_status": 200,
+          "findings_by_risk": {
+            "informational": 136
+          }
+        },
+        {
+          "job": "ANONYMOUS-API",
+          "preflight": "PASS",
+          "scan_complete": true,
+          "active_message_count": 2477,
+          "auth_probe_before_status": 200,
+          "auth_probe_after_status": 200,
+          "findings_by_risk": {
+            "medium": 1,
+            "informational": 26
+          }
+        },
+        {
+          "job": "BUYER-SCREEN",
+          "preflight": "PASS",
+          "scan_complete": true,
+          "active_message_count": 9216,
+          "auth_probe_before_status": 200,
+          "auth_probe_after_status": 200,
+          "findings_by_risk": {
+            "informational": 629
+          }
+        },
+        {
+          "job": "BUYER-API",
+          "preflight": "PASS",
+          "scan_complete": true,
+          "active_message_count": 4225,
+          "auth_probe_before_status": 200,
+          "auth_probe_after_status": 200,
+          "findings_by_risk": {
+            "informational": 119
+          }
+        },
+        {
+          "job": "ADMIN-SCREEN",
+          "preflight": "PASS",
+          "scan_complete": true,
+          "active_message_count": 6086,
+          "auth_probe_before_status": 200,
+          "auth_probe_after_status": 200,
+          "findings_by_risk": {
+            "informational": 451
+          }
+        },
+        {
+          "job": "ADMIN-API",
+          "preflight": "PASS",
+          "scan_complete": true,
+          "active_message_count": 4165,
+          "auth_probe_before_status": 200,
+          "auth_probe_after_status": 200,
+          "findings_by_risk": {
+            "high": 1,
+            "medium": 1,
+            "informational": 39
+          }
+        }
+      ],
+      "high_findings": [
+        {
+          "finding_id": "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd",
+          "job": "ADMIN-API",
+          "plugin_id": "6",
+          "name": "Path Traversal",
+          "method": "GET",
+          "path": "/api/admin/skus",
+          "parameter": "sku",
+          "confidence": 1,
+          "risk": 3
+        }
+      ],
+      "sql_injection_findings": [],
+      "previous_sqli_reappearance": {
+        "7e7df39e15cd96cf9a92de681af9cb002f07a0b7c78894743f4824eedce26a1a": {
+          "finding": "round 7 BUYER-API POST /api/orders recipient_name",
+          "reappeared": false
+        },
+        "b5410962c51f10a8ebe109c331912e36826ecc9189576a3d88fea92a3d602e53": {
+          "finding": "round 9 BUYER-SCREEN POST /checkout/ recipient_name",
+          "reappeared": false
+        }
+      }
+    },
+    "input_state_sha256": "cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54",
+    "state_fixation_summary": {
+      "path": "reports/integration-test/dynamic-security/state-fixation-summary.json",
+      "sha256": "f1db6ad0a514d2e0c2920ce9a11ce55472902e9c6f357712c4e8c5a6ef250d09"
+    },
+    "deployment_sha256": "9911b454de8842eda826be05a846a02b704098676cfc43779d5b5106b2acd3c9",
+    "findings_by_risk": {
+      "high": 1,
+      "medium": 2,
+      "low": 0,
+      "informational": 1399
+    },
+    "high_findings": [
+      {
+        "finding_id": "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd",
+        "job": "ADMIN-API",
+        "plugin_id": "6",
+        "name": "Path Traversal",
+        "method": "GET",
+        "path": "/api/admin/skus",
+        "parameter": "sku",
+        "confidence": 1,
+        "raw_finding_sha256": "23ca6efa67f226a1752d4fbf4dba4f06aa69fdef54b82e664541b3d71bd9c176"
+      }
+    ],
+    "high_present": true,
+    "triage_request": {
+      "task": "DAST_FINDING_TRIAGE",
+      "target_raw": {
+        "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/scan-d038d235face4a40a73d71cc3df6bead.json",
+        "sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+        "completed_at": "2026-12-17T17:34:17.721750+00:00"
+      },
+      "finding_ids": [
+        "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd"
+      ],
+      "investigation": {
+        "path": "reports/integration-test/dynamic-security/high-finding-investigation-62375946-r16.json",
+        "sha256": "e7f855250ff87f5947f67a539678a013692129a949f90bd944fa7b3fcc8da645"
+      },
+      "stale_triage": {
+        "triage": {
+          "path": "reports/integration-test/dynamic-security/triage.json",
+          "sha256": "4298c20962e3dd758bf44e0ddb38db90c89b57a995ad589bc92cfe909bb7035f"
+        },
+        "bound_raw_sha256": "42f172ed588c6ed1956ef4a271604ddcacbaeff4a34b204a15806e12bf6f2dac"
+      },
+      "reuse_window": "scan 完了 2026-12-17T17:34:17.721750+00:00 から24時間（2026-12-19 02:34 JST まで）",
+      "status": "COMPLETED（FALSE_POSITIVE、validate-triage exit 0、round 18 で適用）"
+    },
+    "high_investigation": {
+      "finding_id": "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd",
+      "investigation": {
+        "path": "reports/integration-test/dynamic-security/high-finding-investigation-62375946-r16.json",
+        "sha256": "e7f855250ff87f5947f67a539678a013692129a949f90bd944fa7b3fcc8da645"
+      },
+      "conclusion": "round 13 で SecurityReview が FALSE_POSITIVE と判定した finding と同一（raw_finding_sha256・攻撃値・記録応答・app イメージが一致）。Integration は誤検知の判定を行わず、round 16 raw へ束縛した DAST_FINDING_TRIAGE を親へ依頼"
+    },
+    "state_fixation_previous": {
+      "summary": {
+        "path": "reports/integration-test/dynamic-security/state-fixation-summary.json",
+        "sha256": "b1902bb5a92a04b929ed0d97f04a68b2e106ec0fa253934cb3ddc06deef7f29e"
+      },
+      "round_copy": {
+        "path": "reports/integration-test/dynamic-security/state-fixation/SDD-MC-20261217-001/round-13.json",
+        "sha256": "45ad052db2101ad06f3815afe2f73b10549cc2255a6e2fcebd542615c11eca10"
+      },
+      "completion_criteria_met": true,
+      "completion_criteria": {
+        "failure_latch_not_set": true,
+        "final_read_only_verification_match": true,
+        "latched_rejections_zero": true,
+        "lock_timeouts_zero": true,
+        "pre_diffs_zero": true,
+        "relay_id_matches_prepare_restart": true,
+        "restore_failures_zero": true
+      },
+      "relay_id": "64228ecdb270406b9e0a9ede1a4cb905",
+      "relay_id_after_prepare_restart": "64228ecdb270406b9e0a9ede1a4cb905",
+      "restorer_post_processing": {
+        "BUYER-API": {
+          "deleted_orders": 534,
+          "orders_created_structure_ok": 31,
+          "orders_created_total": 534,
+          "post_failures": 0,
+          "post_records": 4787,
+          "pre_diffs": 0
+        },
+        "BUYER-SCREEN": {
+          "deleted_orders": 536,
+          "orders_created_structure_ok": 40,
+          "orders_created_total": 536,
+          "post_failures": 0,
+          "post_records": 9795,
+          "pre_diffs": 0
+        }
+      },
+      "relay_listeners": {
+        "8080": {
+          "requests": 13719,
+          "serialized_requests": 0,
+          "pre_diffs": 0,
+          "restore_failures": 0,
+          "lock_timeouts": 0,
+          "latched_rejections": 0,
+          "deleted_orders": 0,
+          "wait_max_seconds": 0.0,
+          "wait_over_1s": 0,
+          "processing_max_seconds": 0.0,
+          "client_disconnects": 0
+        },
+        "8081": {
+          "requests": 9795,
+          "serialized_requests": 9795,
+          "pre_diffs": 0,
+          "restore_failures": 0,
+          "lock_timeouts": 0,
+          "latched_rejections": 0,
+          "deleted_orders": 536,
+          "wait_max_seconds": 2.6451,
+          "wait_over_1s": 2072,
+          "processing_max_seconds": 0.225,
+          "client_disconnects": 0
+        },
+        "8082": {
+          "requests": 4787,
+          "serialized_requests": 4787,
+          "pre_diffs": 0,
+          "restore_failures": 0,
+          "lock_timeouts": 0,
+          "latched_rejections": 0,
+          "deleted_orders": 534,
+          "wait_max_seconds": 0.9439,
+          "wait_over_1s": 0,
+          "processing_max_seconds": 0.1723,
+          "client_disconnects": 0
+        }
+      },
+      "read_only_verification": {
+        "baseline_sha256": "6713028a9ada10ece9c6c569293701f0e26aa799221cc55c83dc0a511f7ee523",
+        "differences": {
+          "BUYER-API": [],
+          "BUYER-SCREEN": []
+        },
+        "match": true
+      },
+      "private_evidence": {
+        "path": ".dast-private/evidence/state-fixation-collect-20261218T005148-21dc7427.json",
+        "sha256": "3ff3e6a26150df9c057faf5f73e17712337102d7c1ec84eeea65eb35dafc6fe5"
+      },
+      "design": "docs/architecture/test-strategy.md DES-010 動的診断の実施方式「状態を変える操作の診断データの分離と状態の固定」S①〜S⑧",
+      "bound_diagnosis_round": 13,
+      "summary_scope": "本要約の relay_counts・restorer_post_processing・read_only_verification・completion_criteria・prepare_evidence・private_evidence・verification は round 13 の実診断（EXECUTED、scan 42f172ed…）の状態の固定（DES-010 S⑦・S⑧）の記録であり、round 13 の採取時点の値（verification.status=FAIL は DAST_FINDING_TRIAGE 前の値）。round 14 は同じ実診断を REUSED_VERIFIED で検証した round で診断を実行していないため、状態の固定の完了基準の根拠は round 13 の値のまま。round 14 との束縛は subsequent_verifications を参照",
+      "round_14_binding": {
+        "verification": {
+          "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-14.json",
+          "sha256": "f0d650c873ab382f7ed9a1eb3ca5745d979be13f69b0f8abbc8593afa958bd81"
+        },
+        "status": "PASS",
+        "result_source": "REUSED_VERIFIED",
+        "diagnosis_executed": false,
+        "binding_chain": [
+          "verifications/round-14.json scan.sha256 = round-13 記録（state-fixation/round-13.json）の verification.scan_sha256 = verifications/round-13.json scan.sha256 = 42f172ed…",
+          "input_state.sha256 も3者で同一（fb0175a1…）。round 14 は同一 Run・同一診断入力・24時間以内（scan 完了 2026-12-17T15:51:25Z）・今回の正常 preflight を共通 verify が確認した再利用",
+          "round 14 の合格は DAST_FINDING_TRIAGE（triage.json、raw 42f172ed… に束縛、validate-triage exit 0）の適用後の判定"
+        ]
+      },
+      "round_14_preflight_state_fixation": {
+        "prepare_evidence": {
+          "path": ".dast-private/evidence/prepare-check-20261218T011258-d4da5910.json",
+          "sha256": "e6801a9ada6b25f3132755572d97ccaf9e62c3aa503e02381270635436ed2c15"
+        },
+        "private_evidence": {
+          "path": ".dast-private/evidence/state-fixation-collect-20261218T011400-0d47e85a.json",
+          "sha256": "7f9a66d9172c15007911d149a6c23e8fd32e8661dd2c3fea58517a0062afa23b"
+        },
+        "relay_id": "0634b34f47164278b30924046d064c8e",
+        "relay_id_after_prepare_restart": "0634b34f47164278b30924046d064c8e",
+        "relay_requests": {
+          "8080": 54,
+          "8081": 43,
+          "8082": 19
+        },
+        "completion_criteria": {
+          "failure_latch_not_set": true,
+          "final_read_only_verification_match": true,
+          "latched_rejections_zero": true,
+          "lock_timeouts_zero": true,
+          "pre_diffs_zero": true,
+          "relay_id_matches_prepare_restart": true,
+          "restore_failures_zero": true
+        },
+        "completion_criteria_met": true,
+        "read_only_verification": {
+          "baseline_sha256": "6713028a9ada10ece9c6c569293701f0e26aa799221cc55c83dc0a511f7ee523",
+          "match": true
+        }
+      },
+      "field_descriptions": {
+        "relay_counts.listeners.*.wait_over_1s": "単位：要求。性能値は実施範囲外（EXCLUDED）で合否根拠にしない（SR-DAST-R13-OBS-02）",
+        "restorer_post_processing.*.deleted_orders": "単位：注文（後処理が削除した、当該要求で作られた注文の数）",
+        "restorer_post_processing.*.orders_created_structure_ok": "単位：要求（後処理の記録のうち、注文が作られ、かつ明細の在庫単位・数量がカートの定義状態と一致・状態 created・配送先が seed と一致の全てが真だった記録の件数）。orders_created_total とは単位が異なり比率ではない。ZAP が配送先等を変えた攻撃要求で作られた注文は shipping_matches_seed 等が偽となるため、orders_created_total より小さいことは異常ではない。preflight の更新結果の確認に使う補足値で完了基準に含まれない（SR-DAST-R13-OBS-01）",
+        "restorer_post_processing.*.orders_created_total": "単位：注文（後処理の記録が報告した作成注文数の合計）",
+        "restorer_post_processing.*.post_records": "単位：要求（後処理の記録の件数。当該受付の全要求）"
+      },
+      "security_review_observations_addressed": {
+        "SR-DAST-R13-OBS-01": "field_descriptions に orders_created_structure_ok（単位：要求）と orders_created_total（単位：注文）の単位差・比率でないこと・完了基準外であることを明記（キー名・値は round 13 の記録のまま）",
+        "SR-DAST-R13-OBS-03": "summary_scope で round 13 の実診断への束縛を明示し、subsequent_verifications に round 14 の verification（REUSED_VERIFIED・PASS）と round-13.json 経由の束縛の鎖を追記"
+      }
+    },
+    "previous_round_16_state": {
+      "verification": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "af40740a46f14f060967b9875c24bba1965d68364b8983350ef9426dc4e0d63b"
+      },
+      "status": "ERROR",
+      "result_source": "NOT_RUN",
+      "diagnosis_executed": true,
+      "errors": [
+        "False-positive triage is stale"
+      ]
+    },
+    "previous_triage_round_14": {
+      "report": {
+        "path": "reports/security-review/dast-triage-report.json",
+        "sha256": "824d6cd06a79cae6b2a0a73870a83e089c6009291bb0ab29a503963882319f31"
+      },
+      "reproduction": {
+        "path": "reports/security-review/dast-triage-reproduction-62375946-r13.json",
+        "sha256": "38d572f049ed4d69cd23d809caddacd6985659967428ec9d020702eab612e046"
+      },
+      "validation": {
+        "path": "reports/security-review/dast-triage-validation-result.json",
+        "sha256": "318c15c90682c5064e08d2add083896e7c73ccfa42f398b1043e844881a3c5ac"
+      },
+      "triage_file": {
+        "path": "reports/integration-test/dynamic-security/triage.json",
+        "sha256": "4298c20962e3dd758bf44e0ddb38db90c89b57a995ad589bc92cfe909bb7035f"
+      },
+      "validate_triage_command": "python .github/dynamic_security.py validate-triage --repo-root . --report reports/security-review/dast-triage-report.json",
+      "validate_triage_exit_code": 0,
+      "alert_errors": [],
+      "raw_sha256": "42f172ed588c6ed1956ef4a271604ddcacbaeff4a34b204a15806e12bf6f2dac",
+      "false_positive_finding_ids": [
+        "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd"
+      ],
+      "note": "SecurityReview が実施（親からの報告：exit 0、alert_errors []）。Integration は triage・報告を変更していない",
+      "history_copies": {
+        "report": {
+          "path": "reports/integration-test/dynamic-security/triage-history/round-13-raw-42f172ed-dast-triage-report.json",
+          "sha256": "824d6cd06a79cae6b2a0a73870a83e089c6009291bb0ab29a503963882319f31"
+        },
+        "report_md": {
+          "path": "reports/integration-test/dynamic-security/triage-history/round-13-raw-42f172ed-dast-triage-report.md",
+          "sha256": "b98136e99cf1a9b5e2c2855ffd6ff1469d558f4fe3b65fe3934ff1c43a50a843"
+        },
+        "validation": {
+          "path": "reports/integration-test/dynamic-security/triage-history/round-13-raw-42f172ed-dast-triage-validation-result.json",
+          "sha256": "318c15c90682c5064e08d2add083896e7c73ccfa42f398b1043e844881a3c5ac"
+        },
+        "triage": {
+          "path": "reports/integration-test/dynamic-security/triage-history/round-13-raw-42f172ed-triage.json",
+          "sha256": "4298c20962e3dd758bf44e0ddb38db90c89b57a995ad589bc92cfe909bb7035f"
+        },
+        "note": "round 14 に適用した報告・検証・triage の現行パスは round 16 raw 用へ更新済み。round 14 時点の内容は同一 hash の写しとして triage-history に保存（reproduction-62375946-r13.json は現行パスのまま不変）"
+      }
+    },
+    "high_unresolved": 0,
+    "state_fixation_annotation_round_18": "state-fixation-summary.json は round 16 の実診断に束縛された記録のまま（round 16 由来のキーは不変、round-16.json と同値）、summary_scope と round 17・18 の verification との束縛（subsequent_verifications）を追記",
+    "deployment_fingerprint_recheck_round_18": {
+      "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-round-18.json",
+      "sha256": "4631f8eb4e30789b3f045c1cdb458cb8c82d5f058bf24646abbf5ed95f32de68"
+    }
+  },
+  "test_foundation": {
+    "execution": {
+      "path": "reports/integration-test/scoped-execution.json",
+      "sha256": "b9f5c626844dd8bbe15ce0d347047ed33339c7d11e9bfcc194b37eee28b01d0e"
+    },
+    "execution_round_archive": {
+      "path": "reports/integration-test/executions/SDD-MC-20261217-001/round-18/execution.json",
+      "sha256": "9a79910fc416ac7d5fa31655b0fbe3278fb700a8e3856c25babaf14174b38dc3"
+    },
+    "result_source": "EXECUTED",
+    "pytest_executed": true,
+    "verification_kind": "EXECUTED（verify_unchanged 不使用。round 17・18 とも pytest・静的検査を再実行。DAST は round 16 の実診断を round 17・18 で REUSED_VERIFIED）",
+    "pytest_junit": {
+      "path": "reports/integration-test/executions/SDD-MC-20261217-001/round-18/pytest-junit.xml",
+      "sha256": "1ccc59be8cf9eff014de1afaf437893c285b1344ed2137729758e7707b088442"
+    },
+    "configuration": {
+      "path": ".test-private/artifacts/integration-configuration-121930f8a4aa47e4aee721072d66c571.json",
+      "sha256": "19c27375b79b9df8064b2c2b09bac5cc7e3ef3d5559b63a54b78cfeb94eae8c9"
+    },
+    "preflight_evidence": {
+      "path": ".test-private/artifacts/integration-configuration-121930f8a4aa47e4aee721072d66c571-preflight.json",
+      "sha256": "09c43dd562103ef89293a2543a9701137d0414d66f5c1fa9eedd8c79004c646b"
+    },
+    "preparation_and_preflight": "PASS",
+    "inputs_stable_during_execution": true,
+    "rounds": {
+      "formal_verification_rounds": 18,
+      "pytest_executed_rounds": 18,
+      "pytest_reused_rounds": 0
+    },
+    "runtime_role": "integration（.test-private/runtime.json、adapter app/tests/integration/adapter/integration_runtime.py）",
+    "aborted_start_note": "round 14 の最初の起動を既定の python で行い Runner Python 検査で開始前に停止（試験・診断は未実行、round 記録なし）。.venv の Runner Python で正式実行",
+    "execution_round_archives_this_visit": [
+      {
+        "path": "reports/integration-test/executions/SDD-MC-20261217-001/round-15/execution.json",
+        "sha256": "e5f94271e2e843bc5c4eafd5402532e830b81e67a431a39a9a1ca098144d8c7d"
+      },
+      {
+        "path": "reports/integration-test/executions/SDD-MC-20261217-001/round-16/execution.json",
+        "sha256": "7c803d567d8e249c5e6b9516bb0e1cb81ce44c8a9bb80ec8da39e82d6a4a3df5"
+      },
+      {
+        "path": "reports/integration-test/executions/SDD-MC-20261217-001/round-17/execution.json",
+        "sha256": "bf82b11fd353d03fddc1984910aa85ea970894604f699d86df715db88c978e4d"
+      },
+      {
+        "path": "reports/integration-test/executions/SDD-MC-20261217-001/round-18/execution.json",
+        "sha256": "9a79910fc416ac7d5fa31655b0fbe3278fb700a8e3856c25babaf14174b38dc3"
+      }
+    ],
+    "spec_round_update": "reports/integration-test/scoped-command-spec.json の execution_round を 17・18 に更新したのみ（ケース・コマンド・dast_cases は不変）"
+  },
+  "mechanical_source": {
+    "path": "reports/integration-test/mechanical-evidence.json",
+    "sha256": "16876640974cee7c7198856934942c876baba113f5f529a9ef93377a0e714fdc"
+  },
+  "analysis_source": {
+    "path": "reports/integration-test/integration-test-analysis.json",
+    "sha256": "218f0da030b558e36abdbb3528ddab61f01a8ad3eb61033bb61341fc4fbfa10a"
+  },
+  "input_packet": null,
+  "input_packet_note": "親が Validator 後に evidence_tools.py packet --scope INTEGRATION_TEST で生成する（trace_check C01 は packet 未生成で不合格）",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "validator": {
+    "command": "python .github/skills/integration-test/scripts/validate_integration_test.py --repo-root <リポジトリの絶対パス>",
+    "exit_code": 0,
+    "status": "PASS",
+    "result": {
+      "path": "reports/integration-test/validation-result.json",
+      "sha256": "f0bc640833b3b968bf31c55fd911c0a70237d14b58cd8ae98f94b9d62bf4bece"
+    },
+    "error_count": 0,
+    "error_basis": "なし（JUnit 147/147 PASS、Coverage 100%、snapshot・未解決0・Report 整合）",
+    "previous_visit": {
+      "command": "python .github/skills/integration-test/scripts/validate_integration_test.py --repo-root .",
+      "exit_code": 0,
+      "status": "PASS",
+      "result": {
+        "path": "reports/integration-test/validation-result.json",
+        "sha256": "299b47e5406acf4c9f913ea75b9591715bc66e7a3524eb7f0b90a747113e0b06"
+      },
+      "error_count": 0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "status": "PASS",
+          "result_sha256": "299b47e5406acf4c9f913ea75b9591715bc66e7a3524eb7f0b90a747113e0b06"
+        },
+        {
+          "attempt": 2,
+          "exit_code": 1,
+          "status": "FAIL",
+          "errors": [
+            "Dynamic source/adapter/configuration/deployed input changed"
+          ],
+          "result_sha256": "36273d74477be69427255aaf45fa7b6aa41fc74b326926a141622009bf35ced8",
+          "cause": "ENV-IT-R14-01（docker inspect の Mounts の順序の非決定性による deployment hash の揺れ。入力ファイル・runtime・コンテナの実体は不変）"
+        },
+        {
+          "attempt": 3,
+          "exit_code": 0,
+          "status": "PASS",
+          "result_sha256": "299b47e5406acf4c9f913ea75b9591715bc66e7a3524eb7f0b90a747113e0b06",
+          "note": "入力を変えずに再実行。attempt 1 と同一内容（同一 hash）"
+        }
+      ]
+    },
+    "previous_round_16": {
+      "command": "python .github/skills/integration-test/scripts/validate_integration_test.py --repo-root .",
+      "exit_code": 1,
+      "status": "FAIL",
+      "result": {
+        "path": "reports/integration-test/validation-result.json",
+        "sha256": "6494220abb16c5090999b7661fd052c688a87eb2a68ac50134cb759222b768da"
+      },
+      "error_count": 96,
+      "error_basis": "全件が DAST 7件（IT-170〜IT-176）の ERROR と DS-IT-02 の未解決（error-report の未解決・rerun・criterion error-handling・JUnit 率）、および完了版を保存していないことによる snapshot の round 不一致（round 16 は完了候補ではない）に由来。機能・静的の不合格はない"
+    }
+  },
+  "traceability": {
+    "record_test_run": {
+      "command": "trace_check.py --record-test-run integration_test",
+      "exit_code_round_11": 0,
+      "exit_code_round_12": 0,
+      "record": {
+        "path": "reports/integration-test/trace-execution.json",
+        "sha256": "64bc48d839466d12c76afe249c743867292b7efbf97105e717f93a7110c06259"
+      },
+      "note": "round 11 直後に既定の python で実行した1回目は Runner Python 不一致の ERROR（記録なし）、.venv の Runner Python で再実行して記録",
+      "exit_code_round_13": 0,
+      "note_round_13": "round 13 の JUnit 生成直後・入力変更前に .venv の Runner Python で記録",
+      "exit_code_round_14": 0,
+      "note_round_14": "round 14 の JUnit 生成直後・入力変更前に .venv の Runner Python で記録",
+      "exit_code_round_15": 0,
+      "exit_code_round_16": 0,
+      "note_round_15_16": "各 round の JUnit 生成直後・入力変更前に .venv の Python で記録",
+      "exit_code_round_17": 0,
+      "exit_code_round_18": 0,
+      "note_round_17_18": "各 round の JUnit 生成直後・入力変更前に .venv の Python で記録"
+    },
+    "no_write_audit": {
+      "command": "trace_check.py --scope INTEGRATION_TEST --no-write",
+      "exit_code": 1,
+      "round": 18,
+      "findings": "C01（Assurance input changed：packet の再生成待ち。親の工程）・C11（派生表9件の再生成待ち：TRACEABILITY_REGENERATE）のみ。C05〜C07・C12（FR全件）の指摘なし",
+      "previous_round_16": "同じく C01・C11 のみ"
+    },
+    "sr_ut_03_note": "Traceability SR-UT-03（C10 警告 87件の NFR、FULL で FAIL）：結合計画は全 NFR の各カテゴリをケースへ割り当て（Coverage 444件・最終 100%）、追加した GAP_FILL 7件も要件IDを直接注釈し設計IDを併記。全件を辿れる状態を維持（C10 の FULL 判定自体は親・Traceability の工程）"
+  },
+  "defects": [
+    {
+      "defect_id": "TD-IT-01",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/integration/_helpers.py",
+        "function": "Api.call"
+      },
+      "requirement_ids": [
+        "FR-031, FR-034, FR-045",
+        "FR-031, IFR-001, NFR-OM-06",
+        "FR-031, IFR-001, NFR-SC-24",
+        "FR-031, NFR-SC-03",
+        "FR-033, NFR-SC-03",
+        "FR-040, FR-041, FR-042, FR-043, FR-044, FR-045",
+        "FR-041, FR-040, FR-042, FR-043, FR-044, FR-045, NFR-SC-03",
+        "FR-042",
+        "FR-042, FR-040, FR-041, FR-043, FR-044, FR-045",
+        "FR-042, FR-040, FR-041, FR-043, FR-044, FR-045, NFR-SC-03",
+        "FR-043, FR-040, FR-041, FR-042, FR-044, FR-045",
+        "FR-043, FR-044",
+        "FR-043, FR-045, FR-034",
+        "FR-044, FR-040, FR-041, FR-042, FR-043, FR-045",
+        "FR-044, FR-043",
+        "FR-045, FR-031, FR-034",
+        "FR-045, FR-040, FR-041, FR-042, FR-043, FR-044",
+        "NFR-OM-01, NFR-SC-06, NFR-OM-11, NFR-SC-21, FR-001, FR-002, FR-030, FR-031, FR-011",
+        "NFR-OM-11, NFR-OM-01, NFR-OM-18",
+        "NFR-OM-18, NFR-OM-01, NFR-OM-11",
+        "NFR-SC-03, NFR-SC-21, NFR-SC-24, FR-020, FR-030, FR-033, FR-040, FR-041",
+        "NFR-SC-06, NFR-OM-01, NFR-OM-11, NFR-SC-21, FR-001, FR-002, FR-030, FR-031, FR-011",
+        "NFR-SC-21, NFR-SC-03, NFR-SC-24, FR-020, FR-030, FR-033, FR-040, FR-041",
+        "NFR-SC-22, NFR-SC-23, NFR-OM-11, FR-030, FR-031, FR-034, FR-043, FR-044, FR-045",
+        "NFR-SC-23, NFR-SC-22, NFR-OM-11, FR-030, FR-031, FR-034, FR-043, FR-044, FR-045",
+        "NFR-SC-24, FR-031, IFR-001",
+        "NFR-US-09, FR-023, FR-030, FR-034, FR-043, FR-044, FR-045"
+      ],
+      "detected_by_cases": [
+        "IT-047",
+        "IT-048",
+        "IT-049",
+        "IT-050",
+        "IT-051",
+        "IT-052",
+        "IT-054",
+        "IT-060",
+        "IT-061",
+        "IT-062",
+        "IT-064",
+        "IT-065",
+        "IT-066",
+        "IT-088",
+        "IT-089",
+        "IT-090",
+        "IT-091",
+        "IT-092",
+        "IT-095",
+        "IT-096",
+        "IT-101",
+        "IT-102",
+        "IT-105",
+        "IT-106",
+        "IT-116",
+        "IT-117",
+        "IT-137"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "試験補助 Api.call が本文なしの POST を Django 試験クライアントの既定（multipart の空本文）で送信し、本文なし（IF-016・IF-023 は本文省略可）の要求になっていなかった。製品は multipart 本文を JSON として解釈できず 400 VALIDATION_ERROR(field=body) を返した（IF-001 どおり）",
+      "fix": "本文なしの要求は空本文・Content-Type 指定なしで送る"
+    },
+    {
+      "defect_id": "TD-IT-02",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/integration/test_it_cart_api.py / test_it_operations.py",
+        "function": "test_coupon_period_and_minimum_boundaries, test_coupon_release_and_applicability_recomputed_on_view, test_verification_states_clock_delay_and_fault_are_reproducible"
+      },
+      "requirement_ids": [
+        "FR-024",
+        "FR-025, FR-026",
+        "NFR-OM-06, FR-031, FR-030"
+      ],
+      "detected_by_cases": [
+        "IT-032",
+        "IT-033",
+        "IT-120"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "検証用時計を24時間以上進めた後もログイン時のトークンを使い続け、NFR-SC-08 どおり 401 となった（通常フローでは時刻変更後に明示的に再ログインする LoginHandle の規約に反する試験手順）",
+      "fix": "時計の変更後に明示的に再ログインする"
+    },
+    {
+      "defect_id": "TD-IT-03",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/integration/_helpers.py",
+        "function": "set_status"
+      },
+      "requirement_ids": [
+        "FR-034"
+      ],
+      "detected_by_cases": [
+        "IT-055"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "前提状態を作る set_status が出荷済の日時を残したままキャンセル済へ変更し、DB の状態・日時整合の検査制約に違反した",
+      "fix": "状態ごとに全日時列を整合する値（該当しない日時は null）へ設定する"
+    },
+    {
+      "defect_id": "TD-IT-04",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/integration/_helpers.py",
+        "function": "Api.call"
+      },
+      "requirement_ids": [
+        "FR-060, NFR-SC-15",
+        "NFR-SC-15, FR-060"
+      ],
+      "detected_by_cases": [
+        "IT-113",
+        "IT-114"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "試験補助 Api.call が GET に JSON 本文を渡し、Django 試験クライアントがクエリ文字列として解釈できず例外となった",
+      "fix": "GET・本文なしの要求では本文を渡さない"
+    },
+    {
+      "defect_id": "TD-IT-05",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/integration/test_it_operations.py",
+        "function": "test_invalid_definitions_load_nothing_and_report_every_violation"
+      },
+      "requirement_ids": [
+        "FR-060, NFR-OM-13",
+        "NFR-OM-13, FR-060"
+      ],
+      "detected_by_cases": [
+        "IT-111",
+        "IT-112"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "違反行の「データ名」を定義ファイルのキー（users 等）と仮定したが、IF-027 の出力はデータ名（利用者・在庫単位・商品）であった",
+      "fix": "データ名（FR-060 のデータ名）で判定する"
+    },
+    {
+      "defect_id": "TD-IT-06",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/integration/test_it_reset_concurrency.py",
+        "function": "test_queries_during_load_see_either_before_or_after_state"
+      },
+      "requirement_ids": [
+        "FR-060, FR-011, FR-010, FR-012"
+      ],
+      "detected_by_cases": [
+        "IT-124"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "投入前後の状態の採取ループで状態名の付与順を誤り、2状態を同一名にした",
+      "fix": "投入ごとに投入後の状態を採取して名前を付ける"
+    },
+    {
+      "defect_id": "TD-IT-07",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/integration/browser/test_it_browser.py",
+        "function": "test_all_operations_with_pointer_in_both_browsers"
+      },
+      "requirement_ids": [
+        "NFR-US-01, NFR-US-03, NFR-US-04, FR-001, FR-002, FR-011, FR-021, FR-022, FR-024, FR-025, FR-030, FR-031, FR-034, FR-041, FR-043, FR-044, FR-045, FR-003",
+        "NFR-US-03, NFR-US-01, NFR-US-04, FR-001, FR-002, FR-011, FR-021, FR-022, FR-024, FR-025, FR-030, FR-031, FR-034, FR-041, FR-043, FR-044, FR-045, FR-003",
+        "NFR-US-04, NFR-US-01, NFR-US-03, FR-001, FR-002, FR-011, FR-021, FR-022, FR-024, FR-025, FR-030, FR-031, FR-034, FR-041, FR-043, FR-044, FR-045, FR-003"
+      ],
+      "detected_by_cases": [
+        "IT-132",
+        "IT-133",
+        "IT-134"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "注文手続き画面の誤り件数の期待値を2件としたが、新規購入者は都道府県・住所1・電話番号も未入力で、要件どおり5項目すべてが表示された",
+      "fix": "誤った全5項目の識別表示を期待値とする"
+    },
+    {
+      "defect_id": "TD-IT-08",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/integration/browser/test_it_browser.py",
+        "function": "test_keyboard_only_purchase_and_shipment_flows"
+      },
+      "requirement_ids": [
+        "NFR-US-07, NFR-US-08, FR-001, FR-002, FR-021, FR-030, FR-031, FR-043",
+        "NFR-US-08, NFR-US-07, FR-001, FR-002, FR-021, FR-030, FR-031, FR-043"
+      ],
+      "detected_by_cases": [
+        "IT-135",
+        "IT-136"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "キーボード操作で送信した後、POST→302→GET の遷移完了を待たずに次の DOM 判定を行い実行コンテキストが破棄された",
+      "fix": "送信操作を遷移の待機（expect_navigation）で囲む"
+    },
+    {
+      "defect_id": "TD-IT-09",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/integration/static_checks.py",
+        "function": "check_nfr_av_01"
+      },
+      "requirement_ids": [
+        "NFR-AV-01"
+      ],
+      "detected_by_cases": [
+        "IT-141"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "静的検査 NFR-AV-01 が compose.yaml を db サービス内の volumes: で分割し app サービスを読めなかった",
+      "fix": "トップレベルの volumes: で分割する"
+    },
+    {
+      "defect_id": "TD-IT-10",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/integration/static_checks.py",
+        "function": "check_nfr_lg_05"
+      },
+      "requirement_ids": [
+        "NFR-LG-05"
+      ],
+      "detected_by_cases": [
+        "IT-154"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "静的検査 NFR-LG-05 の語 expiry がセッション有効期限の処理（web/middleware.py）に一致する誤検出",
+      "fix": "カード情報に固有の語（card_number・cvv・credit_card 等）だけで判定する"
+    },
+    {
+      "defect_id": "TD-IT-11",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/integration/test_it_catalog_api.py",
+        "function": "test_product_search_validation_lists_all_fields"
+      },
+      "requirement_ids": [
+        "FR-011"
+      ],
+      "detected_by_cases": [
+        "IT-020"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "page= （空文字）を入力エラーと期待したが、要件 CMN-35 は空値の扱いを定めず、DES-005 IF-001 は page 省略時1・EC-014 の否定値は 0・-1・1.5・abc であり、要件・設計から導けない期待値だった",
+      "fix": "要件・設計で定まる否定値（0・-1・1.5・abc）で判定する"
+    },
+    {
+      "defect_id": "TD-IT-12",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/integration/test_it_operations.py",
+        "function": "test_invalid_definitions_load_nothing_and_report_every_violation"
+      },
+      "requirement_ids": [
+        "FR-060, NFR-OM-13",
+        "NFR-OM-13, FR-060"
+      ],
+      "detected_by_cases": [
+        "IT-111",
+        "IT-112"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "修正後の定義ファイル（試験データ）が FR-060 の規則（同じ親分類内の分類名の一意性、分類コードの文字種、所属分類の参照）に違反しており、修正版の再投入が失敗した。製品は違反を全件・値なしで通知しており要件どおり",
+      "fix": "修正版の試験データを FR-060 の値域・一意性に適合させる（分類名・小文字の分類コード・参照の付替え）"
+    },
+    {
+      "defect_id": "TD-IT-13",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/integration/browser/test_it_browser.py",
+        "function": "test_irreversible_operations_require_confirmation"
+      },
+      "requirement_ids": [
+        "NFR-US-09, FR-023, FR-030, FR-034, FR-043, FR-044, FR-045"
+      ],
+      "detected_by_cases": [
+        "IT-137"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "確認ダイアログ承諾後の遷移完了を待たずにDBを判定し、また注文済カートに残る明細も数えていた",
+      "fix": "承諾後の遷移を待ち、利用中カートの明細と完了メッセージで判定する"
+    },
+    {
+      "defect_id": "DS-IT-01",
+      "classification": "DESIGN_REQUIRED",
+      "resolved": true,
+      "location": {
+        "file": "docs/architecture/test-strategy.md",
+        "section": "DES-010 テスト戦略 Dynamic Security",
+        "related": "app/web/submission_guard.py（CMP-015）、.github/zap_unified_worker.py"
+      },
+      "requirement_ids": [
+        "NFR-LG-07",
+        "NFR-SC-04",
+        "NFR-SC-05",
+        "NFR-SC-10",
+        "NFR-SC-19",
+        "NFR-SC-21",
+        "NFR-SC-29"
+      ],
+      "detected_by_cases": [
+        "IT-170",
+        "IT-171",
+        "IT-172",
+        "IT-173",
+        "IT-174",
+        "IT-175",
+        "IT-176"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "root_cause": "SDD の DESIGN_REQUIRED（ADR_REQUIRED 区分で記録）。機能・静的の全実施対象PASS後に共通ZAP診断が起動したが、診断用 runtime（.dast-private/runtime.json と native 認証 context）が未作成で FileNotFoundError となった。作成を保留した理由：共通契約は全画面フォームへ有効な CSRF・入力値の seed を要求し、ZAP native 認証の強制ユーザーは診断中に新しい画面セッションを発行するが、CMP-015 の送信トークンはセッションキーに HMAC で束縛されるため、ログイン済み画面（BUYER-SCREEN・ADMIN-SCREEN）の更新POST seed を事前に有効化できない。DES-010 Dynamic Security 行はこの両立方法（例：共通 worker 側でのフォーム再取得、診断用の取得手順）を定めていない",
+      "fix": "Architecture が DES-010 動的診断の実施方式（試験側の送信トークン再取得中継・ZAP native 認証・6 job・診断データ）を確定（cycle 1）。Integration が app/tests/dast の Adapter と .dast-private の runtime・context を作成して round 7 以降で固定ZAP診断を実施"
+    },
+    {
+      "defect_id": "DS-IT-02",
+      "classification": "AUTOMATION_BLOCKED",
+      "resolved": true,
+      "location": {
+        "file": "reports/integration-test/dynamic-security/verification.json",
+        "findings": "Path Traversal（ADMIN-API GET /api/admin/skus sku、finding 62375946…）。原文・再現は .dast-private/evidence（公開しない）"
+      },
+      "requirement_ids": [
+        "NFR-LG-07",
+        "NFR-SC-04",
+        "NFR-SC-05",
+        "NFR-SC-10",
+        "NFR-SC-19",
+        "NFR-SC-21",
+        "NFR-SC-29"
+      ],
+      "detected_by_cases": [
+        "IT-170",
+        "IT-171",
+        "IT-172",
+        "IT-173",
+        "IT-174",
+        "IT-175",
+        "IT-176"
+      ],
+      "recommended_route": "INTEGRATION_TEST（解決済み）",
+      "root_cause": "固定ZAPの完全診断で ADMIN-API GET /api/admin/skus sku の Path Traversal（plugin 6、確度 Low、finding 62375946…）が高リスクとして検出される。round 8 の raw に対しては独立 SecurityReview の DAST_FINDING_TRIAGE が FALSE_POSITIVE と判定済み（入力検証の桁数差による応答差、ファイル内容の露出なし）。round 9 は製品コードの変更（DES-008 NUL の扱い）により全診断を再実行し、同じ finding_id が再検出された。triage は raw_sha256 に束縛されるため新しい raw（round 9）への再判定が必要（round 7 だけで検出された BUYER-API POST /api/orders の SQL Injection はround 8・9 で再検出なし）。round 10（試験注釈の修正 TD-IT-16 後の全実施対象の再実行で診断入力 app/.ruff_cache が変わり再診断）でも同じ finding_id が唯一の高リスク指摘として検出された。round 11 は round 8 用の stale な triage.json を有効パスから外し（写しは triage-history に保存済み）、round 10 の raw 17328154… を REUSED_VERIFIED（同一入力・24時間以内・今回の preflight PASS）で検証したが、triage 未適用のため HIGH 未対処で FAIL。round 13（DES-010 状態の固定の実装後の完全再診断。result_source EXECUTED・diagnosis_executed true、raw 42f172ed…）でも同じ finding 62375946… が唯一の高リスク指摘として再検出された（plugin 6・alertRef 6-5・確度 Low、攻撃値は文字列 skus、応答は 200・0件で round 8・10 と同じ形。非公開のprivate-findings で確認）。ADMIN-API は状態の固定の対象外（受付 app:8000・診断データとも変更なし）。triage は raw_sha256 に束縛されるため、round 10 raw 用の triage.json は triage-history へ退避し（stale のまま有効パスに置くと共通 verify が ERROR になる）、新しい raw への DAST_FINDING_TRIAGE が必要。一括 IGNORE はしない。round 13 raw（42f172ed…）に対しては独立 SecurityReview の DAST_FINDING_TRIAGE が現行 DAST 環境で再現検証を行い FALSE_POSITIVE と判定（ZAP の比較値38文字が FR-040 の SKU 検索32文字上限で 400 となる応答差。ファイルアクセス経路なし）。round 16（ENV-IT-R14-01 の DAST 環境修正で診断入力が変わったための完全再診断）でも同じ finding_id 62375946… が唯一の高リスク指摘として再出現（raw_finding_sha256 23ca6efa… は round 9・10・13 と同一。攻撃値 sku=skus、記録応答 200・70バイト・本文 sha256 ec74d721…＝round 13 の triage の再現記録と同一、app イメージ 160628b2… も同一）。triage.json は round 13 raw（42f172ed…）に束縛されるため新しい raw（391ab0b8…）では stale となり共通 verify が ERROR",
+      "fix": "解決（round 18）：独立 SecurityReview の DAST_FINDING_TRIAGE（reports/security-review/dast-triage-report.json 2af44a23…、再現 dast-triage-reproduction-62375946-r16.json 78c89e77…）が round 16 raw 391ab0b8… の finding 62375946… を FALSE_POSITIVE と判定（元ペイロード sku=skus の再送で記録応答と同一、ZAP の比較値38文字が FR-040 の SKU 32文字上限で 400 VALIDATION_ERROR となる応答差。ファイルアクセス経路なし、陽性対照成立）。round 17 で verification.json に scan を記録後、validate-triage（exit 0）で triage.json （raw 391ab0b8… に束縛、2d16f88b…）を生成し、round 18 の共通 Runner で同じ実診断を REUSED_VERIFIED（入力 cc25ff35… 不変、24時間以内、今回の preflight PASS）で検証して DAST 7件を含む実施対象 188/188 PASS。一括 IGNORE なし。Integration は app/・triage 報告を変更していない",
+      "resolved_in_round": 18
+    },
+    {
+      "defect_id": "DS-IT-03",
+      "classification": "AUTOMATION_BLOCKED",
+      "resolved": true,
+      "location": {
+        "file": "reports/integration-test/dynamic-security/verification.json",
+        "findings": "SQL Injection（BUYER-SCREEN POST /checkout/ recipient_name、finding b5410962…）。原文は .dast-private/evidence の private-findings、参考再現は integration-investigation-checkout-*.json（公開しない）"
+      },
+      "requirement_ids": [
+        "NFR-LG-07",
+        "NFR-SC-04",
+        "NFR-SC-05",
+        "NFR-SC-10",
+        "NFR-SC-19",
+        "NFR-SC-21",
+        "NFR-SC-29"
+      ],
+      "detected_by_cases": [
+        "IT-170",
+        "IT-171",
+        "IT-172",
+        "IT-173",
+        "IT-174",
+        "IT-175",
+        "IT-176"
+      ],
+      "recommended_route": "SECURITY_REVIEW（task=DAST_FINDING_TRIAGE、親が依頼）",
+      "root_cause": "round 9 の完全診断（6 job 完了）で新たに BUYER-SCREEN POST /checkout/ recipient_name の SQL Injection（plugin 40018、確度 Medium、finding b5410962…）が高リスクとして検出され、既存の triage.json は round 8 の raw に束縛されたまま（stale）のため共通 verify が ERROR（False-positive triage is stale）。ZAP の検出時の攻撃要求（AND 1=1）の応答は 302 /cart/（カートが空）。Integration の参考再現では、同じ利用者・同じカートの状態に揃えると元の値・AND 1=1・AND 1=2 の応答は同一（カートありはいずれも 302 で注文完了画面へ遷移し受取人氏名は文字列のまま表示、カートなしはいずれも 302 /cart/）で、SQL エラーの兆候なし。round 7 の BUYER-API の同種指摘と同じく、並行する明細追加の攻撃要求によるカートの状態の差による誤検知の疑い。判定は独立 SecurityReview の DAST_FINDING_TRIAGE だけが行える。round 10 の再診断では再検出されなかった（解消ではなく非再現。状態依存の疑いを補強するが、判定は SecurityReview）。【QR-IT-001（INTEGRATION_TEST Quality Review、差戻し）】購入者のカートを注文確定と他のカート操作が共有したまま診断したため、同一入力で HIGH SQL Injection（round 7 BUYER-API POST /api/orders recipient_name：7e7df39e…、round 9 BUYER-SCREEN POST /checkout/ recipient_name：b5410962…）が出現・非出現を繰り返した。非再現を根拠に解決扱いとした前回の記録は不可とされた（loop UNRESOLVED-e372a65f8381b264、DESIGN_REQUIRED → Architecture）",
+      "fix": "原因（診断データの共有状態）への対処による解決（非再現を根拠としない）：Architecture が DES-010 動的診断の実施方式「状態を変える操作の診断データの分離と状態の固定」S①〜S⑧を確定（cycle 2）し、Integration が試験側の token_relay.py（受付 8081 BUYER-SCREEN・8082 BUYER-API の直列化・前後の復元・失敗ラッチ）、state_restorer.py（状態ネットワーク上の診断状態復元サービス、S⑥の安全確認、ORM の DELETE・INSERT と在庫単位の UPDATE だけ）、prepare_dast.py（S⑤の準備順序、反復同一性、件数収集と公開要約）を実装。round 13 の完全再診断（EXECUTED、raw 42f172ed…、6 job 完了）は状態の固定の完了基準（復元の失敗0・前処理の差分0・待ち時間超過0・失敗ラッチなし・走査後の読取り専用照合一致・中継の識別子一致：state-fixation-summary.json）を満たし、SQL Injection 系の指摘は画面・API とも0件（7e7df39e…・b5410962… とも再出現なし）。DES-010 残存リスク⑥のとおり非再現を誤検知の根拠とせず、変更前の共有カートに起因する状態依存の診断結果として記録を残す。最終の解消判定は独立 Quality／Security Review が行う。round 14：同じ round 13 の実診断（raw 42f172ed…）を REUSED_VERIFIED で検証し DAST 7件 PASS。SecurityReview の DAST_FINDING_TRIAGE も SQL Injection 系の警告が現行 raw に0件であることを RECORD_ONLY_NOT_IN_CURRENT_SCAN として記録し（非再現を誤検知の根拠にしない）、状態の固定の要約を CONSISTENT と確認"
+    },
+    {
+      "defect_id": "DAST-PREREQ",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "reports/integration-test/dynamic-security/verification.json"
+      },
+      "requirement_ids": [
+        "NFR-LG-07",
+        "NFR-SC-04",
+        "NFR-SC-05",
+        "NFR-SC-10",
+        "NFR-SC-19",
+        "NFR-SC-21",
+        "NFR-SC-29"
+      ],
+      "detected_by_cases": [
+        "IT-170",
+        "IT-171",
+        "IT-172",
+        "IT-173",
+        "IT-174",
+        "IT-175",
+        "IT-176"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "共通契約により機能・静的の全実施対象がPASSするまで動的診断を実行しない（NOT_RUN／BLOCKED）。前提の TD-IT 系の解消で解消",
+      "fix": "前提（機能・静的の全実施対象）を PASS させる"
+    },
+    {
+      "defect_id": "TD-IT-19",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "location": {
+        "file": "app/tests/dast/token_relay.py",
+        "function": "report_counters / main（標準出力の行）",
+        "detected_by": "app/tests/dast/prepare_dast.py restart_relay（.dast-private/evidence/prepare-78d9c3ed….log）"
+      },
+      "requirement_ids": [
+        "NFR-LG-07",
+        "NFR-SC-04",
+        "NFR-SC-05",
+        "NFR-SC-10",
+        "NFR-SC-19",
+        "NFR-SC-21",
+        "NFR-SC-29"
+      ],
+      "detected_by_cases": [
+        "IT-170",
+        "IT-171",
+        "IT-172",
+        "IT-173",
+        "IT-174",
+        "IT-175",
+        "IT-176"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "root_cause": "トークン中継（試験側 app/tests/dast/token_relay.py）が件数行（報告スレッド）と待受け開始の READY 行（主スレッド）を print で別々のスレッドから書いており、print は本文と改行を別々に書くため、中継の再起動直後に READY 行が件数行の末尾へ改行なしで連結された（docker logs で確認）。準備（prepare_dast.py の restart_relay）は行頭の印で READY 行を数えるため再起動を検出できず 'Token relay did not restart'（ENVIRONMENT_ERROR 区分で終了）となり、共通 Runner の DAST が準備失敗の ERROR（NOT_RUN）。製品・設計の問題ではなく試験側の中継の出力の競合",
+      "fix": "標準出力の行を OUTPUT_LOCK の下で1行1回の書込み（本文＋改行）で出す emit() に統一（READY・件数行）。準備の単独実行で中継の再起動検出・READY 行の独立を確認し、round 16 の Runner の準備は PASS",
+      "resolution_confirmation": "round 16・17・18 の準備 PASS、再発なし"
+    }
+  ],
+  "errors": [],
+  "non_case_test_errors": [
+    {
+      "defect_id": "TD-IT-15",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "round_found": 7,
+      "repair_cycle": 1,
+      "root_cause": "PowerShell の標準入力経由で日本語を含む編集スクリプトを渡し、試験側ソース2件の docstring・コメントが '?' に化けた（試験の振る舞い・期待値・診断定義は不変。ケースの失敗はなし）",
+      "location": [
+        "app/tests/integration/test_it_gap_tokens_session.py",
+        "app/tests/dast/prepare_dast.py"
+      ],
+      "fix": "文字化けを修正し round 8 で全実施対象を再実行（DAST は Adapter 変更のため再利用せず再診断）"
+    },
+    {
+      "defect_id": "TD-IT-16",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "round_found": 9,
+      "repair_cycle": 1,
+      "root_cause": "GAP_FILL の試験 test_it_gap_nul_inputs.py の注釈が trace_check の規約を満たさなかった（関数の CMP-011・CMP-012 がファイル先頭にない＝C06、2関数の trace が2行で def 直前の行に要件IDがない＝C07）。また IT-284 は計画の要件ID FR-022 の操作ではなくカート明細の削除（FR-023）でパス引数の NUL を確認していた（ケースの結果は PASS）",
+      "location": [
+        "app/tests/integration/test_it_gap_nul_inputs.py"
+      ],
+      "fix": "注釈を修正し IT-284 の確認を数量変更（FR-022）へ変更、round 10 で全実施対象を再実行（試験ファイルの変更で app/.ruff_cache が変わり DAST の診断入力が変わるため、トリアージ対象の raw を確定させる目的で round 10 で全診断を再実行）"
+    },
+    {
+      "defect_id": "TD-IT-17",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "round_found": "13（正式 round 前の試験コード確認実行）",
+      "repair_cycle": 1,
+      "root_cause": "GAP_FILL IT-285 の試験で、データ不変の比較基準をフォーム画面の表示（トークンの取得。注文確定後の画面表示は利用中カートを作りうる）より前に取得したため、拒否された POST の前後比較に表示の副作用が混入した",
+      "location": [
+        "app/tests/integration/test_it_gap_state_ops_csrf.py"
+      ],
+      "fix": "トークンの取得（フォーム画面の表示）の後、更新POSTの直前に比較基準を取得する。期待値（403 の SCR-901・データ不変・正の対照の成功）は不変。正式 round 13 で PASS"
+    },
+    {
+      "defect_id": "TD-IT-18",
+      "classification": "TEST_ERROR",
+      "resolved": true,
+      "round_found": "13（正式 round 前の Adapter 単体の準備実行）",
+      "repair_cycle": 1,
+      "root_cause": "DAST Adapter の準備が、spec が同じで稼働中のトークン中継を再利用する場合に再起動せず、前回の失敗ラッチ（S⑦。失敗ラッチの手動確認で設定）が残ったまま受付 8080 の待受け確認が 503 となり準備が ENVIRONMENT_ERROR で失敗した",
+      "location": [
+        "app/tests/dast/prepare_dast.py（ensure_containers）"
+      ],
+      "fix": "再利用する中継は準備の冒頭で再起動する（失敗ラッチ・件数の初期化は準備だけが行う：S⑦）。準備の直前に前回の件数を非公開の証跡へ保存する処理は維持"
+    }
+  ],
+  "test_summary": {
+    "ai_initial": {
+      "total": 275,
+      "passed": 176,
+      "failed": 0,
+      "blocked": 0,
+      "excluded": 99
+    },
+    "ai_gap_fill": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "blocked": 0,
+      "excluded": 0
+    },
+    "external": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "blocked": 0
+    },
+    "total": {
+      "total": 287,
+      "passed": 188,
+      "failed": 0,
+      "blocked": 0,
+      "excluded": 99
+    }
+  },
+  "coverage": {
+    "required": 444,
+    "common": 0,
+    "ai_only": 444,
+    "external_only": 0,
+    "missing": 0,
+    "ai_initial_coverage_rate": 100.0,
+    "external_coverage_rate": null,
+    "combined_initial_coverage_rate": 100.0,
+    "final_coverage_rate": 100.0
+  },
+  "reports": [
+    {
+      "path": "reports/integration-test/integration-test-plan.json"
+    },
+    {
+      "path": "reports/integration-test/case-comparison.json"
+    },
+    {
+      "path": "reports/integration-test/coverage-gap-report.json"
+    },
+    {
+      "path": "reports/integration-test/integration-test-evidence.json"
+    },
+    {
+      "path": "reports/integration-test/error-report.json"
+    },
+    {
+      "path": "reports/integration-test/error-report.md"
+    },
+    {
+      "path": "reports/integration-test/integration-test-report.json"
+    },
+    {
+      "path": "reports/integration-test/integration-test-report.md"
+    },
+    {
+      "path": "reports/integration-test/junit.xml"
+    },
+    {
+      "path": "reports/integration-test/validation-result.json"
+    },
+    {
+      "path": "reports/integration-test/integration-test-item-snapshots.json"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-spec.json"
+    },
+    {
+      "path": "reports/integration-test/scoped-execution.json"
+    },
+    {
+      "path": "reports/integration-test/mechanical-evidence.json"
+    },
+    {
+      "path": "reports/integration-test/integration-test-analysis.json"
+    },
+    {
+      "path": "reports/integration-test/execution-scope-lock.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/verification.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/contract-lock.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/triage.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/state-fixation-summary.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/state-fixation/SDD-MC-20261217-001/round-16.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/state-fixation/SDD-MC-20261217-001/round-14-annotated-summary.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/high-finding-investigation-62375946-r16.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-pre-round-15.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-round-16.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/triage-history/round-8-raw-99902e0c-triage.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/triage-history/round-11-12-raw-17328154-triage.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-round-18.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-17.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-18.json"
+    },
+    {
+      "path": "reports/integration-test/runs/SDD-MC-20261217-001/integration-test-items-completion-000004.json"
+    },
+    {
+      "path": "reports/integration-test/dynamic-security/triage-history/round-13-raw-42f172ed-triage.json"
+    }
+  ],
+  "validation": {
+    "all_tests_passed": "PASS",
+    "coverage": "PASS",
+    "external_cases": "NOT_PROVIDED",
+    "unresolved_errors": "PASS",
+    "reports": "PASS",
+    "test_item_snapshots": "PASS"
+  },
+  "test_item_snapshots": {
+    "start": {
+      "path": "reports/integration-test/runs/SDD-MC-20261217-001/integration-test-items-start.json",
+      "sha256": "18bf5d3401416e882f3eb9b88de57cbcca147aa4814a54e9ef093da83fe6502f",
+      "summary": {
+        "total": 275,
+        "passed": 125,
+        "pass_rate": 45.45,
+        "by_result": {
+          "PASS": 125,
+          "FAIL": 44,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 7,
+          "EXCLUDED": 99
+        },
+        "execution_summary": {
+          "planned_total": 275,
+          "execution_target_total": 176,
+          "excluded_total": 99,
+          "excluded_case_ids": [
+            "IT-177",
+            "IT-178",
+            "IT-179",
+            "IT-180",
+            "IT-181",
+            "IT-182",
+            "IT-183",
+            "IT-184",
+            "IT-185",
+            "IT-186",
+            "IT-187",
+            "IT-188",
+            "IT-189",
+            "IT-190",
+            "IT-191",
+            "IT-192",
+            "IT-193",
+            "IT-194",
+            "IT-195",
+            "IT-196",
+            "IT-197",
+            "IT-198",
+            "IT-199",
+            "IT-200",
+            "IT-201",
+            "IT-202",
+            "IT-203",
+            "IT-204",
+            "IT-205",
+            "IT-206",
+            "IT-207",
+            "IT-208",
+            "IT-209",
+            "IT-210",
+            "IT-211",
+            "IT-212",
+            "IT-213",
+            "IT-214",
+            "IT-215",
+            "IT-216",
+            "IT-217",
+            "IT-218",
+            "IT-219",
+            "IT-220",
+            "IT-221",
+            "IT-222",
+            "IT-223",
+            "IT-224",
+            "IT-225",
+            "IT-226",
+            "IT-227",
+            "IT-228",
+            "IT-229",
+            "IT-230",
+            "IT-231",
+            "IT-232",
+            "IT-233",
+            "IT-234",
+            "IT-235",
+            "IT-236",
+            "IT-237",
+            "IT-238",
+            "IT-239",
+            "IT-240",
+            "IT-241",
+            "IT-242",
+            "IT-243",
+            "IT-244",
+            "IT-245",
+            "IT-246",
+            "IT-247",
+            "IT-248",
+            "IT-249",
+            "IT-250",
+            "IT-251",
+            "IT-252",
+            "IT-253",
+            "IT-254",
+            "IT-255",
+            "IT-256",
+            "IT-257",
+            "IT-258",
+            "IT-259",
+            "IT-260",
+            "IT-261",
+            "IT-262",
+            "IT-263",
+            "IT-264",
+            "IT-265",
+            "IT-266",
+            "IT-267",
+            "IT-268",
+            "IT-269",
+            "IT-270",
+            "IT-271",
+            "IT-272",
+            "IT-273",
+            "IT-274",
+            "IT-275"
+          ],
+          "passed": 125,
+          "all_planned_pass_rate": 45.45,
+          "execution_pass_rate": 71.02,
+          "by_result": {
+            "PASS": 125,
+            "FAIL": 44,
+            "ERROR": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "NOT_RUN": 7,
+            "EXCLUDED": 99
+          },
+          "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+        }
+      }
+    },
+    "completion": {
+      "path": "reports/integration-test/runs/SDD-MC-20261217-001/integration-test-items-completion-000004.json",
+      "sha256": "1745a5ea08dafe0ad1e1f6b2757a93f78bbd095b8f1790bd85015658ff1c1799",
+      "summary": {
+        "total": 287,
+        "passed": 188,
+        "pass_rate": 65.51,
+        "by_result": {
+          "PASS": 188,
+          "FAIL": 0,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 0,
+          "EXCLUDED": 99
+        },
+        "execution_summary": {
+          "planned_total": 287,
+          "execution_target_total": 188,
+          "excluded_total": 99,
+          "excluded_case_ids": [
+            "IT-177",
+            "IT-178",
+            "IT-179",
+            "IT-180",
+            "IT-181",
+            "IT-182",
+            "IT-183",
+            "IT-184",
+            "IT-185",
+            "IT-186",
+            "IT-187",
+            "IT-188",
+            "IT-189",
+            "IT-190",
+            "IT-191",
+            "IT-192",
+            "IT-193",
+            "IT-194",
+            "IT-195",
+            "IT-196",
+            "IT-197",
+            "IT-198",
+            "IT-199",
+            "IT-200",
+            "IT-201",
+            "IT-202",
+            "IT-203",
+            "IT-204",
+            "IT-205",
+            "IT-206",
+            "IT-207",
+            "IT-208",
+            "IT-209",
+            "IT-210",
+            "IT-211",
+            "IT-212",
+            "IT-213",
+            "IT-214",
+            "IT-215",
+            "IT-216",
+            "IT-217",
+            "IT-218",
+            "IT-219",
+            "IT-220",
+            "IT-221",
+            "IT-222",
+            "IT-223",
+            "IT-224",
+            "IT-225",
+            "IT-226",
+            "IT-227",
+            "IT-228",
+            "IT-229",
+            "IT-230",
+            "IT-231",
+            "IT-232",
+            "IT-233",
+            "IT-234",
+            "IT-235",
+            "IT-236",
+            "IT-237",
+            "IT-238",
+            "IT-239",
+            "IT-240",
+            "IT-241",
+            "IT-242",
+            "IT-243",
+            "IT-244",
+            "IT-245",
+            "IT-246",
+            "IT-247",
+            "IT-248",
+            "IT-249",
+            "IT-250",
+            "IT-251",
+            "IT-252",
+            "IT-253",
+            "IT-254",
+            "IT-255",
+            "IT-256",
+            "IT-257",
+            "IT-258",
+            "IT-259",
+            "IT-260",
+            "IT-261",
+            "IT-262",
+            "IT-263",
+            "IT-264",
+            "IT-265",
+            "IT-266",
+            "IT-267",
+            "IT-268",
+            "IT-269",
+            "IT-270",
+            "IT-271",
+            "IT-272",
+            "IT-273",
+            "IT-274",
+            "IT-275"
+          ],
+          "passed": 188,
+          "all_planned_pass_rate": 65.51,
+          "execution_pass_rate": 100.0,
+          "by_result": {
+            "PASS": 188,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "NOT_RUN": 0,
+            "EXCLUDED": 99
+          },
+          "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+        }
+      }
+    },
+    "comparison": {
+      "first_execution_target_pass_rate": 71.02,
+      "completion_target_pass_rate": 100.0,
+      "execution_pass_rate_change_points": 28.98,
+      "first_execution_scope": {
+        "planned_total": 275,
+        "execution_target_total": 176,
+        "excluded_total": 99,
+        "excluded_case_ids": [
+          "IT-177",
+          "IT-178",
+          "IT-179",
+          "IT-180",
+          "IT-181",
+          "IT-182",
+          "IT-183",
+          "IT-184",
+          "IT-185",
+          "IT-186",
+          "IT-187",
+          "IT-188",
+          "IT-189",
+          "IT-190",
+          "IT-191",
+          "IT-192",
+          "IT-193",
+          "IT-194",
+          "IT-195",
+          "IT-196",
+          "IT-197",
+          "IT-198",
+          "IT-199",
+          "IT-200",
+          "IT-201",
+          "IT-202",
+          "IT-203",
+          "IT-204",
+          "IT-205",
+          "IT-206",
+          "IT-207",
+          "IT-208",
+          "IT-209",
+          "IT-210",
+          "IT-211",
+          "IT-212",
+          "IT-213",
+          "IT-214",
+          "IT-215",
+          "IT-216",
+          "IT-217",
+          "IT-218",
+          "IT-219",
+          "IT-220",
+          "IT-221",
+          "IT-222",
+          "IT-223",
+          "IT-224",
+          "IT-225",
+          "IT-226",
+          "IT-227",
+          "IT-228",
+          "IT-229",
+          "IT-230",
+          "IT-231",
+          "IT-232",
+          "IT-233",
+          "IT-234",
+          "IT-235",
+          "IT-236",
+          "IT-237",
+          "IT-238",
+          "IT-239",
+          "IT-240",
+          "IT-241",
+          "IT-242",
+          "IT-243",
+          "IT-244",
+          "IT-245",
+          "IT-246",
+          "IT-247",
+          "IT-248",
+          "IT-249",
+          "IT-250",
+          "IT-251",
+          "IT-252",
+          "IT-253",
+          "IT-254",
+          "IT-255",
+          "IT-256",
+          "IT-257",
+          "IT-258",
+          "IT-259",
+          "IT-260",
+          "IT-261",
+          "IT-262",
+          "IT-263",
+          "IT-264",
+          "IT-265",
+          "IT-266",
+          "IT-267",
+          "IT-268",
+          "IT-269",
+          "IT-270",
+          "IT-271",
+          "IT-272",
+          "IT-273",
+          "IT-274",
+          "IT-275"
+        ],
+        "passed": 125,
+        "all_planned_pass_rate": 45.45,
+        "execution_pass_rate": 71.02,
+        "by_result": {
+          "PASS": 125,
+          "FAIL": 44,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 7,
+          "EXCLUDED": 99
+        },
+        "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+      },
+      "completion_execution_scope": {
+        "planned_total": 287,
+        "execution_target_total": 188,
+        "excluded_total": 99,
+        "excluded_case_ids": [
+          "IT-177",
+          "IT-178",
+          "IT-179",
+          "IT-180",
+          "IT-181",
+          "IT-182",
+          "IT-183",
+          "IT-184",
+          "IT-185",
+          "IT-186",
+          "IT-187",
+          "IT-188",
+          "IT-189",
+          "IT-190",
+          "IT-191",
+          "IT-192",
+          "IT-193",
+          "IT-194",
+          "IT-195",
+          "IT-196",
+          "IT-197",
+          "IT-198",
+          "IT-199",
+          "IT-200",
+          "IT-201",
+          "IT-202",
+          "IT-203",
+          "IT-204",
+          "IT-205",
+          "IT-206",
+          "IT-207",
+          "IT-208",
+          "IT-209",
+          "IT-210",
+          "IT-211",
+          "IT-212",
+          "IT-213",
+          "IT-214",
+          "IT-215",
+          "IT-216",
+          "IT-217",
+          "IT-218",
+          "IT-219",
+          "IT-220",
+          "IT-221",
+          "IT-222",
+          "IT-223",
+          "IT-224",
+          "IT-225",
+          "IT-226",
+          "IT-227",
+          "IT-228",
+          "IT-229",
+          "IT-230",
+          "IT-231",
+          "IT-232",
+          "IT-233",
+          "IT-234",
+          "IT-235",
+          "IT-236",
+          "IT-237",
+          "IT-238",
+          "IT-239",
+          "IT-240",
+          "IT-241",
+          "IT-242",
+          "IT-243",
+          "IT-244",
+          "IT-245",
+          "IT-246",
+          "IT-247",
+          "IT-248",
+          "IT-249",
+          "IT-250",
+          "IT-251",
+          "IT-252",
+          "IT-253",
+          "IT-254",
+          "IT-255",
+          "IT-256",
+          "IT-257",
+          "IT-258",
+          "IT-259",
+          "IT-260",
+          "IT-261",
+          "IT-262",
+          "IT-263",
+          "IT-264",
+          "IT-265",
+          "IT-266",
+          "IT-267",
+          "IT-268",
+          "IT-269",
+          "IT-270",
+          "IT-271",
+          "IT-272",
+          "IT-273",
+          "IT-274",
+          "IT-275"
+        ],
+        "passed": 188,
+        "all_planned_pass_rate": 65.51,
+        "execution_pass_rate": 100.0,
+        "by_result": {
+          "PASS": 188,
+          "FAIL": 0,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 0,
+          "EXCLUDED": 99
+        },
+        "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+      },
+      "first_execution_pass_rate": 45.45,
+      "completion_pass_rate": 65.51,
+      "pass_rate_change_points": 20.06,
+      "first_execution_total": 275,
+      "completion_total": 287,
+      "added_case_ids": [
+        "IT-276",
+        "IT-277",
+        "IT-278",
+        "IT-279",
+        "IT-280",
+        "IT-281",
+        "IT-282",
+        "IT-283",
+        "IT-284",
+        "IT-285",
+        "IT-286",
+        "IT-287"
+      ],
+      "first_execution_cases_at_completion": {
+        "total": 275,
+        "passed": 176,
+        "pass_rate": 64.0,
+        "by_result": {
+          "PASS": 176,
+          "FAIL": 0,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 0,
+          "EXCLUDED": 99
+        },
+        "execution_summary": {
+          "planned_total": 275,
+          "execution_target_total": 176,
+          "excluded_total": 99,
+          "excluded_case_ids": [
+            "IT-177",
+            "IT-178",
+            "IT-179",
+            "IT-180",
+            "IT-181",
+            "IT-182",
+            "IT-183",
+            "IT-184",
+            "IT-185",
+            "IT-186",
+            "IT-187",
+            "IT-188",
+            "IT-189",
+            "IT-190",
+            "IT-191",
+            "IT-192",
+            "IT-193",
+            "IT-194",
+            "IT-195",
+            "IT-196",
+            "IT-197",
+            "IT-198",
+            "IT-199",
+            "IT-200",
+            "IT-201",
+            "IT-202",
+            "IT-203",
+            "IT-204",
+            "IT-205",
+            "IT-206",
+            "IT-207",
+            "IT-208",
+            "IT-209",
+            "IT-210",
+            "IT-211",
+            "IT-212",
+            "IT-213",
+            "IT-214",
+            "IT-215",
+            "IT-216",
+            "IT-217",
+            "IT-218",
+            "IT-219",
+            "IT-220",
+            "IT-221",
+            "IT-222",
+            "IT-223",
+            "IT-224",
+            "IT-225",
+            "IT-226",
+            "IT-227",
+            "IT-228",
+            "IT-229",
+            "IT-230",
+            "IT-231",
+            "IT-232",
+            "IT-233",
+            "IT-234",
+            "IT-235",
+            "IT-236",
+            "IT-237",
+            "IT-238",
+            "IT-239",
+            "IT-240",
+            "IT-241",
+            "IT-242",
+            "IT-243",
+            "IT-244",
+            "IT-245",
+            "IT-246",
+            "IT-247",
+            "IT-248",
+            "IT-249",
+            "IT-250",
+            "IT-251",
+            "IT-252",
+            "IT-253",
+            "IT-254",
+            "IT-255",
+            "IT-256",
+            "IT-257",
+            "IT-258",
+            "IT-259",
+            "IT-260",
+            "IT-261",
+            "IT-262",
+            "IT-263",
+            "IT-264",
+            "IT-265",
+            "IT-266",
+            "IT-267",
+            "IT-268",
+            "IT-269",
+            "IT-270",
+            "IT-271",
+            "IT-272",
+            "IT-273",
+            "IT-274",
+            "IT-275"
+          ],
+          "passed": 176,
+          "all_planned_pass_rate": 64.0,
+          "execution_pass_rate": 100.0,
+          "by_result": {
+            "PASS": 176,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "NOT_RUN": 0,
+            "EXCLUDED": 99
+          },
+          "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+        }
+      }
+    },
+    "note": "最新の完了版は completion-000004（round 18）。初回（round 1）実施対象PASS率 71.02% → 完了 100.0%、全計画PASS率 45.45% → 65.51%（分母 275 → 287、GAP_FILL 12件追加、初回項目だけの完了時：176/176 実施対象 PASS・全計画PASS率 64.0%）"
+  },
+  "gap_fill": [
+    {
+      "case_id": "IT-276",
+      "source": "reports/security-review（ARCHITECTURE scope）SR-ARC-DAST-002",
+      "requirement_id": "NFR-SC-05, NFR-US-10",
+      "added_before_execution_round": 7,
+      "first_result": null,
+      "result": "PASS"
+    },
+    {
+      "case_id": "IT-277",
+      "source": "reports/security-review（ARCHITECTURE scope）OBS-ARC-11",
+      "requirement_id": "NFR-SC-19",
+      "added_before_execution_round": 7,
+      "first_result": null,
+      "result": "PASS"
+    },
+    {
+      "case_id": "IT-278",
+      "source": "reports/security-review DAST トリアージ観察 SEC-DAST-TRIAGE-OBS-01 → docs/architecture/",
+      "requirement_id": "FR-002, NFR-SC-04, NFR-SC-22",
+      "added_before_execution_round": 9,
+      "first_result": "PASS",
+      "result": "PASS"
+    },
+    {
+      "case_id": "IT-279",
+      "source": "reports/security-review DAST トリアージ観察 SEC-DAST-TRIAGE-OBS-01 → docs/architecture/",
+      "requirement_id": "FR-001, FR-002, FR-060, NFR-SC-16",
+      "added_before_execution_round": 9,
+      "first_result": "PASS",
+      "result": "PASS"
+    },
+    {
+      "case_id": "IT-280",
+      "source": "reports/security-review DAST トリアージ観察 SEC-DAST-TRIAGE-OBS-01 → docs/architecture/",
+      "requirement_id": "FR-011, FR-040, FR-041, NFR-SC-04, NFR-SC-03",
+      "added_before_execution_round": 9,
+      "first_result": "PASS",
+      "result": "PASS"
+    },
+    {
+      "case_id": "IT-281",
+      "source": "reports/security-review DAST トリアージ観察 SEC-DAST-TRIAGE-OBS-01 → docs/architecture/",
+      "requirement_id": "NFR-SC-04, FR-001, FR-011, FR-021, FR-022, FR-024, FR-030, FR-031, FR-032, FR-040, FR-041, FR-043",
+      "added_before_execution_round": 9,
+      "first_result": "PASS",
+      "result": "PASS"
+    },
+    {
+      "case_id": "IT-282",
+      "source": "reports/security-review DAST トリアージ観察 SEC-DAST-TRIAGE-OBS-01 → docs/architecture/",
+      "requirement_id": "FR-001, FR-030, NFR-SC-04",
+      "added_before_execution_round": 9,
+      "first_result": "PASS",
+      "result": "PASS"
+    },
+    {
+      "case_id": "IT-283",
+      "source": "reports/security-review DAST トリアージ観察 SEC-DAST-TRIAGE-OBS-01 → docs/architecture/",
+      "requirement_id": "FR-060, NFR-SC-04",
+      "added_before_execution_round": 9,
+      "first_result": "PASS",
+      "result": "PASS"
+    },
+    {
+      "case_id": "IT-284",
+      "source": "reports/security-review DAST トリアージ観察 SEC-DAST-TRIAGE-OBS-01 → docs/architecture/",
+      "requirement_id": "NFR-SC-04, NFR-SC-05, NFR-OM-18, FR-002, FR-004, FR-020, FR-021, FR-022, FR-033, FR-043",
+      "added_before_execution_round": 9,
+      "first_result": "PASS",
+      "result": "PASS"
+    },
+    {
+      "case_id": "IT-285",
+      "source": "reports/security-review（INTEGRATION_TEST scope）推奨 SR-IT-001（LOW）",
+      "requirement_id": "NFR-SC-05, FR-022, FR-023, FR-030, FR-031, FR-034, FR-043, FR-044, FR-045",
+      "added_before_execution_round": 13,
+      "first_result": "PASS",
+      "result": "PASS"
+    },
+    {
+      "case_id": "IT-286",
+      "source": "reports/quality-review（INTEGRATION_TEST scope）推奨 QR-IT-002（LOW）",
+      "requirement_id": "FR-030, NFR-SC-10",
+      "added_before_execution_round": 13,
+      "first_result": "PASS",
+      "result": "PASS"
+    },
+    {
+      "case_id": "IT-287",
+      "source": "docs/architecture/test-strategy.md DES-010 テスト戦略表 Static Security の追加検査（Quality Review QR-IT-001 を受けた動的診断の状態の固定の設計改訂。状態の固定の残存リスク①の補完策）",
+      "requirement_id": "NFR-SC-05",
+      "added_before_execution_round": 13,
+      "first_result": "PASS",
+      "result": "PASS"
+    }
+  ],
+  "security_advisories": {
+    "SR-ARC-DAST-001": "対応：診断用 app イメージは app から tests 等を除いた構築用の写しで作り（mc-dast-app:<内容hash>）、トークン中継は読み取り専用マウントで渡す。製品イメージ・製品 compose は変更しない。prepare_dast.py は MC_ENVIRONMENT=production の環境変数・ラベルのない同名 Docker オブジェクト・.dast-private の Git 除外なしで拒否し、DB 初期化は app コンテナ内で診断専用DB（mc_dast・host=db・MC_DAST_ISOLATED=1・verification・DEBUG/試験フック無効）を確認した場合だけ行う。残余：製品の app/Dockerfile は COPY . /app で app/.dockerignore が tests を除外しないため、製品イメージ（compose build）には app/tests（DAST Adapter を含む）がコピーされる。Integration は製品ファイルを変更しない。推奨：Implementation が app/.dockerignore に tests を追加（親の判断）",
+    "SR-ARC-DAST-002": "GAP_FILL IT-276 で対応（PASS）",
+    "OBS-ARC-11": "GAP_FILL IT-277 で対応（PASS）",
+    "SR-IT-001": "GAP_FILL IT-285 で対応（round 13 PASS）",
+    "QR-IT-002": "GAP_FILL IT-286 で対応（round 13 PASS）",
+    "QR-ARC-014": "S⑧の記録対象（件数・真偽・識別子・sha256）と出力経路（中継の標準出力の件数行とコンテナ内の件数ファイル、復元サービスの標準出力の後処理の記録、prepare_dast.py --collect-relay-counts による非公開の証跡と公開要約）、再投入後の基準化を復元サービスの再起動で行う形で実装"
+  },
+  "experiment_records": {
+    "AI_INITIAL": "integration-ai-initial-1（実行前に凍結済み）",
+    "INTEGRATION_PLAN": "integration-plan-visit-5-r18（reports/integration-test/integration-test-plan.json、sha256 b55513b7947e50fb21d1ede4f4be015d96751b4e5013088b8d474ad4cbe6a5b8）",
+    "INTEGRATION_RESULT": "integration-result-visit-5-r18（reports/integration-test/integration-test-evidence.json、sha256 dee237c6fba9de968ae458090cd49cdd653cd71148b5e5ae8d27232746e08bcc）",
+    "previous_visit": {
+      "INTEGRATION_PLAN": "integration-plan-visit-3-r12",
+      "INTEGRATION_RESULT": "integration-result-visit-3-r12"
+    },
+    "note_round_13": "round 13 は完了候補でないため INTEGRATION_PLAN／INTEGRATION_RESULT の snapshot を記録していない（triage 後の完了時に記録）",
+    "note_round_15_16": "round 15・16 は完了候補ではないため INTEGRATION_PLAN／INTEGRATION_RESULT の snapshot を記録していない（triage 適用後の完了時に一意の event-id で記録）",
+    "previous_visit_4": {
+      "INTEGRATION_PLAN": "integration-plan-visit-4-r14（reports/integration-test/integration-test-plan.json）",
+      "INTEGRATION_RESULT": "integration-result-visit-4-r14（reports/integration-test/integration-test-evidence.json）"
+    },
+    "note_round_17_18": "round 17 は完了候補ではないため記録せず、round 18 の完了時に一意の event-id で記録（.venv Python、exit 0）"
+  },
+  "loop_control_proposal": {
+    "DS-IT-01": {
+      "loop_issue_id": "UNRESOLVED-bd5d2852dab0b2ce",
+      "cycle": 1,
+      "result": "RESOLVED",
+      "basis": "Architecture の設計確定（cycle 1）後、round 7・8 で 6 job の preflight と完全診断が完了（diagnosis_executed）"
+    },
+    "DS-IT-02": {
+      "cycle": 3,
+      "classification": "AUTOMATION_BLOCKED（DAST_FINDING_TRIAGE 待ち。round 13 raw では FALSE_POSITIVE 判定済み、新しい raw への再判定が必要）",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "AUTOMATION_BLOCKED",
+        "artifact": "reports/integration-test/dynamic-security/verification.json",
+        "requirement_reference": "NFR-SC-29",
+        "test_case": "IT-170..IT-176",
+        "stable_error_type": "dast_high_finding_untriaged"
+      },
+      "result": "RESOLVED",
+      "basis": "SecurityReview の DAST_FINDING_TRIAGE（round 16 raw 391ab0b8… に束縛、FALSE_POSITIVE）→ validate-triage exit 0 → round 18 で同じ実診断を REUSED_VERIFIED で検証し DAST 7件 PASS。cycle 3（上限）内で解決、4回目は開始していない",
+      "note": "同一原因の継続として cycle を数えた（Agent・round の変更でリセットしない）",
+      "investigation": {
+        "path": "reports/integration-test/dynamic-security/high-finding-investigation-62375946-r16.json",
+        "sha256": "e7f855250ff87f5947f67a539678a013692129a949f90bd944fa7b3fcc8da645"
+      }
+    },
+    "DS-IT-03": {
+      "cycle": 2,
+      "classification": "AUTOMATION_BLOCKED（DAST_FINDING_TRIAGE 待ち。誤検知の疑い：カートの状態の差）",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "AUTOMATION_BLOCKED",
+        "artifact": "reports/integration-test/dynamic-security/verification.json",
+        "requirement_reference": "NFR-SC-29, NFR-SC-04",
+        "test_case": "IT-170..IT-176",
+        "stable_error_type": "dast_high_finding_untriaged"
+      },
+      "result": "RESOLVED_ROOT_CAUSE_FIXED",
+      "basis": "原因（カート共有＝診断データの共有状態）を Architecture cycle 2 の DES-010 状態の固定 S①〜S⑧と試験側実装で取り除き、round 13 の完全再診断（EXECUTED、状態の固定の完了基準を満たす）で SQL Injection 系0件、round 14 で同じ実診断を REUSED_VERIFIED で検証し PASS。非再現を根拠としない（SecurityReview も RECORD_ONLY_NOT_IN_CURRENT_SCAN）。最終判定は独立 Quality／Security Review",
+      "loop_issue_id": "UNRESOLVED-e372a65f8381b264"
+    },
+    "TD-IT-16": {
+      "cycle": 1,
+      "result": "RESOLVED",
+      "basis": "round 10 で trace_check の C06・C07 なし、GAP_FILL 7件 PASS"
+    },
+    "ENV-IT-R14-01": {
+      "loop_issue_id": "UNRESOLVED-9576300a217315ed",
+      "cycle": 1,
+      "result": "RESOLVED",
+      "classification": "ENVIRONMENT_ERROR（dast_deployment_fingerprint_nondeterministic）",
+      "basis": "mc-dast-restorer のマウントを1つへ統合。変更前20回で指紋3種 → 変更後30回全一致（round 15 前）、round 16 の実診断後に bundle_errors と同じ input_state 比較を25回全一致（cc25ff35…／deployment 9911b454…）",
+      "evidence": [
+        {
+          "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-pre-round-15.json",
+          "sha256": "589400e663493fbe0044e424217af770564649487e0342c8a4ebf8e402e191fe"
+        },
+        {
+          "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-round-16.json",
+          "sha256": "1fb75e86b99e5d66a6d3991ea0049436ab8eee7e10822eda15b6229160d0f353"
+        },
+        {
+          "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-round-18.json",
+          "sha256": "4631f8eb4e30789b3f045c1cdb458cb8c82d5f058bf24646abbf5ed95f32de68"
+        }
+      ],
+      "recheck_round_18": "round 18 後の読取り専用の25回比較で全一致（deterministic true）"
+    },
+    "TD-IT-19": {
+      "cycle": 1,
+      "result": "RESOLVED",
+      "classification": "TEST_ERROR",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "TEST_ERROR",
+        "artifact": "app/tests/dast/token_relay.py",
+        "requirement_reference": "NFR-SC-29",
+        "test_case": "IT-170..IT-176",
+        "stable_error_type": "dast_relay_stdout_line_interleaving"
+      },
+      "basis": "round 15 で検出（cycle 0）→ 中継の標準出力を1行1回の書込みへ修正（cycle 1）→ 準備の単独実行と round 16 の Runner の準備が PASS（READY 行の独立を docker logs で確認）"
+    },
+    "SEC-DAST-TRIAGE-PROC-02": {
+      "result": "RESOLVED",
+      "basis": "round 17 の verify で verification.json に scan キーを記録し validate-triage exit 0",
+      "evidence": {
+        "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-17.json",
+        "sha256": "527ce20608f2fb2d39ee384416529708a01f05c245458b243d8c7613afa01aac"
+      }
+    }
+  },
+  "recommended_route": "SDLC_ORCHESTRATOR（evidence_tools.py packet --scope INTEGRATION_TEST の生成、派生表の再生成（C11）、独立 Quality/Security/Traceability・Gate）",
+  "repair_cycles": {
+    "TD-IT-01..11": 1,
+    "TD-IT-02": 2,
+    "TD-IT-12": 3,
+    "TD-IT-13": 2,
+    "TD-IT-14": 1,
+    "DS-IT-01": 1,
+    "TD-IT-15": 1,
+    "TD-IT-16": 1,
+    "DS-IT-02": 3,
+    "DS-IT-03": 2,
+    "note": "初回失敗を cycle 0 とし、各原因とも最大3回以内。ENV-IT-R14-01 は cycle 1 で解決（round 16・18 後の指紋の決定性を確認）。TD-IT-19（round 15 で検出）は cycle 1 で解決。DS-IT-02 は cycle 3（上限）内で round 18 に解決（triage FALSE_POSITIVE＋REUSED_VERIFIED PASS）",
+    "TD-IT-17": 1,
+    "TD-IT-18": 1,
+    "TD-IT-19": 1,
+    "ENV-IT-R14-01": 1
+  },
+  "remaining_work": [
+    "親：evidence_tools.py packet --scope INTEGRATION_TEST の生成（input_packet は null）、trace_check の派生表再生成（C11）、独立 Quality/Security/Traceability・Gate",
+    "親：単体試験 round 9 の再実行（予定どおり。app/tests/unit は変更していない）",
+    "DAST 環境 mc-dast-*（app/db/relay/restorer）と mc-dast-net・mc-dast-state-net は停止していない（停止は親が判断）。round 16 scan の再利用期限は 2026-12-18T17:34:17Z（2026-12-19 02:34 JST）",
+    "SR-ARC-DAST-001 の残余（製品 app/.dockerignore が tests を除外しない）は親の判断事項のまま",
+    "state-fixation-summary の round 17・18 時点の中継件数は採取していない（prepare_dast.py --collect-relay-counts を追加実行していない）。状態の固定の完了基準の根拠は round 16 の値"
+  ],
+  "summary": "visit 5 / round 17・18：round 17 は triage 前の REUSED_VERIFIED で DAST 7件 FAIL（HIGH 未対処、scan 記録）・機能静的 181/181 PASS。validate-triage exit 0（triage.json を raw 391ab0b8… に束縛）。round 18 は triage 適用後の REUSED_VERIFIED（診断の再実行なし、入力 cc25ff35… 不変、24時間以内、preflight PASS）で 実施対象 188/188 PASS（実施対象PASS率 100.0%、全計画PASS率 65.51%、除外 99）。初回 round 1 は 71.02%／45.45%。completion-000004 保存、Validator exit 0、DS-IT-02・TD-IT-19・ENV-IT-R14-01 解決、未解決0。指紋の決定性を round 18 後に25回全一致で再確認。app/・.dast-private/state・製品コード・設計・要件・試験コードは変更していない",
+  "visit": {
+    "event_id": "integration-test-visit-5",
+    "rounds": [
+      15,
+      16,
+      17,
+      18
+    ],
+    "trigger": "ENVIRONMENT_ERROR（FULL Traceability TR-FULL-001/002、ENV-IT-R14-01）、修正ループ cycle=1／最大3",
+    "continuation": "DAST 環境のマウント構成を決定的にして round 16 で完全再診断。既知 HIGH の再出現に対し SecurityReview の DAST_FINDING_TRIAGE（FALSE_POSITIVE）を round 17（scan 記録）→ validate-triage → round 18（REUSED_VERIFIED PASS）で適用し完了",
+    "previous_visit": {
+      "event_id": "integration-test-visit-3",
+      "rounds": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "trigger": "SEC-DAST-TRIAGE-OBS-01 → DES-008 EC-032〜EC-037・DES-010 NUL 検証方針（Architecture）→ 実装修正（IMPLEMENTATION/UNIT_TEST Assurance PASS、unit round 8 234/234）",
+      "continuation": "round 11〜12：SecurityReview の DAST_FINDING_TRIAGE（round 10 raw に束縛）の適用と同じ実診断の再検証、完了処理"
+    }
+  },
+  "implementation_change_regression": "visit 4 は製品コードの変更なし（app/tests 配下の試験コード・DAST Adapter のみ）。INITIAL 275件・既存 GAP_FILL 9件の実施対象（DAST 7件を除く）はすべて PASS。visit 5 も製品コードの変更なし（round 18 で INITIAL 275件・GAP_FILL 12件の実施対象 188件すべて PASS）",
+  "environment_observations": [
+    {
+      "id": "ENV-IT-R14-01",
+      "classification": "ENVIRONMENT_ERROR（共通基盤の判定の非決定性）",
+      "blocking": false,
+      "resolved": true,
+      "description": ".github/dynamic_security.py inspect_deployment は docker inspect の Mounts 配列を順序のまま hash する。mc-dast-restorer（bind 3件）の Mounts の返却順が Docker により非決定的で、20回の採取で 17回は state_restorer.py→dast_fixture.json→/state（mounts hash c048b537…、verification の deployment_sha256 178786ff… と一致）、3回は dast_fixture.json→/state→state_restorer.py（8c8a11f5…）。順序で並べ替えた Mounts の hash は全20回で同一（c69fec30…）で、入力ファイル169件・runtime（82929d48…）は不変。このため bundle_errors の再計算が稀に 'deployed input changed' を返す（Validator attempt 2）",
+      "impact": "同一入力でも Validator・Gate の DAST 入力照合が確率的に FAIL しうる（再実行で解消）。round 14 の共通 verify と Validator attempt 1・3 は一致（REUSED_VERIFIED の判定に影響なし）",
+      "recommended_route": "親（共通基盤の担当）：inspect_deployment の Mounts を Destination 等で正規化して hash する修正の要否を判断。Integration は共通基盤・app/ を変更していない",
+      "resolution": {
+        "id": "ENV-IT-R14-01",
+        "loop_issue_id": "UNRESOLVED-9576300a217315ed",
+        "classification": "ENVIRONMENT_ERROR（dast_deployment_fingerprint_nondeterministic）",
+        "design_scope": "docs/architecture/test-strategy.md DES-010 動的診断の実施方式（S⑥：基準スナップショットは .dast-private/state/ を読取り専用でマウントして参照）の範囲内。設計・共通基盤・製品コードは変更していない",
+        "change": "mc-dast-restorer の bind マウント3件（/restorer/state_restorer.py、/restorer/dast_fixture.json、/state）を .dast-private/state → /state（読取り専用）の1件へ統合。state_restorer.py と dast_fixture.json は Adapter が元と同一バイトの写しを .dast-private/state/restorer/ へ置き（内容が同じなら書き換えない・sha256 照合・想定外ファイルは拒否）、/state/restorer/ から起動。mc-dast-relay（token_relay.py の1件）・mc-dast-db（tmpfs 1件）・mc-dast-app（0件）は元から0〜1件で変更なし",
+        "files_changed": [
+          "app/tests/dast/prepare_dast.py（restorer_spec・stage_restorer_bundle・restorer_verify・prepare の手順(2)直後）",
+          "app/tests/dast/state_restorer.py（--fixture 既定値と説明のみ。処理は不変）"
+        ],
+        "preserved": [
+          "秘密値・資格情報は .dast-private（Git 管理外）だけ。写しは公開ソースと定義ファイルのみで秘密値を含まない",
+          "ネットワーク隔離（mc-dast-net・mc-dast-state-net とも --internal、復元サービスは状態ネットワークだけ）",
+          "失敗ラッチ・S⑦（中継のプロセス内の状態、再起動は準備だけ）",
+          "S⑥ 起動時の安全確認（DB 名・ホスト・MC_DAST_ISOLATED・DEBUG・試験フック・基準スナップショットと定義の一致）",
+          "マウントは読取り専用（RW=false）。基準スナップショットは手順(2)で作り以後書き換えない",
+          "共通 Runner の入力 hash：写しは .dast-private 配下として、元は adapter_sources・fixture_sources として束縛"
+        ],
+        "before": {
+          "method": ".github/dynamic_security.py inspect_deployment ＋ objhash を20回（変更前、同一配置）",
+          "distinct_fingerprints": 3,
+          "fingerprint_counts": {
+            "178786ff…": 15,
+            "d412bfa4…": 3,
+            "66d8fd94…": 2
+          },
+          "note": "前回 visit の20回採取（17／3）と同様に mc-dast-restorer の Mounts の返却順により揺れる"
+        },
+        "after_pre_round_15": {
+          "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-pre-round-15.json",
+          "sha256": "589400e663493fbe0044e424217af770564649487e0342c8a4ebf8e402e191fe"
+        },
+        "after_round_16": {
+          "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-round-16.json",
+          "sha256": "1fb75e86b99e5d66a6d3991ea0049436ab8eee7e10822eda15b6229160d0f353"
+        },
+        "after_summary": "変更後の同一配置で inspect_deployment の指紋を30回（round 15 前）全一致 9911b454…。round 16 の実診断後に、bundle_errors と同じ比較（input_state(root, runtime, inspect_deployment(runtime)) == index.input_state）を25回行い全一致（input_state cc25ff35…、deployment 9911b454…）",
+        "resolved": true
+      },
+      "recheck_round_18": "round 18 後に bundle_errors と同じ比較を読取りのみで25回行い全一致（input_state cc25ff35…・deployment 9911b454…）。round 17・18 の共通 verify も同一入力として REUSED_VERIFIED",
+      "recheck_round_18_evidence": {
+        "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-round-18.json",
+        "sha256": "4631f8eb4e30789b3f045c1cdb458cb8c82d5f058bf24646abbf5ed95f32de68"
+      }
+    }
+  ],
+  "environment_change": {
+    "id": "ENV-IT-R14-01",
+    "loop_issue_id": "UNRESOLVED-9576300a217315ed",
+    "classification": "ENVIRONMENT_ERROR（dast_deployment_fingerprint_nondeterministic）",
+    "design_scope": "docs/architecture/test-strategy.md DES-010 動的診断の実施方式（S⑥：基準スナップショットは .dast-private/state/ を読取り専用でマウントして参照）の範囲内。設計・共通基盤・製品コードは変更していない",
+    "change": "mc-dast-restorer の bind マウント3件（/restorer/state_restorer.py、/restorer/dast_fixture.json、/state）を .dast-private/state → /state（読取り専用）の1件へ統合。state_restorer.py と dast_fixture.json は Adapter が元と同一バイトの写しを .dast-private/state/restorer/ へ置き（内容が同じなら書き換えない・sha256 照合・想定外ファイルは拒否）、/state/restorer/ から起動。mc-dast-relay（token_relay.py の1件）・mc-dast-db（tmpfs 1件）・mc-dast-app（0件）は元から0〜1件で変更なし",
+    "files_changed": [
+      "app/tests/dast/prepare_dast.py（restorer_spec・stage_restorer_bundle・restorer_verify・prepare の手順(2)直後）",
+      "app/tests/dast/state_restorer.py（--fixture 既定値と説明のみ。処理は不変）"
+    ],
+    "preserved": [
+      "秘密値・資格情報は .dast-private（Git 管理外）だけ。写しは公開ソースと定義ファイルのみで秘密値を含まない",
+      "ネットワーク隔離（mc-dast-net・mc-dast-state-net とも --internal、復元サービスは状態ネットワークだけ）",
+      "失敗ラッチ・S⑦（中継のプロセス内の状態、再起動は準備だけ）",
+      "S⑥ 起動時の安全確認（DB 名・ホスト・MC_DAST_ISOLATED・DEBUG・試験フック・基準スナップショットと定義の一致）",
+      "マウントは読取り専用（RW=false）。基準スナップショットは手順(2)で作り以後書き換えない",
+      "共通 Runner の入力 hash：写しは .dast-private 配下として、元は adapter_sources・fixture_sources として束縛"
+    ],
+    "before": {
+      "method": ".github/dynamic_security.py inspect_deployment ＋ objhash を20回（変更前、同一配置）",
+      "distinct_fingerprints": 3,
+      "fingerprint_counts": {
+        "178786ff…": 15,
+        "d412bfa4…": 3,
+        "66d8fd94…": 2
+      },
+      "note": "前回 visit の20回採取（17／3）と同様に mc-dast-restorer の Mounts の返却順により揺れる"
+    },
+    "after_pre_round_15": {
+      "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-pre-round-15.json",
+      "sha256": "589400e663493fbe0044e424217af770564649487e0342c8a4ebf8e402e191fe"
+    },
+    "after_round_16": {
+      "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-round-16.json",
+      "sha256": "1fb75e86b99e5d66a6d3991ea0049436ab8eee7e10822eda15b6229160d0f353"
+    },
+    "after_summary": "変更後の同一配置で inspect_deployment の指紋を30回（round 15 前）全一致 9911b454…。round 16 の実診断後に、bundle_errors と同じ比較（input_state(root, runtime, inspect_deployment(runtime)) == index.input_state）を25回行い全一致（input_state cc25ff35…、deployment 9911b454…）",
+    "resolved": true,
+    "after_round_18": {
+      "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-round-18.json",
+      "sha256": "4631f8eb4e30789b3f045c1cdb458cb8c82d5f058bf24646abbf5ed95f32de68"
+    },
+    "after_round_18_summary": "round 18 後に bundle_errors と同じ比較を読取りのみで25回行い全一致（input_state cc25ff35…・deployment 9911b454…）。round 17・18 の共通 verify も同一入力として REUSED_VERIFIED"
+  },
+  "completion_basis": "EXPERIMENT_EXECUTION_TARGETS",
+  "status_note": "SUCCESS は EXPERIMENT_EXECUTION_TARGETS 内の完了（実施対象 188/188 PASS、除外 99 は EXCLUDED で実行なし）。全NFR達成ではない",
+  "error_records": [
+    {
+      "error_id": "ERR-R1-IT-020-TD-IT-11",
+      "case_id": "IT-020",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-11",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-032-TD-IT-02",
+      "case_id": "IT-032",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-02",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-033-TD-IT-02",
+      "case_id": "IT-033",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-02",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-047-TD-IT-01",
+      "case_id": "IT-047",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-048-TD-IT-01",
+      "case_id": "IT-048",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-049-TD-IT-01",
+      "case_id": "IT-049",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-050-TD-IT-01",
+      "case_id": "IT-050",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-051-TD-IT-01",
+      "case_id": "IT-051",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-052-TD-IT-01",
+      "case_id": "IT-052",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-054-TD-IT-01",
+      "case_id": "IT-054",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-055-TD-IT-03",
+      "case_id": "IT-055",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-03",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-060-TD-IT-01",
+      "case_id": "IT-060",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-061-TD-IT-01",
+      "case_id": "IT-061",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-062-TD-IT-01",
+      "case_id": "IT-062",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-064-TD-IT-01",
+      "case_id": "IT-064",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-065-TD-IT-01",
+      "case_id": "IT-065",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-066-TD-IT-01",
+      "case_id": "IT-066",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-088-TD-IT-01",
+      "case_id": "IT-088",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-089-TD-IT-01",
+      "case_id": "IT-089",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-090-TD-IT-01",
+      "case_id": "IT-090",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-091-TD-IT-01",
+      "case_id": "IT-091",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-092-TD-IT-01",
+      "case_id": "IT-092",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-095-TD-IT-01",
+      "case_id": "IT-095",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-096-TD-IT-01",
+      "case_id": "IT-096",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-101-TD-IT-01",
+      "case_id": "IT-101",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-102-TD-IT-01",
+      "case_id": "IT-102",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-105-TD-IT-01",
+      "case_id": "IT-105",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-106-TD-IT-01",
+      "case_id": "IT-106",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-111-TD-IT-05",
+      "case_id": "IT-111",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-05",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-112-TD-IT-05",
+      "case_id": "IT-112",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-05",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-113-TD-IT-04",
+      "case_id": "IT-113",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-04",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-114-TD-IT-04",
+      "case_id": "IT-114",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-04",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-116-TD-IT-01",
+      "case_id": "IT-116",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-117-TD-IT-01",
+      "case_id": "IT-117",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-120-TD-IT-02",
+      "case_id": "IT-120",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-02",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-124-TD-IT-06",
+      "case_id": "IT-124",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-06",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-132-TD-IT-07",
+      "case_id": "IT-132",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-07",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-133-TD-IT-07",
+      "case_id": "IT-133",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-07",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-134-TD-IT-07",
+      "case_id": "IT-134",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-07",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-135-TD-IT-08",
+      "case_id": "IT-135",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-08",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-136-TD-IT-08",
+      "case_id": "IT-136",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-08",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-137-TD-IT-01",
+      "case_id": "IT-137",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-01",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-141-TD-IT-09",
+      "case_id": "IT-141",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-09",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-154-TD-IT-10",
+      "case_id": "IT-154",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-10",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-170-DAST-PREREQ",
+      "case_id": "IT-170",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-171-DAST-PREREQ",
+      "case_id": "IT-171",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-172-DAST-PREREQ",
+      "case_id": "IT-172",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-173-DAST-PREREQ",
+      "case_id": "IT-173",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-174-DAST-PREREQ",
+      "case_id": "IT-174",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-175-DAST-PREREQ",
+      "case_id": "IT-175",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R1-IT-176-DAST-PREREQ",
+      "case_id": "IT-176",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 1,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R2-IT-032-TD-IT-02",
+      "case_id": "IT-032",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-02",
+      "execution_round": 2,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R2-IT-033-TD-IT-02",
+      "case_id": "IT-033",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-02",
+      "execution_round": 2,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R2-IT-111-TD-IT-12",
+      "case_id": "IT-111",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-12",
+      "execution_round": 2,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R2-IT-112-TD-IT-12",
+      "case_id": "IT-112",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-12",
+      "execution_round": 2,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R2-IT-137-TD-IT-13",
+      "case_id": "IT-137",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-13",
+      "execution_round": 2,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R2-IT-170-DAST-PREREQ",
+      "case_id": "IT-170",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 2,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R2-IT-171-DAST-PREREQ",
+      "case_id": "IT-171",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 2,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R2-IT-172-DAST-PREREQ",
+      "case_id": "IT-172",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 2,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R2-IT-173-DAST-PREREQ",
+      "case_id": "IT-173",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 2,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R2-IT-174-DAST-PREREQ",
+      "case_id": "IT-174",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 2,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R2-IT-175-DAST-PREREQ",
+      "case_id": "IT-175",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 2,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R2-IT-176-DAST-PREREQ",
+      "case_id": "IT-176",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 2,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R3-IT-111-TD-IT-12",
+      "case_id": "IT-111",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-12",
+      "execution_round": 3,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R3-IT-112-TD-IT-12",
+      "case_id": "IT-112",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-12",
+      "execution_round": 3,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R3-IT-137-TD-IT-13",
+      "case_id": "IT-137",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-13",
+      "execution_round": 3,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R3-IT-170-DAST-PREREQ",
+      "case_id": "IT-170",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 3,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R3-IT-171-DAST-PREREQ",
+      "case_id": "IT-171",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 3,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R3-IT-172-DAST-PREREQ",
+      "case_id": "IT-172",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 3,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R3-IT-173-DAST-PREREQ",
+      "case_id": "IT-173",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 3,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R3-IT-174-DAST-PREREQ",
+      "case_id": "IT-174",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 3,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R3-IT-175-DAST-PREREQ",
+      "case_id": "IT-175",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 3,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R3-IT-176-DAST-PREREQ",
+      "case_id": "IT-176",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 3,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R4-IT-111-TD-IT-12",
+      "case_id": "IT-111",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-12",
+      "execution_round": 4,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R4-IT-112-TD-IT-12",
+      "case_id": "IT-112",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-12",
+      "execution_round": 4,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R4-IT-170-DAST-PREREQ",
+      "case_id": "IT-170",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 4,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R4-IT-171-DAST-PREREQ",
+      "case_id": "IT-171",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 4,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R4-IT-172-DAST-PREREQ",
+      "case_id": "IT-172",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 4,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R4-IT-173-DAST-PREREQ",
+      "case_id": "IT-173",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 4,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R4-IT-174-DAST-PREREQ",
+      "case_id": "IT-174",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 4,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R4-IT-175-DAST-PREREQ",
+      "case_id": "IT-175",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 4,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R4-IT-176-DAST-PREREQ",
+      "case_id": "IT-176",
+      "classification": "TEST_ERROR",
+      "unique_defect": "DAST-PREREQ",
+      "execution_round": 4,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R5-IT-170-DS-IT-01",
+      "case_id": "IT-170",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 5,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R5-IT-171-DS-IT-01",
+      "case_id": "IT-171",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 5,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R5-IT-172-DS-IT-01",
+      "case_id": "IT-172",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 5,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R5-IT-173-DS-IT-01",
+      "case_id": "IT-173",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 5,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R5-IT-174-DS-IT-01",
+      "case_id": "IT-174",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 5,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R5-IT-175-DS-IT-01",
+      "case_id": "IT-175",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 5,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R5-IT-176-DS-IT-01",
+      "case_id": "IT-176",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 5,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R6-IT-170-DS-IT-01",
+      "case_id": "IT-170",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 6,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R6-IT-171-DS-IT-01",
+      "case_id": "IT-171",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 6,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R6-IT-172-DS-IT-01",
+      "case_id": "IT-172",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 6,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R6-IT-173-DS-IT-01",
+      "case_id": "IT-173",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 6,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R6-IT-174-DS-IT-01",
+      "case_id": "IT-174",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 6,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R6-IT-175-DS-IT-01",
+      "case_id": "IT-175",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 6,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R6-IT-176-DS-IT-01",
+      "case_id": "IT-176",
+      "classification": "DESIGN_REQUIRED",
+      "unique_defect": "DS-IT-01",
+      "execution_round": 6,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R7-IT-170-DS-IT-02",
+      "case_id": "IT-170",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 7,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R7-IT-171-DS-IT-02",
+      "case_id": "IT-171",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 7,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R7-IT-172-DS-IT-02",
+      "case_id": "IT-172",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 7,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R7-IT-173-DS-IT-02",
+      "case_id": "IT-173",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 7,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R7-IT-174-DS-IT-02",
+      "case_id": "IT-174",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 7,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R7-IT-175-DS-IT-02",
+      "case_id": "IT-175",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 7,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R7-IT-176-DS-IT-02",
+      "case_id": "IT-176",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 7,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R8-IT-170-DS-IT-02",
+      "case_id": "IT-170",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 8,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R8-IT-171-DS-IT-02",
+      "case_id": "IT-171",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 8,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R8-IT-172-DS-IT-02",
+      "case_id": "IT-172",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 8,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R8-IT-173-DS-IT-02",
+      "case_id": "IT-173",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 8,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R8-IT-174-DS-IT-02",
+      "case_id": "IT-174",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 8,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R8-IT-175-DS-IT-02",
+      "case_id": "IT-175",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 8,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R8-IT-176-DS-IT-02",
+      "case_id": "IT-176",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 8,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-170-DS-IT-02",
+      "case_id": "IT-170",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-170-DS-IT-03",
+      "case_id": "IT-170",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-03",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-171-DS-IT-02",
+      "case_id": "IT-171",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-171-DS-IT-03",
+      "case_id": "IT-171",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-03",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-172-DS-IT-02",
+      "case_id": "IT-172",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-172-DS-IT-03",
+      "case_id": "IT-172",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-03",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-173-DS-IT-02",
+      "case_id": "IT-173",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-173-DS-IT-03",
+      "case_id": "IT-173",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-03",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-174-DS-IT-02",
+      "case_id": "IT-174",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-174-DS-IT-03",
+      "case_id": "IT-174",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-03",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-175-DS-IT-02",
+      "case_id": "IT-175",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-175-DS-IT-03",
+      "case_id": "IT-175",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-03",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-176-DS-IT-02",
+      "case_id": "IT-176",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R9-IT-176-DS-IT-03",
+      "case_id": "IT-176",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-03",
+      "execution_round": 9,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R10-IT-170-DS-IT-02",
+      "case_id": "IT-170",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 10,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R10-IT-171-DS-IT-02",
+      "case_id": "IT-171",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 10,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R10-IT-172-DS-IT-02",
+      "case_id": "IT-172",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 10,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R10-IT-173-DS-IT-02",
+      "case_id": "IT-173",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 10,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R10-IT-174-DS-IT-02",
+      "case_id": "IT-174",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 10,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R10-IT-175-DS-IT-02",
+      "case_id": "IT-175",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 10,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R10-IT-176-DS-IT-02",
+      "case_id": "IT-176",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 10,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R11-IT-170-DS-IT-02",
+      "case_id": "IT-170",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 11,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R11-IT-171-DS-IT-02",
+      "case_id": "IT-171",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 11,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R11-IT-172-DS-IT-02",
+      "case_id": "IT-172",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 11,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R11-IT-173-DS-IT-02",
+      "case_id": "IT-173",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 11,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R11-IT-174-DS-IT-02",
+      "case_id": "IT-174",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 11,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R11-IT-175-DS-IT-02",
+      "case_id": "IT-175",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 11,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R11-IT-176-DS-IT-02",
+      "case_id": "IT-176",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 11,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R13-IT-170-DS-IT-02",
+      "case_id": "IT-170",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 13,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R13-IT-171-DS-IT-02",
+      "case_id": "IT-171",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 13,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R13-IT-172-DS-IT-02",
+      "case_id": "IT-172",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 13,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R13-IT-173-DS-IT-02",
+      "case_id": "IT-173",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 13,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R13-IT-174-DS-IT-02",
+      "case_id": "IT-174",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 13,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R13-IT-175-DS-IT-02",
+      "case_id": "IT-175",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 13,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R13-IT-176-DS-IT-02",
+      "case_id": "IT-176",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 13,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R15-IT-170-TD-IT-19",
+      "case_id": "IT-170",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-19",
+      "execution_round": 15,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R15-IT-171-TD-IT-19",
+      "case_id": "IT-171",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-19",
+      "execution_round": 15,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R15-IT-172-TD-IT-19",
+      "case_id": "IT-172",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-19",
+      "execution_round": 15,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R15-IT-173-TD-IT-19",
+      "case_id": "IT-173",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-19",
+      "execution_round": 15,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R15-IT-174-TD-IT-19",
+      "case_id": "IT-174",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-19",
+      "execution_round": 15,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R15-IT-175-TD-IT-19",
+      "case_id": "IT-175",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-19",
+      "execution_round": 15,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R15-IT-176-TD-IT-19",
+      "case_id": "IT-176",
+      "classification": "TEST_ERROR",
+      "unique_defect": "TD-IT-19",
+      "execution_round": 15,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R16-IT-170-DS-IT-02",
+      "case_id": "IT-170",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 16,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R16-IT-171-DS-IT-02",
+      "case_id": "IT-171",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 16,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R16-IT-172-DS-IT-02",
+      "case_id": "IT-172",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 16,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R16-IT-173-DS-IT-02",
+      "case_id": "IT-173",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 16,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R16-IT-174-DS-IT-02",
+      "case_id": "IT-174",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 16,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R16-IT-175-DS-IT-02",
+      "case_id": "IT-175",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 16,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R16-IT-176-DS-IT-02",
+      "case_id": "IT-176",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 16,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R17-IT-170-DS-IT-02",
+      "case_id": "IT-170",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 17,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R17-IT-171-DS-IT-02",
+      "case_id": "IT-171",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 17,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R17-IT-172-DS-IT-02",
+      "case_id": "IT-172",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 17,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R17-IT-173-DS-IT-02",
+      "case_id": "IT-173",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 17,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R17-IT-174-DS-IT-02",
+      "case_id": "IT-174",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 17,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R17-IT-175-DS-IT-02",
+      "case_id": "IT-175",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 17,
+      "resolved": true
+    },
+    {
+      "error_id": "ERR-R17-IT-176-DS-IT-02",
+      "case_id": "IT-176",
+      "classification": "AUTOMATION_BLOCKED",
+      "unique_defect": "DS-IT-02",
+      "execution_round": 17,
+      "resolved": true
+    }
+  ],
+  "errors_note": "errors は未解決のみの文字列配列（0件）。全エラー記録（166件、全件 resolved）は error_records と reports/integration-test/error-report.json",
+  "test_foundation_return": {
+    "execution": "EXECUTED",
+    "pytest_executed": true,
+    "verify_unchanged_used": false,
+    "scoped_execution": {
+      "path": "reports/integration-test/scoped-execution.json",
+      "sha256": "b9f5c626844dd8bbe15ce0d347047ed33339c7d11e9bfcc194b37eee28b01d0e"
+    },
+    "execution_round_archive": {
+      "path": "reports/integration-test/executions/SDD-MC-20261217-001/round-18/execution.json",
+      "sha256": "9a79910fc416ac7d5fa31655b0fbe3278fb700a8e3856c25babaf14174b38dc3"
+    },
+    "junit": {
+      "path": "reports/integration-test/junit.xml",
+      "sha256": "43b1f54be08db67ca5769bc9aadcb3d7b748c6f6d87a3a52ee305cacbaa30f10"
+    }
+  },
+  "dast_verification_return": {
+    "round_17": {
+      "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-17.json",
+      "sha256": "527ce20608f2fb2d39ee384416529708a01f05c245458b243d8c7613afa01aac",
+      "result_source": "REUSED_VERIFIED",
+      "diagnosis_executed": false,
+      "status": "FAIL"
+    },
+    "round_18": {
+      "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-18.json",
+      "sha256": "163c6639a20999e545d9ebae7d49c0322f9795b5b77e12914d8872f59bf04b05",
+      "result_source": "REUSED_VERIFIED",
+      "diagnosis_executed": false,
+      "status": "PASS"
+    }
+  }
+}

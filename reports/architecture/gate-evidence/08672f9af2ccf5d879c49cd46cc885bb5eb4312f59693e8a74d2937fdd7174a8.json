@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "audit_scope": "ARCHITECTURE",
+  "source_baseline_sha256": null,
+  "criteria": {
+    "discovered": [
+      "authentication-authorization",
+      "cross-phase-security-consistency",
+      "data-protection",
+      "dependency-configuration",
+      "error-logging",
+      "input-validation-injection",
+      "secret-credentials",
+      "security-test-coverage"
+    ],
+    "total": 8,
+    "pass": 7,
+    "not_applicable": 1,
+    "fail": 0
+  },
+  "issues": {
+    "total": 2,
+    "unresolved": 0,
+    "blocking": 0
+  },
+  "errors": [],
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "design_manifest_sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce",
+  "report_sha256": "a8d0ce8a0e31905028a4dda559431557d4beb9a2132f823cab87b3b4a48ba01d",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "input_packet": {
+    "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/e2e3732ca176695622a5d2e563fcf159a274a1f2ae4acb19f4bbf4ceeeab07ae.json",
+    "sha256": "c44ddb3148705c2feafe086eddfecf883a26700f7d5cb045dcccab08003ff3c4",
+    "run_id": "SDD-MC-20261217-001",
+    "scope": "ARCHITECTURE"
+  }
+}

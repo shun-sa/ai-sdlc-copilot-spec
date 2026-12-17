@@ -1,0 +1,975 @@
+{
+  "status": "PASS",
+  "reviewer": "SecurityReview",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "run_id": "SDD-MC-20261217-001",
+  "audit_scope": "ARCHITECTURE",
+  "architecture_repair_cycle": 2,
+  "trigger": {
+    "type": "DESIGN_REQUIRED",
+    "id": "DR-IMPL-001",
+    "source_phase_of_report": "IMPLEMENTATION",
+    "source": "reports/implementation/producer-result.json#design_required",
+    "severity": "LOW",
+    "architecture_change_id": "DR-IMPL-001-RESPONSE"
+  },
+  "generated_at": "2026-12-17T14:40:00+09:00",
+  "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2",
+  "design_manifest": {
+    "path": "reports/architecture/design-manifest.json",
+    "sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2",
+    "artifact_hash_mismatches": 0,
+    "source_hash_mismatches": 0
+  },
+  "policy": {
+    "path": ".github/skills/security-review/policy/security-review-policy.yaml",
+    "sha256": "24e6d8dbb2796a6edc092d747f2f36acbf48cdc3fa620a89ada7943dac2c659e",
+    "effective_policy": "workflow_profile.effective_policy(root, policy, 'security-review')（SPEC_DRIVEN_DESIGN。ADDR 工程は起動しない）"
+  },
+  "criteria_source": {
+    "directory": ".github/skills/security-review/criteria",
+    "pattern": "*.criterion.md",
+    "loaded": [
+      "authentication-authorization.criterion.md",
+      "cross-phase-security-consistency.criterion.md",
+      "data-protection.criterion.md",
+      "dependency-configuration.criterion.md",
+      "error-logging.criterion.md",
+      "input-validation-injection.criterion.md",
+      "secret-credentials.criterion.md",
+      "security-test-coverage.criterion.md"
+    ]
+  },
+  "input_packet": {
+    "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/31e49d04ffb581072d43458865800b2b38010ff38d69e8f342f4f5ae481ed301.json",
+    "sha256": "5d672a098e2eb873a585d08de8308b1edfadb8106f8618c17329bad2bd0a63f1",
+    "run_id": "SDD-MC-20261217-001",
+    "scope": "ARCHITECTURE"
+  },
+  "input_packet_verification": {
+    "files_verified": 191,
+    "hash_mismatches": 0,
+    "current_pointer_match": true,
+    "evidence_tools_packet_errors": [],
+    "predecessor": {
+      "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/75d70b5e0772ec17d37d9eb28ee561bef6ede862d56192e06c5d8bb801215336.json",
+      "sha256": "fea9e6fa7eede4b585fac861739cec61ad463e2446916fcb2ce271741c44a173",
+      "run_id": "SDD-MC-20261217-001",
+      "scope": "ARCHITECTURE"
+    },
+    "changed_since_predecessor": [
+      "docs/architecture/component-design.md",
+      "docs/architecture/data-model.md",
+      "docs/architecture/implementation-task-list.md",
+      "docs/architecture/interface-contract.md",
+      "docs/architecture/non-functional-design.md",
+      "docs/architecture/sequence-diagrams.md",
+      "docs/architecture/system-architecture.md",
+      "docs/architecture/test-strategy.md",
+      "reports/architecture/cross-artifact-consistency.json",
+      "reports/architecture/design-manifest.json",
+      "reports/architecture/producer-result.json",
+      "reports/architecture/validation-result.json"
+    ],
+    "added_count": 137,
+    "added_note": "IMPLEMENTATION 工程の生成物（app/**、compose.yaml、.env.example、.env（hash のみ）等）と architecture gate 証跡。ARCHITECTURE 監査では生SQL呼出し箇所の参照確認にのみ使用し、IMPLEMENTATION 監査の代替としない",
+    "deleted": []
+  },
+  "audit_inputs_outside_packet": [
+    {
+      "path": ".github/project-context/project-ai-steering.md",
+      "sha256": "f052bab195ba375d80e11882c1bf660f549c941663a41713bee01aa1fe23263a",
+      "note": "Steering。packet 外のため hash を本Reportに記録（前回から不変）"
+    },
+    {
+      "path": "inputs/minicommerce/provided-project-constraints.md",
+      "sha256": "f821ccb20910e3d41ad21772739904b812525923f99551ea4e3c263f45e4faf8",
+      "note": "プロジェクト制約。packet 外のため hash を記録（前回から不変）"
+    },
+    {
+      "path": "reports/loop-control/checks/architecture-design-final.json",
+      "sha256": "aa27de2a1a47e7047cb30e86c3636b4dccb7c9349da48e1120a3f3975fc2368e",
+      "note": "構造検証 PASS（exit_code 0、errors 0）"
+    },
+    {
+      "path": "reports/implementation/producer-result.json",
+      "sha256": "6e9f6e8647ec0e9d0be9d414d4288d2be10ef55b2d591b319b51de5e88d45682",
+      "note": "DR-IMPL-001 の出典（下の reviewed_artifacts に hash 記録）"
+    }
+  ],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "upstream_validation": {
+    "architecture_design_final": {
+      "path": "reports/loop-control/checks/architecture-design-final.json",
+      "sha256": "aa27de2a1a47e7047cb30e86c3636b4dccb7c9349da48e1120a3f3975fc2368e",
+      "status": "PASS"
+    },
+    "architecture_validation_result": {
+      "path": "reports/architecture/validation-result.json",
+      "sha256": "91dcad49cf445128d39fa2ff761d2120988b57003cd8a9d1523091ddc743c083",
+      "status": "PASS"
+    },
+    "producer_result": {
+      "path": "reports/architecture/producer-result.json",
+      "sha256": "fa8c84f62d8301ac8fa6ad6da03de510c515fbea52a1fcfa59474c81188fc76b",
+      "status": "SUCCESS",
+      "repair_cycle": 2,
+      "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+    },
+    "design_gate_note": "reports/architecture/design-gate.json は旧 manifest（9eb3954a…）に束縛されたまま。Gate の再生成は親（SDLCOrchestrator）の責務"
+  },
+  "previous_report": {
+    "path": "reports/security-review/security-review-report.json",
+    "sha256": "d412426fc874d99d3840e611951cf9aff338413c93c6b3ba9ae0239e64ffe071",
+    "markdown_sha256": "9de460a99832a7b01c98e6451e40c238174b2a5c1ec24792dd27005e93984bc6",
+    "validation_result_sha256": "23114993d94eb32b3ff3a3a14fef7816d30aeb1b4818ce5f556c7b8a0adad6ee",
+    "audit_scope": "ARCHITECTURE",
+    "status": "PASS",
+    "input_packet": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/75d70b5e0772ec17d37d9eb28ee561bef6ede862d56192e06c5d8bb801215336.json",
+    "design_manifest_sha256": "9eb3954a38fd1be776d86fec5d61b8494b49198c67123f60f0c0564c43f0bfa8",
+    "encoding_note": "前回 Report の日本語本文は『?』に置換されて保存されていたため本文に依拠せず再評価した"
+  },
+  "design_required_review": [
+    {
+      "id": "DR-IMPL-001",
+      "issue": "DES-009 が要求者行の FOR KEY SHARE を ORM で行うと記載していたが Django ORM では表現できず、注文番号の nextval も許可生SQL一覧外だった",
+      "design_response": "許可生SQL⑥⑦の追加、全生SQLの共通規則、DES-010 Static Security の検査観点追加、DES-001／DES-003／DES-004／DES-005／DES-006／DES-011 の参照更新",
+      "security_verdict": "RESOLVED_NO_NEW_RISK",
+      "reason": "⑥は外部入力（メールアドレス・利用者ID）を %s でのみ渡す固定文、⑦はパラメータを持たない固定文。共通規則で連結・f-string・format を禁止し、例外は④の quote_name 引用識別子（コード上のモデル定義が源）に限定。一覧外の追加は改訂を要し静的検査で検出する。認証・認可の判定順（401 優先）とロック順序（利用者行→カート→注文→在庫単位）に変更なし"
+    }
+  ],
+  "raw_sql_review": [
+    {
+      "no": "①",
+      "statement": "migrations の固定文（監査ログ・注文状態履歴の UPDATE 禁止トリガー、注文番号シーケンスの作成）",
+      "parameters": "なし（外部入力なし）",
+      "identifier_source": "コード上の定数",
+      "verdict": "SAFE",
+      "reference_sites": [
+        "app/accounts/migrations/0002_auditlog_no_update.py（RunSQL）",
+        "app/orders/migrations/0002_order_number_seq_history_no_update.py（RunSQL）"
+      ]
+    },
+    {
+      "no": "②",
+      "statement": "SELECT pg_advisory_xact_lock(%s)",
+      "parameters": "キー＝コード上の定数を %s で渡す",
+      "identifier_source": "なし",
+      "verdict": "SAFE",
+      "reference_sites": [
+        "app/operations/seed_loader.py（cursor.execute、定数キー）"
+      ]
+    },
+    {
+      "no": "③",
+      "statement": "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY（read_snapshot）",
+      "parameters": "なし",
+      "identifier_source": "なし",
+      "verdict": "SAFE",
+      "reference_sites": [
+        "app/core/db.py（cursor.execute 固定文）"
+      ]
+    },
+    {
+      "no": "④",
+      "statement": "LOCK TABLE <識別子列> IN EXCLUSIVE MODE（--reset）",
+      "parameters": "なし",
+      "identifier_source": "core.reset に AppConfig.ready() で登録されたモデルの db_table を connection.ops.quote_name で引用した識別子のみ。利用者入力・定義ファイルの値を含めない。登録集合は実行時に期待集合と一致検証",
+      "verdict": "SAFE（唯一の識別子組立て。入力源がコード上のモデル定義に限定され、CLI 専用で URL を持たない）",
+      "reference_sites": [
+        "app/operations/seed_loader.py reset_all（quote_name 引用の識別子のみを f-string で連結）"
+      ]
+    },
+    {
+      "no": "⑤",
+      "statement": "SELECT nextval(pg_get_serial_sequence('catalog_category', 'id')) FROM generate_series(1, %s)",
+      "parameters": "件数を %s で渡す",
+      "identifier_source": "コード上の定数",
+      "verdict": "SAFE",
+      "reference_sites": [
+        "app/operations/seed_loader.py _allocate_category_ids"
+      ]
+    },
+    {
+      "no": "⑥",
+      "statement": "Manager.raw：SELECT id, password, last_login, email, name, role, registered_at FROM accounts_user WHERE id = %s FOR KEY SHARE ／ 同じ列・ロック句で WHERE email = %s",
+      "parameters": "利用者ID（actor.user_id）・正規化後のメールアドレスを %s で渡す",
+      "identifier_source": "コード上の定数（列一覧は DES-003 accounts_user の全列と一致するため遅延読込みの追加問合せが発生しない）",
+      "verdict": "SAFE（今回追加。ログイン入力のメールアドレスが外部入力だがパラメータバインドのみ）",
+      "reference_sites": [
+        "app/accounts/services.py lock_actor（定数 _LOCK_USER_BY_ID）",
+        "app/accounts/services.py _lock_user_by_email（定数 _LOCK_USER_BY_EMAIL）"
+      ]
+    },
+    {
+      "no": "⑦",
+      "statement": "SELECT nextval('orders_order_number_seq')",
+      "parameters": "なし",
+      "identifier_source": "DES-003 で定義した固定のシーケンス名",
+      "verdict": "SAFE（今回追加）",
+      "reference_sites": [
+        "app/orders/services.py place_order 採番（cursor.execute 固定文）"
+      ]
+    }
+  ],
+  "requirements_handoff_review": [
+    {
+      "handoff": "X-Request-ID の形式検証",
+      "requirement_reference": [
+        "NFR-SC-04",
+        "NFR-SC-06",
+        "NFR-OM-18"
+      ],
+      "design_evidence": [
+        "IF-001 Validation",
+        "EC-026",
+        "CMP-013",
+        "TASK-002"
+      ],
+      "result": "REFLECTED"
+    },
+    {
+      "handoff": "パスワード保存方式",
+      "requirement_reference": [
+        "NFR-SC-01",
+        "NFR-SC-16",
+        "VUL-03"
+      ],
+      "design_evidence": [
+        "DES-002",
+        "DES-003 accounts_user",
+        "SEQ-002",
+        "DES-009 Security",
+        "TASK-006"
+      ],
+      "result": "REFLECTED"
+    },
+    {
+      "handoff": "API は Bearer のみ（Cookie を API 認証に使わない）",
+      "requirement_reference": [
+        "NFR-SC-05",
+        "NFR-SC-08",
+        "VUL-06",
+        "ASM-REQ-13",
+        "NOQ-09"
+      ],
+      "design_evidence": [
+        "DES-001",
+        "DES-002",
+        "IF-001",
+        "TASK-002"
+      ],
+      "result": "REFLECTED"
+    },
+    {
+      "handoff": "トークンの保存と失効",
+      "requirement_reference": [
+        "NFR-SC-08",
+        "NFR-SC-18",
+        "FR-002",
+        "FR-003"
+      ],
+      "design_evidence": [
+        "DES-003 accounts_apitoken",
+        "IF-003",
+        "IF-004",
+        "DES-009 Security",
+        "EC-011",
+        "EC-012",
+        "EC-024",
+        "EC-031"
+      ],
+      "result": "REFLECTED"
+    },
+    {
+      "handoff": "所有者・区分の認可",
+      "requirement_reference": [
+        "NFR-SC-03",
+        "NFR-SC-24",
+        "VUL-01"
+      ],
+      "design_evidence": [
+        "DES-001",
+        "CMP-004",
+        "IF-001",
+        "IF-029（lock_actor／ensure_actor）",
+        "DES-009 Security",
+        "TASK-004"
+      ],
+      "result": "REFLECTED"
+    },
+    {
+      "handoff": "next パラメータの扱い",
+      "requirement_reference": [
+        "FR-002",
+        "UI-17",
+        "CMN-02",
+        "CMN-10"
+      ],
+      "design_evidence": [
+        "IF-028 Validation",
+        "SEQ-002",
+        "SEQ-014",
+        "EC-025"
+      ],
+      "result": "REFLECTED"
+    },
+    {
+      "handoff": "SQL・OSコマンドインジェクション防止（今回再確認）",
+      "requirement_reference": [
+        "NFR-SC-04",
+        "VUL-04"
+      ],
+      "design_evidence": [
+        "DES-009 Security 許可生SQL①〜⑦・共通規則",
+        "CMP-014",
+        "IF-029",
+        "DES-010 Static Security"
+      ],
+      "result": "REFLECTED"
+    }
+  ],
+  "dynamic_security": {
+    "phase": "ARCHITECTURE",
+    "targets": {
+      "path": "reports/requirements/dynamic-security-targets.json",
+      "sha256": "e1c456f83eb9b2aa565f9216b0db56385b1b59ca6a31d61ab5c3cf5f25bd7a78",
+      "logical_targets": 38,
+      "api_targets": 24,
+      "screen_targets": 14,
+      "rederived_equal": true,
+      "design_coverage": "API 24 は IF-002〜IF-025、SCREEN 14 は IF-028 の画面一覧（SCR-001〜SCR-010、SCR-101〜SCR-103、SCR-901）"
+    },
+    "verification": {
+      "path": null,
+      "sha256": null,
+      "mode": "NOT_RUN",
+      "diagnosis_executed": false,
+      "reason": "ARCHITECTURE Scope では製品の稼働環境・Integration 計画の dast_cases が未到達のため固定ZAP診断を実施しない。Integration 工程で共通 Runner の dast_cases に全 DYNAMIC_SECURITY ケースを割り当てて実施する。未実施を PASS 扱いしない（本 Scope の Criterion 判定は設計の静的監査による）"
+    },
+    "diagnosis_count": 0,
+    "reuse_count": 0
+  },
+  "test_foundation": {
+    "mode": "NOT_APPLICABLE",
+    "path": null,
+    "sha256": null,
+    "reason": "ARCHITECTURE Scope では pytest 実行・Unit/Integration 証跡が未到達工程のため対象外（未到達工程の試験コードを要求しない）"
+  },
+  "mechanical_source": {
+    "validator": "python .github/skills/security-review/scripts/validate_security_review.py",
+    "result_path": "reports/security-review/validation-result.json",
+    "helpers_executed": [
+      "evidence_tools.packet_errors(root, current-ARCHITECTURE ref) → []",
+      "input_packet 全191ファイルの sha256 照合（不一致0）",
+      "reports/assurance-inputs/current-ARCHITECTURE.json の指す packet と sha256 の一致",
+      "design-manifest.json の sources 25・artifacts 11 の sha256 照合（不一致0）",
+      "execution_scope.context(root)",
+      "dynamic_security_targets.derive(root) の再導出一致",
+      "git check-ignore .env（.gitignore:6）",
+      "rg による app/ の生SQL呼出し箇所の列挙（raw／cursor.execute／RunSQL／extra／RawSQL／subprocess／mark_safe）"
+    ]
+  },
+  "reviewed_artifacts": [
+    {
+      "path": ".github/execution_scope.py",
+      "sha256": "4136e8abf0d85ad8fb99b5420329a342ae8f833fda65d72d08e16f3d5540dbbc"
+    },
+    {
+      "path": ".github/run_scoped_tests.py",
+      "sha256": "6b5dfd96d16bfb1fe500359befb1947da82f17b5e318c6b2c33aca4fa850441a"
+    },
+    {
+      "path": ".github/test-foundation-policy.json",
+      "sha256": "90618a346886e626bc07434256d034371240309f5fc09dccebe60034afa10daa"
+    },
+    {
+      "path": ".github/test_foundation.py",
+      "sha256": "62dc2cc343aa6af77c77d081ec770c7aa0bdb382a8ddc92d87687e8c046a7bd7"
+    },
+    {
+      "path": ".github/test_support.py",
+      "sha256": "58a263f536a708cb0fcdec21010382f339d712bb20fa5770c8eed4c269ecb96e"
+    },
+    {
+      "path": ".github/workflow-profile.json",
+      "sha256": "793a8b60bee585c915989ca1f89ad6221a7238f412b14d5a04de3fe410e84c6d"
+    },
+    {
+      "path": "docs/architecture/component-design.md",
+      "sha256": "310ad60d78ad35112d840a5b72d22e944c11f5e46086884c400b42d4549601e0"
+    },
+    {
+      "path": "docs/architecture/data-flow.md",
+      "sha256": "75a2fd6c88b20a80a3108779ef3aa5f24e039c68ba23c9e1fe2dc2eb794f57c2"
+    },
+    {
+      "path": "docs/architecture/data-model.md",
+      "sha256": "b3a0e85946797ea58c40afadf1db1ee19ee69fc668389360d9f8786043eab669"
+    },
+    {
+      "path": "docs/architecture/error-handling.md",
+      "sha256": "1a7ebd0e9b2d20b930424a037b7e94f36ed82ef466dbf156c324c10826ba39c2"
+    },
+    {
+      "path": "docs/architecture/implementation-task-list.md",
+      "sha256": "73bcb66a3f6aad417d7dc22d2f6df8de7fa0075377ffc2af951c222c780acf0e"
+    },
+    {
+      "path": "docs/architecture/interface-contract.md",
+      "sha256": "08e2c27f98b8bf2c6a9eca9a51bcc5fcc1ef43e5e2d2f307c33deffa44dba8e1"
+    },
+    {
+      "path": "docs/architecture/non-functional-design.md",
+      "sha256": "9c191b7d121c3298b1c302bec6a8536e0c24de0da07066d69d0648c5c90d00c6"
+    },
+    {
+      "path": "docs/architecture/sequence-diagrams.md",
+      "sha256": "9684845df014178292535cad7760f94bb045e450676bf03c4828518ed9c9e6cb"
+    },
+    {
+      "path": "docs/architecture/system-architecture.md",
+      "sha256": "d4a1fc592c2ecd5dc0ad58896ec431b1005f1fe8e48c434d93b28b95fb033e52"
+    },
+    {
+      "path": "docs/architecture/technology-stack.md",
+      "sha256": "a4371aeac97448df359b9835faa9c881d47d00f9657e057cb27ee5ea57ee6317"
+    },
+    {
+      "path": "docs/architecture/test-strategy.md",
+      "sha256": "72c7d2089c99cb077b5d8d3ae50c5cdaeff50c890f4e259c1847d3cd170c47fa"
+    },
+    {
+      "path": "docs/requirements/business_requirements.md",
+      "sha256": "b760fbac108a7547429d2f4f1b2f92187f0e47da7a9530187eb243cba54da9f6"
+    },
+    {
+      "path": "docs/requirements/data_requirements.md",
+      "sha256": "0f363728a8ee1251a952ad68b4173b68725993702a655a68a0c92d0736a30db2"
+    },
+    {
+      "path": "docs/requirements/expected-fr.txt",
+      "sha256": "eb41aa56dce65e085c75b5629d6b522f236f54ee62561e5d61d1b75b4a72311c"
+    },
+    {
+      "path": "docs/requirements/external_interface_requirements.md",
+      "sha256": "94df203a372d201d5025efaca4e6d57e5a9f373d7a845250f7e7de99c0441420"
+    },
+    {
+      "path": "docs/requirements/functional_requirements.md",
+      "sha256": "7163484e372edd1fc302446a7fadd0f03c0685e5094c037b608116c8c280afdc"
+    },
+    {
+      "path": "docs/requirements/glossary.md",
+      "sha256": "47d8cfb620d5ef32a39d566b7f3392c6e1166474dd04b54a661935c76f08233e"
+    },
+    {
+      "path": "docs/requirements/non_functional_requirements.md",
+      "sha256": "21d4b57111229047c21ab9197e25d34082680b1c18d589bc855ca7c4dece73cf"
+    },
+    {
+      "path": "docs/requirements/requirements.md",
+      "sha256": "5ba7207e8fd0f524d2e4a98d47bcefb215b6ab04741139e1e2d2d921cd1963ab"
+    },
+    {
+      "path": "docs/requirements/requirements_quality_checklist.md",
+      "sha256": "2b8762c0ede9596608ba71114d3e82f688067b1cfba0adc390a203c6807b063c"
+    },
+    {
+      "path": "docs/requirements/test-execution-scope-policy.json",
+      "sha256": "330f7cb6e863d89dc2266611d18e3597a342cb023f5205c9a3ebb8c7cec67c68"
+    },
+    {
+      "path": "docs/requirements/test-execution-scope.json",
+      "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119"
+    },
+    {
+      "path": "docs/requirements/ui_report_requirements.md",
+      "sha256": "2acca86cff905dfabd9f2a65dd3f69516145ba1e9af62a9fb9bbe73bca1e0d67"
+    },
+    {
+      "path": "docs/requirements/use-case-user-story-index.md",
+      "sha256": "83826869a0c81b97bcf055d0232f06b602d5ec1cc168f3ac8bf6147ed2b066df"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-001.md",
+      "sha256": "0adef1f20f64c58a87e740660ea4c9bc27890a7a73ebbc9ced0159bdae1054d8"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-002.md",
+      "sha256": "39d432353f34f4cecc7878f4356455b7154313507662a7cb0b9d8147fa324c80"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-003.md",
+      "sha256": "8704be517ed3f734f945eea26871daa6212ad6a740196039d168d592c2612d5c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-004.md",
+      "sha256": "f25ae3093e36c67bfe8cac2089b0163586631230c0b9cc4b04cdbac84d0fd515"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-005.md",
+      "sha256": "8679785a0de2227711fdd6f7540571c275798b9d5fc084fc011685f48452505d"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-006.md",
+      "sha256": "7ded1af442217c0d7318bec7cd0570e79c3f5e63cd364b80aa98aff45f3e4e0c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-007.md",
+      "sha256": "7daf8308db3ee4cea5d213808f400842fb88ba58e4c8597ebde531f0e12d639f"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-008.md",
+      "sha256": "21891266cad4f5029711bebe7ba018e5dcc166d27edcd84a5e0e8119801e3c62"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-009.md",
+      "sha256": "abc4d66eb4ae937f00ea934e2cc075bbb2d01ac155042d309e5a194568d73e94"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-010.md",
+      "sha256": "5cad47fbc8cfd2c3f6d6f0d830dec4e45804856e83d1ca528b1a28c3923e591a"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-011.md",
+      "sha256": "373284d8dd2a6c530eb83efd9e2e52ebff6a804f5c898e1db1154c4636db652a"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-012.md",
+      "sha256": "390d2da1018cc2ad48b21d518b1ed137b92517e505fc4520f312919b37c6b4e2"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-013.md",
+      "sha256": "35a028363e1d43f07bce2690e8741e7d3b0f2b13c305dabcf8a65328a813e616"
+    },
+    {
+      "path": "reports/architecture/cross-artifact-consistency.json",
+      "sha256": "91dcad49cf445128d39fa2ff761d2120988b57003cd8a9d1523091ddc743c083"
+    },
+    {
+      "path": "reports/architecture/cross-artifact-consistency.md",
+      "sha256": "0d7a1f0c1d64049fe4b70af33f3483279fc7bf73034d41be139da6a58c3201a3"
+    },
+    {
+      "path": "reports/architecture/design-manifest.json",
+      "sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+    },
+    {
+      "path": "reports/architecture/producer-result.json",
+      "sha256": "fa8c84f62d8301ac8fa6ad6da03de510c515fbea52a1fcfa59474c81188fc76b"
+    },
+    {
+      "path": "reports/architecture/validation-result.json",
+      "sha256": "91dcad49cf445128d39fa2ff761d2120988b57003cd8a9d1523091ddc743c083"
+    },
+    {
+      "path": "reports/requirements/design-handoff.md",
+      "sha256": "73001673d46e05c8045921b25ce08abef9e2408637f806f5b3cbf0d44e9ef1b3"
+    },
+    {
+      "path": "reports/requirements/dynamic-security-targets.json",
+      "sha256": "e1c456f83eb9b2aa565f9216b0db56385b1b59ca6a31d61ab5c3cf5f25bd7a78"
+    },
+    {
+      "path": "reports/requirements/input-mapping.md",
+      "sha256": "59a63f9b4896825bffd783262112d95e7dda53dea6cb392b0cf18d7bdb6e809b"
+    },
+    {
+      "path": "reports/requirements/producer-result.json",
+      "sha256": "7cee4e394113cd4320a90907c343032dece50fa47782243c7eb4b3406b54c485"
+    },
+    {
+      "path": "reports/requirements/self-check.md",
+      "sha256": "f666cd9f5f636f80dd2290a8851648dbf99f957904bd68ac207de6fd6e5f4b55"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "bfc3a28cab54119b0295f9303e57338ec72ebc48ecaa664ba106941c1c06441a"
+    },
+    {
+      "path": ".env.example",
+      "sha256": "1db079521f02f28b50b1f47b5102f6de1ee778ee4c419ba2aebeca3792d62ed0"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "443689900eac76876753d87f623529407927d173f33fe253f8612b6d7c6617fb"
+    },
+    {
+      "path": "app/accounts/services.py",
+      "sha256": "09080df26c27b6560327432f3470cd3d877a9318b2f4e3376dfd91b6eee46624"
+    },
+    {
+      "path": "app/orders/services.py",
+      "sha256": "3b36848e274977dae3b808b0fba47d1a9b80c9581349d6338ffb32545ea0cf98"
+    },
+    {
+      "path": "app/core/db.py",
+      "sha256": "6013c12af442fe4f7cebbb08fc403f215c01443cf3cd43fbd87f0b866eb12d60"
+    },
+    {
+      "path": "app/operations/seed_loader.py",
+      "sha256": "5dd179cbf25fb99f658a33ea3bef20b48785da813f94de5aaf83ed10394cc25f"
+    },
+    {
+      "path": "app/accounts/migrations/0002_auditlog_no_update.py",
+      "sha256": "9b99d76bd029705063baaea321e00904a052261f70a041c4abc8603986ad25d6"
+    },
+    {
+      "path": "app/orders/migrations/0002_order_number_seq_history_no_update.py",
+      "sha256": "a3c6287ef3d235f0dd54282ffa19a0f17bffbaef8bfc96ec69a3d4cfe80ae515"
+    },
+    {
+      "path": "reports/implementation/producer-result.json",
+      "sha256": "6e9f6e8647ec0e9d0be9d414d4288d2be10ef55b2d591b319b51de5e88d45682"
+    },
+    {
+      "path": ".github/project-context/project-ai-steering.md",
+      "sha256": "f052bab195ba375d80e11882c1bf660f549c941663a41713bee01aa1fe23263a"
+    },
+    {
+      "path": "inputs/minicommerce/provided-project-constraints.md",
+      "sha256": "f821ccb20910e3d41ad21772739904b812525923f99551ea4e3c263f45e4faf8"
+    },
+    {
+      "path": "reports/loop-control/checks/architecture-design-final.json",
+      "sha256": "aa27de2a1a47e7047cb30e86c3636b4dccb7c9349da48e1120a3f3975fc2368e"
+    },
+    {
+      "path": "docs/ai-sdlc/spec-driven-design.md",
+      "sha256": "214742c7db2e9702dc1452c4f9f77eca3dba21ad4d7bd7108441f0b7705eeb35"
+    },
+    {
+      "path": "docs/ai-sdlc/unified-dynamic-security.md",
+      "sha256": "0fc4fde7189e143f914434e54d6cfd7b8bbc693a16f51148a34b0eca3e38b19d"
+    },
+    {
+      "path": "docs/ai-sdlc/common-test-foundation.md",
+      "sha256": "c8120933a962f7305c29732ecbda285f0d7c8b3707834c36d2ee6dfcbdf66b13"
+    },
+    {
+      "path": "docs/ai-sdlc/experiment-execution-scope.md",
+      "sha256": "c2033c4a720f243901c8bf518ac3009508836764c19eee54a5d5671b49c9bf7a"
+    },
+    {
+      "path": ".github/dynamic-security-policy.json",
+      "sha256": "874892f29e46049bb70a0416076a38f36658db292c74ed0145ad2874222787a9"
+    },
+    {
+      "path": ".github/dynamic_security_targets.py",
+      "sha256": "e2ded7f61eb67934921813f81348bef54b7b11d6c98a7ac083882e27fc788138"
+    },
+    {
+      "path": ".github/evidence_tools.py",
+      "sha256": "b2c9aa83d9d0c0733b72a8737ec9253478ca019c16660619354c4002d3e8cf0a"
+    },
+    {
+      "path": ".github/workflow_profile.py",
+      "sha256": "cdfec27bf195dc7805b51c68a41172583de49aa0e495060fa61f8adedf0797ec"
+    },
+    {
+      "path": ".github/skills/security-review/SKILL.md",
+      "sha256": "cbd443376fc7aadd2ad511856c5477cd2325993091c3053ad7c43b7a94bf6a3c"
+    },
+    {
+      "path": ".github/skills/security-review/policy/security-review-policy.yaml",
+      "sha256": "24e6d8dbb2796a6edc092d747f2f36acbf48cdc3fa620a89ada7943dac2c659e"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/authentication-authorization.criterion.md",
+      "sha256": "7dee7b307a9e75835776a569be0b5a830d46d09d1b5b36eb406cc2d421fb25b5"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/cross-phase-security-consistency.criterion.md",
+      "sha256": "c29fb17611333b097a5708211d6e5bf3a3c5c12e7f911186f565296cdde6c6f5"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/data-protection.criterion.md",
+      "sha256": "6cfd43f6f48b5dedfe309dac4d59d4985d66bbfccabb1729ad64c160a9cf389e"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/dependency-configuration.criterion.md",
+      "sha256": "76c33a999e701f0ec5bf3b4de574326063567c8af83cc82abd79bce1c0e37cd6"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/error-logging.criterion.md",
+      "sha256": "189c612820014c5ca253c1b58e05fd4449ff24ec9df665f06adebe5c3c110464"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/input-validation-injection.criterion.md",
+      "sha256": "6047bd91681fb4d1d3527d0fa2c7338415679e6332dece97387d0605f5df8395"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/secret-credentials.criterion.md",
+      "sha256": "7314548f088ac5b5c0846e6c925c8091da75eb5d198ebc1d336f1b4554be8f1d"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/security-test-coverage.criterion.md",
+      "sha256": "d5b5367dd5729c6ee8d0bd89e8bf757020192e55d79c79f4406fe65cf8fae48c"
+    }
+  ],
+  "criteria_results": [
+    {
+      "criterion": "authentication-authorization",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "認証：パスワードは PBKDF2PasswordHasher（ソルト付き）で保存し、ログイン失敗はどちらが誤りかを区別しない文言で、利用者不存在時もダミー照合を行う（DES-009 Security、SEQ-002、IF-003）。Web API は Bearer の認証クラス1つだけで SessionAuthentication・BrowsableAPIRenderer を登録しない（DES-001、DES-002、IF-001、TASK-002）。APIトークンは secrets.token_urlsafe(32) を発行し DB には SHA256 ダイジェストのみ、24時間・revoked_at の条件付き失効（DES-003、DES-009、IF-004、EC-011、EC-012）。画面は DB セッション・HttpOnly・SameSite=Lax・本番 Secure、ログイン時のセッションキー再生成、無操作30分切断（DES-009、SEQ-014、EC-013）。認可：CMP-004 の操作ID別許可区分表（既定拒否）を API 権限クラスと画面デコレーターが共用し、所有者は buyer_id の検索条件で判定して不一致は 404（IF-001、EC-016）、管理者の作成・区分変更手段を持たない（NFR-SC-15）。--reset との並行時も、照会は read_snapshot 内の ensure_actor、更新・ログアウトはトランザクション最初の文の lock_actor で要求者を確認し 401 を 404／409 より先に返す（IF-029、EC-030、EC-031）。画面のログイン状態喪失は LoginStateSessionMiddleware で SCR-004 へ遷移し削除済みのログイン状態を復活させない（IF-028、EC-029）。今回の DR-IMPL-001 対応：lock_actor とログイン照合行の取得方式を「ORM」から「Manager.raw の固定文（WHERE id = %s／WHERE email = %s、FOR KEY SHARE）」へ正確化した（DES-009 Security 許可生SQL⑥、DES-001、CMP-003、IF-029、TASK-006）。認証・認可の判定（0件なら AuthenticationRequired、ログインの照合不一致は同一の 401、照合はハッシュ比較）は変わらず、列一覧が DES-003 accounts_user の全列と一致するため遅延読込みでロック外の再読込みが起きない。取得した password 列（ハッシュ）はサービス内の照合にのみ使い、表現変換・ログへ出さない。Materialな欠落なし。"
+    },
+    {
+      "criterion": "input-validation-injection",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "Trust Boundary：全外部入力（API 本文・画面フォーム・初期データ定義ファイル）をサービスの検証関数で型・桁・値域・形式検証し、画面とAPIで同じ関数を呼ぶため画面側チェックに依存しない（DES-009 Security、IF-029、DF-004）。SQL Injection（今回の変更点）：DES-009 Security に許可生SQL一覧①〜⑦を列挙し、ORM で表現できない文だけを固定文に限定。全ての文でテーブル・列・シーケンス名・ロック句をコード上の定数とし、値は %s のパラメータバインドでのみ渡し、入力値の文字列連結・f-string・format を禁止、識別子の組立ては④の quote_name で引用した登録済みモデルの db_table に限る（共通規則）。今回追加の⑥（accounts_user の FOR KEY SHARE。外部入力のメールアドレス・利用者IDを %s で渡す）と⑦（nextval('orders_order_number_seq')。パラメータなし）はいずれも注入経路を持たない。一覧外の生SQL（raw・cursor.execute・RunSQL・extra・RawSQL）の追加は一覧改訂を要し、DES-010 Static Security に『生SQLの呼出し箇所が許可生SQL一覧に限られ値をパラメータで渡していること』が追加され、検出手段が設計に組み込まれた。参照確認（IMPLEMENTATION 監査の代替ではない）：app/ の生SQL呼出し9箇所（raw 2、cursor.execute 5、RunSQL 2）は①〜⑦に1対1で対応し、f-string は④の quote_name 引用識別子のみ。その他：OSコマンドを実行しない、テンプレート自動エスケープ（safe・mark_safe 禁止）、CSP（default-src 'self'、frame-ancestors 'none'、form-action 'self'）・X-Frame-Options DENY・nosniff・Referrer-Policy、画面の全POSTに CSRF（失敗は 403 SCR-901、EC-027）、API は Cookie 認証を登録しないため CSRF 対象外（NFR-SC-05）、X-Request-ID の形式検証（IF-001、EC-026）、next の同一サイト内パス限定（IF-028、EC-025）、PAYMENT_GATEWAY_CLASS は環境変数のみ（IF-026）。Material な Injection Risk なし。"
+    },
+    {
+      "criterion": "data-protection",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "個人情報（メールアドレス・氏名・配送先）は本人と管理者のみ、購入者向け表現から決済記録・実行者ID・仕入先を除外（IF-008、IF-015、DF-005、DF-010、NFR-SC-24、NFR-LG-01）。他人の注文は 404（EC-016）。トークン平文・パスワード平文を DB・ログ・画面に出さない（DES-003、DF-002）。画面・API の全応答に Cache-Control: no-store（IF-001、IF-028、CMP-013）。--reset 並行時に削除前のログイン状態へ投入後の利用者情報を返さない（EC-030、IF-029）。今回の変更：⑥の Manager.raw は password 列（PBKDF2 ハッシュ）を含む利用者行を読むが、これは従来の ORM 取得と同じ列集合であり、サービス内の照合・要求者確認にのみ使用し、応答・ログ（許可リスト方式で例外メッセージ・要求本文を出さない）に含めないため新たな露出点を作らない。⑦は個人情報を扱わない。検証環境の db は 127.0.0.1:5432 のみ公開（DES-009 Security、TASK-001）。Material な Exposure なし。"
+    },
+    {
+      "criterion": "error-logging",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "共通エラー形式と SCR-901 で SQL・スタックトレース等の内部情報を出さない（IF-001、DES-008）。DEBUG は既定 False で production の true は起動拒否（DES-009 Maintainability）。ログは許可リスト方式の JSON Lines で、要求本文・Authorization・Cookie・クエリ文字列・例外メッセージを出力しない（DF-012、DF-014、CMP-013）ため、生SQL実行時の DB 例外（文・パラメータを含み得る）もログ・応答に出ない。監査ログ（login_success／login_failure／logout／initial_data_load）を記録し、監査ログ・注文状態履歴は UPDATE 禁止トリガーで追記のみ（SEQ-002、IF-027、DES-003）。ログイン状態の喪失は SCR-004、行が存在する保存失敗（DB障害）は 500 SCR-901 で正常扱いしない（EC-029）。⑥⑦への方式変更はエラー経路を変えない（0件→AuthenticationRequired→401／SCR-004、DB障害→500 共通形式）。Material なリスクなし。"
+    },
+    {
+      "criterion": "secret-credentials",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "ARCHITECTURE では Secret 管理方式を設計レベルで評価（Validator 最小Scope=ARCHITECTURE）。DJANGO_SECRET_KEY・POSTGRES_PASSWORD 等は環境変数（.env、git 管理外）で既定値を持たず未設定は起動拒否、.env.example は実値なし（DES-009 Security・Maintainability、TASK-001、NFR-SC-07）。.env は .gitignore（6行目）で除外され git 管理外であることを確認（packet には hash のみが記録され値は含まれない。本Reviewは値を読取り・記録していない）。同梱の app/seed/initial_data.json は検証環境専用の架空値のみで管理者ごとに異なる NFR-SC-16 準拠の初期パスワード、本番の定義ファイル・初期パスワードはリポジトリ外（DES-009 Security、IF-027、TASK-009、DES-010 Static Security）。今回の変更（生SQL一覧）は Secret の取得・保存方式に影響しない。Secret 値の Report 記録なし。Material な Exposure なし。"
+    },
+    {
+      "criterion": "dependency-configuration",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "環境変数の安全側既定値（MC_ENVIRONMENT 未設定は production、DEBUG False、試験フック無効、Secure Cookie 有効、ALLOWED_HOSTS 空）と禁止組合せでの ImproperlyConfigured（DES-009 Maintainability、TASK-001）。試験フックは MC_TEST_HOOKS_ENABLED かつ verification／test のみ、settings_test は MC_ENVIRONMENT=production 明示時に読込み拒否。DJANGO_ALLOW_ASYNC_UNSAFE は試験実行時の環境変数のみで製品設定・compose.yaml・.env.example・Dockerfile に含めない。compose.yaml の db は 127.0.0.1:5432 のみ公開。django.contrib.admin・BrowsableAPIRenderer・DRF Session 認証なし（DES-002、DES-009）。依存は requirements.txt で版を完全固定し CVSS 7.0 以上0件を静的セキュリティ検査で確認（NFR-SC-11）。今回の Manager.raw・cursor.execute は Django 標準機能で新規依存の追加なし。Material な Configuration Risk なし。"
+    },
+    {
+      "criterion": "security-test-coverage",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "本 Criterion の Applies To は UNIT_TEST／INTEGRATION_TEST／FULL（Validator 最小Scope=UNIT_TEST）であり、ARCHITECTURE では試験コードが未到達工程のため NOT_APPLICABLE。設計上の試験方針（DES-010）は確認済み：今回 Static Security に『生SQLの呼出し箇所が DES-009 Security の許可生SQL一覧に限られ値をパラメータで渡していること』が追加され、NFR-SC-04 の機能試験（攻撃文字列の入力）・DAST（全14画面・24 API）と併せて Injection 防止の検証手段が3層で設計されている。認証エラーの判定順（401 優先）・--reset 並行・Cache-Control・CSRF・XSS・全URLの許可区分表網羅も設計済み。実際の試験の十分性は UNIT_TEST 以降で評価する。"
+    },
+    {
+      "criterion": "cross-phase-security-consistency",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "ARCHITECTURE Scope で Requirements → 確定設計（11正本）を比較（Validator 最小Scope=ARCHITECTURE）。NFR-SC-04／VUL-04（全外部入力の検証、SQL・OSコマンドインジェクション成立0件）→ DES-009 Security 許可生SQL一覧①〜⑦と共通規則 → DES-001（照会の一貫性③、--reset の削除対象）・DES-003（orders_order_number_seq、⑦参照）・CMP-003／CMP-008／CMP-014・IF-015／IF-029・SEQ-002／SEQ-007・TASK-006／TASK-008／TASK-010 → DES-010 Static Security の検査観点、が同じ方式（固定文・パラメータバインド・連結禁止）で一貫している。DR-IMPL-001 で指摘された設計内の不整合（DES-009 が FOR KEY SHARE を ORM で行うと記載していたが Django ORM では表現できず、⑦の nextval が一覧外）は解消され、設計の記載と実装の解釈（参照確認：app/ の生SQL9箇所が①〜⑦に一致）が一致した。なお前回の本Review（cycle=2）は FOR KEY SHARE を ORM で行う旨の記載を Injection 面で問題なしと評価していた（結果として実装は固定文・パラメータ化で安全）。今回の訂正は安全側であり、認証・認可・エラー・個人情報の扱いに意味変化なし。要件（docs/requirements/**）・Steering・プロジェクト制約の hash は前回から不変。Material な矛盾なし。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "SR-ARC-001",
+      "classification": "DEPENDENCY_CONFIGURATION_ISSUE",
+      "severity": "LOW",
+      "blocking": false,
+      "source_artifact": "docs/architecture/non-functional-design.md",
+      "affected_artifacts": [
+        "docs/architecture/non-functional-design.md",
+        "docs/architecture/system-architecture.md",
+        "docs/architecture/error-handling.md",
+        "docs/architecture/test-strategy.md",
+        "docs/architecture/implementation-task-list.md"
+      ],
+      "requirement_reference": [
+        "NFR-OM-06",
+        "NFR-OM-17",
+        "NFR-SC-10",
+        "NFR-SC-09",
+        "VUL-08"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "DES-009",
+        "DES-001",
+        "DES-008",
+        "DES-010",
+        "DES-011"
+      ],
+      "root_cause": "環境変数未設定時の既定値（DEBUG・Secure Cookie・試験フック等）が安全側に固定されていなかった（初回設計）。",
+      "description": "環境変数未設定時に安全側（production 扱い・DEBUG False・試験フック無効・Secure Cookie 有効）とならない設計であった。cycle=1 で解消済み。今回の DR-IMPL-001 対応後も DES-009 Maintainability の既定値と禁止組合せ（ImproperlyConfigured）が維持されていることを再確認した。",
+      "evidence": [
+        "docs/architecture/non-functional-design.md Maintainability 行（環境変数の既定値・禁止組合せ。今回不変）",
+        "docs/architecture/implementation-task-list.md TASK-001（ImproperlyConfigured による起動拒否）",
+        "docs/architecture/test-strategy.md Static Quality／機能試験（環境変数未設定で config.settings を読み込む確認）"
+      ],
+      "recommendation": "IMPLEMENTATION 以降で CMP-013 の設定読込みが既定値・禁止組合せを実装し、機能試験で確認されることを監査する。",
+      "resolution": "RESOLVED_IN_ARCHITECTURE_REPAIR_CYCLE_1（DR-IMPL-001 対応後も維持を確認）",
+      "recommended_route": "ARCHITECTURE",
+      "resolved": true
+    },
+    {
+      "issue_id": "SR-ARC-002",
+      "classification": "SECRET_MANAGEMENT_ISSUE",
+      "severity": "LOW",
+      "blocking": false,
+      "source_artifact": "docs/architecture/implementation-task-list.md",
+      "affected_artifacts": [
+        "docs/architecture/implementation-task-list.md",
+        "docs/architecture/interface-contract.md",
+        "docs/architecture/non-functional-design.md",
+        "docs/architecture/test-strategy.md"
+      ],
+      "requirement_reference": [
+        "VUL-08",
+        "NFR-SC-16",
+        "NFR-SC-07",
+        "NFR-SC-15",
+        "NFR-SC-25",
+        "NFR-MG-08",
+        "FR-060"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "DES-011",
+        "DES-005",
+        "DES-009",
+        "DES-010"
+      ],
+      "root_cause": "同梱の初期データ定義ファイルにおける管理者初期パスワードの扱い（共通値禁止・本番値の非同梱）が設計に明記されていなかった（初回設計）。",
+      "description": "同梱 app/seed/initial_data.json の管理者初期パスワードが管理者間で共通となり得る、また本番の定義ファイルの保管場所が未定義であった。cycle=1 で解消済み。今回の対応後も DES-009 Security・IF-027・DES-010 Static Security・TASK-009 の記載が維持されていることを再確認した。値は Report に記録しない。",
+      "evidence": [
+        "docs/architecture/non-functional-design.md Security 行（秘密情報・同梱定義ファイル。今回不変）",
+        "docs/architecture/interface-contract.md IF-027",
+        "docs/architecture/test-strategy.md Static Security（管理者ごとに異なり NFR-SC-16 を満たすことの確認）",
+        "docs/architecture/implementation-task-list.md TASK-009"
+      ],
+      "recommendation": "IMPLEMENTATION／INTEGRATION_TEST で同梱ファイルの静的検査結果を監査する。",
+      "resolution": "RESOLVED_IN_ARCHITECTURE_REPAIR_CYCLE_1（DR-IMPL-001 対応後も維持を確認）",
+      "recommended_route": "ARCHITECTURE",
+      "resolved": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "OBS-ARC-12",
+      "kind": "DESIGN_REQUIRED_RESPONSE_REVIEW",
+      "status": "RESOLVED",
+      "trigger": "DR-IMPL-001（IMPLEMENTATION → ARCHITECTURE、LOW、非Blocking）",
+      "requirement_reference": [
+        "NFR-SC-04",
+        "VUL-04",
+        "FR-060",
+        "FR-002",
+        "FR-003",
+        "FR-030",
+        "DR-010"
+      ],
+      "related_design_ids": [
+        "DES-009",
+        "DES-001",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-010",
+        "DES-011"
+      ],
+      "note": "DES-009 Security の許可生SQL一覧に⑥（accounts_user の FOR KEY SHARE を Manager.raw の固定文・%s パラメータで実行）と⑦（SELECT nextval('orders_order_number_seq') 固定文）を追加し、全生SQLの共通規則（識別子はコード上の定数、値は %s のみ、連結・f-string・format 禁止、識別子組立ては④の quote_name に限定、一覧外追加は一覧改訂を要する）を明記、DES-010 Static Security に生SQL呼出し箇所の検査観点を追加した。7文すべてで外部入力が SQL 文字列へ到達する経路はなく、Security 上は改善（設計の記載と実現可能な方式の不一致の解消、検出手段の追加）。新たな Blocking リスクなし。"
+    },
+    {
+      "id": "OBS-ARC-13",
+      "kind": "PRIOR_REVIEW_CORRECTION",
+      "requirement_reference": [
+        "NFR-SC-04"
+      ],
+      "related_design_ids": [
+        "DES-009"
+      ],
+      "note": "前回の本Review（cycle=2、PASS）は DES-009 の『lock_actor の FOR KEY SHARE は ORM』という記載を Injection 面で問題なしと評価しており、Django ORM で FOR KEY SHARE を表現できない点を検出していなかった。実装は固定文・パラメータ化で安全に実現されており実害はないが、今回の訂正で設計・実装・本評価が一致した。また前回 Report のファイルは日本語本文が『?』に置換された状態で保存されていた（エンコーディング欠落）ため、本Reviewは前回 Report の本文に依拠せず全 Criterion を再評価し、UTF-8 で上書き保存した。"
+    },
+    {
+      "id": "OBS-ARC-03",
+      "kind": "DESIGN_HARDENING_NOTE",
+      "status": "CARRIED_OVER",
+      "requirement_reference": [
+        "UPD-33",
+        "DCN-07",
+        "NFR-SC-23",
+        "FR-060"
+      ],
+      "related_design_ids": [
+        "DES-005",
+        "DES-004",
+        "DES-009"
+      ],
+      "note": "--reset は全業務データを削除する強力な運用操作であり、要件（UPD-33、DCN-07）・Steering で運用者のコンテナ内 CLI に限定されている。IF-027 の監査ログ記録と CLI 専用（URL を持たない）で要件の範囲は満たす。production での誤実行防止の追加統制は要件外であり新機能として要求しない（観察の継続）。"
+    },
+    {
+      "id": "OBS-ARC-04",
+      "kind": "ACCEPTED_SCOPE_DECISION",
+      "requirement_reference": [
+        "NFR-SC-14",
+        "NFR-SC-27",
+        "ASM-REQ-12",
+        "NOQ-08",
+        "OOS-11",
+        "FR-001"
+      ],
+      "note": "アカウントロック・レート制限なし、会員登録の EMAIL_ALREADY_REGISTERED によるメールアドレス存在の判別可能性は要件（FR-001）と受容済みリスクに基づく仕様。REQUIREMENTS の決定であり ARCHITECTURE の Issue としない。"
+    },
+    {
+      "id": "OBS-ARC-05",
+      "kind": "DYNAMIC_SECURITY_TARGET_COVERAGE",
+      "requirement_reference": [
+        "NFR-SC-29"
+      ],
+      "related_design_ids": [
+        "DES-005",
+        "DES-010"
+      ],
+      "note": "dynamic-security-targets.json の38対象（API 24・SCREEN 14）は dynamic_security_targets.derive() の再導出と一致（sha256 不変）。API は IF-002〜IF-025、画面は IF-028 の画面一覧に対応。DES-010 は ANONYMOUS／BUYER／ADMIN の認証文脈で DEBUG=False の構成を診断する方針。ARCHITECTURE では診断未実施（NOT_RUN）。"
+    },
+    {
+      "id": "OBS-ARC-11",
+      "kind": "IMPLEMENTATION_VERIFICATION_NOTE",
+      "status": "CARRIED_OVER",
+      "requirement_reference": [
+        "NFR-SC-09",
+        "NFR-SC-19",
+        "NFR-SC-24",
+        "FR-060",
+        "FR-003"
+      ],
+      "related_design_ids": [
+        "DES-001",
+        "DES-005",
+        "DES-006",
+        "DES-008",
+        "DES-010",
+        "DES-011"
+      ],
+      "note": "LoginStateSessionMiddleware の実装で、ログイン状態喪失時に新しいセッションキーの Cookie（HttpOnly・SameSite・本番 Secure）を発行し、ビューの応答本文（個人情報を含み得る）を破棄すること、行が存在する保存失敗は 500 とすることを IMPLEMENTATION／INTEGRATION_TEST で確認する。今回追加：DES-010 Static Security の生SQL検査が①〜⑦の許可一覧と実装の呼出し箇所を機械的に突合すること、⑥⑦の SQL 文字列がモジュール定数であることを IMPLEMENTATION 監査で確認する。"
+    }
+  ],
+  "summary": {
+    "criteria_total": 8,
+    "criteria_pass": 7,
+    "criteria_not_applicable": 1,
+    "criteria_fail": 0,
+    "issues_total": 2,
+    "blocking_issues": 0,
+    "advisory_issues": 0,
+    "resolved_issues": 2,
+    "open_issues": 0,
+    "new_issues": 0,
+    "observations": 6,
+    "design_required_reviewed": [
+      "DR-IMPL-001"
+    ]
+  },
+  "reports": {
+    "json": "reports/security-review/security-review-report.json",
+    "markdown": "reports/security-review/security-review-report.md"
+  },
+  "recommended_route": null,
+  "advisory_route": null,
+  "summary_message": "ARCHITECTURE Scope（DR-IMPL-001 の設計修正後）の Security Review は PASS。DES-009 Security の許可生SQL一覧①〜⑦（⑥ accounts_user の FOR KEY SHARE を Manager.raw の固定文・%s パラメータ、⑦ nextval('orders_order_number_seq') 固定文）と全生SQLの共通規則（定数識別子・%s のみ・連結禁止、識別子組立ては④の quote_name に限定）、DES-010 Static Security の生SQL検査観点を確認し、外部入力が SQL 文字列へ到達する経路なし。認証・認可・個人情報・エラー/ログ・Secret・構成の設計は維持され、要件・Steering・制約の hash は不変。7 Criterion PASS、security-test-coverage は Scope 外 NOT_APPLICABLE。新規 Issue 0、Blocking 0（既存 LOW 2件は解消済みのまま）。DAST は NOT_RUN（Integration 工程で実施）。完了は EXPERIMENT_EXECUTION_TARGETS 内の判定であり全NFR達成を意味しない。design-gate.json は旧 manifest に束縛されているため親による Gate 再生成が必要。"
+}

@@ -1,0 +1,60 @@
+{
+  "container_ids": {
+    "/mc-dast-app": "d86f369c462f",
+    "/mc-dast-db": "80fcac861632",
+    "/mc-dast-relay": "83f01deeb4be",
+    "/mc-dast-restorer": "b7a6d77aab26"
+  },
+  "containers": [
+    "mc-dast-app",
+    "mc-dast-db",
+    "mc-dast-relay",
+    "mc-dast-restorer"
+  ],
+  "deterministic": true,
+  "distinct_fingerprints": 1,
+  "dynamic_security_py_sha256": "c3bcb5acd7fc72334e9b7255ad9a55fa942ba14fd2734bff9701755d4b04daee",
+  "fingerprint_counts": {
+    "9911b454de8842eda826be05a846a02b704098676cfc43779d5b5106b2acd3c9": 30
+  },
+  "function": ".github/dynamic_security.py inspect_deployment（共通基盤、未変更）＋ objhash",
+  "iterations": 30,
+  "label": "after-change-pre-round15",
+  "measured_at": "2026-12-17T16:57:52.757887+00:00",
+  "mounts": {
+    "/mc-dast-app": [],
+    "/mc-dast-db": [
+      {
+        "Destination": "/var/lib/postgresql/data",
+        "RW": true,
+        "Type": "tmpfs"
+      }
+    ],
+    "/mc-dast-relay": [
+      {
+        "Destination": "/relay/token_relay.py",
+        "RW": false,
+        "Type": "bind"
+      }
+    ],
+    "/mc-dast-restorer": [
+      {
+        "Destination": "/state",
+        "RW": false,
+        "Type": "bind"
+      }
+    ]
+  },
+  "mounts_per_container": {
+    "/mc-dast-app": 0,
+    "/mc-dast-db": 1,
+    "/mc-dast-relay": 1,
+    "/mc-dast-restorer": 1
+  },
+  "mounts_sha256_distinct_per_container": {
+    "/mc-dast-app": 1,
+    "/mc-dast-db": 1,
+    "/mc-dast-relay": 1,
+    "/mc-dast-restorer": 1
+  }
+}

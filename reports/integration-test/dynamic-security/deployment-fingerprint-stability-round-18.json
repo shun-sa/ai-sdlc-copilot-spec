@@ -1,0 +1,28 @@
+{
+  "comparison": "bundle_errors と同じ比較：input_state(root, runtime, inspect_deployment(runtime)) == index.input_state（読取りのみ。準備・診断は実行しない）",
+  "deployment_fingerprint_counts": {
+    "9911b454de8842eda826be05a846a02b704098676cfc43779d5b5106b2acd3c9": 25
+  },
+  "deterministic": true,
+  "dynamic_security_py_sha256": "c3bcb5acd7fc72334e9b7255ad9a55fa942ba14fd2734bff9701755d4b04daee",
+  "index": {
+    "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/index.json",
+    "sha256": "d7a5017b447eea0e8ddb47b8f736d618ae8155cc837dbd57750b60740a118805"
+  },
+  "input_state_equal_count": 25,
+  "input_state_sha256_counts": {
+    "cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54": 25
+  },
+  "iterations": 25,
+  "measured_after_execution_round": 18,
+  "measured_at": "2026-12-17T18:01:33.320547+00:00",
+  "recorded_deployment_sha256": "9911b454de8842eda826be05a846a02b704098676cfc43779d5b5106b2acd3c9",
+  "recorded_input_state_sha256": "cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54",
+  "run_id": "SDD-MC-20261217-001",
+  "schema_version": 1,
+  "verification_round_18": {
+    "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-18.json",
+    "sha256": "163c6639a20999e545d9ebae7d49c0322f9795b5b77e12914d8872f59bf04b05"
+  },
+  "workflow_profile": "SPEC_DRIVEN_DESIGN"
+}

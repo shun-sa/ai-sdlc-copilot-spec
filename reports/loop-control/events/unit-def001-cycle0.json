@@ -1,0 +1,25 @@
+{
+  "action": "FAILURE",
+  "cycle": 0,
+  "validation_result": "reports/loop-control/checks/unit-test-validation.json",
+  "repair": "",
+  "recommended_route": "IMPLEMENTATION",
+  "signature": {
+    "origin_phase": "UNIT_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/web/decorators.py",
+    "requirement_reference": "FR-022",
+    "test_case": "UT-196",
+    "stable_error_type": "cart_screen_origin_reverse_500"
+  },
+  "run_id": "SDD-MC-20261217-001-unit-def001-0",
+  "errors": [
+    "UT-DEF-001: defect is unresolved.",
+    "UT-DEF-001: Regression rerun 'target_test' is not PASS.",
+    "UT-DEF-001: Regression rerun 'related_tests' is not PASS.",
+    "UT-DEF-001: Regression rerun 'full_suite' is not PASS.",
+    "UT-196: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+    "UT-197: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED"
+  ],
+  "impact": "UT-DEF-001 HIGH: ?????????????(FR-022/FR-023)???500"
+}

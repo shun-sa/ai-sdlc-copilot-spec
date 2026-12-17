@@ -1,0 +1,1072 @@
+{
+  "schema_version": 1,
+  "run_id": "SDD-MC-20261217-001",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "cases": {
+    "UT-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-010": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-011": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-02",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-012": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-013": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-014": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-015": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-016": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-03",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-017": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-12",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-018": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-019": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-020": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-021": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-022": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-023": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-024": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-025": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-18",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-026": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-027": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-028": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-029": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-030": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-031": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-032": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-033": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-034": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-035": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-036": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-037": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-038": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-039": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-040": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-041": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-042": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-043": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-044": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-045": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-046": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-047": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-048": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-049": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-050": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-051": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-052": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-053": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-054": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-055": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-056": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-057": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-058": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-059": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-23",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-060": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-061": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-062": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-063": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-064": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-065": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-066": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-067": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-068": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-069": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-070": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-071": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-072": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-073": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-074": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-075": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-076": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-077": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-078": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-079": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-080": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-081": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-082": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-083": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-084": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-085": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-086": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-087": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-088": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-023",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-089": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-090": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-091": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-092": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-025",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-093": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-094": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-095": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-096": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-097": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-098": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-099": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-100": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-09",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-101": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-102": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-103": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-104": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-105": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-106": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-107": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-108": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-109": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-032",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-110": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-111": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-112": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-113": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-114": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-045",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-115": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-116": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-117": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-118": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-044",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-119": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-042",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-120": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-121": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-122": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-123": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-124": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-125": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-126": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-127": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-128": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-129": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-130": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-131": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-132": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-133": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-134": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-135": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-136": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-137": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-138": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-139": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-140": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-141": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-142": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-143": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-144": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-145": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-146": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-147": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-148": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-149": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-150": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-151": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-152": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-03",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-153": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-154": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-155": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-156": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-157": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-158": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-159": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-160": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-161": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-162": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-163": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-02",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-164": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-165": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-166": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-167": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-EN-04",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-168": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-169": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-170": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-171": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-172": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-173": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-174": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-175": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-09",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-176": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-09",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-177": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-10",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-178": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-10",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-179": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-10",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-180": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-10",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-181": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-182": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-05",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-183": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-05",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-184": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-185": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-186": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-187": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-188": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-189": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-190": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-191": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-192": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-193": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-194": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-195": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-196": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-197": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-023",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-198": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-199": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-200": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-201": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-202": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-203": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-032",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-204": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-205": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-206": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-042",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-207": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-208": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-045",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-209": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+    },
+    "UT-EX-001": {
+      "category": "LOAD",
+      "basis_requirement_id": "NFR-PF-07",
+      "reason": "負荷・耐久の実測（10並列×10回）。今回の比較実験ではケース設計まで。機能観点（在庫が0未満にならない・在庫不足の通知）は UT の FUNCTIONAL ケースと結合試験で実施する"
+    },
+    "UT-EX-002": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-08",
+      "reason": "大規模データを前提とする性能実測。今回の比較実験ではケース設計まで（ページサイズ20／50件の機能規則は FR-011・FR-040 等の FUNCTIONAL ケースで実施）"
+    },
+    "UT-EX-003": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "運用環境でのログ全行の運用実測。今回の比較実験ではケース設計まで（JSONログの必須項目・許可リストの機能規則は FUNCTIONAL ケースで実施）"
+    }
+  }
+}

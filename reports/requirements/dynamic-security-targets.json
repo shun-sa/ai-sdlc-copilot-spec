@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "generated_by": "dynamic_security_targets.derive",
+  "source_hashes": {
+    "docs/requirements/functional_requirements.md": "7163484e372edd1fc302446a7fadd0f03c0685e5094c037b608116c8c280afdc",
+    "docs/requirements/non_functional_requirements.md": "21d4b57111229047c21ab9197e25d34082680b1c18d589bc855ca7c4dece73cf",
+    "docs/requirements/ui_report_requirements.md": "2acca86cff905dfabd9f2a65dd3f69516145ba1e9af62a9fb9bbe73bca1e0d67"
+  },
+  "targets": [
+    {
+      "target_id": "API-FR-001",
+      "kind": "API",
+      "role": "ANONYMOUS",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "ANONYMOUS"
+      ]
+    },
+    {
+      "target_id": "API-FR-002",
+      "kind": "API",
+      "role": "ANONYMOUS",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "ANONYMOUS"
+      ]
+    },
+    {
+      "target_id": "API-FR-003",
+      "kind": "API",
+      "role": "BUYER",
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "BUYER",
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "API-FR-004",
+      "kind": "API",
+      "role": "BUYER",
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "BUYER",
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "API-FR-010",
+      "kind": "API",
+      "role": "ANONYMOUS",
+      "requirement_ids": [
+        "FR-010"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "ANONYMOUS",
+        "BUYER",
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "API-FR-011",
+      "kind": "API",
+      "role": "ANONYMOUS",
+      "requirement_ids": [
+        "FR-011"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "ANONYMOUS",
+        "BUYER",
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "API-FR-012",
+      "kind": "API",
+      "role": "ANONYMOUS",
+      "requirement_ids": [
+        "FR-012"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "ANONYMOUS",
+        "BUYER",
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "API-FR-020",
+      "kind": "API",
+      "role": "BUYER",
+      "requirement_ids": [
+        "FR-020"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "API-FR-021",
+      "kind": "API",
+      "role": "BUYER",
+      "requirement_ids": [
+        "FR-021"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "API-FR-022",
+      "kind": "API",
+      "role": "BUYER",
+      "requirement_ids": [
+        "FR-022"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "API-FR-023",
+      "kind": "API",
+      "role": "BUYER",
+      "requirement_ids": [
+        "FR-023"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "API-FR-024",
+      "kind": "API",
+      "role": "BUYER",
+      "requirement_ids": [
+        "FR-024"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "API-FR-025",
+      "kind": "API",
+      "role": "BUYER",
+      "requirement_ids": [
+        "FR-025"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "API-FR-030",
+      "kind": "API",
+      "role": "BUYER",
+      "requirement_ids": [
+        "FR-030"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "API-FR-031",
+      "kind": "API",
+      "role": "BUYER",
+      "requirement_ids": [
+        "FR-031"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "API-FR-032",
+      "kind": "API",
+      "role": "BUYER",
+      "requirement_ids": [
+        "FR-032"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "API-FR-033",
+      "kind": "API",
+      "role": "BUYER",
+      "requirement_ids": [
+        "FR-033"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "API-FR-034",
+      "kind": "API",
+      "role": "BUYER",
+      "requirement_ids": [
+        "FR-034"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "API-FR-040",
+      "kind": "API",
+      "role": "ADMIN",
+      "requirement_ids": [
+        "FR-040"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "API-FR-041",
+      "kind": "API",
+      "role": "ADMIN",
+      "requirement_ids": [
+        "FR-041"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "API-FR-042",
+      "kind": "API",
+      "role": "ADMIN",
+      "requirement_ids": [
+        "FR-042"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "API-FR-043",
+      "kind": "API",
+      "role": "ADMIN",
+      "requirement_ids": [
+        "FR-043"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "API-FR-044",
+      "kind": "API",
+      "role": "ADMIN",
+      "requirement_ids": [
+        "FR-044"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "API-FR-045",
+      "kind": "API",
+      "role": "ADMIN",
+      "requirement_ids": [
+        "FR-045"
+      ],
+      "required_surface_ids": [],
+      "required_roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-001",
+      "kind": "SCREEN",
+      "role": "ANONYMOUS",
+      "requirement_ids": [
+        "SCR-001"
+      ],
+      "required_surface_ids": [
+        "SCR-001-OP01",
+        "SCR-001-OP02",
+        "SCR-001-OP03",
+        "SCR-001-OP04",
+        "SCR-001-OP05",
+        "SCR-001-OP06"
+      ],
+      "allow_error_screen": false,
+      "required_roles": [
+        "ANONYMOUS",
+        "BUYER",
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-002",
+      "kind": "SCREEN",
+      "role": "ANONYMOUS",
+      "requirement_ids": [
+        "SCR-002"
+      ],
+      "required_surface_ids": [
+        "SCR-002-OP01",
+        "SCR-002-OP02",
+        "SCR-002-OP03"
+      ],
+      "allow_error_screen": false,
+      "required_roles": [
+        "ANONYMOUS",
+        "BUYER",
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-003",
+      "kind": "SCREEN",
+      "role": "ANONYMOUS",
+      "requirement_ids": [
+        "SCR-003"
+      ],
+      "required_surface_ids": [
+        "SCR-003-OP01",
+        "SCR-003-OP02"
+      ],
+      "allow_error_screen": false,
+      "required_roles": [
+        "ANONYMOUS",
+        "BUYER",
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-004",
+      "kind": "SCREEN",
+      "role": "ANONYMOUS",
+      "requirement_ids": [
+        "SCR-004"
+      ],
+      "required_surface_ids": [
+        "SCR-004-OP01",
+        "SCR-004-OP02"
+      ],
+      "allow_error_screen": false,
+      "required_roles": [
+        "ANONYMOUS"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-005",
+      "kind": "SCREEN",
+      "role": "BUYER",
+      "requirement_ids": [
+        "SCR-005"
+      ],
+      "required_surface_ids": [
+        "SCR-005-OP01",
+        "SCR-005-OP02",
+        "SCR-005-OP03",
+        "SCR-005-OP04",
+        "SCR-005-OP05",
+        "SCR-005-OP06",
+        "SCR-005-OP07"
+      ],
+      "allow_error_screen": false,
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-006",
+      "kind": "SCREEN",
+      "role": "BUYER",
+      "requirement_ids": [
+        "SCR-006"
+      ],
+      "required_surface_ids": [
+        "SCR-006-OP01",
+        "SCR-006-OP02"
+      ],
+      "allow_error_screen": false,
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-007",
+      "kind": "SCREEN",
+      "role": "BUYER",
+      "requirement_ids": [
+        "SCR-007"
+      ],
+      "required_surface_ids": [
+        "SCR-007-OP01",
+        "SCR-007-OP02"
+      ],
+      "allow_error_screen": false,
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-008",
+      "kind": "SCREEN",
+      "role": "BUYER",
+      "requirement_ids": [
+        "SCR-008"
+      ],
+      "required_surface_ids": [
+        "SCR-008-OP01",
+        "SCR-008-OP02"
+      ],
+      "allow_error_screen": false,
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-009",
+      "kind": "SCREEN",
+      "role": "BUYER",
+      "requirement_ids": [
+        "SCR-009"
+      ],
+      "required_surface_ids": [
+        "SCR-009-OP01",
+        "SCR-009-OP02"
+      ],
+      "allow_error_screen": false,
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-010",
+      "kind": "SCREEN",
+      "role": "BUYER",
+      "requirement_ids": [
+        "SCR-010"
+      ],
+      "required_surface_ids": [
+        "SCR-010-OP01",
+        "SCR-010-OP02",
+        "SCR-010-OP03"
+      ],
+      "allow_error_screen": false,
+      "required_roles": [
+        "BUYER"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-101",
+      "kind": "SCREEN",
+      "role": "ADMIN",
+      "requirement_ids": [
+        "SCR-101"
+      ],
+      "required_surface_ids": [
+        "SCR-101-OP01",
+        "SCR-101-OP02",
+        "SCR-101-OP03"
+      ],
+      "allow_error_screen": false,
+      "required_roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-102",
+      "kind": "SCREEN",
+      "role": "ADMIN",
+      "requirement_ids": [
+        "SCR-102"
+      ],
+      "required_surface_ids": [
+        "SCR-102-OP01",
+        "SCR-102-OP02",
+        "SCR-102-OP03",
+        "SCR-102-OP04"
+      ],
+      "allow_error_screen": false,
+      "required_roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-103",
+      "kind": "SCREEN",
+      "role": "ADMIN",
+      "requirement_ids": [
+        "SCR-103"
+      ],
+      "required_surface_ids": [
+        "SCR-103-OP01",
+        "SCR-103-OP02",
+        "SCR-103-OP03",
+        "SCR-103-OP04"
+      ],
+      "allow_error_screen": false,
+      "required_roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "target_id": "SCREEN-SCR-901",
+      "kind": "SCREEN",
+      "role": "ANONYMOUS",
+      "requirement_ids": [
+        "SCR-901"
+      ],
+      "required_surface_ids": [
+        "SCR-901-OP01"
+      ],
+      "allow_error_screen": true,
+      "required_roles": [
+        "ANONYMOUS",
+        "BUYER",
+        "ADMIN"
+      ]
+    }
+  ]
+}

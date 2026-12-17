@@ -1,0 +1,422 @@
+{
+  "status": "PASS",
+  "reviewer": "SecurityReview Agent",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "run_id": "SDD-MC-20261217-001",
+  "audit_scope": "ARCHITECTURE",
+  "review_trigger": "DESIGN_REQUIRED QR-IT-001 系の ARCHITECTURE 修正 cycle 2（DES-010 S①〜S⑧ 改訂：採番の非巻戻し、定義上限 ID 超の当該購入者行のみ削除、state_restorer の安全条件 S⑥、中継の失敗ラッチ S⑦、Static Security への safe/mark_safe/autoescape off 検査（NFR-SC-05）、DES-009 検証方法）後の独立再監査。正本・コード・app/ 配下・dast-triage-* は修正していない",
+  "generated_at": "2026-12-17T23:58:00+09:00",
+  "design_manifest_sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce",
+  "design_manifest": {
+    "path": "reports/architecture/design-manifest.json",
+    "sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce"
+  },
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "input_packet": {
+    "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/e2e3732ca176695622a5d2e563fcf159a274a1f2ae4acb19f4bbf4ceeeab07ae.json",
+    "sha256": "c44ddb3148705c2feafe086eddfecf883a26700f7d5cb045dcccab08003ff3c4",
+    "run_id": "SDD-MC-20261217-001",
+    "scope": "ARCHITECTURE"
+  },
+  "input_packet_verification": {
+    "method": "evidence_tools.packet_errors(resolved repo root, current-ARCHITECTURE)",
+    "errors": [],
+    "current_pointer": "reports/assurance-inputs/current-ARCHITECTURE.json",
+    "files_indexed": 252,
+    "packet_sha256_matches_request": true,
+    "predecessor": {
+      "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/ff9924bfda15108e839a7303a079bdd86ee108dfe4b356d8a6fb55c3d7d71f34.json",
+      "sha256": "46545eed175b5ae3dacdb88af2728a434c47583c112f89b81201dbfe8f6ef891",
+      "run_id": "SDD-MC-20261217-001",
+      "scope": "ARCHITECTURE"
+    },
+    "design_changes_reviewed": [
+      {
+        "path": "docs/architecture/test-strategy.md",
+        "sha256": "77aad9fce5ef1f5a1e660b02be56f9c5acdf71be287a960e8db7401f7b42e9e6"
+      },
+      {
+        "path": "docs/architecture/non-functional-design.md",
+        "sha256": "1c33dec188ff3869f49d1d8a05f4146c90101b8823ba08ff0ec218d37e87dbb5"
+      }
+    ],
+    "note": "変更一覧は案内のみ。監査は packet の全正本（要件・設計11本・実装・設定・既存 DAST Adapter・共通 worker/Runner）を対象に実施"
+  },
+  "policy": {
+    "path": ".github/skills/security-review/policy/security-review-policy.yaml",
+    "sha256": "24e6d8dbb2796a6edc092d747f2f36acbf48cdc3fa620a89ada7943dac2c659e",
+    "effective_policy": "workflow_profile.effective_policy(root, policy, 'security-review')"
+  },
+  "criteria_source": {
+    "directory": ".github/skills/security-review/criteria",
+    "pattern": "*.criterion.md",
+    "loaded": 8,
+    "files": [
+      {
+        "name": "authentication-authorization.criterion.md",
+        "sha256": "7dee7b307a9e75835776a569be0b5a830d46d09d1b5b36eb406cc2d421fb25b5"
+      },
+      {
+        "name": "cross-phase-security-consistency.criterion.md",
+        "sha256": "c29fb17611333b097a5708211d6e5bf3a3c5c12e7f911186f565296cdde6c6f5"
+      },
+      {
+        "name": "data-protection.criterion.md",
+        "sha256": "6cfd43f6f48b5dedfe309dac4d59d4985d66bbfccabb1729ad64c160a9cf389e"
+      },
+      {
+        "name": "dependency-configuration.criterion.md",
+        "sha256": "76c33a999e701f0ec5bf3b4de574326063567c8af83cc82abd79bce1c0e37cd6"
+      },
+      {
+        "name": "error-logging.criterion.md",
+        "sha256": "189c612820014c5ca253c1b58e05fd4449ff24ec9df665f06adebe5c3c110464"
+      },
+      {
+        "name": "input-validation-injection.criterion.md",
+        "sha256": "6047bd91681fb4d1d3527d0fa2c7338415679e6332dece97387d0605f5df8395"
+      },
+      {
+        "name": "secret-credentials.criterion.md",
+        "sha256": "7314548f088ac5b5c0846e6c925c8091da75eb5d198ebc1d336f1b4554be8f1d"
+      },
+      {
+        "name": "security-test-coverage.criterion.md",
+        "sha256": "d5b5367dd5729c6ee8d0bd89e8bf757020192e55d79c79f4406fe65cf8fae48c"
+      }
+    ]
+  },
+  "test_foundation": {
+    "mode": "NOT_RUN",
+    "reason": "audit_scope=ARCHITECTURE。pytest 証跡（verify_unchanged 等）は未到達工程のため対象外。静的セキュリティ検査は読取りで実行（mechanical_source）",
+    "policy": {
+      "path": ".github/test-foundation-policy.json",
+      "sha256": "90618a346886e626bc07434256d034371240309f5fc09dccebe60034afa10daa"
+    },
+    "evidence": null
+  },
+  "mechanical_source": [
+    {
+      "check": "evidence_tools.packet_errors(root, current-ARCHITECTURE)",
+      "result": "[]（packet は現行全正本と一致、252 files、changed 6 件）"
+    },
+    {
+      "check": "sha256(input_packet)",
+      "result": "c44ddb3148705c2feafe086eddfecf883a26700f7d5cb045dcccab08003ff3c4"
+    },
+    {
+      "check": "sha256(design-manifest.json)",
+      "result": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce"
+    },
+    {
+      "check": "reports/architecture/validation-result.json・cross-artifact-consistency.json",
+      "result": "PASS（design_manifest 688fd756… に束縛）"
+    },
+    {
+      "check": "python tests/integration/static_checks.py NFR-SC-07（cwd=app、PYTHONDONTWRITEBYTECODE=1、読取りのみ）",
+      "result": "exit 0、PASS (0 violations)"
+    },
+    {
+      "check": "python tests/integration/static_checks.py NFR-SC-01（同上）",
+      "result": "exit 0、PASS (0 violations)"
+    },
+    {
+      "check": "python tests/integration/static_checks.py NFR-SC-06（同上）",
+      "result": "exit 0、PASS (0 violations)"
+    },
+    {
+      "check": "python tests/integration/static_checks.py NFR-SC-23（同上）",
+      "result": "exit 0、PASS (0 violations)"
+    },
+    {
+      "check": "python tests/integration/static_checks.py NFR-SC-05（同上）",
+      "result": "exit 2（未定義の検査ID。DES-010 で今回追加された静的ケースは INTEGRATION_TEST で実装予定。ARCHITECTURE Scope では要求しない）"
+    },
+    {
+      "check": "app（tests 除く）の .py/.html に mark_safe・|safe・safeseq・SafeString・SafeText・SafeData・autoescape",
+      "result": "0件"
+    },
+    {
+      "check": "app（tests 除く）の .py に DAST・relay・restor・MC_DAST の参照",
+      "result": "0件（製品への診断用分岐の混入なし）"
+    },
+    {
+      "check": "秘密値パターン走査（docs/architecture/*.md、compose.yaml、.env.example）",
+      "result": "実値0件（compose.yaml の該当行は必須指定の環境変数参照で既定値なし）"
+    },
+    {
+      "check": ".gitignore",
+      "result": ".env と .dast-private/ を除外"
+    },
+    {
+      "check": "app/.dockerignore",
+      "result": "tests・tests/**・requirements-test.txt を除外（試験側コードは製品イメージに含まれない）"
+    },
+    {
+      "check": ".github/zap_unified_worker.py:110,142,151-159",
+      "result": "job を順次実行、走査後 auth_probe を check_response で再確認し不一致は例外→worker status=ERROR"
+    },
+    {
+      "check": ".github/dynamic_security.py:352-356 raw_errors",
+      "result": "worker status≠PASS は 'Diagnostic worker did not complete'（完了扱いしない）"
+    },
+    {
+      "check": "app/tests/dast 配下",
+      "result": "state_restorer.py は未作成（INTEGRATION_TEST で作成予定）。本レビューで app/ は変更・生成していない"
+    }
+  ],
+  "dynamic_security": {
+    "status": "NOT_RUN",
+    "result_source": "NOT_RUN",
+    "diagnosis_executed": false,
+    "verification": null,
+    "policy": {
+      "path": ".github/dynamic-security-policy.json",
+      "sha256": "874892f29e46049bb70a0416076a38f36658db292c74ed0145ad2874222787a9"
+    },
+    "targets_catalog": {
+      "path": "reports/requirements/dynamic-security-targets.json",
+      "sha256": "e1c456f83eb9b2aa565f9216b0db56385b1b59ca6a31d61ab5c3cf5f25bd7a78"
+    },
+    "prior_verification_not_reusable": {
+      "path": "reports/integration-test/dynamic-security/verification.json",
+      "sha256": "ccd01a52d40e61ca9976762198a4862a23019a945c924d8760b180a444fa5bbf",
+      "reason": "状態の固定（中継の受付・状態ネットワーク・復元サービス・基準スナップショット）は診断入力の変更であり、共通契約により同じ入力として再利用しない（test-strategy.md:74 ⑥）"
+    },
+    "reason": "固定 ZAP の完全再診断は INTEGRATION_TEST 工程で新規実行（EXECUTED）する。ARCHITECTURE Scope では実施しない",
+    "diagnosis_count": 0,
+    "reuse_count": 0
+  },
+  "audit_focus": [
+    {
+      "aspect": "前回 LOW の解消",
+      "result": "PASS",
+      "evidence": "SR-ARC-DAST-002：S⑥ に起動時の安全確認（production 拒否、診断専用DB名・ホスト、MC_DAST_ISOLATED=1、DEBUG=False・試験フック無効、基準スナップショット一致、不成立で非0終了）と DDL・トリガー無効化・session_replication_role・TRUNCATE・シーケンス変更・生SQL の禁止を明記（test-strategy.md:71）。SR-ARC-DAST-003：Static Security 行に safe/mark_safe/autoescape off の検査・完了基準・NFR-SC-05 を追加し、残存リスク①・DES-009 検証方法と一致（test-strategy.md:30,74、non-functional-design.md:36）。両件 resolved=true。"
+    },
+    {
+      "aspect": "診断の有効性",
+      "result": "PASS",
+      "evidence": "S①直列化＋S②/S③前後復元で元要求と攻撃要求が同じ定義状態から処理される。採番の非巻戻しにより (B) の子行との主キー衝突（500 化）を除去し、ID 差は比較の雑音として個別判定。失敗・差分・待ち時間超過は失敗ラッチで以後全要求 503 → 共通 worker の走査後 auth_probe が例外 → worker ERROR → Runner raw_errors で未完了（zap_unified_worker.py:110,151-159、dynamic_security.py:352-356 を読取り確認）となり、部分的・状態不一致の診断を PASS にできない。job は順次実行で job 間の並行干渉なし。preflight の反復同一性と準備手順 S⑤(1)〜(6)（基準化・再投入・再生成一致・中継再起動）で準備段階の不整合を検出。"
+    },
+    {
+      "aspect": "製品制御の迂回なし",
+      "result": "PASS",
+      "evidence": "製品コード・CSRF・CMP-015・認証・権限・試験フック無効は不変（(c)(m) 不採用）。削除対象は当該 job 購入者の定義上限 ID 超かつ要求前最大 ID 超の行に限定、セッション・送信トークン・APIトークン・監査ログ・定義注文の状態と子行・採番は範囲外で、二重送信防止・認証状態・一回限りの遷移（409）を巻き戻さない。UPDATE 禁止トリガー対象表を UPDATE せず、トリガー無効化を禁止。中継の API 要求・応答は不変（規則②）。"
+    },
+    {
+      "aspect": "本番混入なし",
+      "result": "PASS",
+      "evidence": "token_relay.py・state_restorer.py・prepare_dast.py は app/tests/dast 配下の試験側コードで app/.dockerignore（tests・tests/**）により製品イメージに含めない（technology-stack.md:36）。製品コードに DAST・中継・復元・MC_DAST の参照0件。復元サービスは使い捨ての別 --internal 状態ネットワーク上で診断専用DBにのみ接続し、起動時確認で本番・非診断DBへの接続を拒否。失敗ラッチの解除手段は外部非公開。"
+    },
+    {
+      "aspect": "情報露出（証跡・ログ）",
+      "result": "PASS",
+      "evidence": "中継・復元の記録は件数・真偽・識別子・sha256 のみ（規則⑧・S⑧）。基準スナップショット・資格情報は .dast-private（Git 除外、読取り専用マウント）。公開要約は Runner の結果を変更しない補足証跡。worker の公開出力は例外文を含めない。"
+    }
+  ],
+  "criteria_results": [
+    {
+      "criterion": "authentication-authorization",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "cycle 2 の改訂は製品の認証・認可を変更しない（製品コード・CSRF 保護・CMP-015・セッション管理・試験フック無効は不変。test-strategy.md:61,75、non-functional-design.md:36）。ZAP native 認証（画面はフォーム認証＋Cookie、API は JSON 認証＋Bearer）を維持（:63）。受付と job の対応は起動引数で固定し要求の Cookie・Bearer・本文から job・利用者を推定しない（:62 規則①）。S④ の範囲から利用者・セッション・送信トークン・APIトークン・監査ログ・採番を除外（:71）し、新たに削除対象を『当該 job の購入者の行のうち ID が定義上限 ID を超え、かつ全 ID が要求前の最大 ID を超える（当該要求で作られた）行』に限定したため、復元が他利用者・定義ファイルの行・認証状態・二重送信防止の状態を巻き戻さない。(B) の一回限りの状態遷移とその子行（注文状態履歴・決済記録）は範囲外で 409 の状態判定がそのまま診断される（:69）。復元サービスは job 名と前／後の区分以外の要求を拒否し、ZAP・app から到達不能（S⑥）。"
+    },
+    {
+      "criterion": "cross-phase-security-consistency",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "Requirements（NFR-SC-04、NFR-SC-05、NFR-SC-21、NFR-SC-23、NFR-SC-29）→ 確定設計（design_manifest 688fd756…）で意味の変質なし。前回 LOW の SR-ARC-DAST-003 は解消：DES-010 Static Security 行に『製品のテンプレート・コード（app 配下の .html・.py、試験コード除く）に safe フィルター・mark_safe・autoescape off の使用が無いこと（残存リスク①の補完策）』と完了基準『テンプレートの自動エスケープ無効化0件』、関連要件 NFR-SC-05 が追加され（test-strategy.md:30）、残存リスク①（:74）と DES-009 Security の検証方法（non-functional-design.md:36）が同じ検査を相互参照して一致。採番の非巻戻し（S③、不採用案 (n)）は S⑥ の『シーケンスの変更を含む DDL・生SQL を実行しない』と整合し、DES-009 の許可生SQL一覧（製品側①〜⑦）を診断側で拡張しない。復元サービスの注文状態履歴の連鎖削除は試験側コードが使い捨て診断専用DBにのみ行い、DES-003 の UPDATE 禁止トリガーの対象表を UPDATE しない（data-model.md:27,41,91 と整合）ため NFR-SC-23 の製品面の要件と矛盾しない。DES-002（technology-stack.md:36）・DES-009・DES-010 の記述は相互に一致。"
+    },
+    {
+      "criterion": "data-protection",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "診断データは定義ファイル由来の架空データのみで、機能試験DB・本番・受入用データを使わない（:64）。基準スナップショット・診断DBの資格情報・native 認証 context は Git 管理外の .dast-private にのみ置き（:71 S⑤・S⑥、:75。.gitignore に .dast-private/ と .env を確認）、基準スナップショットは読取り専用マウント。S⑧ の記録は件数・真偽・中継識別子・sha256 のみで、本文・Cookie・トークン値・攻撃文字列・配送先の値を出力しない。公開要約 state-fixation-summary.json も件数・真偽・hash だけ。復元サービスの操作は当該 job 購入者の S④ 範囲の行に限定され、他利用者のデータへ触れない。"
+    },
+    {
+      "criterion": "dependency-configuration",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "前回 LOW の SR-ARC-DAST-002 は解消：S⑥ に復元サービスの起動時の安全確認（MC_ENVIRONMENT が production でない、接続先 DB 名・ホストが定義ファイルの database の値、MC_DAST_ISOLATED=1、DEBUG=False・試験フック無効、基準スナップショットの存在と DB 名・job の一致。不成立なら非0終了で要求を受け付けず、中継の前処理は失敗＝fail-closed）と、DB 操作を ORM による S④ 範囲の DELETE・INSERT と在庫単位の UPDATE に限定し DDL（ALTER TABLE、トリガーの無効化、session_replication_role の変更、TRUNCATE、シーケンスの変更）と生SQLを禁止、UPDATE 禁止トリガー対象表を UPDATE しないことが明記された（test-strategy.md:71）。これは既存 Adapter app/tests/dast/prepare_dast.py:14-16,94-95,244,251 の安全条件（production 拒否、mc_dast・host=db・MC_DAST_ISOLATED=1・verification）と同等。製品の安全制御を診断都合で弱めない：(c) CSRF/CMP-015 無効化、(m) 製品の診断用初期化 API・試験フックは不採用（:72）。製品コード（app 配下、tests 除く）に DAST・中継・復元用の分岐・環境変数参照が無いことを読取り検索で確認（0件）。試験側コードは製品イメージに含めない（technology-stack.md:36、app/.dockerignore の tests・tests/** 除外）。追加依存なし。復元サービスは別 --internal 状態ネットワーク（中継と db のみ）上で ZAP・app から到達不能。失敗ラッチは中継プロセス内状態で外部に解除手段を公開せず、再起動は Adapter の準備 S⑤(6) のみ。固定 ZAP 設定・共通 worker・job 上限時間は不変（:72 (k)、:74 ④）。"
+    },
+    {
+      "criterion": "error-logging",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "S⑦ の失敗ラッチにより、前処理の差分・前後処理の失敗（再読込照合の不一致、当該要求より前の行の残存、復元サービスへの接続不可・起動拒否）・排他待ち120秒超過のいずれか1件で以後の全受付（8080・8081・8082）の全要求が固定の 503 となる。共通 worker は各 job の走査後に auth_probe を check_response で再確認し不一致で例外（.github/zap_unified_worker.py:110,31-41）、jobs は for ループで順次実行され例外は worker 全体を status=ERROR とし（:142,151-159）、共通 Runner は raw_errors で完了と扱わない（.github/dynamic_security.py:352-356）ことを読取りで確認。したがって失敗を正常扱いせず Runner の実行内で ERROR に強制され、Integration は Runner の case_results・execution_summary を変更しない（:72 (o)）。Runner PASS かつ公開要約が完了基準未達の場合も合格根拠にしない（:71 S⑧）。worker の公開出力は例外文を含めず private-error.txt にのみ記録（:160-163）。記録に本文・Cookie・トークン値・攻撃文字列・配送先を含めない。製品のエラー応答（DEBUG=False、共通エラー形式・SCR-901）と監査ログは不変。"
+    },
+    {
+      "criterion": "input-validation-injection",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "QR-IT-001 の根本原因（共有カートで元要求と攻撃要求が異なる状態で処理され SQLi 40018 が出現・消失）に対し、S①直列化＋S②/S③前後復元で注文確定の元要求と攻撃要求を同じカート定義状態・在庫数量から『入力検証→カート→公開→数量→クーポン→最低金額→在庫』を経て自由文字列（受取人氏名・住所）の保存処理まで到達させる（:69 (A)）。cycle 2 で採番を巻き戻さない方式へ変更したことで、(B) の支払・キャンセルが定義注文へ追加した子行との主キー衝突（前回方式の 500 化＝診断の無効化）を回避し、注文 ID の違いは比較の雑音として個別判定（一括誤検知にしない、:74 ②）。画面の注文確定は遷移先 GET が一律 404 となり本文比較への影響は遷移先 ID に限られ、API の比較の保守化は誤り応答型・時間差型規則と静的な生SQL許可一覧検査で補完。preflight の反復同一性（応答・遷移先・API 本文（新規行の ID・注文番号・日時を除く）・再読込照合）で状態依存の非決定性を準備段階で検出（:65）。製品の入力検証・ORM のパラメータ化・許可生SQL一覧は不変。復元サービスへの入力は固定の job 名と前／後区分のみで、ZAP の攻撃文字列が復元サービスの DB 操作へ到達する経路はなく、復元サービス自身も生SQLを使わない（S⑥）。変更前に出現した SQLi を未再現で閉じず、再出現時は元ペイロードと陽性対照を状態の固定下で再送して個別判定（:74 ⑥）。"
+    },
+    {
+      "criterion": "secret-credentials",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "診断DBの資格情報は .dast-private から復元サービスにだけ渡し、トークン中継は DB・秘密値を読まない（S⑥、規則①）。seed の両トークンは正規形式の固定プレースホルダーで runtime・context に時刻・乱数を書かない。設計書11本・compose.yaml・.env.example の秘密値パターン走査で実値0件（compose.yaml の DB 資格情報は必須指定の環境変数参照で既定の実値なし）。既存静的検査 static_checks.py の NFR-SC-07／NFR-SC-01／NFR-SC-06／NFR-SC-23 を読取りで実行し全て PASS（0 violations）。.env・.dast-private/ は .gitignore 対象。本報告に秘密値は記録していない。"
+    },
+    {
+      "criterion": "security-test-coverage",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE。本 Criterion は UNIT_TEST 以上で評価する（Validator の Scope 判定と一致）。未到達工程の試験コード・新規 DAST 実行は要求しない。なお DES-010 は Static Security に自動エスケープ無効化0件のケース（NFR-SC-05）を、Dynamic Security に失敗ラッチ・再読込照合・公開要約による完了基準を要件由来で設計済み。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "SR-ARC-DAST-002",
+      "classification": "DEPENDENCY_CONFIGURATION_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/architecture/test-strategy.md（DES-010 状態の固定の規則 S⑥）",
+      "affected_artifacts": [
+        "docs/architecture/test-strategy.md",
+        "app/tests/dast/state_restorer.py（未作成。INTEGRATION_TEST で作成予定）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-29",
+        "NFR-SC-23"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "DES-010",
+        "DES-009",
+        "DES-003"
+      ],
+      "description": "前回（cycle 1 後）の指摘：復元サービスの起動時の自己防衛（本番環境拒否・診断専用DB確認）と、トリガー無効化等の DDL を行わないことが設計上未明記。cycle 2 で解消を確認。",
+      "evidence": [
+        "test-strategy.md:71 S⑥ 起動時の安全確認（MC_ENVIRONMENT≠production、DB 名・ホスト＝定義ファイルの database、MC_DAST_ISOLATED=1、DEBUG=False・試験フック無効、基準スナップショット存在・一致。不成立で非0終了）",
+        "test-strategy.md:71 S⑥ DB 操作の制限（ORM の S④ 範囲 DELETE・INSERT と在庫単位 UPDATE のみ。ALTER TABLE・トリガー無効化・session_replication_role 変更・TRUNCATE・シーケンス変更・生SQL を実行しない。UPDATE 禁止トリガー対象表を UPDATE しない）",
+        "test-strategy.md:72 不採用案 (n)（採番の巻戻しを不採用とし S⑥ の制限と両立）",
+        "app/tests/dast/prepare_dast.py:14-16,94-95（既存 Adapter の安全条件と同等）"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "recommended_action": "設計上は解消。INTEGRATION_TEST で state_restorer.py を S⑥ どおり実装する（HANDOFF-ARC-DAST-STATE-01）。",
+      "blocking": false,
+      "resolved": true,
+      "resolved_in": "ARCHITECTURE repair_cycle 2（design_manifest 688fd756…）"
+    },
+    {
+      "issue_id": "SR-ARC-DAST-003",
+      "classification": "CROSS_PHASE_SECURITY_CONSISTENCY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/architecture/test-strategy.md（Static Security 行と残存リスク①）",
+      "affected_artifacts": [
+        "docs/architecture/test-strategy.md",
+        "docs/architecture/non-functional-design.md"
+      ],
+      "requirement_reference": [
+        "NFR-SC-05",
+        "NFR-SC-21",
+        "NFR-SC-29"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "DES-010",
+        "DES-009",
+        "IF-028",
+        "CMP-001"
+      ],
+      "description": "前回の指摘：残存リスク①の補完策とした静的検査（safe/mark_safe 禁止）が Static Security 行・DES-009 検証方法の計画範囲に未定義。cycle 2 で解消を確認。",
+      "evidence": [
+        "test-strategy.md:30 Static Security 行（safe フィルター・mark_safe・autoescape off の使用が無いこと、完了基準『テンプレートの自動エスケープ無効化0件』、関連要件 NFR-SC-05）",
+        "test-strategy.md:74 残存リスク①（Static Security の静的検査を参照）",
+        "non-functional-design.md:36 Security 行の検証方法（同検査を DES-010 Static Security として明記）",
+        "現行の製品コード（app 配下、tests 除く）の .py/.html に mark_safe・|safe・safeseq・SafeString・SafeText・autoescape の使用0件（読取り検索）"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "recommended_action": "設計上は解消。INTEGRATION_TEST で実検査コマンドを case_checks に割り当てる（HANDOFF-ARC-DAST-STATE-03）。",
+      "blocking": false,
+      "resolved": true,
+      "resolved_in": "ARCHITECTURE repair_cycle 2（design_manifest 688fd756…）"
+    }
+  ],
+  "previous_issue_resolution": [
+    {
+      "issue": "SR-ARC-DAST-002（LOW、DEPENDENCY_CONFIGURATION_ISSUE）",
+      "status": "RESOLVED",
+      "verification": "test-strategy.md:71 S⑥ に起動時の安全確認と DB 操作の制限を明記。実装は INTEGRATION_TEST。"
+    },
+    {
+      "issue": "SR-ARC-DAST-003（LOW、CROSS_PHASE_SECURITY_CONSISTENCY_ISSUE）",
+      "status": "RESOLVED",
+      "verification": "test-strategy.md:30,74 と non-functional-design.md:36 が自動エスケープ無効化の静的検査で一致。実検査コマンドは INTEGRATION_TEST。"
+    },
+    {
+      "issue": "QR-IT-001（Quality, DESIGN_REQUIRED, MEDIUM）",
+      "status": "SECURITY_ASSESSED_SAFE",
+      "verification": "cycle 2 の設計は製品の安全制御を弱めず、診断の比較条件をそろえ、失敗時は Runner 内で ERROR に強制する。解消の確定は INTEGRATION_TEST の完全再診断と独立 Quality/Security Review で行う。"
+    },
+    {
+      "issue": "DAST 参照指摘 b5410962…（40018 SQL Injection、BUYER-SCREEN POST /checkout/ recipient_name）と 7e7df39e…（BUYER-API POST /api/orders）",
+      "status": "OPEN_PENDING_REDIAGNOSIS",
+      "verification": "誤検知判定ではない（dast-triage-report.json の RECORD_ONLY_NOT_IN_CURRENT_SCAN を維持）。状態の固定下の完全再診断で再出現した場合は元ペイロードと陽性対照を再送して個別判定。dast-triage-* は本レビューで変更していない。"
+    },
+    {
+      "issue": "DAST 62375946…（Path Traversal、FALSE_POSITIVE 判定済み）",
+      "status": "BOUND_TO_PRIOR_RAW",
+      "verification": "FALSE_POSITIVE は旧 raw に束縛。新規診断で再出現した場合は新 raw に対して個別の再現・triage が必要。"
+    },
+    {
+      "issue": "SR-IT-001（LOW、SECURITY_TEST_GAP、route INTEGRATION_TEST）",
+      "status": "OPEN_OUT_OF_THIS_SCOPE",
+      "verification": "トークン検証の確認を機能試験へ委ねる方針（test-strategy.md:73）は不変。8操作の CSRF 負例の GAP_FILL は INTEGRATION_TEST で継続。"
+    }
+  ],
+  "handoffs": [
+    {
+      "id": "HANDOFF-ARC-DAST-STATE-01",
+      "to": "INTEGRATION_TEST",
+      "blocking_for_this_scope": false,
+      "description": "token_relay.py の受付 8081/8082 への S①〜S⑧ と全受付の失敗ラッチ（S⑦、外部に解除手段を公開しない）の適用、state_restorer.py（S⑥ の起動時安全確認・DB 操作制限：ORM の DELETE・INSERT・在庫 UPDATE のみ、DDL・トリガー無効化・TRUNCATE・シーケンス変更・生SQL 禁止）と基準スナップショットの作成、runtime の containers・adapter_sources・状態ネットワーク宣言の更新を行い、固定 ZAP の完全診断を新規実行（EXECUTED）する。state-fixation-summary.json の完了基準（失敗0・差分0・待ち時間超過0・ラッチなし・照合一致・中継識別子一致）を独立 Security Review が確認する。"
+    },
+    {
+      "id": "HANDOFF-ARC-DAST-STATE-02",
+      "to": "INTEGRATION_TEST",
+      "blocking_for_this_scope": false,
+      "description": "DS-IT-03 と round 7 の SQLi を再診断前に resolved としない。再出現時は DAST_FINDING_TRIAGE で個別判定し、製品不具合なら IMPLEMENTATION へ。採番非巻戻しによる ID 差・待ち時間に起因し得る指摘の出現・消失も一括で誤検知にしない。IT-100 が SCR-007・SCR-010・SCR-103 の配送先表示を含むことを維持する。"
+    },
+    {
+      "id": "HANDOFF-ARC-DAST-STATE-03",
+      "to": "INTEGRATION_TEST",
+      "blocking_for_this_scope": false,
+      "description": "Static Security の NFR-SC-05 ケース（自動エスケープ無効化0件）の実検査コマンドは、完了基準の意味（自動エスケープの無効化0件）に沿って、safe／safeseq フィルター、mark_safe／SafeString 等の安全マーク、{% autoescape off %}、TEMPLATES の OPTIONS の autoescape 無効化を製品コード（tests 除く）について検出できるようにする。現行の static_checks.py には該当 ID が無い（exit 2）。"
+    },
+    {
+      "id": "OBS-ARC-GATE-02",
+      "to": "SDLC Orchestrator",
+      "blocking_for_this_scope": false,
+      "description": "reports/architecture/architecture-gate.json は旧 manifest（f98cca98…）を束縛している。独立検査後に親が設計 Gate を再発行する前提（セキュリティ影響なし）。"
+    }
+  ],
+  "summary": {
+    "criteria_total": 8,
+    "criteria_pass": 7,
+    "criteria_not_applicable": 1,
+    "criteria_fail": 0,
+    "issues_total": 2,
+    "blocking_issues": 0
+  },
+  "reports": {
+    "json": "reports/security-review/security-review-report.json",
+    "markdown": "reports/security-review/security-review-report.md"
+  },
+  "recommended_route": null,
+  "advisory_routes": [],
+  "untouched": [
+    "reports/security-review/dast-triage-report.json",
+    "reports/security-review/dast-triage-report.md",
+    "reports/security-review/dast-triage-reproduction-62375946.json",
+    "reports/security-review/dast-triage-validation-result.json",
+    "app/ 配下（変更・生成なし）",
+    "docs/ 配下の正本"
+  ],
+  "summary_message": "ARCHITECTURE Scope（repair cycle 2 後）の独立 Security Review は PASS（適用7 Criterion 全 PASS、security-test-coverage は Scope 外 NOT_APPLICABLE、未解決指摘0件）。前回 LOW の SR-ARC-DAST-002（復元サービスの起動時安全確認・DDL/トリガー無効化/TRUNCATE/シーケンス変更/生SQL 禁止）と SR-ARC-DAST-003（自動エスケープ無効化の静的検査を Static Security・DES-009 に定義、NFR-SC-05）は設計上解消。採番の非巻戻しと当該要求で作られた行だけの削除により、製品の制御（CSRF・CMP-015・認証・一回限りの遷移・UPDATE 禁止トリガー）を迂回・弱体化せず、失敗ラッチにより失敗・差分・待ち時間超過のある診断は共通 worker/Runner 内で ERROR となり PASS にできない。試験側コードは製品イメージに混入しない。完全再診断は INTEGRATION_TEST で新規実行し、従前の DAST 証跡は再利用しない。"
+}

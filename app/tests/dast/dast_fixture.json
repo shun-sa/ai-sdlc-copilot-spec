@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "trace": ["DES-010", "DES-009", "NFR-SC-29"],
+  "description": "動的診断専用DBの架空データ定義（DES-010 動的診断の実施方式・診断データ）。資格情報は .dast-private/secrets.json に置き、本ファイルに含めない。機能試験・本番・受入用のデータは使わない。",
+  "database": {"name": "mc_dast", "user": "mc_dast", "host": "db"},
+  "fixed_registered_at": "2026-01-01T09:00:00+09:00",
+  "users": [
+    {"key": "buyer_screen", "email": "dast-buyer-screen@example.test", "name": "Dast Buyer Screen", "role": "buyer", "job": "BUYER-SCREEN"},
+    {"key": "buyer_api", "email": "dast-buyer-api@example.test", "name": "Dast Buyer Api", "role": "buyer", "job": "BUYER-API"},
+    {"key": "admin_screen", "email": "dast-admin-screen@example.test", "name": "Dast Admin Screen", "role": "admin", "job": "ADMIN-SCREEN"},
+    {"key": "admin_api", "email": "dast-admin-api@example.test", "name": "Dast Admin Api", "role": "admin", "job": "ADMIN-API"},
+    {"key": "order_owner", "email": "dast-order-owner@example.test", "name": "Dast Order Owner", "role": "buyer", "job": null}
+  ],
+  "anonymous_login_user": "order_owner",
+  "registration": {
+    "ANONYMOUS-SCREEN": {"email": "dast-reg-anon-screen@example.test", "name": "Dast Registered Anon Screen"},
+    "BUYER-SCREEN": {"email": "dast-reg-buyer-screen@example.test", "name": "Dast Registered Buyer Screen"},
+    "ADMIN-SCREEN": {"email": "dast-reg-admin-screen@example.test", "name": "Dast Registered Admin Screen"},
+    "ANONYMOUS-API": {"email": "dast-reg-anon-api@example.test", "name": "Dast Registered Anon Api"}
+  },
+  "suppliers": [
+    {"code": "DAST-SUP-A", "name": "Dast Supplier A"},
+    {"code": "DAST-SUP-B", "name": "Dast Supplier B"}
+  ],
+  "categories": [
+    {"key": "root", "code": "dast-root", "name": "DastRoot", "parent": null, "display_order": 10},
+    {"key": "child", "code": "dast-category", "name": "DastCategory", "parent": "root", "display_order": 10}
+  ],
+  "products": {
+    "count": 24,
+    "code_format": "DAST-P{n:02d}",
+    "name_format": "DAST Product {n:02d}",
+    "description": "Fictitious diagnostic product",
+    "category": "child",
+    "spec_names": ["S", "M", "L"],
+    "sku_format": "DAST-P{n:02d}-{spec}",
+    "price": 1200,
+    "stock": 5000,
+    "suppliers": ["DAST-SUP-A", "DAST-SUP-B"]
+  },
+  "purpose_products": {
+    "screen_add": 1,
+    "screen_quantity": 2,
+    "screen_delete": 3,
+    "screen_order": 4,
+    "api_add": 5,
+    "api_quantity": 6,
+    "api_delete": 7,
+    "api_order": 8,
+    "order_source": 9
+  },
+  "coupon": {
+    "code": "DAST-COUPON-1",
+    "name": "Dast Coupon",
+    "discount_type": "fixed",
+    "discount_value": 100,
+    "minimum_amount": 0,
+    "valid_from": "2026-01-01T00:00:00+09:00",
+    "valid_to": "2030-12-31T23:59:59+09:00"
+  },
+  "shipping": {
+    "recipient_name": "Dast Recipient",
+    "postal_code": "123-4567",
+    "prefecture_code": "13",
+    "address1": "Kakuu-ku Kakuu 1-2-3",
+    "address2": "Kakuu Bldg 101",
+    "phone_number": "03-1234-5678"
+  },
+  "transition_admin": "admin_api",
+  "tracking_number": "DAST-TRK-0001",
+  "orders": [
+    {"key": "S-view", "owner": "buyer_screen", "state": "created"},
+    {"key": "S-pay", "owner": "buyer_screen", "state": "created"},
+    {"key": "S-cancel", "owner": "buyer_screen", "state": "created"},
+    {"key": "A-view", "owner": "buyer_api", "state": "created"},
+    {"key": "A-pay", "owner": "buyer_api", "state": "created"},
+    {"key": "A-cancel", "owner": "buyer_api", "state": "created"},
+    {"key": "O-view-screen", "owner": "order_owner", "state": "paid"},
+    {"key": "O-ship-screen", "owner": "order_owner", "state": "paid"},
+    {"key": "O-deliver-screen", "owner": "order_owner", "state": "shipped"},
+    {"key": "O-cancel-screen", "owner": "order_owner", "state": "created"},
+    {"key": "O-view-api", "owner": "order_owner", "state": "paid"},
+    {"key": "O-ship-api", "owner": "order_owner", "state": "paid"},
+    {"key": "O-deliver-api", "owner": "order_owner", "state": "shipped"},
+    {"key": "O-cancel-api", "owner": "order_owner", "state": "created"}
+  ],
+  "paging_orders": {"owner": "buyer_screen", "count": 20, "state": "created", "key_format": "S-page-{n:02d}"},
+  "carts": {
+    "buyer_screen": ["screen_quantity", "screen_delete", "screen_order"],
+    "buyer_api": ["api_quantity", "api_delete", "api_order"]
+  },
+  "state_fixation": {
+    "description": "DES-010 状態を変える操作の診断データの分離と状態の固定（S①〜S⑧）。購入者 job の受付ごとに要求を直列化し、前後に S④の範囲（当該 job の購入者の利用中カートと明細、定義上限 ID を超える注文・カート・明細、カートの定義状態とカート追加の在庫単位の在庫数量・更新日時）を定義状態へ戻す。",
+    "listeners": [
+      {"port": 8080, "job": "SHARED", "mode": "tokens", "jobs": ["ANONYMOUS-SCREEN", "ADMIN-SCREEN"]},
+      {"port": 8081, "job": "BUYER-SCREEN", "mode": "tokens", "jobs": ["BUYER-SCREEN"]},
+      {"port": 8082, "job": "BUYER-API", "mode": "plain", "jobs": ["BUYER-API"]}
+    ],
+    "jobs": {
+      "BUYER-SCREEN": {
+        "owner": "buyer_screen",
+        "add_purposes": ["screen_add"],
+        "repeat_surfaces": ["SCR-002-OP01", "SCR-005-OP01", "SCR-005-OP02", "SCR-005-OP03", "SCR-005-OP04", "SCR-006-OP01"]
+      },
+      "BUYER-API": {
+        "owner": "buyer_api",
+        "add_purposes": ["api_add"],
+        "repeat_surfaces": ["API-FR-021", "API-FR-022", "API-FR-023", "API-FR-024", "API-FR-025", "API-FR-030"]
+      }
+    },
+    "restorer_port": 8090,
+    "lock_timeout_seconds": 120,
+    "relay_report_seconds": 15
+  }
+}

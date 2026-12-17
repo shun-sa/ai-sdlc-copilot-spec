@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "audit_scope": "IMPLEMENTATION",
+  "source_baseline_sha256": null,
+  "criteria": {
+    "discovered": [
+      "authentication-authorization",
+      "cross-phase-security-consistency",
+      "data-protection",
+      "dependency-configuration",
+      "error-logging",
+      "input-validation-injection",
+      "secret-credentials",
+      "security-test-coverage"
+    ],
+    "total": 8,
+    "pass": 7,
+    "not_applicable": 1,
+    "fail": 0
+  },
+  "issues": {
+    "total": 1,
+    "unresolved": 0,
+    "blocking": 0
+  },
+  "errors": [],
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2",
+  "report_sha256": "7c55f2a490a70aa4bcb8c71517c6dd52ba450082652a90913b77dec06943e034",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "input_packet": {
+    "path": "reports/assurance-inputs/SDD-MC-20261217-001/IMPLEMENTATION/revisions/ec2dc30daf76699e49ae51923e16649480b48e53c64118c7409c38e4192fc109.json",
+    "sha256": "bb3f5c35a609c3abbaf3f01bc0c8271efabc369d5ed6fba6ee695820ea0ac949",
+    "run_id": "SDD-MC-20261217-001",
+    "scope": "IMPLEMENTATION"
+  }
+}

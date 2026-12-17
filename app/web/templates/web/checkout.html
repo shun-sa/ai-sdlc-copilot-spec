@@ -1,0 +1,91 @@
+{# trace: CMP-001, IF-028, SEQ-007 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block content %}
+<section>
+  <h2>注文内容</h2>
+  <table class="list">
+    <thead><tr><th scope="col">商品名</th><th scope="col">規格名</th><th scope="col">SKU</th><th scope="col">単価</th><th scope="col">数量</th><th scope="col">明細金額</th></tr></thead>
+    <tbody>
+      {% for item in cart.items %}
+      <tr>
+        <td>{{ item.product_name }}</td><td>{{ item.spec_name }}</td><td>{{ item.sku }}</td>
+        <td>{{ item.unit_price|price_pair }}</td><td>{{ item.quantity }}</td><td>{{ item.line_amount|yen }}（税抜）</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p>合計点数：{{ cart.total_quantity }}点</p>
+  <h3>クーポン</h3>
+  {% if cart.coupon %}
+  <p>{{ cart.coupon.coupon_code }}　{{ cart.coupon.coupon_name }}　{{ cart.coupon|discount_text }}　{% if cart.coupon.is_applicable %}適用中{% else %}適用条件を満たしていません{% endif %}</p>
+  {% if not cart.coupon.is_applicable %}
+  <p class="warning">適用中のクーポンは適用条件を満たしていません（{{ cart.coupon.inapplicable_reason|inapplicable_reason }}）。カートでクーポンを解除するか、条件を満たしてから注文してください。</p>
+  {% endif %}
+  {% else %}
+  <p>クーポンなし</p>
+  {% endif %}
+  <h3>金額</h3>
+  {% include "web/_amounts.html" with amounts=cart.amounts %}
+  <p>注文を確定すると在庫を確保します。金額は注文確定時点の価格で確定します。</p>
+</section>
+
+<section>
+  <h2>配送先</h2>
+  <form class="form" method="post" action="{% url 'web:checkout' %}" data-confirm="{{ confirm_message }}" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="submission_token" value="{% submission_token %}">
+    {% with error=errors|field_error:"recipient_name" %}
+    <div class="field">
+      <label for="recipient-name">受取人氏名<span class="required">（必須）</span></label>
+      <input type="text" id="recipient-name" name="recipient_name" value="{{ values.recipient_name }}" autocomplete="name"{% if error %} aria-invalid="true" aria-describedby="recipient-name-error"{% endif %}>
+      {% if error %}<p class="field-error" id="recipient-name-error">{{ error }}</p>{% endif %}
+    </div>
+    {% endwith %}
+    {% with error=errors|field_error:"postal_code" %}
+    <div class="field">
+      <label for="postal-code">郵便番号<span class="required">（必須）</span></label>
+      <input type="text" id="postal-code" name="postal_code" value="{{ values.postal_code }}" autocomplete="postal-code" aria-describedby="postal-code-hint{% if error %} postal-code-error{% endif %}"{% if error %} aria-invalid="true"{% endif %}>
+      <p class="field-hint" id="postal-code-hint">「1234567」または「123-4567」の形式で入力してください。</p>
+      {% if error %}<p class="field-error" id="postal-code-error">{{ error }}</p>{% endif %}
+    </div>
+    {% endwith %}
+    {% with error=errors|field_error:"prefecture_code" %}
+    <div class="field">
+      <label for="prefecture-code">都道府県<span class="required">（必須）</span></label>
+      <select id="prefecture-code" name="prefecture_code"{% if error %} aria-invalid="true" aria-describedby="prefecture-code-error"{% endif %}>
+        <option value="">選択してください</option>
+        {% for code, name in prefectures %}
+        <option value="{{ code }}"{% if values.prefecture_code == code %} selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+      {% if error %}<p class="field-error" id="prefecture-code-error">{{ error }}</p>{% endif %}
+    </div>
+    {% endwith %}
+    {% with error=errors|field_error:"address1" %}
+    <div class="field">
+      <label for="address1">住所1（市区町村・番地）<span class="required">（必須）</span></label>
+      <input type="text" id="address1" name="address1" value="{{ values.address1 }}"{% if error %} aria-invalid="true" aria-describedby="address1-error"{% endif %}>
+      {% if error %}<p class="field-error" id="address1-error">{{ error }}</p>{% endif %}
+    </div>
+    {% endwith %}
+    {% with error=errors|field_error:"address2" %}
+    <div class="field">
+      <label for="address2">住所2（建物名・部屋番号）<span class="optional">（任意）</span></label>
+      <input type="text" id="address2" name="address2" value="{{ values.address2 }}"{% if error %} aria-invalid="true" aria-describedby="address2-error"{% endif %}>
+      {% if error %}<p class="field-error" id="address2-error">{{ error }}</p>{% endif %}
+    </div>
+    {% endwith %}
+    {% with error=errors|field_error:"phone_number" %}
+    <div class="field">
+      <label for="phone-number">電話番号<span class="required">（必須）</span></label>
+      <input type="tel" id="phone-number" name="phone_number" value="{{ values.phone_number }}" autocomplete="tel" aria-describedby="phone-number-hint{% if error %} phone-number-error{% endif %}"{% if error %} aria-invalid="true"{% endif %}>
+      <p class="field-hint" id="phone-number-hint">数字で入力してください。ハイフンを含めた入力も可（例「0312345678」「03-1234-5678」）。</p>
+      {% if error %}<p class="field-error" id="phone-number-error">{{ error }}</p>{% endif %}
+    </div>
+    {% endwith %}
+    <div class="actions"><button type="submit">注文を確定する</button></div>
+  </form>
+</section>
+<p><a href="{% url 'web:cart' %}">カートに戻る</a></p>
+{% endblock %}

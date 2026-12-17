@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "audit_scope": "ARCHITECTURE",
+  "review_round": "architecture_ds_it_01_response",
+  "reviewed_at": "2026-12-17T18:46:15+09:00",
+  "reviewer": "Quality Review Agent（独立レビュー。正本は修正していない）",
+  "trigger": {
+    "phase": "INTEGRATION_TEST",
+    "type": "DESIGN_REQUIRED",
+    "id": "DS-IT-01",
+    "parent_issue": "UNRESOLVED-bd5d2852dab0b2ce",
+    "source": "reports/integration-test/error-report.md",
+    "source_sha256": "2f6ae88077e4f92e51e2593ed752be8f62bac4158bd265d826e2f1172a77ad68",
+    "producer_change_id": "DS-IT-01-RESPONSE"
+  },
+  "design_manifest": {
+    "path": "reports/architecture/design-manifest.json",
+    "sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+    "stage": "FINAL",
+    "artifacts": 11,
+    "sources": 25,
+    "artifact_hash_mismatches": 0,
+    "source_hash_mismatches": 0,
+    "changed_vs_previous_gate": [
+      "DES-002",
+      "DES-009",
+      "DES-010"
+    ],
+    "previous_gate": {
+      "path": "reports/architecture/architecture-gate.json",
+      "sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+      "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2",
+      "note": "旧 manifest に束縛されており、親による Gate 再作成が必要"
+    }
+  },
+  "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+  "policy": {
+    "path": ".github/skills/quality-review/policy/quality-review-policy.yaml",
+    "sha256": "b300ce00288e38b71a4fa887c5597c14c584c49d52290736e10bcead903891de",
+    "effective_policy": "workflow_profile.effective_policy(kind=quality-review)：ADDR Scope／ADDR_QUALITY_ISSUE を除外、architecture は設計整合を要求（ADR 整合は SPEC_DRIVEN_DESIGN では非適用）"
+  },
+  "criteria_directory": ".github/skills/quality-review/criteria",
+  "criteria_loaded": [
+    {
+      "criterion": "architecture-quality",
+      "sha256": "2f873b73c6133ea4676d3482e0e803e158ef8a55a64ce91ac3369ad096279aef"
+    },
+    {
+      "criterion": "cross-phase-consistency",
+      "sha256": "e22ca05ee5d2286ab685b980f83bc050fe8d233607982f6ddd89fe34c66b9d22"
+    },
+    {
+      "criterion": "implementation-quality",
+      "sha256": "a01c522c69ef568cae1a1fc839695708b8444ed6ed2dc025bdcf5d478907d8ab"
+    },
+    {
+      "criterion": "integration-test-quality",
+      "sha256": "390c21b07b34ddb99d0d8d72fc3af3ded760613c1693ef1eef406a7ea88dc00b"
+    },
+    {
+      "criterion": "requirements-quality",
+      "sha256": "992ba6a1e61769f921f065ceeb26fc7e5c5efead474591f6365852496e7338c9"
+    },
+    {
+      "criterion": "unit-test-quality",
+      "sha256": "f216f4afed8c50060543ad80aea5851903681ecb4482ef43caca10e7780030be"
+    }
+  ],
+  "input_packet": {
+    "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/3ab17650f33aa0a97c5cbc7e802a749502a4a3439785e0c339c26bdf2e4139d4.json",
+    "sha256": "237838856e9aed466a6434fe290bb8b926597e53787b9c7e731b537643cbe4da",
+    "run_id": "SDD-MC-20261217-001",
+    "scope": "ARCHITECTURE"
+  },
+  "input_packet_verification": {
+    "packet_sha256_expected": "237838856e9aed466a6434fe290bb8b926597e53787b9c7e731b537643cbe4da",
+    "packet_sha256_recomputed": "237838856e9aed466a6434fe290bb8b926597e53787b9c7e731b537643cbe4da",
+    "current_pointer": "reports/assurance-inputs/current-ARCHITECTURE.json",
+    "evidence_tools_packet_errors": [],
+    "files_in_packet": 232,
+    "file_hash_mismatches": 0,
+    "predecessor": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/31e49d04ffb581072d43458865800b2b38010ff38d69e8f342f4f5ae481ed301.json",
+    "changed_design_files_since_predecessor": [
+      "docs/architecture/non-functional-design.md",
+      "docs/architecture/technology-stack.md",
+      "docs/architecture/test-strategy.md"
+    ],
+    "note": "predecessor 以降の app/ 変更（renderers.py 等）と試験コード追加は Implementation／Unit／Integration 工程の成果物で、DS-IT-01 の設計変更とは独立（Producer: production_code_changed=false）。本 Scope では設計整合の参照確認だけに用いた"
+  },
+  "additional_reviewed_inputs": [
+    {
+      "path": "docs/ai-sdlc/unified-dynamic-security.md",
+      "sha256": "0fc4fde7189e143f914434e54d6cfd7b8bbc693a16f51148a34b0eca3e38b19d"
+    },
+    {
+      "path": ".github/dynamic-security-policy.json",
+      "sha256": "874892f29e46049bb70a0416076a38f36658db292c74ed0145ad2874222787a9"
+    },
+    {
+      "path": ".github/zap_unified_worker.py",
+      "sha256": "179a11b112ea47edace98d6ce35b664d965b0435bd83491dabcc23255f3fc495"
+    },
+    {
+      "path": ".github/dynamic_security.py",
+      "sha256": "c3bcb5acd7fc72334e9b7255ad9a55fa942ba14fd2734bff9701755d4b04daee"
+    },
+    {
+      "path": "reports/requirements/dynamic-security-targets.json",
+      "sha256": "e1c456f83eb9b2aa565f9216b0db56385b1b59ca6a31d61ab5c3cf5f25bd7a78"
+    },
+    {
+      "path": "reports/integration-test/error-report.md",
+      "sha256": "2f6ae88077e4f92e51e2593ed752be8f62bac4158bd265d826e2f1172a77ad68"
+    },
+    {
+      "path": "app/web/submission_guard.py",
+      "sha256": "5d5e8cb58e3027a7da21fdbed1c1d8d8c3f3edfa371a1677c438839932627a69",
+      "purpose": "中継の前提（トークン形式・セッション束縛）の参照確認"
+    },
+    {
+      "path": "app/core/access.py",
+      "sha256": "83f04a09643ad425d80dba49cfa0c7dac294387d1cbcd236120f24a18b17f1cf",
+      "purpose": "取得元・代替取得元の許可区分の参照確認"
+    },
+    {
+      "path": "app/web/views/auth.py",
+      "sha256": "869afe2bbd0a16a3b707399f7968fafd905e181ba539b0d1a07dd256b73bbf1c"
+    },
+    {
+      "path": "app/core/envconfig.py",
+      "sha256": "c5f264e747733fdffad6ebfc0d180c020c87a94c8de27ece6a8ab78c3a96b8d4"
+    },
+    {
+      "path": "zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+      "purpose": "ネットワーク無効のコンテナで zap-2.17.1.jar、authhelper-beta-0.44.0、AntiCsrfParam の既定トークン名を確認"
+    }
+  ],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "upstream": {
+    "structure_validator": {
+      "path": "reports/loop-control/checks/architecture-design-final.json",
+      "sha256": "aa27de2a1a47e7047cb30e86c3636b4dccb7c9349da48e1120a3f3975fc2368e",
+      "status": "PASS",
+      "exit_code": 0,
+      "note": "validate_design.py は指示どおり再実行していない。構造 PASS を意味的品質の根拠にはしていない"
+    },
+    "validation_result": {
+      "path": "reports/architecture/validation-result.json",
+      "sha256": "f80afd133f49b6782aac11a7743743bd309cb160f7433cbda26e3465b485ecaa",
+      "status": "PASS",
+      "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94"
+    },
+    "producer": {
+      "path": "reports/architecture/producer-result.json",
+      "sha256": "be0123c68c54993d912653b4dd45749d17b75850353c4e5698c5cb6ef8a9d667",
+      "change_id": "DS-IT-01-RESPONSE",
+      "design_required": [],
+      "requirement_errors": []
+    }
+  },
+  "test_foundation": {
+    "applicable": false,
+    "mode": "NOT_RUN",
+    "path": null,
+    "sha256": null,
+    "reason": "ARCHITECTURE Scope では試験の実行・pytest 証跡がなく verify_unchanged の対象もない（設計レビューのみ）"
+  },
+  "mechanical_source": {
+    "used": false,
+    "reason": "evidence_tools の mechanical/assemble は Unit／Integration の試験証跡用。本レビューの機械的確認は packet の再検証（evidence_tools.packet_errors）、manifest の hash 照合、旧 Gate との成果物 hash 比較、DAST 対象一覧の件数集計、固定 ZAP イメージの同梱物確認だけで、判定は Agent が行った"
+  },
+  "dynamic_security": {
+    "applicable": false,
+    "verification_mode": "NOT_RUN",
+    "verification": {
+      "path": "reports/integration-test/dynamic-security/verification.json",
+      "sha256": "18ccf9784b969655ba84444232fe9ee8f6ee04daf5d61a12c1abd5a96e8b9740",
+      "observed_state": "round 6：status=ERROR、result_source=NOT_RUN、diagnosis_executed=false（DS-IT-01 の原因）"
+    },
+    "diagnosis_executed": false,
+    "diagnosis_count": 0,
+    "reuse_count": 0,
+    "reason": "Quality Review は診断を実行・再利用しない。DES-010 の方式に従う runtime・Adapter・トークン中継の作成と再診断は、親の判断後に Integration が共通 Runner で行う"
+  },
+  "design_required_verification": {
+    "id": "DS-IT-01",
+    "result": "RESOLVED_IN_DESIGN",
+    "summary": "診断時のフォーム seed の取得方式（native 認証の新セッションと CMP-015 の1回限りのトークンの両立）が DES-010 に確定した。実際の解消（runtime 作成・preflight・完全診断）は Integration の再実行結果と独立 Security Review で確認される",
+    "contract_alignment": [
+      {
+        "contract_item": "固定 ZAP（RepoDigest）・全インストール済み active rule・MEDIUM 強度／しきい値・独自スキャナ不可",
+        "assessment": "PASS",
+        "evidence": "DES-002・DES-010 は版・設定を変更せず共通 worker を使用。中継はスキャナではなく転送部品"
+      },
+      {
+        "contract_item": "native 認証・再認証、正負のログイン印、enabled user、手動認証不可",
+        "assessment": "PASS",
+        "evidence": "画面：フォーム認証＋Cookie、API：JSON 認証＋Bearer ヘッダー（authhelper）。固定 Cookie 案(d)を不採用。走査後の auth_probe で再認証を確認"
+      },
+      {
+        "contract_item": "6 job の固定分割、全論理対象の required_roles 割当",
+        "assessment": "PASS",
+        "evidence": "38対象・54組合せ・6 job（catalog の集計と一致）"
+      },
+      {
+        "contract_item": "全 required_surface_ids の seed、CSRF・入力値・データ残数を有効化",
+        "assessment": "PASS",
+        "evidence": "seed 43件、中継が要求ごとに両トークンを同じセッションの最新値へ置換、操作ごとの専用データ"
+      },
+      {
+        "contract_item": "auth_probe（200 と本人／役割）、正常 status と固有の本文、誤遷移を合格にしない",
+        "assessment": "PASS",
+        "evidence": "job ごとの auth_probe 定義、302 の遷移先は Adapter が中継経由で補完確認（OBS-QR-ARC-DS-03）"
+      },
+      {
+        "contract_item": "専用 --internal ネットワーク、containers 宣言、origin はネットワーク上のホスト名",
+        "assessment": "PASS",
+        "evidence": "app・db・トークン中継を宣言、ALLOWED_HOSTS に中継のホスト名"
+      },
+      {
+        "contract_item": "Production Code 不変、試験フック無効、秘密値は .dast-private",
+        "assessment": "PASS",
+        "evidence": "DES-010 実施環境の制約、DES-009 Maintainability"
+      },
+      {
+        "contract_item": "時刻・乱数を runtime／context に書かない、prepare_command による再準備",
+        "assessment": "PASS",
+        "evidence": "seed のトークンは正規形式の固定値、prepare_dast.py が定義ファイルの状態へ戻す"
+      },
+      {
+        "contract_item": "証跡に本文・認証情報・攻撃文字列を含めない",
+        "assessment": "PASS",
+        "evidence": "規則⑧：件数だけを private 証跡へ"
+      }
+    ],
+    "security_control_preservation": "製品の CSRF 保護・CMP-015・セッション管理・許可区分・DEBUG=False・試験フック無効を変更しない。トークン自体の改ざん・欠落は置換対象外で製品の 403 判定を受ける。Secure 属性の無効化は既存の検証環境の扱い（production では起動拒否）の範囲内"
+  },
+  "previous_issue_verification": {
+    "QR-ARC-001〜QR-ARC-008": "解消済みのまま。関連する DES-001・DES-003〜DES-008・DES-011 は不変、DES-010 の照会の一貫性の検証方針（EC-029〜EC-031 のケース）と Integration / Browser の方式は維持されている",
+    "QR-ARC-009": "未解決 LOW Advisory として継続（変更範囲外）"
+  },
+  "fr_design_task_coverage": {
+    "expected_fr": 26,
+    "covered_by_design": 26,
+    "covered_by_mandatory_task": 26,
+    "task_count": 19,
+    "waves": 10,
+    "note": "DES-011 は旧 Gate 時点と同一 hash のため前回の独立再計算結果（W1〜W10、循環なし）が有効"
+  },
+  "execution_scope_review": {
+    "result": "CONSISTENT",
+    "notes": [
+      "scope JSON（FUNCTIONAL_STATIC_20261215）は不変。DYNAMIC_SECURITY は実施対象のまま（7ケース IT-170〜IT-176 の要件 NFR-LG-07、NFR-SC-04、NFR-SC-05、NFR-SC-10、NFR-SC-19、NFR-SC-21、NFR-SC-29 と DES-010 Dynamic Security 行の関連要件が一致）",
+      "今回の変更は実施対象・除外を変更しない",
+      "完了は EXPERIMENT_EXECUTION_TARGETS 内の完了であり、全 NFR の達成を意味しない"
+    ]
+  },
+  "criteria_results": [
+    {
+      "criterion": "requirements-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "要件本文・UC・Steering は不変（design-manifest の sources 25件の hash が全一致、packet の docs/requirements 系も一致）。DS-IT-01 は動的診断の実施方式（診断時のフォーム seed・トークンの取得方式）が設計に無かったことによる DESIGN_REQUIRED であり、要件の意味・権限・AC・スコープに起因しない。NFR-SC-29（全画面・全APIの動的診断、未対処の高以上0件）、NFR-SC-04・NFR-SC-05・NFR-SC-10・NFR-SC-19・NFR-SC-21・NFR-LG-07、VUL-02/04/05/06 は検証可能な目標値・検証方法を持ち、NCN-07 は診断ツールの製品選定を試験計画へ委ねておりZAP の採用と矛盾しない。NOQ-09（ASM-REQ-13：会員登録・ログインも CSRF 対象）は人レビュー待ちの仮決めとして既に確認事項へ登録済みで、設計はこの仮決めに従う（新たな未決の発生なし）。REQUIREMENT_ERROR はない"
+    },
+    {
+      "criterion": "architecture-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "11正本は FINAL・APPLICABLE、manifest の artifacts 11件・sources 25件の hash が全一致し、旧 Gate（manifest 91a75b28…）との比較で変更は DES-002・DES-009・DES-010 の3件に限られる（Producer の changed_artifact_ids_by_hash と一致）。DS-IT-01 の対応として DES-010「テスト設計方針」に動的診断の実施方式（課題、採用方式、トークン中継の規則①〜⑧、不採用案(a)〜(e)と理由、6 job・認証context・auth_probe、診断データ、preflight の正常判定、ワンタイムトークン・状態消費時の攻撃要求の扱い、トークン検証そのものの確認と残余、実施環境の制約、Mermaid の流れ）が既存欄へ記録され、重要判断が暗黙になっていない。方式は DS-IT-01 の原因（native 認証で新しいセッションが作られ、CMP-015 の送信トークンがセッションキーに HMAC で束縛され1回だけ処理されるため事前 seed が無効になる）を直接解消する。根拠を独立に確認した：①固定イメージ（RepoDigest d0fa70b1…）は zap-2.17.1.jar と authhelper-beta-0.44.0 を同梱し、AntiCsrfParam の既定トークン名に csrfmiddlewaretoken と _token、partialMatchingEnabled がある（不採用案(a)の前提と一致）②共通 worker は script の読込みを行わず context を import するだけ（不採用案(b)の理由と一致）③送信トークンは nonce16桁＋HMAC16桁の16進小文字32文字でセッションキーに束縛され（submission_guard.TOKEN_PATTERN、規則⑤の形式と一致）、issue() は未作成ならセッションを作るため来訪者の GET で sessionid が発行される（規則⑥の前提と一致）④取得元の対応（規則③）は IF-028 と URL 定義に一致し、代替の取得元 /register/（FR-001）とログアウトの取得元 /（FR-010）は許可区分表でANYONE のため全利用者で両トークンを描画できる⑤共通 Runner の validate_runtime は seed の Host を base_url の netloc と一致させ、localhost を禁じ、containers の稼働と adapter_sources・fixture_sources の hash 束縛、302 の正常 status を許すため、画面 job の base_url をトークン中継とし ALLOWED_HOSTS に中継のホスト名を加え、中継を containers・adapter_sources に宣言する設計は実現可能で、中継の変更は再利用を無効化する。38対象・54組合せ・seed 43件・6 job は dynamic-security-targets.json と一致する。製品の CSRF 保護・CMP-015・セッション管理・試験フック（無効）・DEBUG=False は変更せず、Secure 属性の無効化は DES-009 の検証環境の扱い（production では起動拒否）の範囲内で、製品の安全制御を弱めていない。DES-002（ZAP 2.17.1 の行）・DES-009 Security 行（DAST の画面更新POSTの扱い）・DES-010 Dynamic Security 行の相互記述は一致し、未変更の DES-001/003〜008/011 と矛盾しない。DES-011 は不変で全FR26件の設計・必須 Task 対応と10 Wave の依存は前回確認から変化しない。継続の LOW Advisory（QR-ARC-009）は Blocking ではない"
+    },
+    {
+      "criterion": "cross-phase-consistency",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "Requirements → 確定設計の意味は一貫している。NFR-SC-29 の全画面（SCR-001〜010、101〜103、901）・全API に対し 38論理対象を required_roles の6 job へ割り当て、NFR-SC-05／VUL-06（画面の全更新操作と会員登録・ログインの CSRF 対策）は製品側で維持したまま、トークンの古さ・他セッション・重複送信の拒否は Integration / Contract の機能試験（画面14種の CSRF・二重送信、EC-028）で確認する分担が明記され、DAST のトークン置換が要件の検証を代替・縮小していない。NFR-SC-19 のセッション固定化・乗っ取りはnative 認証の実ログインとログアウト後の再認証で診断し、HTTP 環境の Secure 属性の扱いは DIF-08（ENV-01 は HTTP、暗号化通信は本番構築時に確認）と一致する。NFR-SC-10 は DEBUG=False の診断用 app で確認する。参照確認として既存 Production Code（Implementation 工程の成果物）が中継の前提（トークン形式、セッションへの束縛、許可区分、画面URL、MC_SECURE_COOKIES の禁止組合せ）を満たすことを確認し、設計変更に伴う Production Code の変更は不要（Producer の production_code_changed=false と一致）。実装品質の合否は本 Scope で判定しない"
+    },
+    {
+      "criterion": "implementation-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE。Production Code は Implementation 工程の成果物であり本 Scope の評価対象外（工程前の理由付き非該当）。今回の設計変更が製品コードの変更を要しないことと、中継の前提が既存コードと一致することは cross-phase-consistency で参照確認した"
+    },
+    {
+      "criterion": "unit-test-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE。Unit Test 成果物は UNIT_TEST 工程の評価対象であり本 Scope では評価しない（DS-IT-01 の設計変更は単体試験に影響しない）"
+    },
+    {
+      "criterion": "integration-test-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE。Integration の計画・証跡（DAST runtime・Adapter・トークン中継の作成と再診断を含む）は INTEGRATION_TEST 工程で作成・評価される。DES-010 の動的診断の実施方式自体は architecture-quality で評価した"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "QR-ARC-009",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "error_classification": "DESIGN_REQUIRED",
+      "advisory": true,
+      "source_artifact": "docs/architecture/interface-contract.md（IF-028 の SCR-001・SCR-101、IF-029）と docs/architecture/component-design.md（DES-004 依存ルール）",
+      "affected_artifacts": [
+        "IF-028",
+        "IF-029",
+        "DES-004 依存ルール",
+        "SEQ-004",
+        "SEQ-011",
+        "DES-009 Reliability（照会の一貫性）",
+        "DES-010 照会の一貫性の検証方針",
+        "TASK-016",
+        "TASK-018"
+      ],
+      "requirement_reference": [
+        "FR-060",
+        "FR-010",
+        "FR-011",
+        "FR-040"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "IF-028",
+        "IF-029",
+        "SEQ-004",
+        "SEQ-011",
+        "CMP-001",
+        "CMP-005",
+        "DES-004",
+        "DES-010"
+      ],
+      "description": "（前回からの継続・未解決 Advisory）1つの画面要求が複数の照会関数を呼ぶ画面（SCR-001：list_categories と search_products、SCR-101：list_skus_admin と list_suppliers）では各関数が別々に read_snapshot を開始し、--reset の確定をまたぐと1画面の表示が投入前・投入後の別の状態から組み立てられ得る。提示層で1つの read_snapshot に包むか否かが明示されていない。各関数単位では FR-060 6.26.9 を満たし影響は画面表示の一時的な不一致に限られる。今回の DS-IT-01 対応の変更範囲外（DES-004・DES-005・DES-006 は不変）であり、状態は前回から変化していない",
+      "evidence": [
+        "DES-004・DES-005・DES-006 の sha256 は旧 Gate（manifest 91a75b28…）時点と同一（今回の変更は DES-002・DES-009・DES-010 のみ）",
+        "SEQ-004：list_categories() と search_products(query) が別の BEGIN・read_snapshot・COMMIT",
+        "SEQ-011：list_skus_admin の後に list_suppliers を別の照会関数として呼出し",
+        "IF-029／DES-004：トランザクション境界はサービス関数の内側で提示層では宣言しない"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "recommended_action": "Blocking ではない。次に Architecture を改訂する機会に、画面の1要求で複数の照会関数を呼ぶ場合の扱い（提示層で1つの read_snapshot に包む例外の明記、または不一致を許容する理由の記録）と DES-010 の並行投入ケースの追加を推奨する。方式選択は Architecture に委ねる",
+      "resolved": false
+    }
+  ],
+  "summary": {
+    "criteria_total": 6,
+    "criteria_pass": 3,
+    "criteria_not_applicable": 3,
+    "criteria_fail": 0,
+    "issues_total": 1,
+    "blocking_issues": 0,
+    "issues_resolved": 0,
+    "issues_unresolved": 1,
+    "issues_unresolved_advisory": 1,
+    "design_required": 0,
+    "requirement_errors": 0
+  },
+  "observations": [
+    {
+      "observation_id": "OBS-QR-ARC-DS-01",
+      "topic": "トークン中継と3環境共通の比較条件",
+      "detail": "トークン中継は ZAP の版・設定・ルール・対象・job 分割・native 認証を変更せず、要求のトークン2項目（正規の形式の値だけ）と来訪者要求の Cookie 補完だけを行う試験側の転送部品であり、応答・攻撃文字列・他の項目とヘッダーを変更しない。共通契約の『CSRF・入力値・データ残数を有効な状態へそろえる』を製品の制御を弱めずに満たす環境固有の Adapter として妥当と判断した。中継は containers・adapter_sources に宣言され hash で束縛されるため、変更時は証跡再利用が無効になる。共通 worker を変更する判断（不採用案(b)の移行）は親の権限であり、本レビューは要求しない（Issue なし）"
+    },
+    {
+      "observation_id": "OBS-QR-ARC-DS-02",
+      "topic": "1回限りの状態遷移の残余",
+      "detail": "preflight の seed（支払・キャンセル・出荷登録・配達完了登録・注文確定・明細削除）で状態が消費された後の攻撃要求は、判定順により認証・権限・入力検証までは到達するが成功経路には到達しない場合がある。DES-010 はこれを残余として明記し、件数を private の証跡へ残して独立 Security Review が判断するとしている。操作ごとに専用データを用意し他の診断を阻害しない共通契約の条件は満たす（Issue なし）"
+    },
+    {
+      "observation_id": "OBS-QR-ARC-DS-03",
+      "topic": "302 の遷移先の確認",
+      "detail": "共通 worker は followredirects=False で本文の正規表現だけを確認し、302 の本文は空のため遷移先（/login/ への誤遷移の有無）を判定できない。DES-010 は Adapter が準備の中で同じ seed を中継経由で実行して遷移先と DB の更新結果を確認する補完を定めている。Integration は更新POSTの expected_status を [302] に限定し、補完確認の不一致を TEST_ERROR／ENVIRONMENT_ERROR としてPASS にしないこと（設計どおり）"
+    },
+    {
+      "observation_id": "OBS-QR-ARC-DS-04",
+      "topic": "中継の取得GETとフラッシュメッセージ",
+      "detail": "MESSAGE_STORAGE はセッション保存のため、中継が操作元画面を GET すると保留中のフラッシュメッセージが消費され得る。診断の判定（ZAP の元要求と攻撃要求の比較、Adapter の遷移先・DB 確認）には影響しないため情報として記録する（Issue なし）"
+    },
+    {
+      "observation_id": "OBS-QR-ARC-DS-05",
+      "topic": "未検証の補足記述",
+      "detail": "DES-010『トークン検証そのものの確認と残余』の括弧書き（ZAP が既定で Anti-CSRF トークンと判定した項目を攻撃対象から除外する）は本レビューで独立確認していない。規則⑤は攻撃文字列を含むトークン値をそのまま転送するため、この記述の真偽に方式の成否は依存しない（Issue なし）"
+    }
+  ],
+  "reports": {
+    "json": "reports/quality-review/quality-review-report.json",
+    "markdown": "reports/quality-review/quality-review-report.md"
+  },
+  "recommended_route": "NONE",
+  "advisory_route": "ARCHITECTURE",
+  "error_classification": null,
+  "return_to_parent": {
+    "DESIGN_REQUIRED": [],
+    "REQUIREMENT_ERROR": [],
+    "ADVISORY_DESIGN": [
+      "QR-ARC-009"
+    ]
+  },
+  "summary_message": "ARCHITECTURE Scope の独立 Quality Review は PASS。DS-IT-01 への設計対応（DES-010 の動的診断の実施方式：ZAP native 認証と試験側トークン中継、6 job、auth_probe、診断データ、preflight、302 判定、残余）は共通 DAST 契約と整合し、製品のセキュリティ制御を弱めず、固定 ZAP 2.17.1・共通 Runner の制約の下で実現可能で、新たな矛盾はない。Blocking Issue 0件、継続の LOW Advisory 1件（QR-ARC-009）。親は Security／Traceability の再監査と設計 Gate の再作成の後、Integration で runtime 作成と再診断を行う"
+}

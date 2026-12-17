@@ -1,0 +1,714 @@
+{
+  "plan": "reports/unit-test/unit-test-plan.json",
+  "execution_round": 9,
+  "working_directory": "app",
+  "environment": {
+    "DJANGO_SETTINGS_MODULE": "config.settings_test",
+    "PYTEST_ADDOPTS": "--junit-prefix=app"
+  },
+  "case_nodes": {
+    "UT-001": [
+      "tests/unit/test_unit_pricing.py::test_calculation_examples_1_to_6"
+    ],
+    "UT-002": [
+      "tests/unit/test_unit_pricing.py::test_calculation_example_7_empty_cart_with_coupon"
+    ],
+    "UT-003": [
+      "tests/unit/test_unit_pricing.py::test_empty_cart_without_coupon_is_all_zero_and_no_applicability"
+    ],
+    "UT-004": [
+      "tests/unit/test_unit_pricing.py::test_shipping_fee_boundary_on_discounted_subtotal"
+    ],
+    "UT-005": [
+      "tests/unit/test_unit_pricing.py::test_shipping_is_judged_after_discount"
+    ],
+    "UT-006": [
+      "tests/unit/test_unit_pricing.py::test_period_boundaries_are_inclusive_and_second_based"
+    ],
+    "UT-007": [
+      "tests/unit/test_unit_pricing.py::test_minimum_amount_boundary"
+    ],
+    "UT-008": [
+      "tests/unit/test_unit_pricing.py::test_period_is_judged_before_minimum_amount"
+    ],
+    "UT-009": [
+      "tests/unit/test_unit_pricing.py::test_percent_discount_truncates_and_fixed_is_capped"
+    ],
+    "UT-010": [
+      "tests/unit/test_unit_pricing.py::test_amount_invariants_hold_for_generated_carts"
+    ],
+    "UT-011": [
+      "tests/unit/test_unit_pricing.py::test_price_including_tax_truncates"
+    ],
+    "UT-012": [
+      "tests/unit/test_unit_access_state.py::test_permission_table_operations_for_everyone"
+    ],
+    "UT-013": [
+      "tests/unit/test_unit_access_state.py::test_permission_table_operations_for_logged_in_users"
+    ],
+    "UT-014": [
+      "tests/unit/test_unit_access_state.py::test_permission_table_buyer_operations"
+    ],
+    "UT-015": [
+      "tests/unit/test_unit_access_state.py::test_permission_table_admin_operations"
+    ],
+    "UT-016": [
+      "tests/unit/test_unit_access_state.py::test_unknown_operation_and_unknown_role_are_denied"
+    ],
+    "UT-017": [
+      "tests/unit/test_unit_access_state.py::test_actor_authentication_state"
+    ],
+    "UT-018": [
+      "tests/unit/test_unit_access_state.py::test_order_state_transition_table"
+    ],
+    "UT-019": [
+      "tests/unit/test_unit_access_state.py::test_initial_transition_and_labels"
+    ],
+    "UT-020": [
+      "tests/unit/test_unit_core_infra.py::test_page_number_must_be_integer_of_one_or_more"
+    ],
+    "UT-021": [
+      "tests/unit/test_unit_core_infra.py::test_total_pages_and_slice_bounds"
+    ],
+    "UT-022": [
+      "tests/unit/test_unit_core_infra.py::test_identifier_interpretation"
+    ],
+    "UT-023": [
+      "tests/unit/test_unit_core_infra.py::test_identifier_with_more_than_4300_digits_is_not_found_instead_of_error"
+    ],
+    "UT-024": [
+      "tests/unit/test_unit_core_infra.py::test_text_normalization_strips_halfwidth_fullwidth_tab_newline"
+    ],
+    "UT-025": [
+      "tests/unit/test_unit_core_infra.py::test_request_id_accepts_only_safe_values_otherwise_generates_uuid4"
+    ],
+    "UT-026": [
+      "tests/unit/test_unit_core_infra.py::test_access_log_is_json_with_required_fields_and_allowlist"
+    ],
+    "UT-027": [
+      "tests/unit/test_unit_core_infra.py::test_error_log_records_location_but_not_exception_message"
+    ],
+    "UT-028": [
+      "tests/unit/test_unit_core_infra.py::test_foreign_records_and_exc_info_are_reduced_to_allowlisted_fields"
+    ],
+    "UT-029": [
+      "tests/unit/test_unit_core_infra.py::test_job_and_integration_logs_use_their_allowlists"
+    ],
+    "UT-030": [
+      "tests/unit/test_unit_core_infra.py::test_environment_defaults_are_safe_when_unset"
+    ],
+    "UT-031": [
+      "tests/unit/test_unit_core_infra.py::test_forbidden_production_combinations_refuse_to_start"
+    ],
+    "UT-032": [
+      "tests/unit/test_unit_core_infra.py::test_verification_and_test_environments_allow_hooks_but_settings_test_rejects_production"
+    ],
+    "UT-033": [
+      "tests/unit/test_unit_core_infra.py::test_production_settings_enable_transport_security"
+    ],
+    "UT-034": [
+      "tests/unit/test_unit_core_infra.py::test_gunicorn_worker_counts_come_from_environment"
+    ],
+    "UT-035": [
+      "tests/unit/test_unit_core_infra.py::test_product_settings_module_is_safe_by_default"
+    ],
+    "UT-036": [
+      "tests/unit/test_unit_core_infra.py::test_clock_override_is_jst_and_truncated_to_seconds"
+    ],
+    "UT-037": [
+      "tests/unit/test_unit_core_infra.py::test_test_states_cannot_be_set_in_production"
+    ],
+    "UT-038": [
+      "tests/unit/test_unit_core_infra.py::test_test_hooks_validate_modes_and_fail_points"
+    ],
+    "UT-039": [
+      "tests/unit/test_unit_core_infra.py::test_reset_registry_matches_all_business_tables_and_fixed_order"
+    ],
+    "UT-040": [
+      "tests/unit/test_unit_core_infra.py::test_reset_registry_rejects_duplicate_order"
+    ],
+    "UT-041": [
+      "tests/unit/test_unit_core_infra.py::test_read_snapshot_is_repeatable_read_and_read_only"
+    ],
+    "UT-042": [
+      "tests/unit/test_unit_accounts.py::test_register_normalizes_and_creates_buyer_without_login"
+    ],
+    "UT-043": [
+      "tests/unit/test_unit_accounts.py::test_same_password_users_have_different_stored_values"
+    ],
+    "UT-044": [
+      "tests/unit/test_unit_accounts.py::test_register_reports_every_invalid_field_at_once"
+    ],
+    "UT-045": [
+      "tests/unit/test_unit_accounts.py::test_password_rules_boundaries"
+    ],
+    "UT-046": [
+      "tests/unit/test_unit_accounts.py::test_email_rules_boundaries"
+    ],
+    "UT-047": [
+      "tests/unit/test_unit_accounts.py::test_name_and_confirmation_boundaries"
+    ],
+    "UT-048": [
+      "tests/unit/test_unit_accounts.py::test_register_confirmation_mismatch_and_types"
+    ],
+    "UT-049": [
+      "tests/unit/test_unit_accounts.py::test_register_duplicate_email_including_admin_is_business_error"
+    ],
+    "UT-050": [
+      "tests/unit/test_unit_accounts.py::test_register_system_failure_propagates_without_partial_data"
+    ],
+    "UT-051": [
+      "tests/unit/test_unit_accounts.py::test_api_login_issues_new_token_keeps_existing_and_audits"
+    ],
+    "UT-052": [
+      "tests/unit/test_unit_accounts.py::test_login_failure_is_indistinguishable_and_audited"
+    ],
+    "UT-053": [
+      "tests/unit/test_unit_accounts.py::test_login_missing_fields_are_input_errors_without_audit"
+    ],
+    "UT-054": [
+      "tests/unit/test_unit_accounts.py::test_api_logout_revokes_only_requesting_token"
+    ],
+    "UT-055": [
+      "tests/unit/test_unit_accounts.py::test_deleted_or_anonymous_actor_is_authentication_error"
+    ],
+    "UT-056": [
+      "tests/unit/test_unit_accounts.py::test_get_me_returns_own_profile"
+    ],
+    "UT-057": [
+      "tests/unit/test_unit_accounts.py::test_token_validity_boundary_and_format"
+    ],
+    "UT-058": [
+      "tests/unit/test_unit_accounts.py::test_generated_tokens_are_unpredictable_256bit_values"
+    ],
+    "UT-059": [
+      "tests/unit/test_unit_accounts.py::test_audit_log_is_append_only"
+    ],
+    "UT-060": [
+      "tests/unit/test_unit_accounts.py::test_web_login_regenerates_session_and_sets_last_activity"
+    ],
+    "UT-061": [
+      "tests/unit/test_unit_accounts.py::test_web_logout_audits_then_ends_session"
+    ],
+    "UT-062": [
+      "tests/unit/test_unit_accounts.py::test_concurrent_registration_unique_violation_maps_to_business_error"
+    ],
+    "UT-063": [
+      "tests/unit/test_unit_catalog.py::test_categories_depth_first_by_display_order_name_and_registration"
+    ],
+    "UT-064": [
+      "tests/unit/test_unit_catalog.py::test_categories_empty_list"
+    ],
+    "UT-065": [
+      "tests/unit/test_unit_catalog.py::test_search_default_is_published_products_with_skus_newest_first"
+    ],
+    "UT-066": [
+      "tests/unit/test_unit_catalog.py::test_search_sort_orders"
+    ],
+    "UT-067": [
+      "tests/unit/test_unit_catalog.py::test_search_ties_follow_registration_order"
+    ],
+    "UT-068": [
+      "tests/unit/test_unit_catalog.py::test_search_category_includes_descendants_and_keyword_is_case_insensitive"
+    ],
+    "UT-069": [
+      "tests/unit/test_unit_catalog.py::test_search_keyword_boundary_and_all_invalid_fields"
+    ],
+    "UT-070": [
+      "tests/unit/test_unit_catalog.py::test_search_pages_of_twenty_and_beyond_last_page_is_empty"
+    ],
+    "UT-071": [
+      "tests/unit/test_unit_catalog.py::test_search_page_with_more_than_4300_digits_returns_empty_page"
+    ],
+    "UT-072": [
+      "tests/unit/test_unit_catalog.py::test_product_detail_with_skus_in_code_point_order"
+    ],
+    "UT-073": [
+      "tests/unit/test_unit_catalog.py::test_product_detail_not_found_cases_are_indistinguishable"
+    ],
+    "UT-074": [
+      "tests/unit/test_unit_catalog.py::test_admin_sku_list_includes_unpublished_and_zero_stock_in_sku_order"
+    ],
+    "UT-075": [
+      "tests/unit/test_unit_catalog.py::test_admin_sku_filters_are_combined_with_and"
+    ],
+    "UT-076": [
+      "tests/unit/test_unit_catalog.py::test_admin_sku_list_reports_all_invalid_conditions"
+    ],
+    "UT-077": [
+      "tests/unit/test_unit_catalog.py::test_admin_queries_require_existing_actor_and_suppliers_are_code_ordered"
+    ],
+    "UT-078": [
+      "tests/unit/test_unit_cart.py::test_get_cart_creates_empty_active_cart_once"
+    ],
+    "UT-079": [
+      "tests/unit/test_unit_cart.py::test_get_cart_lists_items_in_added_order_with_current_price"
+    ],
+    "UT-080": [
+      "tests/unit/test_unit_cart.py::test_add_item_creates_line_and_merges_same_sku"
+    ],
+    "UT-081": [
+      "tests/unit/test_unit_cart.py::test_add_item_quantity_limit_ten_per_sku"
+    ],
+    "UT-082": [
+      "tests/unit/test_unit_cart.py::test_add_item_stock_boundary"
+    ],
+    "UT-083": [
+      "tests/unit/test_unit_cart.py::test_add_item_input_errors_list_all_fields"
+    ],
+    "UT-084": [
+      "tests/unit/test_unit_cart.py::test_add_item_unknown_or_unpublished_sku_is_not_found"
+    ],
+    "UT-085": [
+      "tests/unit/test_unit_cart.py::test_cart_operations_require_existing_actor"
+    ],
+    "UT-086": [
+      "tests/unit/test_unit_cart.py::test_change_quantity_boundaries"
+    ],
+    "UT-087": [
+      "tests/unit/test_unit_cart.py::test_change_quantity_input_and_target_errors"
+    ],
+    "UT-088": [
+      "tests/unit/test_unit_cart.py::test_remove_item_keeps_coupon_and_second_delete_is_not_found"
+    ],
+    "UT-089": [
+      "tests/unit/test_unit_cart.py::test_apply_coupon_normalizes_code_and_discounts"
+    ],
+    "UT-090": [
+      "tests/unit/test_unit_cart.py::test_apply_coupon_judgement_order"
+    ],
+    "UT-091": [
+      "tests/unit/test_unit_cart.py::test_apply_coupon_error_contexts"
+    ],
+    "UT-092": [
+      "tests/unit/test_unit_cart.py::test_remove_coupon_is_idempotent"
+    ],
+    "UT-093": [
+      "tests/unit/test_unit_cart.py::test_cart_shows_inapplicable_coupon_without_removing_it"
+    ],
+    "UT-094": [
+      "tests/unit/test_unit_cart.py::test_concurrent_cart_creation_falls_back_to_existing_cart"
+    ],
+    "UT-095": [
+      "tests/unit/test_unit_cart.py::test_add_item_for_unpublished_check_uses_product_state"
+    ],
+    "UT-096": [
+      "tests/unit/test_unit_orders.py::test_place_order_creates_order_items_address_history_and_reserves_stock"
+    ],
+    "UT-097": [
+      "tests/unit/test_unit_orders.py::test_order_numbers_are_unique_and_increasing"
+    ],
+    "UT-098": [
+      "tests/unit/test_unit_orders.py::test_shipping_validation_reports_every_field"
+    ],
+    "UT-099": [
+      "tests/unit/test_unit_orders.py::test_shipping_field_boundaries"
+    ],
+    "UT-100": [
+      "tests/unit/test_unit_orders.py::test_prefecture_codes_follow_jis_x_0401"
+    ],
+    "UT-101": [
+      "tests/unit/test_unit_orders.py::test_place_order_empty_cart_does_not_create_cart"
+    ],
+    "UT-102": [
+      "tests/unit/test_unit_orders.py::test_place_order_rejects_unpublished_products_listing_all_in_added_order"
+    ],
+    "UT-103": [
+      "tests/unit/test_unit_orders.py::test_place_order_coupon_period_boundaries_seconds"
+    ],
+    "UT-104": [
+      "tests/unit/test_unit_orders.py::test_place_order_minimum_amount_rechecked"
+    ],
+    "UT-105": [
+      "tests/unit/test_unit_orders.py::test_place_order_out_of_stock_lists_all_shortages_and_reserves_nothing"
+    ],
+    "UT-106": [
+      "tests/unit/test_unit_orders.py::test_sequential_orders_never_drive_stock_negative"
+    ],
+    "UT-107": [
+      "tests/unit/test_unit_orders.py::test_failure_after_stock_reservation_rolls_back_everything"
+    ],
+    "UT-108": [
+      "tests/unit/test_unit_orders.py::test_place_order_requires_existing_actor"
+    ],
+    "UT-109": [
+      "tests/unit/test_unit_orders.py::test_order_history_is_own_orders_newest_first_with_paging"
+    ],
+    "UT-110": [
+      "tests/unit/test_unit_orders.py::test_buyer_detail_hides_other_buyers_and_payment_records"
+    ],
+    "UT-111": [
+      "tests/unit/test_unit_orders.py::test_buyer_cancel_returns_stock_once_and_records_history"
+    ],
+    "UT-112": [
+      "tests/unit/test_unit_orders.py::test_buyer_cannot_cancel_shipped_or_delivered"
+    ],
+    "UT-113": [
+      "tests/unit/test_unit_orders.py::test_buyer_cannot_cancel_other_buyers_order"
+    ],
+    "UT-114": [
+      "tests/unit/test_unit_orders.py::test_admin_cancel_returns_stock_even_if_product_unpublished"
+    ],
+    "UT-115": [
+      "tests/unit/test_unit_orders.py::test_ship_then_deliver"
+    ],
+    "UT-116": [
+      "tests/unit/test_unit_orders.py::test_ship_without_tracking_number_and_state_errors"
+    ],
+    "UT-117": [
+      "tests/unit/test_unit_orders.py::test_tracking_number_rules"
+    ],
+    "UT-118": [
+      "tests/unit/test_unit_orders.py::test_deliver_requires_shipped"
+    ],
+    "UT-119": [
+      "tests/unit/test_unit_orders.py::test_admin_detail_includes_buyer_payments_and_operations"
+    ],
+    "UT-120": [
+      "tests/unit/test_unit_orders.py::test_admin_order_search_conditions"
+    ],
+    "UT-121": [
+      "tests/unit/test_unit_orders.py::test_admin_order_search_input_errors"
+    ],
+    "UT-122": [
+      "tests/unit/test_unit_payments.py::test_approved_payment_marks_paid_and_records_once"
+    ],
+    "UT-123": [
+      "tests/unit/test_unit_payments.py::test_declined_payment_keeps_created_and_records_decline"
+    ],
+    "UT-124": [
+      "tests/unit/test_unit_payments.py::test_integration_errors_record_error_and_keep_created"
+    ],
+    "UT-125": [
+      "tests/unit/test_unit_payments.py::test_response_after_timeout_is_discarded"
+    ],
+    "UT-126": [
+      "tests/unit/test_unit_payments.py::test_delayed_response_within_limit_is_accepted"
+    ],
+    "UT-127": [
+      "tests/unit/test_unit_payments.py::test_validation_target_and_state_errors_send_no_request"
+    ],
+    "UT-128": [
+      "tests/unit/test_unit_payments.py::test_payment_request_contains_no_personal_information"
+    ],
+    "UT-129": [
+      "tests/unit/test_unit_payments.py::test_response_format_validation"
+    ],
+    "UT-130": [
+      "tests/unit/test_unit_payments.py::test_mock_gateway_approves_and_declines"
+    ],
+    "UT-131": [
+      "tests/unit/test_unit_payments.py::test_gateway_is_resolved_from_settings_and_must_implement_interface"
+    ],
+    "UT-132": [
+      "tests/unit/test_unit_payments.py::test_instruction_defaults_to_approve"
+    ],
+    "UT-133": [
+      "tests/unit/test_unit_seed_loader.py::test_load_registers_all_rows_with_defaults_and_audit"
+    ],
+    "UT-134": [
+      "tests/unit/test_unit_seed_loader.py::test_bundled_initial_data_loads"
+    ],
+    "UT-135": [
+      "tests/unit/test_unit_seed_loader.py::test_value_domain_violations_are_all_reported_and_nothing_loaded"
+    ],
+    "UT-136": [
+      "tests/unit/test_unit_seed_loader.py::test_uniqueness_reports_second_occurrence_and_existing_keys"
+    ],
+    "UT-137": [
+      "tests/unit/test_unit_seed_loader.py::test_reference_depth_and_cycle_violations"
+    ],
+    "UT-138": [
+      "tests/unit/test_unit_seed_loader.py::test_additional_load_can_reference_existing_rows"
+    ],
+    "UT-139": [
+      "tests/unit/test_unit_seed_loader.py::test_reset_deletes_all_business_data_but_keeps_audit_log"
+    ],
+    "UT-140": [
+      "tests/unit/test_unit_seed_loader.py::test_rerun_without_reset_is_duplicate_and_adds_nothing"
+    ],
+    "UT-141": [
+      "tests/unit/test_unit_seed_loader.py::test_unparseable_files_are_input_errors"
+    ],
+    "UT-142": [
+      "tests/unit/test_unit_seed_loader.py::test_missing_file_is_reported"
+    ],
+    "UT-143": [
+      "tests/unit/test_unit_seed_loader.py::test_command_reports_violations_without_values_and_audits_failure"
+    ],
+    "UT-144": [
+      "tests/unit/test_unit_seed_loader.py::test_command_success_prints_counts_only"
+    ],
+    "UT-145": [
+      "tests/unit/test_unit_seed_loader.py::test_command_argument_errors_exit_2_and_audit_failure"
+    ],
+    "UT-146": [
+      "tests/unit/test_unit_seed_loader.py::test_command_missing_file_exit_1"
+    ],
+    "UT-147": [
+      "tests/unit/test_unit_seed_loader.py::test_command_system_error_rolls_back_and_audits"
+    ],
+    "UT-148": [
+      "tests/unit/test_unit_seed_loader.py::test_integrity_error_during_insert_is_duplicate_business_error"
+    ],
+    "UT-149": [
+      "tests/unit/test_unit_seed_loader.py::test_reset_refuses_when_registry_differs"
+    ],
+    "UT-150": [
+      "tests/unit/test_unit_api.py::test_register_login_me_logout_flow"
+    ],
+    "UT-151": [
+      "tests/unit/test_unit_api.py::test_login_failure_and_input_error_bodies"
+    ],
+    "UT-152": [
+      "tests/unit/test_unit_api.py::test_authentication_and_role_checks"
+    ],
+    "UT-153": [
+      "tests/unit/test_unit_api.py::test_common_contract_headers_and_undefined_paths"
+    ],
+    "UT-154": [
+      "tests/unit/test_unit_api.py::test_unparseable_body_is_validation_error_on_body"
+    ],
+    "UT-155": [
+      "tests/unit/test_unit_api.py::test_system_error_hides_internal_details"
+    ],
+    "UT-156": [
+      "tests/unit/test_unit_api.py::test_catalog_endpoints"
+    ],
+    "UT-157": [
+      "tests/unit/test_unit_api.py::test_cart_endpoints"
+    ],
+    "UT-158": [
+      "tests/unit/test_unit_api.py::test_order_endpoints"
+    ],
+    "UT-159": [
+      "tests/unit/test_unit_api.py::test_payment_error_statuses"
+    ],
+    "UT-160": [
+      "tests/unit/test_unit_api.py::test_admin_endpoints"
+    ],
+    "UT-161": [
+      "tests/unit/test_unit_api.py::test_order_id_with_more_than_4300_digits_is_not_found"
+    ],
+    "UT-162": [
+      "tests/unit/test_unit_api.py::test_deleted_user_token_is_authentication_error"
+    ],
+    "UT-163": [
+      "tests/unit/test_unit_presentation.py::test_price_pair_shows_tax_included_first"
+    ],
+    "UT-164": [
+      "tests/unit/test_unit_presentation.py::test_amount_datetime_and_unset_formats"
+    ],
+    "UT-165": [
+      "tests/unit/test_unit_presentation.py::test_display_names_and_postal_code"
+    ],
+    "UT-166": [
+      "tests/unit/test_unit_presentation.py::test_form_helper_filters"
+    ],
+    "UT-167": [
+      "tests/unit/test_unit_presentation.py::test_json_representation_rules"
+    ],
+    "UT-168": [
+      "tests/unit/test_unit_web_auth.py::test_register_screen_success_goes_to_login_without_auto_login"
+    ],
+    "UT-169": [
+      "tests/unit/test_unit_web_auth.py::test_register_screen_errors_keep_inputs_except_passwords"
+    ],
+    "UT-170": [
+      "tests/unit/test_unit_web_auth.py::test_login_screen_redirects_by_role_and_honors_safe_next"
+    ],
+    "UT-171": [
+      "tests/unit/test_unit_web_auth.py::test_return_path_accepts_only_same_site_screens"
+    ],
+    "UT-172": [
+      "tests/unit/test_unit_web_auth.py::test_login_screen_errors"
+    ],
+    "UT-173": [
+      "tests/unit/test_unit_web_auth.py::test_logout_screen"
+    ],
+    "UT-174": [
+      "tests/unit/test_unit_web_auth.py::test_screen_access_control"
+    ],
+    "UT-175": [
+      "tests/unit/test_unit_web_auth.py::test_idle_timeout_thirty_minutes_boundary"
+    ],
+    "UT-176": [
+      "tests/unit/test_unit_web_auth.py::test_session_without_last_activity_is_disconnected"
+    ],
+    "UT-177": [
+      "tests/unit/test_unit_web_auth.py::test_duplicate_submission_is_applied_once"
+    ],
+    "UT-178": [
+      "tests/unit/test_unit_web_auth.py::test_invalid_or_foreign_submission_token_is_rejected"
+    ],
+    "UT-179": [
+      "tests/unit/test_unit_web_auth.py::test_guard_wait_timeout_and_vanished_token"
+    ],
+    "UT-180": [
+      "tests/unit/test_unit_web_auth.py::test_guard_records_result_and_expires_old_tokens"
+    ],
+    "UT-181": [
+      "tests/unit/test_unit_web_auth.py::test_error_pages_do_not_expose_internals"
+    ],
+    "UT-182": [
+      "tests/unit/test_unit_web_auth.py::test_csrf_is_enforced_for_screen_posts"
+    ],
+    "UT-183": [
+      "tests/unit/test_unit_web_auth.py::test_output_is_escaped"
+    ],
+    "UT-184": [
+      "tests/unit/test_unit_web_auth.py::test_lost_session_row_is_treated_as_logged_out"
+    ],
+    "UT-185": [
+      "tests/unit/test_unit_web_auth.py::test_auth_screens_reject_other_methods"
+    ],
+    "UT-186": [
+      "tests/unit/test_unit_web_auth.py::test_deleted_user_session_is_logged_out_on_screen"
+    ],
+    "UT-187": [
+      "tests/unit/test_unit_web_shop.py::test_product_list_shows_categories_prices_and_stock"
+    ],
+    "UT-188": [
+      "tests/unit/test_unit_web_shop.py::test_product_list_search_errors_and_empty_result"
+    ],
+    "UT-189": [
+      "tests/unit/test_unit_web_shop.py::test_product_list_pager_keeps_conditions"
+    ],
+    "UT-190": [
+      "tests/unit/test_unit_web_shop.py::test_product_detail_and_not_found"
+    ],
+    "UT-191": [
+      "tests/unit/test_unit_web_shop.py::test_product_detail_with_more_than_4300_digit_id_is_not_found"
+    ],
+    "UT-192": [
+      "tests/unit/test_unit_web_shop.py::test_add_to_cart_messages"
+    ],
+    "UT-193": [
+      "tests/unit/test_unit_web_shop.py::test_add_to_cart_with_huge_quantity_is_limit_error_not_system_error"
+    ],
+    "UT-194": [
+      "tests/unit/test_unit_web_shop.py::test_add_to_cart_with_huge_sku_id_is_not_found_not_system_error"
+    ],
+    "UT-195": [
+      "tests/unit/test_unit_web_shop.py::test_cart_screen_amounts_and_empty_message"
+    ],
+    "UT-196": [
+      "tests/unit/test_unit_web_shop.py::test_cart_quantity_change_screen"
+    ],
+    "UT-197": [
+      "tests/unit/test_unit_web_shop.py::test_cart_item_delete_screen"
+    ],
+    "UT-198": [
+      "tests/unit/test_unit_web_shop.py::test_coupon_screen_messages"
+    ],
+    "UT-199": [
+      "tests/unit/test_unit_web_shop.py::test_checkout_flow"
+    ],
+    "UT-200": [
+      "tests/unit/test_unit_web_shop.py::test_checkout_business_error_messages"
+    ],
+    "UT-201": [
+      "tests/unit/test_unit_web_shop.py::test_payment_screen"
+    ],
+    "UT-202": [
+      "tests/unit/test_unit_web_shop.py::test_payment_post_after_status_change_redirects_to_detail"
+    ],
+    "UT-203": [
+      "tests/unit/test_unit_web_shop.py::test_order_history_detail_and_cancel"
+    ],
+    "UT-204": [
+      "tests/unit/test_unit_web_admin.py::test_sku_list_screen"
+    ],
+    "UT-205": [
+      "tests/unit/test_unit_web_admin.py::test_order_list_screen_and_restored_query"
+    ],
+    "UT-206": [
+      "tests/unit/test_unit_web_admin.py::test_order_detail_screen_shows_buyer_and_payments"
+    ],
+    "UT-207": [
+      "tests/unit/test_unit_web_admin.py::test_ship_and_deliver_screens"
+    ],
+    "UT-208": [
+      "tests/unit/test_unit_web_admin.py::test_admin_cancel_screen"
+    ],
+    "UT-209": [
+      "tests/unit/test_unit_web_admin.py::test_admin_screens_reject_buyers_and_visitors"
+    ],
+    "UT-210": [
+      "tests/unit/test_unit_api.py::test_add_with_4300_digit_quantity_whose_combined_quantity_has_4301_digits_is_limit_error"
+    ],
+    "UT-211": [
+      "tests/unit/test_unit_api.py::test_change_to_4300_digit_quantity_is_limit_error_with_requested_quantity"
+    ],
+    "UT-212": [
+      "tests/unit/test_unit_web_shop.py::test_cart_quantity_change_to_huge_quantity_is_limit_error_not_system_error"
+    ],
+    "UT-213": [
+      "tests/unit/test_unit_orders.py::test_place_order_rejects_quantity_over_ten_notifying_first_line_in_added_order"
+    ],
+    "UT-214": [
+      "tests/unit/test_unit_orders.py::test_place_order_quantity_limit_is_judged_after_unpublished_and_before_coupon_and_stock"
+    ],
+    "UT-215": [
+      "tests/unit/test_unit_api.py::test_order_with_line_over_quantity_limit_is_409_quantity_limit_exceeded"
+    ],
+    "UT-216": [
+      "tests/unit/test_unit_web_shop.py::test_checkout_quantity_limit_message_keeps_inputs"
+    ],
+    "UT-217": [
+      "tests/unit/test_unit_cart.py::test_change_quantity_decrease_still_over_stock_and_same_quantity"
+    ],
+    "UT-218": [
+      "tests/unit/test_unit_orders.py::test_buyer_cancel_returns_stock_of_every_order_line"
+    ],
+    "UT-219": [
+      "tests/unit/test_unit_orders.py::test_admin_cancel_returns_stock_of_every_order_line"
+    ],
+    "UT-220": [
+      "tests/unit/test_unit_payments.py::test_payment_wait_limit_is_ten_seconds_in_every_environment"
+    ],
+    "UT-221": [
+      "tests/unit/test_unit_nul_input.py::test_login_with_nul_email_is_authentication_failure_without_user_lookup"
+    ],
+    "UT-222": [
+      "tests/unit/test_unit_nul_input.py::test_login_with_nul_email_and_missing_password_is_input_error_without_audit"
+    ],
+    "UT-223": [
+      "tests/unit/test_unit_nul_input.py::test_login_screen_with_nul_email_shows_authentication_failure_and_keeps_email"
+    ],
+    "UT-224": [
+      "tests/unit/test_unit_nul_input.py::test_register_and_login_with_nul_password_use_only_password_rules"
+    ],
+    "UT-225": [
+      "tests/unit/test_unit_nul_input.py::test_register_with_nul_name_or_email_is_input_error_with_item_reasons"
+    ],
+    "UT-226": [
+      "tests/unit/test_unit_nul_input.py::test_product_search_with_nul_keyword_returns_empty_page_without_product_query"
+    ],
+    "UT-227": [
+      "tests/unit/test_unit_nul_input.py::test_admin_sku_search_with_nul_conditions_returns_empty_page_after_actor_and_input_checks"
+    ],
+    "UT-228": [
+      "tests/unit/test_unit_nul_input.py::test_admin_order_search_with_nul_buyer_email_returns_empty_page_and_format_items_keep_reasons"
+    ],
+    "UT-229": [
+      "tests/unit/test_unit_nul_input.py::test_place_order_with_nul_shipping_values_is_input_error_without_changes"
+    ],
+    "UT-230": [
+      "tests/unit/test_unit_nul_input.py::test_cart_screens_with_nul_quantity_or_coupon_code_show_existing_reasons"
+    ],
+    "UT-231": [
+      "tests/unit/test_unit_nul_input.py::test_payment_instruction_and_tracking_number_with_nul_keep_existing_reasons"
+    ],
+    "UT-232": [
+      "tests/unit/test_unit_nul_input.py::test_initial_data_with_nul_values_reports_all_violations_and_loads_nothing"
+    ],
+    "UT-233": [
+      "tests/unit/test_unit_nul_input.py::test_initial_data_user_password_with_nul_is_loaded_and_can_log_in"
+    ],
+    "UT-234": [
+      "tests/unit/test_unit_nul_input.py::test_nul_in_session_cookie_next_path_and_request_id_is_not_a_system_error"
+    ]
+  },
+  "case_checks": {}
+}

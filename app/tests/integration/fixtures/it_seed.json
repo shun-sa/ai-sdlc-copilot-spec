@@ -1,0 +1,26 @@
+{
+  "users": [
+    {"email": "seed.admin@example.com", "password": "SeedAdm1nPass", "name": "投入 管理者", "role": "admin"},
+    {"email": "seed.buyer@example.com", "password": "SeedBuy3rPass", "name": "髙橋 𠮷子", "role": "buyer"}
+  ],
+  "suppliers": [
+    {"code": "SUP-IT1", "name": "結合仕入（架空）"}
+  ],
+  "categories": [
+    {"code": "it-child", "name": "子分類", "parent_code": "it-root", "display_order": 5},
+    {"code": "it-root", "name": "親分類"}
+  ],
+  "products": [
+    {"code": "IT-P1", "name": "投入商品①（架空）", "description": "改行\nあり", "category_codes": ["it-child"], "registered_at": "2027-03-01T09:00:00+09:00"},
+    {"code": "IT-P2", "name": "非公開商品", "is_published": false, "category_codes": ["it-root"]},
+    {"code": "IT-P3", "name": "既定値商品"}
+  ],
+  "skus": [
+    {"sku": "IT-SKU-1", "product_code": "IT-P1", "supplier_code": "SUP-IT1", "spec_name": "標準", "price": 1000, "stock_quantity": 7},
+    {"sku": "IT-SKU-2", "product_code": "IT-P2", "supplier_code": "SUP-IT1", "spec_name": "標準", "price": 2000, "stock_quantity": 3},
+    {"sku": "IT-SKU-3", "product_code": "IT-P3", "supplier_code": "SUP-IT1", "spec_name": "標準", "price": 3000, "stock_quantity": 0}
+  ],
+  "coupons": [
+    {"code": "IT-COUPON", "name": "結合用", "discount_type": "fixed", "discount_value": 100, "valid_from": "2027-01-01T00:00:00+09:00", "valid_to": "2027-12-31T23:59:59+09:00"}
+  ]
+}

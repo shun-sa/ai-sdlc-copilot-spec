@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "reviewer": "SecurityReview",
+  "task": "DAST_FINDING_TRIAGE",
+  "validation_kind": "DYNAMIC_SECURITY_TRIAGE",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "audit_scope": "INTEGRATION_TEST",
+  "run_id": "SDD-MC-20261217-001",
+  "execution_round": 13,
+  "generated_at": "2026-12-18T01:04:58+09:00",
+  "status": "PASS",
+  "status_meaning": "個別高リスク指摘triageの判定結果。正式なINTEGRATION_TEST SecurityReview・Integration Validator・Gateの代替ではない",
+  "raw_sha256": "42f172ed588c6ed1956ef4a271604ddcacbaeff4a34b204a15806e12bf6f2dac",
+  "scan": {
+    "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/fb0175a11a23af61ac5d9f24831ab1e52df792b806ec1802dbfdb35877593067/scan-a01e830fd20749ceb7bae71083847c4d.json",
+    "sha256": "42f172ed588c6ed1956ef4a271604ddcacbaeff4a34b204a15806e12bf6f2dac",
+    "completed_at": "2026-12-17T15:51:25.975972+00:00",
+    "input_state_sha256": "fb0175a11a23af61ac5d9f24831ab1e52df792b806ec1802dbfdb35877593067"
+  },
+  "verification": {
+    "path": "reports/integration-test/dynamic-security/verification.json",
+    "sha256": "0c9a9c5e2c20f005b2d87212bf9f0b08463d72eba9d463b98df8e81c7569b710",
+    "archive": {
+      "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-13.json",
+      "sha256": "0c9a9c5e2c20f005b2d87212bf9f0b08463d72eba9d463b98df8e81c7569b710"
+    },
+    "execution_round": 13,
+    "status": "FAIL",
+    "result_source": "EXECUTED",
+    "diagnosis_executed": true,
+    "errors_at_review": [
+      "Unresolved HIGH finding: 62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd"
+    ],
+    "scan_key_present": true
+  },
+  "case_ids": [
+    "IT-170",
+    "IT-171",
+    "IT-172",
+    "IT-173",
+    "IT-174",
+    "IT-175",
+    "IT-176"
+  ],
+  "design_manifest_sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "input_packet": {
+    "observed_pointer": "reports/assurance-inputs/current-INTEGRATION_TEST.json",
+    "path": "reports/assurance-inputs/SDD-MC-20261217-001/INTEGRATION_TEST/revisions/551a669672d7ace77f1afc43c2a8d14e0fa8b07580bcbe41a072e323f64f301a.json",
+    "sha256": "b2dea29ee55b38f0401a96a97e1cfb17cbf23f9ffc5858dea23b88986f327bfb",
+    "note": "本triageはscan raw・verification・private-findingsに直接束縛する限定作業。round 13 のValidator後packetは親が生成し、正式Security Reviewで使用する"
+  },
+  "contract_references": {
+    "document": "docs/ai-sdlc/unified-dynamic-security.md#個別誤検知確認の実行契約",
+    "validator": ".github/dynamic_security.py validate_triage/alert_errors",
+    "validator_sha256": "c3bcb5acd7fc72334e9b7255ad9a55fa942ba14fd2734bff9701755d4b04daee",
+    "policy": ".github/skills/security-review/policy/security-review-policy.yaml",
+    "policy_sha256": "24e6d8dbb2796a6edc092d747f2f36acbf48cdc3fa620a89ada7943dac2c659e"
+  },
+  "scan_inventory": {
+    "alert_entries_total": 1403,
+    "risk_counts": {
+      "HIGH": 1,
+      "MEDIUM": 2,
+      "LOW": 0,
+      "INFORMATIONAL": 1400
+    },
+    "high_finding_ids": [
+      "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd"
+    ],
+    "medium_finding_ids": [
+      "bcd2a9f2a3bb17103aca5c682733c6968d4563b2c88657a627d6f379e2aae561",
+      "8c42d34f830e43d38f74d01af73b34e281b4ef939d88c7d5c898c23f32b5631e"
+    ],
+    "sql_injection_rule_alerts": 0,
+    "jobs_complete": "6 job全て preflight PASS・scan_complete・active_message_count>0・auth probe 前後200・rule_inventory 全enabled"
+  },
+  "false_positives": [
+    {
+      "finding_id": "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd",
+      "decision": "FALSE_POSITIVE",
+      "reason": "ZAP Path Traversal（plugin 6, alertRef 6-5 = URL末尾名を値とするcheck 5, confidence Low）。round 13 現行DAST環境（配備コード＝リポジトリ、入力hash fb0175a1…不変）で元ペイロード sku=skus を再送し、ZAP記録応答と同一hashの200・0件を再現。ZAPの比較値（固定イメージ内で確認した38文字の非存在名定数）はFR-040のSKU条件32文字上限超過で400 VALIDATION_ERROR(field=sku)となり、この200/400差が警告の発生条件であることを再現した。同定数の32文字接頭辞・無関係英数字32文字は元ペイロードと同一hashの200・0件、33文字は同じ400で、差異の原因は長さ検証と確定。/etc/passwd・相対走査・Windowsパス・WEB-INF・file://・/proc/self/environ・アプリ内ファイル・二重符号化・NUL付加等21変種は32文字以下が全て同一hashの200・0件、33文字以上は400で、ファイル内容マーカーは皆無。陽性対照（管理者確認、全72件、既存SKU完全一致・大小文字違いで1件、前方一致、不一致接尾辞0件、../付き既存SKU 0件、トークン無し・不正トークン401、マーカー検出器自己試験、ログアウト後401）は全て成立。静的にもIF-020→list_skus_adminはORMの sku__istartswith 照会のみでファイルアクセス経路がない。よって誤検知。SQLi非再現・過去round判定は根拠にしていない。",
+      "original_severity": "HIGH",
+      "name": "Path Traversal",
+      "job": "ADMIN-API",
+      "method": "GET",
+      "path": "/api/admin/skus",
+      "parameter": "sku",
+      "plugin_id": "6",
+      "alert_ref": "6-5",
+      "confidence": "Low",
+      "raw_finding_sha256": "23ca6efa67f226a1752d4fbf4dba4f06aa69fdef54b82e664541b3d71bd9c176",
+      "original_request_reference": {
+        "path": ".dast-private/evidence/62dc43f28f104a3c9dd7f93fa500a833-private-findings-ADMIN-API.json",
+        "sha256": "37cbd1757d7a2876c077bd1e6c20702b1812c7e1ac4fd5b531e9edfb32044393",
+        "zap_message_id": "124"
+      },
+      "requirement_reference": [
+        "FR-040"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "IF-020",
+        "DES-008",
+        "EC-033"
+      ],
+      "reproduction_evidence": {
+        "path": "reports/security-review/dast-triage-reproduction-62375946-r13.json",
+        "sha256": "38d572f049ed4d69cd23d809caddacd6985659967428ec9d020702eab612e046"
+      }
+    }
+  ],
+  "confirmed_vulnerabilities": [],
+  "reference_findings": [
+    {
+      "name": "SQL Injection 系（plugin 40018/40019/40020/40021/40022/40024/40027/90018）",
+      "present_in_current_scan": false,
+      "alerts_in_current_scan": 0,
+      "prior": "DS-IT-03 / round 7・9 で検出（round 9 b5410962… BUYER-SCREEN POST /checkout/ recipient_name）",
+      "decision": "RECORD_ONLY_NOT_IN_CURRENT_SCAN",
+      "note": "現行raw に該当警告なし。非再現は誤検知の根拠としておらず、false_positives に含めない。正式Security Reviewで静的確認（ORM・パラメータ化）を継続評価する",
+      "requirement_reference": [
+        "FR-030"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "IF-015"
+      ]
+    }
+  ],
+  "medium_findings_assessment": [
+    {
+      "finding_id": "bcd2a9f2a3bb17103aca5c682733c6968d4563b2c88657a627d6f379e2aae561",
+      "name": "HTTP Only Site",
+      "plugin_id": "10106",
+      "risk": "MEDIUM",
+      "job": "ANONYMOUS-API",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "decision": "ACCEPTED_ENVIRONMENT_BY_DESIGN",
+      "is_false_positive": false,
+      "blocking": false,
+      "reason": "DAST専用の検証環境（MC_ENVIRONMENT=verification、--internal ネットワーク mc-dast-net）を HTTP で診断した結果。NFR-SC-02 は『ENV-01 は HTTP を許容する』と明記し、本番（ENV-02）のHTTPS限定・TLS1.2以上は運用時測定（DIF-08、実施範囲外）。製品構成は settings_base で production 時 SECURE_SSL_REDIRECT=True・HSTS 31536000秒・INCLUDE_SUBDOMAINS。高リスクではなく、一括IGNOREせず個別記録",
+      "requirement_reference": [
+        "NFR-SC-02",
+        "NFR-SC-19",
+        "DIF-08",
+        "ENV-01"
+      ],
+      "related_adr": null
+    },
+    {
+      "finding_id": "8c42d34f830e43d38f74d01af73b34e281b4ef939d88c7d5c898c23f32b5631e",
+      "name": "HTTP Only Site",
+      "plugin_id": "10106",
+      "risk": "MEDIUM",
+      "job": "ADMIN-API",
+      "method": "POST",
+      "path": "/api/admin/orders/12/shipment",
+      "decision": "ACCEPTED_ENVIRONMENT_BY_DESIGN",
+      "is_false_positive": false,
+      "blocking": false,
+      "reason": "DAST専用の検証環境（MC_ENVIRONMENT=verification、--internal ネットワーク mc-dast-net）を HTTP で診断した結果。NFR-SC-02 は『ENV-01 は HTTP を許容する』と明記し、本番（ENV-02）のHTTPS限定・TLS1.2以上は運用時測定（DIF-08、実施範囲外）。製品構成は settings_base で production 時 SECURE_SSL_REDIRECT=True・HSTS 31536000秒・INCLUDE_SUBDOMAINS。高リスクではなく、一括IGNOREせず個別記録",
+      "requirement_reference": [
+        "NFR-SC-02",
+        "NFR-SC-19",
+        "DIF-08",
+        "ENV-01"
+      ],
+      "related_adr": null
+    }
+  ],
+  "state_fixation_summary_review": {
+    "path": "reports/integration-test/dynamic-security/state-fixation-summary.json",
+    "sha256": "45ad052db2101ad06f3815afe2f73b10549cc2255a6e2fcebd542615c11eca10",
+    "result": "CONSISTENT",
+    "checks": {
+      "completion_criteria_all_true": true,
+      "restore_failures_zero": "8080/8081/8082 全0、restorer post_failures 全0",
+      "lock_timeouts_zero_and_latch_not_set": "lock_timeouts 全0、latched=false、latched_rejections 全0、token_fetch_failed 0、upstream_errors 0",
+      "pre_diffs_zero": true,
+      "read_only_verification_match": "baseline 6713028a… で BUYER-API/BUYER-SCREEN 差分0（prepare証跡の restorer_ready・verify_after_reload/seeds と同一baseline）",
+      "relay_id_matches_prepare_restart": "64228ecd… 一致",
+      "verification_binding": "summary の verification.sha256 0c9a9c5e… = 現 verification.json = verifications/round-13.json、scan_sha256 42f172ed…・input_state fb0175a1… 一致",
+      "private_evidence_hashes": "state-fixation-collect（3ff3e6a2…）・prepare-check（ca87b2b6…）の実ファイルhash一致。collect証跡の relay_counts・restorer_stats・read_only_verification は公開要約と完全一致",
+      "public_summary_privacy": "件数・真偽・識別子・hashのみ。本文・Cookie・トークン・攻撃文字列なし"
+    },
+    "observations": [
+      {
+        "id": "SR-DAST-R13-OBS-01",
+        "severity": "INFO",
+        "blocking": false,
+        "description": "restorer_post_processing の orders_created_structure_ok（31/40）は『構造一致した post 記録数』、orders_created_total（534/536）は『作成注文数の合計』で単位が異なる。完了条件には含まれず、ZAPが配送先等を改変した注文は shipping_matches_seed が偽になるため値の差自体は異常ではない。比率として読まれないよう名称・説明の明確化を推奨（任意）",
+        "recommended_route": "INTEGRATION_TEST"
+      },
+      {
+        "id": "SR-DAST-R13-OBS-02",
+        "severity": "INFO",
+        "blocking": false,
+        "description": "8081 で wait_over_1s=2072（wait_max 2.65秒）。lock_timeout 120秒に対し超過0・失敗0で状態固定の合否に影響しない。性能値は実施範囲外（EXCLUDED）として扱い、合否根拠にしない"
+      },
+      {
+        "id": "SR-DAST-R13-OBS-03",
+        "severity": "INFO",
+        "blocking": false,
+        "description": "要約の verification.status=FAIL は本triage前の未解決HIGHを反映した round 13 時点の値。次の verify で verification.json が更新されると要約の verification.sha256 は現行ファイルと一致しなくなるが、archive round-13.json（同一hash）で追跡可能。親は再検証後の状態固定要約の扱い（再収集または round 13 束縛の明示）を判断すること"
+      }
+    ]
+  },
+  "prior_observations": [
+    {
+      "issue_id": "SEC-DAST-TRIAGE-PROC-01",
+      "status": "RESOLVED_VERIFIED",
+      "resolved": true,
+      "evidence": "round 13 の verification.json に scan キー（path/sha256/completed_at）があり、triage.json は退避済みで不存在。validate-triage を現行raw に対して実行可能"
+    }
+  ],
+  "side_effects": {
+    "admin_api_token": "triage用に1回ログインし POST /api/auth/logout で失効（以後 /api/auth/me 401）。DAST DB に当該診断用管理者のログイン成功・ログアウト監査記録が追加される（BUYER系の状態固定baseline対象外）",
+    "relay_8081_8082_used": false,
+    "containers_or_networks_stopped": false,
+    "dast_input_state_changed": false
+  },
+  "issues": [],
+  "summary": {
+    "high_findings_reviewed": 1,
+    "false_positives": 1,
+    "confirmed_vulnerabilities": 0,
+    "reference_findings_recorded": 1,
+    "medium_findings_assessed": 2,
+    "blocking_issues": 0,
+    "state_fixation_summary": "CONSISTENT",
+    "observations_non_blocking": 3
+  },
+  "prohibited_actions_observed": {
+    "modified_requirements": false,
+    "modified_code": false,
+    "modified_tests": false,
+    "modified_app_directory": false,
+    "modified_scan": false,
+    "modified_private_inputs": false,
+    "bulk_ignore": false,
+    "secrets_recorded": false,
+    "containers_stopped": false
+  },
+  "recommended_route": null,
+  "summary_message": "round 13 raw（42f172ed…）の唯一のHIGH 62375946…（Path Traversal, ADMIN-API GET /api/admin/skus sku）を現行DAST環境で独立に再現し、元ペイロード・ZAP比較値・長さ境界・走査変種・陽性対照により誤検知（FR-040 SKU 32文字上限による400が差異の原因）と判定。MEDIUM HTTP Only Site 2件はENV-01のHTTP許容による環境起因で非阻害。状態固定要約は失敗0・超過0・照合一致で証跡と整合。実不具合なし。正式な統合Validator→Quality/Security/Traceability→Gateは別途必要。"
+}

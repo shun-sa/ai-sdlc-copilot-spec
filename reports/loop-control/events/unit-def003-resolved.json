@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "UNIT_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/cart/services.py",
+    "requirement_reference": "FR-021",
+    "test_case": "UT-210",
+    "stable_error_type": "combined_quantity_render_500"
+  },
+  "action": "RESOLVED",
+  "cycle": 1,
+  "run_id": "SDD-MC-20261217-001-unit-def003-r4",
+  "validation_result": "reports/loop-control/checks/unit-test-validation.json",
+  "repair": "core/text.py int_to_digits?api/renderers.py BoundedIntJSONEncoder?UNIT_TEST round 4 ?PASS?Validator PASS",
+  "impact": "??",
+  "recommended_route": "IMPLEMENTATION"
+}

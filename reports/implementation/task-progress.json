@@ -1,0 +1,2183 @@
+{
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "phase": "IMPLEMENTATION",
+  "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+  "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+  "updated_at": "2026-12-17T21:03:33+09:00",
+  "summary": {
+    "total": 19,
+    "done": 19,
+    "remaining": 0
+  },
+  "tasks": [
+    {
+      "task_id": "TASK-001",
+      "wave": 1,
+      "title": "プロジェクト基盤・実行環境の作成",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "DES-001",
+        "DES-002",
+        "DES-009",
+        "DES-010"
+      ],
+      "outputs": [
+        "compose.yaml",
+        ".env.example",
+        ".gitignore",
+        "app/Dockerfile",
+        "app/.dockerignore",
+        "app/requirements.txt",
+        "app/requirements-test.txt",
+        "app/manage.py",
+        "app/config/*",
+        "app/pyproject.toml",
+        "app/pytest.ini",
+        "app/seed/",
+        "app/*/apps.py"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose build",
+          "exit_code": 0
+        },
+        {
+          "command": "docker compose up -d (docker compose -f compose.yaml -f %TEMP%/mc-spec-ports.override.yaml up -d: host ports 18000/15432 because 8000/5432 are held by another project's containers)",
+          "exit_code": 0,
+          "result": "db healthy -> app started (gunicorn, Server: gunicorn)"
+        },
+        {
+          "command": "docker compose exec app python manage.py check",
+          "exit_code": 0,
+          "result": "System check identified no issues (0 silenced)."
+        },
+        {
+          "command": "docker compose exec app ruff check .",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "docker compose exec app python -c find_spec('playwright'/'pytest')",
+          "result": "playwright installed in image: False | pytest: False"
+        },
+        {
+          "command": "MC_ENVIRONMENT=production DJANGO_DEBUG=true manage.py check",
+          "result": "ImproperlyConfigured (refused)"
+        },
+        {
+          "command": "MC_ENVIRONMENT=production MC_TEST_HOOKS_ENABLED=true manage.py check",
+          "result": "ImproperlyConfigured (refused)"
+        },
+        {
+          "command": "MC_ENVIRONMENT=staging manage.py check",
+          "result": "ImproperlyConfigured (refused)"
+        },
+        {
+          "command": "core.envconfig.load({secret,password only})",
+          "result": "defaults: production, DEBUG False, hooks False, secure cookies True, allowed_hosts []"
+        },
+        {
+          "command": "secret value search over tracked/untracked files (excluding .env)",
+          "result": "0 hits"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力を修正"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答：本 Task の出力は変更なし（新 Gate で再検証）"
+        }
+      ],
+      "commit_convention": "[TASK-001]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-002",
+      "wave": 2,
+      "title": "横断基盤（時計・試験フック・例外・ログ・要求識別子・ページング・API共通処理）",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-013",
+        "CMP-002",
+        "IF-001",
+        "IF-029",
+        "DF-012",
+        "DF-013",
+        "DF-014"
+      ],
+      "outputs": [
+        "app/core/clock.py",
+        "app/core/testhooks.py",
+        "app/core/errors.py",
+        "app/core/db.py",
+        "app/core/middleware.py",
+        "app/core/logging.py",
+        "app/core/requestctx.py",
+        "app/core/pagination.py",
+        "app/core/text.py",
+        "app/core/envconfig.py",
+        "app/api/exception_handler.py",
+        "app/api/renderers.py",
+        "app/api/negotiation.py"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose exec app ruff check .",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "GET /api/nope",
+          "result": "404 NOT_FOUND common error body + X-Request-ID"
+        },
+        {
+          "command": "GET /api/categories with X-Request-ID: smoke-req-1",
+          "result": "echoed"
+        },
+        {
+          "command": "docker compose logs app",
+          "result": "163 lines, 0 non-JSON lines, 0 PII hits"
+        },
+        {
+          "command": "in-process self-check: read_snapshot SHOW transaction_isolation/read_only",
+          "result": "repeatable read / on"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "raw-SQL inventory vs DES-009 Security 許可生SQL①〜⑦ (python static scan)",
+          "exit_code": 0,
+          "result": "③: app/core/db.py read_snapshot SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY — 新設計と一致（差異なし）"
+        },
+        {
+          "repair_cycle": 1,
+          "issue": "UNRESOLVED-ee1cacbc3512c0f1",
+          "at": "2026-12-17T14:50:30+09:00",
+          "command": "QR-IMP-001 repair: bounds clamps to total_count; runtime/ruff/check/gate/trace verification",
+          "exit_code": 0,
+          "result": "page>total_pages (incl. 99999999999999999999) -> 200 results=[] on API/screen; invalid page -> 400 VALIDATION_ERROR; ruff 0, manage.py check 0 issues"
+        },
+        {
+          "repair": "UNIT_TEST→IMPLEMENTATION cycle=1",
+          "files": [
+            "app/core/text.py",
+            "app/core/pagination.py",
+            "app/api/views.py"
+          ],
+          "result": "UT-196/197/023/071/161/191/193/194 PASS、実施対象209ケース 363 passed、ruff 0件、manage.py check 0件、docker up --build 終了コード0"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力を修正"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答（UNRESOLVED-636f4a99f1d19cd9／QR-IMP-005・SR-IMP-NUL-001）repair_cycle 1：DES-008 NUL 区分 EC-032〜EC-037 へ整合。修正: app/core/text.py"
+        },
+        {
+          "command": "pytest 明示ノード（unit case_nodes 全220）＋ 一時 NUL 確認12ケース（リポジトリ外・削除済み）",
+          "exit_code": 0,
+          "result": "375 passed ／ 12 passed"
+        }
+      ],
+      "commit_convention": "[TASK-002]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00",
+      "repaired_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-003",
+      "wave": 2,
+      "title": "データモデル・マイグレーション（制約・シーケンス・トリガー）",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "DES-003",
+        "CMP-014",
+        "CMP-013",
+        "DES-004",
+        "IF-027"
+      ],
+      "outputs": [
+        "app/accounts/models.py",
+        "app/catalog/models.py",
+        "app/cart/models.py",
+        "app/orders/models.py",
+        "app/web/models.py",
+        "app/*/migrations/*",
+        "app/core/reset.py"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose exec app python manage.py migrate",
+          "exit_code": 0
+        },
+        {
+          "command": "docker compose exec app python manage.py makemigrations --check --dry-run",
+          "exit_code": 0,
+          "result": "No changes detected"
+        },
+        {
+          "command": "psql: pg_trigger / pg_sequences / pg_constraint / pg_indexes",
+          "result": "2 UPDATE-forbid triggers, orders_order_number_seq max 99999999, 30 CHECK constraints, 4 partial/nulls-not-distinct unique indexes"
+        },
+        {
+          "command": "UPDATE accounts_auditlog ...",
+          "result": "ERROR: UPDATE on accounts_auditlog is not allowed"
+        },
+        {
+          "command": "self-check: reset.registered_labels() == expected_reset_labels(); lock_order()[0]",
+          "result": "equal (17 tables); head accounts_user"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "raw-SQL inventory vs DES-009 Security 許可生SQL①〜⑦ (python static scan)",
+          "exit_code": 0,
+          "result": "①: app/accounts/migrations/0002_auditlog_no_update.py, app/orders/migrations/0002_order_number_seq_history_no_update.py (RunSQL: UPDATE禁止トリガー、orders_order_number_seq 作成) — 新設計と一致（差異なし）"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力は変更なし"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答：本 Task の出力は変更なし（新 Gate で再検証）"
+        }
+      ],
+      "commit_convention": "[TASK-003]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-004",
+      "wave": 3,
+      "title": "認証基盤・アクセス制御・監査ログ記録",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-003",
+        "CMP-004",
+        "CMP-012",
+        "DES-009",
+        "SEQ-014",
+        "DF-002",
+        "DF-003"
+      ],
+      "outputs": [
+        "app/accounts/tokens.py",
+        "app/api/authentication.py",
+        "app/core/access.py",
+        "app/api/permissions.py",
+        "app/web/decorators.py",
+        "app/web/middleware.py",
+        "app/accounts/audit.py"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose exec app ruff check .",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "docker compose exec app python manage.py check",
+          "exit_code": 0,
+          "result": "System check identified no issues (0 silenced)."
+        },
+        {
+          "command": "URL resolver walk vs core.access.POLICY",
+          "result": "46 routes, 0 unregistered operations"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力を修正"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答：本 Task の出力は変更なし（新 Gate で再検証）"
+        }
+      ],
+      "commit_convention": "[TASK-004]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-005",
+      "wave": 3,
+      "title": "金額計算（注文金額計算・税込価格）",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-007",
+        "DF-006",
+        "EC-008",
+        "EC-009"
+      ],
+      "outputs": [
+        "app/pricing/calculator.py"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose exec app ruff check .",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "smoke: cart/order amounts",
+          "result": "WELCOME10 (10%, subtotal 3000) -> discount 300, total 3520"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力は変更なし"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答：本 Task の出力は変更なし（新 Gate で再検証）"
+        }
+      ],
+      "commit_convention": "[TASK-005]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-006",
+      "wave": 4,
+      "title": "会員・認証サービスと Web API（会員登録・ログイン・ログアウト・本人照会）",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-003",
+        "IF-002",
+        "IF-003",
+        "IF-004",
+        "IF-005",
+        "IF-029",
+        "SEQ-001",
+        "SEQ-002",
+        "SEQ-003"
+      ],
+      "outputs": [
+        "app/accounts/services.py",
+        "app/accounts/validators.py",
+        "app/api/views.py",
+        "app/api/urls.py",
+        "app/api/presenters.py"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose exec app ruff check .",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "HTTP smoke IF-002〜IF-005",
+          "result": "201 register (role buyer, normalized), 400 all 4 fields, 200 login (43-char token), 401 INVALID_CREDENTIALS, 200 me, 204 logout, 401 logout again"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "raw-SQL inventory vs DES-009 Security 許可生SQL①〜⑦ (python static scan)",
+          "exit_code": 0,
+          "result": "⑥: app/accounts/services.py _LOCK_USER_BY_ID / _LOCK_USER_BY_EMAIL via User.objects.raw (lock_actor, login_api/login_web のトランザクション最初の文) — 新設計と一致（差異なし）"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力を修正"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答（UNRESOLVED-636f4a99f1d19cd9／QR-IMP-005・SR-IMP-NUL-001）repair_cycle 1：DES-008 NUL 区分 EC-032〜EC-037 へ整合。修正: app/accounts/validators.py, app/accounts/services.py"
+        },
+        {
+          "command": "pytest 明示ノード（unit case_nodes 全220）＋ 一時 NUL 確認12ケース（リポジトリ外・削除済み）",
+          "exit_code": 0,
+          "result": "375 passed ／ 12 passed"
+        }
+      ],
+      "commit_convention": "[TASK-006]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00",
+      "repaired_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-007",
+      "wave": 4,
+      "title": "カタログサービスと Web API（商品分類・商品検索・商品詳細）",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-005",
+        "IF-006",
+        "IF-007",
+        "IF-008",
+        "SEQ-004"
+      ],
+      "outputs": [
+        "app/catalog/services.py"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose exec app ruff check .",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "HTTP smoke IF-006〜IF-008",
+          "result": "categories DFS order, products page_size 20 / 400 page+sort, detail SKU order & price_incl_tax 1650, 404 for 'abc'"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "repair_cycle": 1,
+          "issue": "UNRESOLVED-ee1cacbc3512c0f1",
+          "at": "2026-12-17T14:50:30+09:00",
+          "command": "QR-IMP-001 repair: bounds clamps to total_count; runtime/ruff/check/gate/trace verification",
+          "exit_code": 0,
+          "result": "page>total_pages (incl. 99999999999999999999) -> 200 results=[] on API/screen; invalid page -> 400 VALIDATION_ERROR; ruff 0, manage.py check 0 issues"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力を修正"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答（UNRESOLVED-636f4a99f1d19cd9／QR-IMP-005・SR-IMP-NUL-001）repair_cycle 1：DES-008 NUL 区分 EC-032〜EC-037 へ整合。修正: app/catalog/services.py"
+        },
+        {
+          "command": "pytest 明示ノード（unit case_nodes 全220）＋ 一時 NUL 確認12ケース（リポジトリ外・削除済み）",
+          "exit_code": 0,
+          "result": "375 passed ／ 12 passed"
+        }
+      ],
+      "commit_convention": "[TASK-007]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00",
+      "repaired_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-008",
+      "wave": 5,
+      "title": "カートサービスと Web API（カート照会・明細操作・クーポン）",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-006",
+        "IF-009",
+        "IF-010",
+        "IF-011",
+        "IF-012",
+        "IF-013",
+        "IF-014",
+        "SEQ-005",
+        "SEQ-006"
+      ],
+      "outputs": [
+        "app/cart/services.py"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose exec app ruff check .",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "HTTP smoke IF-009〜IF-014",
+          "result": "QUANTITY_LIMIT_EXCEEDED context {sku_id,limit 10,current 2,requested 11}; OUT_OF_STOCK items; type validation 400; coupon apply/ALREADY_APPLIED"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "raw-SQL inventory vs DES-009 Security 許可生SQL①〜⑦ (python static scan)",
+          "exit_code": 0,
+          "result": "⑥: app/accounts/services.py _LOCK_USER_BY_ID / _LOCK_USER_BY_EMAIL via User.objects.raw (lock_actor, login_api/login_web のトランザクション最初の文) — 新設計と一致（差異なし）"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力を修正"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答（UNRESOLVED-636f4a99f1d19cd9／QR-IMP-005・SR-IMP-NUL-001）repair_cycle 1：DES-008 NUL 区分 EC-032〜EC-037 へ整合。修正: app/cart/services.py"
+        },
+        {
+          "command": "pytest 明示ノード（unit case_nodes 全220）＋ 一時 NUL 確認12ケース（リポジトリ外・削除済み）",
+          "exit_code": 0,
+          "result": "375 passed ／ 12 passed"
+        }
+      ],
+      "commit_convention": "[TASK-008]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00",
+      "repaired_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-009",
+      "wave": 5,
+      "title": "初期データ一括投入コマンド",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-011",
+        "CMP-012",
+        "IF-027",
+        "SEQ-013",
+        "DF-011",
+        "EC-022",
+        "EC-023",
+        "EC-024"
+      ],
+      "outputs": [
+        "app/operations/seed_loader.py",
+        "app/operations/management/commands/load_initial_data.py",
+        "app/seed/initial_data.json"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose exec app python manage.py load_initial_data seed/initial_data.json --reset",
+          "exit_code": 0,
+          "result": "users 4, suppliers 2, categories 7, products 6, product_categories 6, skus 8, coupons 4"
+        },
+        {
+          "command": "load_initial_data (no args)",
+          "exit_code": 2
+        },
+        {
+          "command": "load_initial_data seed/initial_data.json --force",
+          "exit_code": 2
+        },
+        {
+          "command": "load_initial_data seed/initial_data.json (rerun without --reset)",
+          "exit_code": 1,
+          "result": "all rows duplicate violations, nothing loaded"
+        },
+        {
+          "command": "load_initial_data /tmp/bad.json --reset",
+          "exit_code": 1,
+          "result": "18 violations listed (domain + uniqueness + reference + cycle + depth), nothing deleted"
+        },
+        {
+          "command": "load_initial_data /tmp/order.json --reset (child before parent, over existing data)",
+          "exit_code": 0,
+          "result": "child id 8 < parent id 9; orders/sessions/users 0"
+        },
+        {
+          "command": "psql audit log",
+          "result": "initial_data_load success/failure rows with user_id NULL and counts-only detail"
+        },
+        {
+          "command": "grep operations for web/api imports",
+          "result": "0"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "raw-SQL inventory vs DES-009 Security 許可生SQL①〜⑦ (python static scan)",
+          "exit_code": 0,
+          "result": "②: app/operations/seed_loader.py SELECT pg_advisory_xact_lock(%s) [ADVISORY_LOCK_KEY 定数]; ④: app/operations/seed_loader.py reset_all LOCK TABLE <quote_name(db_table) of core.reset.lock_order()> IN EXCLUSIVE MODE; ⑤: app/operations/seed_loader.py _allocate_category_ids nextval(pg_get_serial_sequence('catalog_category','id')) FROM generate_series(1, %s) — 新設計と一致（差異なし）"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力を修正"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答（UNRESOLVED-636f4a99f1d19cd9／QR-IMP-005・SR-IMP-NUL-001）repair_cycle 1：DES-008 NUL 区分 EC-032〜EC-037 へ整合。修正: app/operations/seed_loader.py"
+        },
+        {
+          "command": "pytest 明示ノード（unit case_nodes 全220）＋ 一時 NUL 確認12ケース（リポジトリ外・削除済み）",
+          "exit_code": 0,
+          "result": "375 passed ／ 12 passed"
+        }
+      ],
+      "commit_convention": "[TASK-009]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00",
+      "repaired_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-010",
+      "wave": 6,
+      "title": "注文確定・注文履歴・注文詳細（購入者）のサービスと Web API",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-008",
+        "IF-015",
+        "IF-017",
+        "IF-018",
+        "SEQ-007",
+        "SEQ-009",
+        "EC-001",
+        "EC-002",
+        "EC-018"
+      ],
+      "outputs": [
+        "app/orders/services.py",
+        "app/orders/state_machine.py",
+        "app/orders/prefectures.py"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose exec app ruff check .",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "HTTP smoke IF-015/IF-017/IF-018",
+          "result": "201 PO-xxxxxxxx; second submit CART_EMPTY; history w/o actor id"
+        },
+        {
+          "command": "self-check: fail_point order_place_after_stock",
+          "result": "rollback: stock & cart unchanged, 0 orders"
+        },
+        {
+          "command": "self-check: 10 parallel place_order on stock 5",
+          "result": "5 ok / 5 OUT_OF_STOCK, stock 0"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "raw-SQL inventory vs DES-009 Security 許可生SQL①〜⑦ (python static scan)",
+          "exit_code": 0,
+          "result": "⑥: app/accounts/services.py _LOCK_USER_BY_ID / _LOCK_USER_BY_EMAIL via User.objects.raw (lock_actor, login_api/login_web のトランザクション最初の文); ⑦: app/orders/services.py _next_order_number SELECT nextval('orders_order_number_seq') (place_order) — 新設計と一致（差異なし）"
+        },
+        {
+          "repair_cycle": 1,
+          "issue": "UNRESOLVED-ee1cacbc3512c0f1",
+          "at": "2026-12-17T14:50:30+09:00",
+          "command": "QR-IMP-001 repair: bounds clamps to total_count; runtime/ruff/check/gate/trace verification",
+          "exit_code": 0,
+          "result": "page>total_pages (incl. 99999999999999999999) -> 200 results=[] on API/screen; invalid page -> 400 VALIDATION_ERROR; ruff 0, manage.py check 0 issues"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力を修正"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答（UNRESOLVED-636f4a99f1d19cd9／QR-IMP-005・SR-IMP-NUL-001）repair_cycle 1：DES-008 NUL 区分 EC-032〜EC-037 へ整合。修正: app/orders/services.py"
+        },
+        {
+          "command": "pytest 明示ノード（unit case_nodes 全220）＋ 一時 NUL 確認12ケース（リポジトリ外・削除済み）",
+          "exit_code": 0,
+          "result": "375 passed ／ 12 passed"
+        }
+      ],
+      "commit_convention": "[TASK-010]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00",
+      "repaired_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-011",
+      "wave": 7,
+      "title": "支払（模擬決済）と決済ゲートウェイ",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-009",
+        "CMP-010",
+        "IF-016",
+        "IF-026",
+        "SEQ-008",
+        "DF-008",
+        "DF-014",
+        "EC-005",
+        "EC-006"
+      ],
+      "outputs": [
+        "app/payments/gateway.py",
+        "app/payments/mock.py",
+        "app/payments/services.py"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose exec app ruff check .",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "HTTP smoke IF-016",
+          "result": "decline 409 PAYMENT_DECLINED, approve 200 paid, again 409 INVALID_ORDER_STATUS(paid)"
+        },
+        {
+          "command": "self-check test hooks",
+          "result": "connection_error/invalid_result/missing_transaction_ref/invalid_transaction_ref/missing_processed_at/missing_decline_reason -> 502; delay 10.5s -> 502 after ~10s; 7 error records; order stays created"
+        },
+        {
+          "command": "grep payments.mock imports",
+          "result": "only settings default string / docstring"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "raw-SQL inventory vs DES-009 Security 許可生SQL①〜⑦ (python static scan)",
+          "exit_code": 0,
+          "result": "⑥: app/accounts/services.py _LOCK_USER_BY_ID / _LOCK_USER_BY_EMAIL via User.objects.raw (lock_actor, login_api/login_web のトランザクション最初の文) — 新設計と一致（差異なし）"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力を修正"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答（UNRESOLVED-636f4a99f1d19cd9／QR-IMP-005・SR-IMP-NUL-001）repair_cycle 1：DES-008 NUL 区分 EC-032〜EC-037 へ整合。修正: app/payments/services.py"
+        },
+        {
+          "command": "pytest 明示ノード（unit case_nodes 全220）＋ 一時 NUL 確認12ケース（リポジトリ外・削除済み）",
+          "exit_code": 0,
+          "result": "375 passed ／ 12 passed"
+        }
+      ],
+      "commit_convention": "[TASK-011]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00",
+      "repaired_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-012",
+      "wave": 8,
+      "title": "注文キャンセル（購入者・管理者）",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-008",
+        "IF-019",
+        "IF-025",
+        "SEQ-010",
+        "EC-004",
+        "EC-021"
+      ],
+      "outputs": [
+        "app/orders/services.py (cancel_my_order, cancel_order_admin)"
+      ],
+      "evidence": [
+        {
+          "command": "HTTP/screen smoke",
+          "result": "buyer cancel of paid order with refund note; admin cancel of shipped -> 409 current_status shipped"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "raw-SQL inventory vs DES-009 Security 許可生SQL①〜⑦ (python static scan)",
+          "exit_code": 0,
+          "result": "⑥: app/accounts/services.py _LOCK_USER_BY_ID / _LOCK_USER_BY_EMAIL via User.objects.raw (lock_actor, login_api/login_web のトランザクション最初の文) — 新設計と一致（差異なし）"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力は変更なし"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答：本 Task の出力は変更なし（新 Gate で再検証）"
+        }
+      ],
+      "commit_convention": "[TASK-012]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-013",
+      "wave": 7,
+      "title": "管理者向け照会（在庫単位一覧・注文一覧検索・注文詳細）",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-005",
+        "CMP-008",
+        "IF-020",
+        "IF-021",
+        "IF-022",
+        "SEQ-011",
+        "SEQ-012",
+        "EC-030"
+      ],
+      "outputs": [
+        "app/catalog/services.py (list_skus_admin, list_suppliers)",
+        "app/orders/services.py (search_orders_admin, get_order_admin, build_admin_detail)"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose exec app ruff check .",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "HTTP smoke IF-020〜IF-022",
+          "result": "low_stock_only filter, status dedupe, date range 400 (ordered_from), admin detail with buyer/payments/can_ship; buyer 403"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "repair_cycle": 1,
+          "issue": "UNRESOLVED-ee1cacbc3512c0f1",
+          "at": "2026-12-17T14:50:30+09:00",
+          "command": "QR-IMP-001 repair: bounds clamps to total_count; runtime/ruff/check/gate/trace verification",
+          "exit_code": 0,
+          "result": "page>total_pages (incl. 99999999999999999999) -> 200 results=[] on API/screen; invalid page -> 400 VALIDATION_ERROR; ruff 0, manage.py check 0 issues"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力は変更なし"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答（UNRESOLVED-636f4a99f1d19cd9／QR-IMP-005・SR-IMP-NUL-001）repair_cycle 1：DES-008 NUL 区分 EC-032〜EC-037 へ整合。修正: 注釈・確認のみ"
+        },
+        {
+          "command": "pytest 明示ノード（unit case_nodes 全220）＋ 一時 NUL 確認12ケース（リポジトリ外・削除済み）",
+          "exit_code": 0,
+          "result": "375 passed ／ 12 passed"
+        }
+      ],
+      "commit_convention": "[TASK-013]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00",
+      "repaired_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-014",
+      "wave": 8,
+      "title": "出荷登録・配達完了登録",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-008",
+        "IF-023",
+        "IF-024",
+        "SEQ-012",
+        "EC-021"
+      ],
+      "outputs": [
+        "app/orders/services.py (ship_order, deliver_order)"
+      ],
+      "evidence": [
+        {
+          "command": "HTTP/screen smoke",
+          "result": "paid -> shipped (TRK) -> delivered; tracking validation error"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "raw-SQL inventory vs DES-009 Security 許可生SQL①〜⑦ (python static scan)",
+          "exit_code": 0,
+          "result": "⑥: app/accounts/services.py _LOCK_USER_BY_ID / _LOCK_USER_BY_EMAIL via User.objects.raw (lock_actor, login_api/login_web のトランザクション最初の文) — 新設計と一致（差異なし）"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力は変更なし"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答（UNRESOLVED-636f4a99f1d19cd9／QR-IMP-005・SR-IMP-NUL-001）repair_cycle 1：DES-008 NUL 区分 EC-032〜EC-037 へ整合。修正: 注釈・確認のみ"
+        },
+        {
+          "command": "pytest 明示ノード（unit case_nodes 全220）＋ 一時 NUL 確認12ケース（リポジトリ外・削除済み）",
+          "exit_code": 0,
+          "result": "375 passed ／ 12 passed"
+        }
+      ],
+      "commit_convention": "[TASK-014]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00",
+      "repaired_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-015",
+      "wave": 6,
+      "title": "画面共通基盤・会員登録／ログイン／ログアウト画面・エラー画面・二重送信ガード",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-001",
+        "CMP-015",
+        "CMP-004",
+        "IF-028",
+        "SEQ-014",
+        "SEQ-015",
+        "EC-013",
+        "EC-025",
+        "EC-027",
+        "EC-028",
+        "EC-029"
+      ],
+      "outputs": [
+        "app/web/templates/web/base.html",
+        "app/web/static/web/app.js",
+        "app/web/static/web/app.css",
+        "app/web/context_processors.py",
+        "app/web/middleware.py",
+        "app/web/submission_guard.py",
+        "app/web/views/auth.py",
+        "app/web/views/errors.py",
+        "app/web/views/common.py",
+        "app/web/templatetags/mc.py",
+        "app/web/formatting.py",
+        "app/web/urls.py"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose exec app ruff check .",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "screen smoke",
+          "result": "login/next/logout flows, CSRF-less POST -> 403 SCR-901, duplicate submission token -> redirected without re-applying, session row deleted -> 302 /login/?next=... (not 400)"
+        },
+        {
+          "command": "grep templates/static for http(s):// and inline scripts",
+          "result": "0 / 0"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "repair": "UNIT_TEST→IMPLEMENTATION cycle=1",
+          "files": [
+            "app/web/decorators.py"
+          ],
+          "result": "UT-196/197/023/071/161/191/193/194 PASS、実施対象209ケース 363 passed、ruff 0件、manage.py check 0件、docker up --build 終了コード0"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力を修正"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答（UNRESOLVED-636f4a99f1d19cd9／QR-IMP-005・SR-IMP-NUL-001）repair_cycle 1：DES-008 NUL 区分 EC-032〜EC-037 へ整合。修正: app/web/middleware.py, app/web/views/auth.py"
+        },
+        {
+          "command": "pytest 明示ノード（unit case_nodes 全220）＋ 一時 NUL 確認12ケース（リポジトリ外・削除済み）",
+          "exit_code": 0,
+          "result": "375 passed ／ 12 passed"
+        }
+      ],
+      "commit_convention": "[TASK-015]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00",
+      "repaired_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-016",
+      "wave": 7,
+      "title": "商品一覧・商品詳細・カート画面",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-001",
+        "CMP-005",
+        "CMP-006",
+        "CMP-007",
+        "IF-028",
+        "SEQ-004",
+        "SEQ-005",
+        "SEQ-006"
+      ],
+      "outputs": [
+        "app/web/views/shop.py",
+        "app/web/templates/web/product_list.html",
+        "app/web/templates/web/product_detail.html",
+        "app/web/templates/web/cart.html"
+      ],
+      "evidence": [
+        {
+          "command": "screen smoke",
+          "result": "SCR-001/002/005 render; add-to-cart message; quantity/coupon input errors near field; coupon not-started message with period"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "repair": "UNIT_TEST→IMPLEMENTATION cycle=1",
+          "files": [
+            "app/web/views/shop.py"
+          ],
+          "result": "UT-196/197/023/071/161/191/193/194 PASS、実施対象209ケース 363 passed、ruff 0件、manage.py check 0件、docker up --build 終了コード0"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力は変更なし"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答：画面は既存表示経路（SCR-004 認証失敗表示、検索0件表示、項目近傍の入力エラー）で設計どおり。コード変更なし（一時確認で SCR-001/004/003/006/101/102 を検証）"
+        }
+      ],
+      "commit_convention": "[TASK-016]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-017",
+      "wave": 9,
+      "title": "注文手続き・注文完了・支払・注文履歴・注文詳細画面",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-001",
+        "CMP-008",
+        "CMP-009",
+        "CMP-015",
+        "IF-028",
+        "SEQ-007",
+        "SEQ-008",
+        "SEQ-009",
+        "SEQ-010",
+        "SEQ-015"
+      ],
+      "outputs": [
+        "app/web/views/orders.py",
+        "app/web/templates/web/checkout.html",
+        "app/web/templates/web/order_complete.html",
+        "app/web/templates/web/payment.html",
+        "app/web/templates/web/order_list.html",
+        "app/web/templates/web/order_detail.html",
+        "app/web/templates/web/_order_body.html",
+        "app/web/templates/web/_amounts.html"
+      ],
+      "evidence": [
+        {
+          "command": "screen smoke",
+          "result": "checkout confirm text, all field errors, SCR-007, payment decline/approve, paid -> payment page redirects, cancel"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力は変更なし"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答：画面は既存表示経路（SCR-004 認証失敗表示、検索0件表示、項目近傍の入力エラー）で設計どおり。コード変更なし（一時確認で SCR-001/004/003/006/101/102 を検証）"
+        }
+      ],
+      "commit_convention": "[TASK-017]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-018",
+      "wave": 9,
+      "title": "管理者画面（在庫単位一覧・注文一覧・注文詳細と出荷・配達完了・キャンセル）",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "CMP-001",
+        "CMP-005",
+        "CMP-008",
+        "CMP-015",
+        "IF-028",
+        "SEQ-010",
+        "SEQ-011",
+        "SEQ-012"
+      ],
+      "outputs": [
+        "app/web/views/admin.py",
+        "app/web/templates/web/admin/sku_list.html",
+        "app/web/templates/web/admin/order_list.html",
+        "app/web/templates/web/admin/order_detail.html"
+      ],
+      "evidence": [
+        {
+          "command": "screen smoke",
+          "result": "SCR-101 list & supplier error, SCR-102 list & date error, SCR-103 ship/deliver with confirm; buyer -> 403"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力は変更なし"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答：画面は既存表示経路（SCR-004 認証失敗表示、検索0件表示、項目近傍の入力エラー）で設計どおり。コード変更なし（一時確認で SCR-001/004/003/006/101/102 を検証）"
+        }
+      ],
+      "commit_convention": "[TASK-018]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00"
+    },
+    {
+      "task_id": "TASK-019",
+      "wave": 10,
+      "title": "手順書・静的検査・起動確認の仕上げ",
+      "status": "DONE",
+      "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+      "design_refs": [
+        "DES-002",
+        "DES-009",
+        "DES-010",
+        "IF-027"
+      ],
+      "outputs": [
+        "README.md (MiniCommerce section appended)"
+      ],
+      "evidence": [
+        {
+          "command": "docker compose -f compose.yaml -f %TEMP%/mc-spec-ports.override.yaml down && docker compose build && docker compose -f compose.yaml -f %TEMP%/mc-spec-ports.override.yaml up -d",
+          "exit_code": 0
+        },
+        {
+          "command": "docker compose exec app python manage.py migrate",
+          "exit_code": 0
+        },
+        {
+          "command": "docker compose exec app python manage.py load_initial_data seed/initial_data.json --reset",
+          "exit_code": 0
+        },
+        {
+          "command": "GET http://127.0.0.1:18000/",
+          "result": "200"
+        },
+        {
+          "command": "docker compose exec app ruff check .",
+          "exit_code": 0,
+          "result": "All checks passed!"
+        },
+        {
+          "command": "pip-audit -r app/requirements.txt -r app/requirements-test.txt (+ OSV severity lookup)",
+          "result": "djangorestframework upgraded 3.16.1 -> 3.18.3 (HIGH findings fixed); remaining: pytest 8.4.2 GHSA-6w46-j5rx-g56g MODERATE (CVSS3.1 AV:L/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:L = 6.8 < 7.0), test-only dependency"
+        },
+        {
+          "command": ".venv: python -c 'import playwright, django'",
+          "result": "ok (playwright 1.66.0, Django 5.2.20)"
+        },
+        {
+          "command": "trace_check Auditor (in-memory, scope IMPLEMENTATION, no writes)",
+          "result": "106 code files, 0 issues (C05/C06/C12 incl. all 26 FR reachable)"
+        },
+        {
+          "command": "DJANGO_ALLOW_ASYNC_UNSAFE in config/compose/.env.example/Dockerfile",
+          "result": "0"
+        },
+        {
+          "command": "compose db port",
+          "result": "127.0.0.1:5432:5432"
+        },
+        {
+          "command": "python .github/scripts/run_framework_tests.py",
+          "exit_code": 0,
+          "result": "746 tests PASS"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "9292316354b3fe18e66c1d267e7299698d925442b82dbb730188c61ffd1f77ee",
+          "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+          "note": "INTEGRATION_TEST→IMPLEMENTATION repair_cycle 1（SEC-DAST-TRIAGE-OBS-01・SR-ARC-DAST-001）の再検証。本 Task の出力は変更なし"
+        },
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+          "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+          "note": "QR-IMP-006 応答：本 Task の出力は変更なし（新 Gate で再検証）"
+        }
+      ],
+      "commit_convention": "[TASK-019]",
+      "completed_at": "2026-12-17T14:21:56+09:00",
+      "revalidated_at": "2026-12-17T21:03:33+09:00"
+    }
+  ],
+  "design_sync": {
+    "checked_at": "2026-12-17T21:03:33+09:00",
+    "trigger": "QR-IMP-006-RESPONSE（ARCHITECTURE: DES-008 NUL（U+0000）を含む入力の扱い EC-032〜EC-037、DES-004/005/006/007/009/010/011 更新）",
+    "documents_reviewed": [
+      "DES-004 component-design.md",
+      "DES-005 interface-contract.md",
+      "DES-006 sequence-diagrams.md",
+      "DES-007 data-flow.md",
+      "DES-008 error-handling.md",
+      "DES-009 non-functional-design.md",
+      "DES-010 test-strategy.md",
+      "DES-011 implementation-task-list.md"
+    ],
+    "differences": [],
+    "result": "production_code_changes_for_implementation の全項目を実装し、確定設計と一致。",
+    "design_gate_sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+    "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c"
+  },
+  "design_required": [
+    {
+      "id": "DR-IMPL-001",
+      "status": "RESOLVED",
+      "blocking": false,
+      "resolution": "DR-IMPL-001: Architectureで解消済み",
+      "resolved_by": "ARCHITECTURE DR-IMPL-001-RESPONSE (DES-009 Security 許可生SQL⑥ FOR KEY SHARE・⑦ 注文番号nextval を明記、DES-001/003/004/005/006/010/011 整合。ARCHITECTURE再Assurance全PASS、設計Gate再生成)",
+      "implementation_impact": "なし（既存実装が改訂後の⑥⑦の固定文・パラメータ方式と一致）",
+      "design_refs": [
+        "DES-009 Security",
+        "DES-005 IF-029",
+        "DES-003",
+        "DES-006 SEQ-007"
+      ]
+    }
+  ],
+  "repair_cycle": 1,
+  "repairs": [
+    {
+      "repair_cycle": 1,
+      "resolved_issue": "UNRESOLVED-ee1cacbc3512c0f1",
+      "review_issue": "QR-IMP-001",
+      "classification": "IMPLEMENTATION_ERROR",
+      "requirements": [
+        "FR-011",
+        "FR-032",
+        "FR-040",
+        "FR-041",
+        "CMN-35",
+        "UI-13",
+        "UI-30"
+      ],
+      "design_refs": [
+        "IF-001",
+        "IF-007",
+        "IF-017",
+        "IF-020",
+        "IF-021",
+        "EC-014",
+        "CMP-013"
+      ],
+      "changes": [
+        {
+          "file": "app/core/pagination.py",
+          "lines": "1, 16, 35, 53, 58-67",
+          "change": "bounds(page, page_size, total_count) を追加し、取得範囲を総件数の範囲内に収める（offset=min((page-1)*page_size, total_count)、end=min(offset+page_size, total_count)）。page が total_pages を超える場合は開始＝終了となりスライスは空で、LIMIT/OFFSET を発行しない（OFFSET が bigint の範囲を超える値を DB へ渡さない）。parse_page は従来どおり ^[0-9]+$ かつ1以上を有効、省略・空文字は1。ファイル先頭の trace に CMP-013, IF-001, EC-014 を記載し、関数単位の trace も付与（C06）。"
+        },
+        {
+          "file": "app/catalog/services.py",
+          "lines": "230, 350",
+          "change": "search_products（FR-011/IF-007）と list_skus_admin（FR-040/IF-020）で bounds を total 取得後に使用。"
+        },
+        {
+          "file": "app/orders/services.py",
+          "lines": "471, 622",
+          "change": "list_my_orders（FR-032/IF-017）と search_orders_admin（FR-041/IF-021）で bounds を total 取得後に使用。"
+        }
+      ],
+      "completed_at": "2026-12-17T14:50:30+09:00",
+      "affected_tasks": [
+        "TASK-002",
+        "TASK-007",
+        "TASK-010",
+        "TASK-013"
+      ]
+    },
+    {
+      "repair_cycle": 1,
+      "loop": "UNIT_TEST → IMPLEMENTATION",
+      "resolved_issues": [
+        "UNRESOLVED-4daab1ef63ab8259",
+        "UNRESOLVED-88831486af74fb03"
+      ],
+      "defects": [
+        {
+          "defect_id": "UT-DEF-001",
+          "unresolved_id": "UNRESOLVED-4daab1ef63ab8259",
+          "classification": "IMPLEMENTATION_ERROR",
+          "failed_cases": [
+            "UT-196",
+            "UT-197"
+          ],
+          "requirements": [
+            "FR-022",
+            "FR-023",
+            "SCR-005"
+          ],
+          "design_refs": [
+            "IF-028",
+            "CMP-004",
+            "CMP-001",
+            "SEQ-005"
+          ]
+        },
+        {
+          "defect_id": "UT-DEF-002",
+          "unresolved_id": "UNRESOLVED-88831486af74fb03",
+          "classification": "IMPLEMENTATION_ERROR",
+          "failed_cases": [
+            "UT-023",
+            "UT-071",
+            "UT-161",
+            "UT-191",
+            "UT-193",
+            "UT-194"
+          ],
+          "requirements": [
+            "FR-011",
+            "FR-012",
+            "FR-021",
+            "FR-022",
+            "FR-033",
+            "CMN-18",
+            "CMN-35",
+            "SCR-002",
+            "SCR-901"
+          ],
+          "design_refs": [
+            "CMP-013",
+            "IF-001",
+            "IF-007",
+            "IF-008",
+            "IF-010",
+            "IF-011",
+            "IF-018",
+            "IF-028",
+            "EC-014",
+            "SEQ-005"
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "file": "app/web/decorators.py",
+          "lines": "14, 45-58, 69",
+          "issue": "UT-DEF-001",
+          "change": "origin_path(origin, kwargs) を追加（trace: CMP-004）。POST 操作の元画面URLの逆引きで、操作URLの引数（注文ID等）を元画面URLも取る場合はそれを渡し、元画面URLが引数を取らない場合（SCR-005 カートの数量変更・削除：/cart/items/<cart_item_id>/... の元画面は /cart/）は引数なしで逆引きする。screen() は reverse(origin, kwargs=kwargs) の代わりに origin_path を使う。web:cart へ cart_item_id を渡して NoReverseMatch→500 になっていた不具合を解消。"
+        },
+        {
+          "file": "app/core/text.py",
+          "lines": "6, 9-11, 37-55, 58-70",
+          "issue": "UT-DEF-002",
+          "change": "is_digits()・digits_to_int() と OVERSIZED_INT（MAX_DB_ID＋1）を追加。digits_to_int は先頭0を除いた桁数が sys.get_int_max_str_digits()（既定4300桁）を超える場合はint 変換せず OVERSIZED_INT を返す。parse_identifier は先頭0を除いた桁数が MAX_DB_ID の桁数（19）を超える数字列を変換前に None（対象なし、CMN-18）とする。"
+        },
+        {
+          "file": "app/core/pagination.py",
+          "lines": "10, 31-36",
+          "issue": "UT-DEF-002",
+          "change": "parse_page の数字列変換を digits_to_int に変更。4301桁以上のページ番号も1以上の整数として受け付け、総ページ数超過の0件の一覧になる（CMN-35、EC-014）。"
+        },
+        {
+          "file": "app/web/views/shop.py",
+          "lines": "13, 141-151",
+          "issue": "UT-DEF-002",
+          "change": "form_int（SCR-002 カートに入れる・SCR-005 数量変更の在庫単位ID・数量）の変換を is_digits/digits_to_int に変更。4301桁以上は OVERSIZED_INT となり、在庫単位IDは該当なし（FR-021 手順4、SCR-901 404）、数量は上限超過（FR-021 手順7・FR-022、QUANTITY_LIMIT_EXCEEDED）としてサービスが既存の判定・コードで処理する。"
+        },
+        {
+          "file": "app/api/views.py",
+          "lines": "21, 35-41, 54",
+          "issue": "UT-DEF-002（API入口の横断確認）",
+          "change": "json_body の json.loads に parse_int=_parse_int を指定。JSON 本文の4301桁以上の整数は従来 ValueError→本文解釈不能の入力エラー（field=body）だったが、画面と同じく OVERSIZED_INT（負数は符号付き）として扱い、sku_id は対象なし（NOT_FOUND）、quantity は上限超過（QUANTITY_LIMIT_EXCEEDED）になる。4300桁以下の整数の値は従来と同一。"
+        }
+      ],
+      "completed_at": "2026-12-17T15:50:00+09:00",
+      "affected_tasks": [
+        "TASK-002",
+        "TASK-015",
+        "TASK-016"
+      ]
+    },
+    {
+      "repair_cycle": 1,
+      "loop": "UNIT_TEST → IMPLEMENTATION",
+      "resolved_issues": [
+        "UNRESOLVED-8f384ff537d4ccc5"
+      ],
+      "defects": [
+        {
+          "defect_id": "UT-DEF-003",
+          "unresolved_id": "UNRESOLVED-8f384ff537d4ccc5",
+          "classification": "IMPLEMENTATION_ERROR",
+          "failed_cases": [
+            "UT-210"
+          ],
+          "requirements": [
+            "FR-021",
+            "FR-022",
+            "SCR-002",
+            "SCR-005"
+          ],
+          "design_refs": [
+            "IF-001",
+            "IF-010",
+            "IF-011",
+            "CMP-002",
+            "CMP-013",
+            "DES-009"
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "file": "app/core/text.py",
+          "lines": "58-77",
+          "issue": "UT-DEF-003",
+          "change": "int_to_digits(value) を追加（trace: CMP-013 のファイル注釈）。整数変換上限（sys.get_int_max_str_digits、既定4300桁）以下は str() で変換し、上限超過時だけ divmod(abs(value), 10**limit) で上位・下位に分け、上限内の変換2回で正確な10進数字列を返す。上限の2倍（8600桁）を超える値は ValueError とし無制限の変換をしない。sys.set_int_max_str_digits による全体設定の変更はしない。"
+        },
+        {
+          "file": "app/api/renderers.py",
+          "lines": "1-60（14-30 _replace_oversized_ints、33-53 BoundedIntJSONEncoder、57-60 Utf8JSONRenderer.encoder_class）",
+          "issue": "UT-DEF-003",
+          "change": "BoundedIntJSONEncoder（DRF JSONEncoder の派生、trace: IF-001, IF-010）を追加し Utf8JSONRenderer.encoder_class に設定。通常は標準の変換を使い、変換上限による ValueError の場合だけ、上限超過の整数を一意な置換文字列（uuid4）へ差し替えてJSON 化し、その文字列を int_to_digits の数字列（JSON の数値）へ戻す。置換対象が無い ValueError（NaN 等）は再送出。これにより FR-021 E-021-05／IF-010 の 409 QUANTITY_LIMIT_EXCEEDED の context.requested_quantity に合算数量（既存1＋(10^4300−1)＝10^4300、4301桁）を正確な数値で返し、500 にしない。業務判定・カート不変は従来どおりcart/services.py の判定（変更なし）で保証。"
+        }
+      ],
+      "evidence": [
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0
+        },
+        {
+          "command": "pytest（.venv、config.settings_test、DB 127.0.0.1:15432、test_support.pytest_plugin）tests/unit/test_unit_api.py::test_add_with_4300_digit_quantity_whose_combined_quantity_has_4301_digits_is_limit_error -v",
+          "exit_code": 0
+        },
+        {
+          "command": "pytest 明示ノード（scoped-command-spec の case_nodes のうち test_unit_api.py・cart 関連・core_infra の64ノード）",
+          "exit_code": 0
+        },
+        {
+          "command": "pytest 明示ノード（scoped-command-spec の実施対象 case_nodes 全210ノード、除外ケースは収集しない）",
+          "exit_code": 0
+        },
+        {
+          "command": "python -（int_to_digits・Utf8JSONRenderer の有界変換確認：10^4300 正確、8601桁は ValueError、indent 指定時も数値出力、sys.get_int_max_str_digits()=4300 不変）",
+          "exit_code": 0
+        },
+        {
+          "command": "ruff check .（host .venv、app/）",
+          "exit_code": 0
+        },
+        {
+          "command": "python manage.py check（host .venv、app/、config.settings_test）",
+          "exit_code": 0
+        },
+        {
+          "command": "docker compose -f compose.yaml -f reports/loop-control/env/ports.override.yaml up -d --build app",
+          "exit_code": 0
+        },
+        {
+          "command": "trace_check.Auditor in-memory（scope IMPLEMENTATION、Report 書込みなし）",
+          "exit_code": 0
+        },
+        {
+          "command": "python .github/scripts/run_framework_tests.py",
+          "exit_code": 0
+        }
+      ],
+      "completed_at": "2026-12-17T16:10:00+09:00",
+      "affected_tasks": [
+        "TASK-002",
+        "TASK-003",
+        "TASK-004",
+        "TASK-006"
+      ]
+    },
+    {
+      "repair_cycle": 1,
+      "loop": "INTEGRATION_TEST → IMPLEMENTATION",
+      "resolved_issues": [
+        "SEC-DAST-TRIAGE-OBS-01",
+        "SR-ARC-DAST-001"
+      ],
+      "defects": [
+        {
+          "defect_id": "SEC-DAST-TRIAGE-OBS-01",
+          "severity": "LOW",
+          "classification": "IMPLEMENTATION_ERROR",
+          "requirements": [
+            "NFR-SC-04",
+            "FR-001",
+            "FR-002",
+            "FR-011",
+            "FR-021",
+            "FR-022",
+            "FR-024",
+            "FR-030",
+            "FR-031",
+            "FR-032",
+            "FR-040",
+            "FR-041",
+            "FR-043",
+            "FR-060"
+          ],
+          "design_refs": [
+            "DES-008",
+            "DF-004",
+            "IF-001",
+            "IF-027",
+            "IF-028",
+            "IF-029",
+            "CMP-013",
+            "EC-025"
+          ]
+        },
+        {
+          "defect_id": "SR-ARC-DAST-001",
+          "severity": "LOW",
+          "classification": "IMPLEMENTATION_ERROR",
+          "requirements": [
+            "NFR-SC-29"
+          ],
+          "design_refs": [
+            "DES-002"
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "file": "app/core/text.py",
+          "lines": "12-14, 21-43",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "NUL 定数・REASON_INVALID_CHAR「使用できない文字が含まれています。」・has_nul(value)（文字列／文字列の配列）・reject_nul(errors, data, names)（項目ごとに最初の理由として追加）を追加。ファイル注釈 CMP-013。"
+        },
+        {
+          "file": "app/accounts/validators.py",
+          "lines": "1, 8, 41-48, 59-68, 78-83",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "email_reason／password_reason／name_reason が NUL を含む値に REASON_INVALID_CHAR を返す（会員登録と初期データ投入で共通）。trace: CMP-003, DES-008。"
+        },
+        {
+          "file": "app/accounts/services.py",
+          "lines": "1, 23, 94, 114-115, 135, 144-151",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "register の password_confirmation、login（API・画面共通の _login_input）の email・password で NUL を入力エラーにし、FOR KEY SHARE の生SQLへ渡さない。"
+        },
+        {
+          "file": "app/catalog/services.py",
+          "lines": "1, 20, 180-185, 206, 309, 322, 332",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "search_products（category_id・keyword・sort・page）と list_skus_admin（sku・product_name・supplier_id・low_stock_only・page。要求者確認の後）に reject_nul。"
+        },
+        {
+          "file": "app/cart/services.py",
+          "lines": "1, 21, 187-192, 238-243, 282-289",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "add_item（sku_id・quantity）、change_quantity（quantity）、apply_coupon（coupon_code）に reject_nul。"
+        },
+        {
+          "file": "app/orders/services.py",
+          "lines": "1, 29, 38-39, 291-296, 457-469, 587-594, 652-656",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "配送先6項目（SHIPPING_FIELDS）、list_my_orders（page）、search_orders_admin（ADMIN_ORDER_QUERY_FIELDS。status の配列要素を含む）、出荷登録の tracking_number に reject_nul。"
+        },
+        {
+          "file": "app/payments/services.py",
+          "lines": "1, 26, 40-49",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "支払の mock_instruction に reject_nul。"
+        },
+        {
+          "file": "app/operations/seed_loader.py",
+          "lines": "1, 27, 158, 177-182, 289-299",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "_Checker.text（全文字列項目）と products.description で NUL を違反（使用できない文字が含まれています。）として全件報告し、何も登録しない（終了コード1）。email・password は validators で同じ理由。"
+        },
+        {
+          "file": "app/web/middleware.py",
+          "lines": "1, 23, 41-50",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "LoginStateSessionMiddleware.process_request：セッション Cookie のキーが NUL を含む場合（引用符付き Cookie の \\000）は DB に問い合わせず存在しないセッションと同じ扱い（未ログインの新しいセッション）。"
+        },
+        {
+          "file": "app/web/views/auth.py",
+          "lines": "1, 37, 44",
+          "issue": "SEC-DAST-TRIAGE-OBS-01",
+          "change": "safe_next が NUL を含む戻り先を破棄（EC-025 の戻り先検証に追加）。"
+        },
+        {
+          "file": "app/.dockerignore",
+          "lines": "11-18",
+          "issue": "SR-ARC-DAST-001",
+          "change": "tests・tests/**・pytest.ini・requirements-test.txt・.ruff_cache を除外（DES-002：試験専用物を製品イメージに含めない）。seed/ は残す。"
+        }
+      ],
+      "evidence": [
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation",
+          "design_gate_sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+          "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94"
+        },
+        {
+          "command": "curl（修正前の稼働コンテナ）GET /api/products?keyword=%00・?keyword=a%00b・/?keyword=%00",
+          "exit_code": 0,
+          "result": "500・500・500（再現）。sort=%00 は 400"
+        },
+        {
+          "command": "pytest 明示ノード（.venv、config.settings_test、DB 127.0.0.1:15432、test_support.pytest_plugin、選択ガード付き。reports/unit-test の scoped-command-spec の実施対象 case_nodes 全220ノード、junit 出力なし）",
+          "exit_code": 0,
+          "result": "375 passed / 0 failed（パラメータ展開込み）"
+        },
+        {
+          "command": "pytest 明示ノード（reports/integration-test の scoped-command-spec のうち入力検証・インジェクション・XSS・エラー応答・初期データ違反・認可行列の18ノード、junit 出力なし）",
+          "exit_code": 0,
+          "result": "18 passed / 0 failed"
+        },
+        {
+          "command": "一時検証テスト（リポジトリ外 %TEMP%、ファイル残さず）：API・画面・初期データ投入・Cookie の NUL 入力",
+          "exit_code": 0,
+          "result": "7 passed（API の全テキスト入力項目で 400 VALIDATION_ERROR・該当 field・理由「使用できない文字が含まれています。」、画面は 200 で項目近傍に入力エラー表示、load_initial_data は違反全件・終了コード1・未登録、sessionid の NUL は 200）"
+        },
+        {
+          "command": "ruff check .（host .venv、app/）",
+          "exit_code": 0,
+          "result": "All checks passed!（0件）"
+        },
+        {
+          "command": "python manage.py check（host .venv、app/、config.settings_test）",
+          "exit_code": 0,
+          "result": "System check identified no issues (0 silenced)."
+        },
+        {
+          "command": "python manage.py makemigrations --check --dry-run（host .venv、app/）",
+          "exit_code": 0,
+          "result": "No changes detected"
+        },
+        {
+          "command": "docker compose -f compose.yaml -f reports/loop-control/env/ports.override.yaml up -d --build app",
+          "exit_code": 0,
+          "result": "app Built / Recreated / Started（db Healthy）。起動時の migrate・collectstatic（49ファイル）・gunicorn 正常"
+        },
+        {
+          "command": "docker exec ai-sdlc-copilot-spec-app-1 test -e /app/tests",
+          "exit_code": 1,
+          "result": "/app/tests 不在（期待どおり）。ls /app：tests・pytest.ini・requirements-test.txt なし、seed/initial_data.json あり"
+        },
+        {
+          "command": "docker exec ai-sdlc-copilot-spec-app-1 python manage.py migrate --check／ruff check .／python manage.py help load_initial_data",
+          "exit_code": 0,
+          "result": "0／All checks passed!／0"
+        },
+        {
+          "command": "curl（再構築後 http://127.0.0.1:18000）",
+          "exit_code": 0,
+          "result": "GET /api/products?keyword=%00 400（field=keyword）、?keyword=a%00b 400、?sort=%00 400、?category_id=1%00 400、/?keyword=%00 200（入力エラー表示）、POST /api/auth/login email NUL 400、POST /api/auth/register name NUL 400（未登録）、管理者トークンで /api/admin/skus?sku=%00・product_name・/api/admin/orders?buyer_email・status 400、正常系 /api/products?keyword=mug・/・/api/categories・/register/・/login/・/static/web/app.css 200、Cookie sessionid=\"\\000…\" 200"
+        },
+        {
+          "command": "docker logs ai-sdlc-copilot-spec-app-1 --since 5m | Traceback/INTERNAL_ERROR/level ERROR/DataError",
+          "exit_code": 0,
+          "result": "0 hits"
+        },
+        {
+          "command": "trace_check.Auditor in-memory（scope IMPLEMENTATION、Report 書込みなし）",
+          "exit_code": 0,
+          "result": "issues 0"
+        },
+        {
+          "command": "python .github/scripts/run_framework_tests.py",
+          "exit_code": 0,
+          "result": "746 tests PASS"
+        }
+      ],
+      "completed_at": "2026-12-17T20:17:00+09:00",
+      "affected_tasks": [
+        "TASK-001",
+        "TASK-002",
+        "TASK-004",
+        "TASK-006",
+        "TASK-007",
+        "TASK-008",
+        "TASK-009",
+        "TASK-010",
+        "TASK-011",
+        "TASK-015"
+      ]
+    },
+    {
+      "repair_cycle": 1,
+      "loop": "QUALITY/SECURITY REVIEW → ARCHITECTURE（QR-IMP-006 DESIGN_REQUIRED 応答）→ IMPLEMENTATION",
+      "parent_issue": "UNRESOLVED-636f4a99f1d19cd9",
+      "resolved_issues": [
+        "QR-IMP-005",
+        "SR-IMP-NUL-001"
+      ],
+      "defects": [
+        {
+          "defect_id": "QR-IMP-005",
+          "classification": "IMPLEMENTATION_ERROR",
+          "requirements": [
+            "NFR-SC-04",
+            "NFR-SC-16",
+            "NFR-SC-22",
+            "FR-001",
+            "FR-002",
+            "FR-011",
+            "FR-021",
+            "FR-022",
+            "FR-024",
+            "FR-030",
+            "FR-031",
+            "FR-032",
+            "FR-040",
+            "FR-041",
+            "FR-043",
+            "FR-060"
+          ],
+          "design_refs": [
+            "DES-008",
+            "EC-032",
+            "EC-033",
+            "EC-034",
+            "EC-035",
+            "EC-036",
+            "EC-037",
+            "DES-005",
+            "IF-002",
+            "IF-003",
+            "IF-007",
+            "IF-010",
+            "IF-011",
+            "IF-013",
+            "IF-015",
+            "IF-016",
+            "IF-017",
+            "IF-020",
+            "IF-021",
+            "IF-023",
+            "IF-027",
+            "IF-028",
+            "IF-029",
+            "SEQ-002",
+            "SEQ-004",
+            "SEQ-005",
+            "SEQ-006",
+            "SEQ-007",
+            "SEQ-008",
+            "SEQ-009",
+            "SEQ-011",
+            "SEQ-012",
+            "SEQ-013",
+            "DF-004",
+            "CMP-013",
+            "DES-009",
+            "DES-011"
+          ]
+        },
+        {
+          "defect_id": "SR-IMP-NUL-001",
+          "classification": "IMPLEMENTATION_ERROR",
+          "requirements": [
+            "NFR-SC-04",
+            "NFR-SC-16",
+            "NFR-SC-22",
+            "FR-001",
+            "FR-002",
+            "FR-011",
+            "FR-021",
+            "FR-022",
+            "FR-024",
+            "FR-030",
+            "FR-031",
+            "FR-032",
+            "FR-040",
+            "FR-041",
+            "FR-043",
+            "FR-060"
+          ],
+          "design_refs": [
+            "DES-008",
+            "EC-032",
+            "EC-033",
+            "EC-034",
+            "EC-035",
+            "EC-036",
+            "EC-037",
+            "DES-005",
+            "IF-002",
+            "IF-003",
+            "IF-007",
+            "IF-010",
+            "IF-011",
+            "IF-013",
+            "IF-015",
+            "IF-016",
+            "IF-017",
+            "IF-020",
+            "IF-021",
+            "IF-023",
+            "IF-027",
+            "IF-028",
+            "IF-029",
+            "SEQ-002",
+            "SEQ-004",
+            "SEQ-005",
+            "SEQ-006",
+            "SEQ-007",
+            "SEQ-008",
+            "SEQ-009",
+            "SEQ-011",
+            "SEQ-012",
+            "SEQ-013",
+            "DF-004",
+            "CMP-013",
+            "DES-009",
+            "DES-011"
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "file": "app/core/text.py",
+          "lines": "1, 12-14, 17-35, 各関数直前の trace",
+          "change": "REASON_INVALID_CHAR（一律文言）と reject_nul（一律の先行入力エラー化）を削除。has_nul は判定のみ（文字列・文字列配列の要素）。ファイル先頭注釈に DES-008・EC-032/033/035/037 を追加し、複数IDのため全関数に trace: CMP-013 を付与（C06）。"
+        },
+        {
+          "file": "app/accounts/validators.py",
+          "lines": "1, 8, 31, 42-56, 61-79, 81-93",
+          "change": "email_reason の NUL 判定を削除し EMAIL_PATTERN の形式違反（EC-034）に委譲。password_reason の NUL 判定を削除（EC-036、会員登録・初期データ共通）。name_reason は型→未入力→文字数の後に NUL を判定し『氏名に使用できない文字が含まれています。』（EC-035）。"
+        },
+        {
+          "file": "app/accounts/services.py",
+          "lines": "1, 94-118, 137-155, 157-165, 183-184, 201-202",
+          "change": "register の password_confirmation の NUL 判定を削除（EC-036）。_login_input の email・password の NUL による 400 を削除（未入力判定のみ）。_lock_user_by_email は正規化後 email が NUL を含む場合 FOR KEY SHARE を発行せず None → 既存の _verify（ダミー照合）→ _login_failed（監査 login_failure user_id=None、独立トランザクション）→ 401 INVALID_CREDENTIALS（API・画面共通、EC-032）。"
+        },
+        {
+          "file": "app/catalog/services.py",
+          "lines": "1, 20, 180-216, 315-352",
+          "change": "reject_nul を削除。search_products は既存の入力判定・raise_if_any の後、keyword が NUL を含めば商品を照会せず Page([], page, 20, 0, 0)（EC-033）。list_skus_admin は ensure_actor・既存判定の後、sku／product_name が NUL を含めば Page([], page, 50, 0, 0)（EC-033）。category_id・sort・page・supplier_id・low_stock_only は既存判定のみ（EC-034）。"
+        },
+        {
+          "file": "app/orders/services.py",
+          "lines": "1-2, 29, 36-38（未使用定数削除）, 55-57, 293-333, 469-478, 601-631, 672-677",
+          "change": "reject_nul と未使用となった SHIPPING_FIELDS・ADMIN_ORDER_QUERY_FIELDS を削除。_validate_shipping は recipient_name・address1・address2 を型→未入力→文字数の後に NUL 判定し項目別文言（受取人氏名／住所1（市区町村・番地）／住所2（建物名・部屋番号）に使用できない文字が含まれています。、EC-035）。search_orders_admin は ensure_actor・既存判定の後 buyer_email が NUL を含めば照会せず0件（EC-033）。list_my_orders の page、_tracking_number は既存判定のみ（EC-034）。ファイル先頭注釈を2行に分割（E501）。"
+        },
+        {
+          "file": "app/cart/services.py",
+          "lines": "1, 21, 187-199, 240-249, 286-296",
+          "change": "add_item（sku_id・quantity）、change_quantity（quantity）、apply_coupon（coupon_code）の reject_nul を削除し既存判定と既存文言のみ（EC-034）。"
+        },
+        {
+          "file": "app/payments/services.py",
+          "lines": "1, 26, 40-52",
+          "change": "_instruction の reject_nul を削除し既存の選択肢判定『模擬決済の結果を選択してください。』のみ（EC-034）。"
+        },
+        {
+          "file": "app/operations/seed_loader.py",
+          "lines": "1, 27, 68-70, 159-201, 257-280, 283-299, 301-342, 344-359",
+          "change": "R_CHARS『使用できない文字が含まれています。』を seed_loader 側で保持。_Checker.text は必須→型→文字数→（pattern 指定はパターン判定、pattern なしの自由文字列は NUL を文字種違反、EC-035）の順。利用者区分・割引方式は choice=True で NUL を判定せず既存の選択肢判定（EC-034）。_product の description は型→文字数の後に NUL（EC-035）。分類コード配列の NUL は既存のパターン違反とし参照判定に使わない。_user の password は validators.password_reason（NUL 判定なし、EC-036）、email は形式違反（EC-034）とし NUL を含む値は一意性判定に使わない。"
+        },
+        {
+          "file": "app/web/middleware.py",
+          "lines": "1, 41",
+          "change": "挙動変更なし。セッションキーの NUL を未ログイン扱いにする process_request に EC-037 の注釈を付与。"
+        },
+        {
+          "file": "app/web/views/auth.py",
+          "lines": "1, 37-40, 90",
+          "change": "挙動変更なし。safe_next（NUL を含む next を破棄）に EC-037、login_view（InvalidCredentials の既存表示経路でメール保持）に EC-032 の注釈を付与。"
+        }
+      ],
+      "evidence": [
+        {
+          "command": "python .github/skills/architecture/scripts/validate_design.py --check-gate",
+          "exit_code": 0,
+          "result": "[PASS] Design validation"
+        },
+        {
+          "command": "ruff check .（host .venv、app/）",
+          "exit_code": 0,
+          "result": "All checks passed!（0件）"
+        },
+        {
+          "command": "python manage.py check（host .venv、config.settings_test、DB_HOST=127.0.0.1、DB_PORT=15432）",
+          "exit_code": 0,
+          "result": "System check identified no issues (0 silenced)."
+        },
+        {
+          "command": "python manage.py makemigrations --check --dry-run",
+          "exit_code": 0,
+          "result": "No changes detected"
+        },
+        {
+          "command": "pytest（reports/unit-test/scoped-command-spec.json の case_nodes 全220ノードを明示指定、test_support.pytest_plugin、unit 用 runtime 環境変数、リポジトリ外の一時ランナー。reports/unit-test・reports/integration-test は未変更）",
+          "exit_code": 0,
+          "result": "375 passed（修正後・注釈更新後の2回とも）"
+        },
+        {
+          "command": "pytest（リポジトリ外の一時確認スクリプト12ケース、使い捨てDB test_minicommerce_nulchk。実行後に削除）",
+          "exit_code": 0,
+          "result": "12 passed：ログイン email NUL→401 INVALID_CREDENTIALS＋監査 login_failure（user_id=None）1件（API3パターン・画面はSCR-004認証失敗文言＋メール保持）、email NUL＋password 未入力→400・監査なし、パスワード NUL→要件条件のみ（登録201・同パスワードでログイン200・長さ不足は長さ理由のみ）、検索 keyword/sku/product_name/buyer_email NUL→200 空ページ（page=要求値、401/403 の順序維持、他項目不備・文字数超過は既存400）、形式項目（category_id・sort・page・sku_id・quantity・coupon_code・postal_code・prefecture_code・phone_number・mock_instruction・tracking_number・order_number・status・ordered_from・supplier_id・low_stock_only・会員登録email）→既存文言400、氏名・受取人氏名・住所1・住所2 NUL→項目別文言400（未入力・文字数超過はその理由優先、注文0件）、初期データ（自由文字列→文字種違反、コード→パターン違反、role・discount_type→既存選択肢文言、日時→既存日時文言、password NUL は違反なしで投入しハッシュ照合可）"
+        },
+        {
+          "command": "trace_check.Auditor in-memory（scope IMPLEMENTATION、レポート非出力）",
+          "exit_code": 0,
+          "result": "issues 0"
+        },
+        {
+          "command": "docker compose -f compose.yaml -f reports/loop-control/env/ports.override.yaml up -d --build app",
+          "exit_code": 0,
+          "result": "ai-sdlc-copilot-spec-app-1 Recreated/Started（mc-dast-* は停止せず稼働継続）"
+        },
+        {
+          "command": "docker exec ai-sdlc-copilot-spec-app-1 ruff check . / python manage.py check",
+          "exit_code": 0,
+          "result": "All checks passed! / no issues"
+        },
+        {
+          "command": "GET http://127.0.0.1:18000/api/products?keyword=a%00&page=2 ／ ?page=1%00 ／ /?keyword=%00",
+          "exit_code": 0,
+          "result": "200 {results:[],page:2,page_size:20,total_count:0,total_pages:0} ／ 400 ／ SCR-001 200（読取りのみ。検証環境DBへの書込みなし）"
+        }
+      ],
+      "completed_at": "2026-12-17T21:03:33+09:00",
+      "affected_tasks": [
+        "TASK-002",
+        "TASK-006",
+        "TASK-007",
+        "TASK-008",
+        "TASK-009",
+        "TASK-010",
+        "TASK-011",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    }
+  ]
+}

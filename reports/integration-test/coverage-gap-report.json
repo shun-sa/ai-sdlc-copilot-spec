@@ -1,0 +1,4027 @@
+{
+  "schema_version": 1,
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "derivation": "要件（FR 26件・NFR 115件の検証観点 204件）とUC文書の受入条件 240件から導出。ケースから逆算しない",
+  "required_coverage": [
+    {
+      "coverage_id": "COV-FR-001:FUNCTIONAL",
+      "coverage_key": "FR-001:FUNCTIONAL",
+      "requirement_id": "FR-001",
+      "integration_point": "POST /api/auth/register -> CMP-002 -> CMP-003 -> accounts_user",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-001 の検証方法（FUNCTIONAL）：会員登録"
+    },
+    {
+      "coverage_id": "COV-FR-002:FUNCTIONAL",
+      "coverage_key": "FR-002:FUNCTIONAL",
+      "requirement_id": "FR-002",
+      "integration_point": "POST /api/auth/login -> CMP-003 -> accounts_apitoken; GET /api/auth/me",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "FR-002 の検証方法（FUNCTIONAL）：ログイン"
+    },
+    {
+      "coverage_id": "COV-FR-003:FUNCTIONAL",
+      "coverage_key": "FR-003:FUNCTIONAL",
+      "requirement_id": "FR-003",
+      "integration_point": "POST /api/auth/logout -> CMP-003 -> accounts_apitoken.revoked_at",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "FR-003 の検証方法（FUNCTIONAL）：ログアウト"
+    },
+    {
+      "coverage_id": "COV-FR-004:FUNCTIONAL",
+      "coverage_key": "FR-004:FUNCTIONAL",
+      "requirement_id": "FR-004",
+      "integration_point": "POST /api/auth/login -> CMP-003 -> accounts_apitoken; GET /api/auth/me",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "FR-004 の検証方法（FUNCTIONAL）：ログイン利用者情報照会"
+    },
+    {
+      "coverage_id": "COV-FR-010:FUNCTIONAL",
+      "coverage_key": "FR-010:FUNCTIONAL",
+      "requirement_id": "FR-010",
+      "integration_point": "GET /api/categories -> CMP-005 -> catalog_category",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-010 の検証方法（FUNCTIONAL）：商品分類一覧照会"
+    },
+    {
+      "coverage_id": "COV-FR-011:FUNCTIONAL",
+      "coverage_key": "FR-011:FUNCTIONAL",
+      "requirement_id": "FR-011",
+      "integration_point": "GET /api/products -> CMP-005 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-011 の検証方法（FUNCTIONAL）：商品一覧検索"
+    },
+    {
+      "coverage_id": "COV-FR-012:FUNCTIONAL",
+      "coverage_key": "FR-012:FUNCTIONAL",
+      "requirement_id": "FR-012",
+      "integration_point": "GET /api/products/{id} -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-012 の検証方法（FUNCTIONAL）：商品詳細照会"
+    },
+    {
+      "coverage_id": "COV-FR-020:FUNCTIONAL",
+      "coverage_key": "FR-020:FUNCTIONAL",
+      "requirement_id": "FR-020",
+      "integration_point": "GET /api/cart, POST /api/cart/items -> CMP-006 -> cart_cart/cart_cartitem",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-020 の検証方法（FUNCTIONAL）：カート照会"
+    },
+    {
+      "coverage_id": "COV-FR-021:FUNCTIONAL",
+      "coverage_key": "FR-021:FUNCTIONAL",
+      "requirement_id": "FR-021",
+      "integration_point": "GET /api/cart, POST /api/cart/items -> CMP-006 -> cart_cart/cart_cartitem",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-021 の検証方法（FUNCTIONAL）：カート明細追加"
+    },
+    {
+      "coverage_id": "COV-FR-022:FUNCTIONAL",
+      "coverage_key": "FR-022:FUNCTIONAL",
+      "requirement_id": "FR-022",
+      "integration_point": "POST /api/cart/items, PATCH /api/cart/items/{id} -> CMP-006 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-022 の検証方法（FUNCTIONAL）：カート明細数量変更"
+    },
+    {
+      "coverage_id": "COV-FR-023:FUNCTIONAL",
+      "coverage_key": "FR-023:FUNCTIONAL",
+      "requirement_id": "FR-023",
+      "integration_point": "PATCH/DELETE /api/cart/items/{id} -> CMP-006",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "FR-023 の検証方法（FUNCTIONAL）：カート明細削除"
+    },
+    {
+      "coverage_id": "COV-FR-024:FUNCTIONAL",
+      "coverage_key": "FR-024:FUNCTIONAL",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-024 の検証方法（FUNCTIONAL）：クーポン適用"
+    },
+    {
+      "coverage_id": "COV-FR-025:FUNCTIONAL",
+      "coverage_key": "FR-025:FUNCTIONAL",
+      "requirement_id": "FR-025",
+      "integration_point": "DELETE /api/cart/coupon, GET /api/cart -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-025 の検証方法（FUNCTIONAL）：クーポン解除"
+    },
+    {
+      "coverage_id": "COV-FR-026:FUNCTIONAL",
+      "coverage_key": "FR-026:FUNCTIONAL",
+      "requirement_id": "FR-026",
+      "integration_point": "GET/DELETE /api/cart/items -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-026 の検証方法（FUNCTIONAL）：注文金額計算"
+    },
+    {
+      "coverage_id": "COV-FR-030:FUNCTIONAL",
+      "coverage_key": "FR-030:FUNCTIONAL",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> orders_* / catalog_sku / cart_cart",
+      "test_category": "E2E",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "FR-030 の検証方法（FUNCTIONAL）：注文確定"
+    },
+    {
+      "coverage_id": "COV-FR-031:FUNCTIONAL",
+      "coverage_key": "FR-031:FUNCTIONAL",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-009 -> IF-026 CMP-010 -> orders_paymentrecord",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "FR-031 の検証方法（FUNCTIONAL）：支払（模擬決済）"
+    },
+    {
+      "coverage_id": "COV-FR-032:FUNCTIONAL",
+      "coverage_key": "FR-032:FUNCTIONAL",
+      "requirement_id": "FR-032",
+      "integration_point": "GET /api/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-032 の検証方法（FUNCTIONAL）：注文履歴一覧照会"
+    },
+    {
+      "coverage_id": "COV-FR-033:FUNCTIONAL",
+      "coverage_key": "FR-033:FUNCTIONAL",
+      "requirement_id": "FR-033",
+      "integration_point": "POST /api/orders -> CMP-008 -> orders_* / catalog_sku / cart_cart",
+      "test_category": "E2E",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "FR-033 の検証方法（FUNCTIONAL）：注文詳細照会（購入者）"
+    },
+    {
+      "coverage_id": "COV-FR-034:FUNCTIONAL",
+      "coverage_key": "FR-034:FUNCTIONAL",
+      "requirement_id": "FR-034",
+      "integration_point": "POST /api/orders/{id}/cancel -> CMP-008 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "FR-034 の検証方法（FUNCTIONAL）：注文キャンセル（購入者）"
+    },
+    {
+      "coverage_id": "COV-FR-040:FUNCTIONAL",
+      "coverage_key": "FR-040:FUNCTIONAL",
+      "requirement_id": "FR-040",
+      "integration_point": "GET /api/admin/skus -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-040 の検証方法（FUNCTIONAL）：在庫単位一覧照会"
+    },
+    {
+      "coverage_id": "COV-FR-041:FUNCTIONAL",
+      "coverage_key": "FR-041:FUNCTIONAL",
+      "requirement_id": "FR-041",
+      "integration_point": "GET /api/admin/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-041 の検証方法（FUNCTIONAL）：注文一覧検索（管理者）"
+    },
+    {
+      "coverage_id": "COV-FR-042:FUNCTIONAL",
+      "coverage_key": "FR-042:FUNCTIONAL",
+      "requirement_id": "FR-042",
+      "integration_point": "GET /api/admin/orders/{id} -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "FR-042 の検証方法（FUNCTIONAL）：注文詳細照会（管理者）"
+    },
+    {
+      "coverage_id": "COV-FR-043:FUNCTIONAL",
+      "coverage_key": "FR-043:FUNCTIONAL",
+      "requirement_id": "FR-043",
+      "integration_point": "POST /api/admin/orders/{id}/shipment|delivery -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "FR-043 の検証方法（FUNCTIONAL）：出荷登録"
+    },
+    {
+      "coverage_id": "COV-FR-044:FUNCTIONAL",
+      "coverage_key": "FR-044:FUNCTIONAL",
+      "requirement_id": "FR-044",
+      "integration_point": "POST /api/admin/orders/{id}/shipment|delivery -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "FR-044 の検証方法（FUNCTIONAL）：配達完了登録"
+    },
+    {
+      "coverage_id": "COV-FR-045:FUNCTIONAL",
+      "coverage_key": "FR-045:FUNCTIONAL",
+      "requirement_id": "FR-045",
+      "integration_point": "POST payment/cancel 並列 -> CMP-009/CMP-008(order FOR UPDATE)",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "FR-045 の検証方法（FUNCTIONAL）：注文キャンセル（管理者）"
+    },
+    {
+      "coverage_id": "COV-FR-060:FUNCTIONAL",
+      "coverage_key": "FR-060:FUNCTIONAL",
+      "requirement_id": "FR-060",
+      "integration_point": "load_initial_data -> CMP-011 -> 全マスタ",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "FR-060 の検証方法（FUNCTIONAL）：初期データ一括投入"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-01:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-AV-01:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-AV-01",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-01 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（月次で提供時間を集計する）。代替確認：構成・設定レビュー（計画停止以外にサービス停止を要する定期処理が無いことを確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-01:STATIC_QUALITY",
+      "coverage_key": "NFR-AV-01:STATIC_QUALITY",
+      "requirement_id": "NFR-AV-01",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-01 の検証方法（STATIC_QUALITY）：運用時に測定（月次で提供時間を集計する）。代替確認：構成・設定レビュー（計画停止以外にサービス停止を要する定期処理が無いことを確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-02:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-AV-02:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-AV-02",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-02 の検証方法（FUTURE_OPERATIONS）：運用時に測定（月次で MON-01 の記録から算出）。代替確認：構成・設定レビュー（NFR-AV-04・NFR-AV-05 の復旧手順が整備されていること）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-02:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-AV-02:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-AV-02",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-02 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（月次で MON-01 の記録から算出）。代替確認：構成・設定レビュー（NFR-AV-04・NFR-AV-05 の復旧手順が整備されていること）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-03:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-AV-03:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-AV-03",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-03 の検証方法（FUTURE_OPERATIONS）：運用時に測定（計画停止の実績時刻を記録する）。代替確認：構成・設定レビュー（運用手順書に停止時間帯・周知手順が記載されていること）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-03:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-AV-03:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-AV-03",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-03 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（計画停止の実績時刻を記録する）。代替確認：構成・設定レビュー（運用手順書に停止時間帯・周知手順が記載されていること）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-04:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-AV-04:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-AV-04",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-04 の検証方法（FUTURE_OPERATIONS）：運用時に測定（毎日の取得結果を MON-07 で確認する）。代替確認：構成・設定レビュー（バックアップの取得設定・保持世代を確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-04:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-AV-04:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-AV-04",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-04 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（毎日の取得結果を MON-07 で確認する）。代替確認：構成・設定レビュー（バックアップの取得設定・保持世代を確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-05:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-AV-05:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-AV-05",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-05 の検証方法（FUTURE_OPERATIONS）：運用時に測定（障害発生時に検知時刻と再開時刻を記録する）。代替確認：構成・設定レビュー（復旧手順書の手順と所要時間見積りが6時間以内であることを確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-05:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-AV-05:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-AV-05",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-05 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（障害発生時に検知時刻と再開時刻を記録する）。代替確認：構成・設定レビュー（復旧手順書の手順と所要時間見積りが6時間以内であることを確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-07:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-AV-07:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-AV-07",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-07 の検証方法（FUTURE_OPERATIONS）：運用時に測定（本番稼働前に本番環境でリストアを1回実施し、復元されたデータの最終更新日時を確認する）。代替確認：構成・設定レビュー（日次バックアップの設定とリストア手順を確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-07:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-AV-07:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-AV-07",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-07 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（本番稼働前に本番環境でリストアを1回実施し、復元されたデータの最終更新日時を確認する）。代替確認：構成・設定レビュー（日次バックアップの設定とリストア手順を確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-08:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-AV-08:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-AV-08",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-08 の検証方法（FUTURE_OPERATIONS）：運用時に測定（復旧後に全機能の操作確認を行う）。代替確認：構成・設定レビュー（復旧手順書に全機能の確認手順が含まれていること）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-08:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-AV-08:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-AV-08",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-08 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（復旧後に全機能の操作確認を行う）。代替確認：構成・設定レビュー（復旧手順書に全機能の確認手順が含まれていること）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-09:NOT_APPLICABLE",
+      "coverage_key": "NFR-AV-09:NOT_APPLICABLE",
+      "requirement_id": "NFR-AV-09",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "NOT_APPLICABLE",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-09 の検証方法（NOT_APPLICABLE）：該当なし"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-10:NOT_APPLICABLE",
+      "coverage_key": "NFR-AV-10:NOT_APPLICABLE",
+      "requirement_id": "NFR-AV-10",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "NOT_APPLICABLE",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-10 の検証方法（NOT_APPLICABLE）：該当なし"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-11:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-AV-11:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-AV-11",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-11 の検証方法（FUTURE_OPERATIONS）：運用時に測定（本番環境構築時に、保管先がデータベースと同時に失われない場所であることを確認する）。代替確認：構成・設定レビュー（バックアップの保管先の設定を確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-11:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-AV-11:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-AV-11",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-11 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（本番環境構築時に、保管先がデータベースと同時に失われない場所であることを確認する）。代替確認：構成・設定レビュー（バックアップの保管先の設定を確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-12:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-AV-12:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-AV-12",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-12 の検証方法（FUTURE_OPERATIONS）：運用時に測定（本番稼働前に本番環境でリストアを1回実施し所要時間を記録する）。代替確認：構成・設定レビュー（リストア手順書の手順と所要時間見積りを確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-AV-12:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-AV-12:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-AV-12",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-AV-12 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（本番稼働前に本番環境でリストアを1回実施し所要時間を記録する）。代替確認：構成・設定レビュー（リストア手順書の手順と所要時間見積りを確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-01:STATIC_QUALITY",
+      "coverage_key": "NFR-EN-01:STATIC_QUALITY",
+      "requirement_id": "NFR-EN-01",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-01 の検証方法（STATIC_QUALITY）：構成・設定レビュー（採用している言語の版を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-02:STATIC_QUALITY",
+      "coverage_key": "NFR-EN-02:STATIC_QUALITY",
+      "requirement_id": "NFR-EN-02",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "database",
+      "expected_behavior": "NFR-EN-02 の検証方法（STATIC_QUALITY）：構成・設定レビュー（採用しているデータベース製品の版を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-03:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-EN-03:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-EN-03",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-03 の検証方法（OPERATIONS_MEASUREMENT）：構成・設定レビュー（本システムがコンテナ実行環境で動作し、本番基盤に固有の機能に依存しないことを確認する）。運用テスト（NFR-OM-05 の方法）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-03:STATIC_QUALITY",
+      "coverage_key": "NFR-EN-03:STATIC_QUALITY",
+      "requirement_id": "NFR-EN-03",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-03 の検証方法（STATIC_QUALITY）：構成・設定レビュー（本システムがコンテナ実行環境で動作し、本番基盤に固有の機能に依存しないことを確認する）。運用テスト（NFR-OM-05 の方法）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-04:FUNCTIONAL",
+      "coverage_key": "NFR-EN-04:FUNCTIONAL",
+      "requirement_id": "NFR-EN-04",
+      "integration_point": "API -> CMP-013(clock) -> DB(UTF-8)",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "NFR-EN-04 の検証方法（FUNCTIONAL）：構成・設定レビュー（本システムのタイムゾーン・文字コードの設定を確認する）。運用テスト（画面・API で扱う日時が日本時間であることを確認する。UTF-8 の定義ファイルで初期データ一括投入を実行し、日本語の値が投入前と同じ文字で登録されることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-04:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-EN-04:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-EN-04",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-04 の検証方法（OPERATIONS_MEASUREMENT）：構成・設定レビュー（本システムのタイムゾーン・文字コードの設定を確認する）。運用テスト（画面・API で扱う日時が日本時間であることを確認する。UTF-8 の定義ファイルで初期データ一括投入を実行し、日本語の値が投入前と同じ文字で登録されることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-04:STATIC_QUALITY",
+      "coverage_key": "NFR-EN-04:STATIC_QUALITY",
+      "requirement_id": "NFR-EN-04",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "database",
+      "expected_behavior": "NFR-EN-04 の検証方法（STATIC_QUALITY）：構成・設定レビュー（本システムのタイムゾーン・文字コードの設定を確認する）。運用テスト（画面・API で扱う日時が日本時間であることを確認する。UTF-8 の定義ファイルで初期データ一括投入を実行し、日本語の値が投入前と同じ文字で登録されることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-05:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-EN-05:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-EN-05",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-05 の検証方法（OPERATIONS_MEASUREMENT）：運用テスト（ENV-01 の外部ネットワークへの接続を遮断した状態で、起動・全機能の操作・自動テストができることを確認する）。静的解析・コードレビュー（画面が外部の URL を参照していないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-05:STATIC_QUALITY",
+      "coverage_key": "NFR-EN-05:STATIC_QUALITY",
+      "requirement_id": "NFR-EN-05",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-05 の検証方法（STATIC_QUALITY）：運用テスト（ENV-01 の外部ネットワークへの接続を遮断した状態で、起動・全機能の操作・自動テストができることを確認する）。静的解析・コードレビュー（画面が外部の URL を参照していないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-06:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-EN-06:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-EN-06",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-06 の検証方法（FUTURE_OPERATIONS）：運用時に測定（本番基盤の選定・構築時に所在地を確認する）。代替確認：構成・設定レビュー"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-06:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-EN-06:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-EN-06",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-06 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（本番基盤の選定・構築時に所在地を確認する）。代替確認：構成・設定レビュー"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-07:STATIC_QUALITY",
+      "coverage_key": "NFR-EN-07:STATIC_QUALITY",
+      "requirement_id": "NFR-EN-07",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-07 の検証方法（STATIC_QUALITY）：構成・設定レビュー（特定の OS に固有の設定・機能に依存しないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-08:STATIC_QUALITY",
+      "coverage_key": "NFR-EN-08:STATIC_QUALITY",
+      "requirement_id": "NFR-EN-08",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-08 の検証方法（STATIC_QUALITY）：構成・設定レビュー（本番環境で用いる Web サーバー・AP サーバーを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-09:STATIC_QUALITY",
+      "coverage_key": "NFR-EN-09:STATIC_QUALITY",
+      "requirement_id": "NFR-EN-09",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-09 の検証方法（STATIC_QUALITY）：構成・設定レビュー（採用しているフレームワークの版と、SPA フレームワーク・フロントエンドのビルド工程を使用していないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-10:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-EN-10:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-EN-10",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-10 の検証方法（FUTURE_OPERATIONS）：構成・設定レビュー（稼働開始前に各製品のサポート期限を確認し、更新計画に記載されていることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-11:STATIC_QUALITY",
+      "coverage_key": "NFR-EN-11:STATIC_QUALITY",
+      "requirement_id": "NFR-EN-11",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-11 の検証方法（STATIC_QUALITY）：静的解析・コードレビュー（全ソースコードを解析し、規約違反が0件であることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-12:STATIC_QUALITY",
+      "coverage_key": "NFR-EN-12:STATIC_QUALITY",
+      "requirement_id": "NFR-EN-12",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-12 の検証方法（STATIC_QUALITY）：静的解析・コードレビュー（依存ライブラリの一覧とライセンスを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-EN-13:NOT_APPLICABLE",
+      "coverage_key": "NFR-EN-13:NOT_APPLICABLE",
+      "requirement_id": "NFR-EN-13",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "NOT_APPLICABLE",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-EN-13 の検証方法（NOT_APPLICABLE）：該当なし"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-01:FUNCTIONAL",
+      "coverage_key": "NFR-LG-01:FUNCTIONAL",
+      "requirement_id": "NFR-LG-01",
+      "integration_point": "API -> CMP-004 -> CMP-008",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-LG-01 の検証方法（FUNCTIONAL）：関連要件のテスト結果（セキュリティテスト）と構成・設定レビューの結果で確認する。利用目的の表示は当社サイトの静的ページで行う（本システム外）"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-01:STATIC_QUALITY",
+      "coverage_key": "NFR-LG-01:STATIC_QUALITY",
+      "requirement_id": "NFR-LG-01",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-LG-01 の検証方法（STATIC_QUALITY）：関連要件のテスト結果（セキュリティテスト）と構成・設定レビューの結果で確認する。利用目的の表示は当社サイトの静的ページで行う（本システム外）"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-02:FUNCTIONAL",
+      "coverage_key": "NFR-LG-02:FUNCTIONAL",
+      "requirement_id": "NFR-LG-02",
+      "integration_point": "Chrome/Edge -> live_server -> 全14画面",
+      "test_category": "BROWSER",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-LG-02 の検証方法（FUNCTIONAL）：互換性・操作性テストで全画面の価格表示を確認する"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-03:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-LG-03:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-LG-03",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-LG-03 の検証方法（FUTURE_OPERATIONS）：構成・設定レビュー（保存期間経過データの削除手順が注文日から7年以内のデータを削除しない条件であることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-04:STATIC_QUALITY",
+      "coverage_key": "NFR-LG-04:STATIC_QUALITY",
+      "requirement_id": "NFR-LG-04",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-LG-04 の検証方法（STATIC_QUALITY）：本システムの対象外であることを本書の適用範囲（1.2）で確認する。静的ページの表示内容は当社の EC運営担当が稼働開始前に確認する（本システム外）"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-05:STATIC_QUALITY",
+      "coverage_key": "NFR-LG-05:STATIC_QUALITY",
+      "requirement_id": "NFR-LG-05",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "database",
+      "expected_behavior": "NFR-LG-05 の検証方法（STATIC_QUALITY）：静的解析・コードレビュー（カード情報の入力項目・保存項目が無いことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-06:ENDURANCE",
+      "coverage_key": "NFR-LG-06:ENDURANCE",
+      "requirement_id": "NFR-LG-06",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "ENDURANCE",
+      "criterion": "database",
+      "expected_behavior": "NFR-LG-06 の検証方法（ENDURANCE）：関連要件のテスト結果（負荷テスト・耐久テスト、セキュリティテスト）で確認する"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-06:FUNCTIONAL",
+      "coverage_key": "NFR-LG-06:FUNCTIONAL",
+      "requirement_id": "NFR-LG-06",
+      "integration_point": "POST /api/orders ×10 並列 -> CMP-008(SKU FOR UPDATE) -> catalog_sku CHECK",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "NFR-LG-06 の検証方法（FUNCTIONAL）：関連要件のテスト結果（負荷テスト・耐久テスト、セキュリティテスト）で確認する"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-06:LOAD",
+      "coverage_key": "NFR-LG-06:LOAD",
+      "requirement_id": "NFR-LG-06",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "LOAD",
+      "criterion": "database",
+      "expected_behavior": "NFR-LG-06 の検証方法（LOAD）：関連要件のテスト結果（負荷テスト・耐久テスト、セキュリティテスト）で確認する"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-07:DYNAMIC_SECURITY",
+      "coverage_key": "NFR-LG-07:DYNAMIC_SECURITY",
+      "requirement_id": "NFR-LG-07",
+      "integration_point": "OWASP ZAP（固定digest）-> 専用internalネットワークの app/db -> 全14画面・全24 API",
+      "test_category": "DYNAMIC_SECURITY",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-LG-07 の検証方法（DYNAMIC_SECURITY）：脆弱性診断とセキュリティテストの結果で確認する"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-07:FUNCTIONAL",
+      "coverage_key": "NFR-LG-07:FUNCTIONAL",
+      "requirement_id": "NFR-LG-07",
+      "integration_point": "全画面URL -> CMP-004",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-LG-07 の検証方法（FUNCTIONAL）：脆弱性診断とセキュリティテストの結果で確認する"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-08:FUNCTIONAL",
+      "coverage_key": "NFR-LG-08:FUNCTIONAL",
+      "requirement_id": "NFR-LG-08",
+      "integration_point": "Chrome/Edge DOM/アクセシビリティツリー",
+      "test_category": "BROWSER",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-LG-08 の検証方法（FUNCTIONAL）：互換性・操作性テストでチェックリストにより確認する"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-09:FUNCTIONAL",
+      "coverage_key": "NFR-LG-09:FUNCTIONAL",
+      "requirement_id": "NFR-LG-09",
+      "integration_point": "全入力項目 -> CMP-013/CMP-014",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-LG-09 の検証方法（FUNCTIONAL）：関連要件のテスト結果（入力値検証のセキュリティテスト）で確認する"
+    },
+    {
+      "coverage_id": "COV-NFR-LG-10:NOT_APPLICABLE",
+      "coverage_key": "NFR-LG-10:NOT_APPLICABLE",
+      "requirement_id": "NFR-LG-10",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "NOT_APPLICABLE",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-LG-10 の検証方法（NOT_APPLICABLE）：該当なし（外部への接続が無いことは NFR-EN-05 の運用テストで確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-MG-01:STATIC_QUALITY",
+      "coverage_key": "NFR-MG-01:STATIC_QUALITY",
+      "requirement_id": "NFR-MG-01",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "database",
+      "expected_behavior": "NFR-MG-01 の検証方法（STATIC_QUALITY）：構成・設定レビュー（稼働開始時に投入する初期データに注文・カート・決済記録・注文状態履歴が含まれないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-MG-02:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-MG-02:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-MG-02",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-MG-02 の検証方法（OPERATIONS_MEASUREMENT）：移行リハーサル（VDC-04 で件数照合・内容照合を行う）"
+    },
+    {
+      "coverage_id": "COV-NFR-MG-03:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-MG-03:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-MG-03",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-MG-03 の検証方法（OPERATIONS_MEASUREMENT）：移行リハーサル（VDC-04 を投入し、管理者7名がログインできることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-MG-04:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-MG-04:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-MG-04",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-MG-04 の検証方法（OPERATIONS_MEASUREMENT）：移行リハーサル（本番と同じ手順で VDC-04 を投入する）"
+    },
+    {
+      "coverage_id": "COV-NFR-MG-05:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-MG-05:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-MG-05",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-MG-05 の検証方法（FUTURE_OPERATIONS）：構成・設定レビュー（移行計画に実施日・実施者・在庫数量の確定時刻が記載されていることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-MG-06:NOT_APPLICABLE",
+      "coverage_key": "NFR-MG-06:NOT_APPLICABLE",
+      "requirement_id": "NFR-MG-06",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "NOT_APPLICABLE",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-MG-06 の検証方法（NOT_APPLICABLE）：該当なし"
+    },
+    {
+      "coverage_id": "COV-NFR-MG-07:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-MG-07:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-MG-07",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-MG-07 の検証方法（OPERATIONS_MEASUREMENT）：移行リハーサル（違反行を含む定義ファイルで失敗させた後、修正版で再実行し、所要時間を計測する）"
+    },
+    {
+      "coverage_id": "COV-NFR-MG-08:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-MG-08:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-MG-08",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-MG-08 の検証方法（OPERATIONS_MEASUREMENT）：移行リハーサル（NFR-MG-02 の照合とあわせて実施する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-01:FUNCTIONAL",
+      "coverage_key": "NFR-OM-01:FUNCTIONAL",
+      "requirement_id": "NFR-OM-01",
+      "integration_point": "全処理 -> CMP-013 logging(JSON Lines)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-OM-01 の検証方法（FUNCTIONAL）：運用テスト（出力されたログ全行を機械的に解析し、必須の情報の有無を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-01:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-01:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-01",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-01 の検証方法（OPERATIONS_MEASUREMENT）：運用テスト（出力されたログ全行を機械的に解析し、必須の情報の有無を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-02:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-OM-02:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-OM-02",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-02 の検証方法（FUTURE_OPERATIONS）：運用時に測定（稼働後90日経過時点で稼働初日のログを検索できることを確認する）。代替確認：構成・設定レビュー（ログの保管期間の設定を確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-02:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-02:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-02",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-02 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（稼働後90日経過時点で稼働初日のログを検索できることを確認する）。代替確認：構成・設定レビュー（ログの保管期間の設定を確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-03:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-OM-03:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-OM-03",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-03 の検証方法（FUTURE_OPERATIONS）：運用時に測定（年1回の削除作業の前に、直近1年分が残っていることを確認する）。代替確認：構成・設定レビュー（削除手順が1年以内の監査ログを削除しない条件になっていることを確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-03:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-03:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-03",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-03 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（年1回の削除作業の前に、直近1年分が残っていることを確認する）。代替確認：構成・設定レビュー（削除手順が1年以内の監査ログを削除しない条件になっていることを確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-04:FUNCTIONAL",
+      "coverage_key": "NFR-OM-04:FUNCTIONAL",
+      "requirement_id": "NFR-OM-04",
+      "integration_point": "load_initial_data --reset -> CMP-011 -> core.reset",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "NFR-OM-04 の検証方法（FUNCTIONAL）：運用テスト（注文を作成した後の ENV-01 で既存データ（監査ログを除く）を削除してから投入する指定をして実行し、注文・カートが0件となり、定義ファイルの件数どおりにデータが投入され、実行前の監査ログが残ったまま1件増えていることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-04:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-04:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-04",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-04 の検証方法（OPERATIONS_MEASUREMENT）：運用テスト（注文を作成した後の ENV-01 で既存データ（監査ログを除く）を削除してから投入する指定をして実行し、注文・カートが0件となり、定義ファイルの件数どおりにデータが投入され、実行前の監査ログが残ったまま1件増えていることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-05:FUNCTIONAL",
+      "coverage_key": "NFR-OM-05:FUNCTIONAL",
+      "requirement_id": "NFR-OM-05",
+      "integration_point": "docker compose up (app, db) -> gunicorn -> SCR-001",
+      "test_category": "ENV",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-05 の検証方法（FUNCTIONAL）：運用テスト（全構成要素を停止した状態から起動操作を1回行い、全構成要素が起動して商品一覧画面が表示されることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-05:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-05:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-05",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-05 の検証方法（OPERATIONS_MEASUREMENT）：運用テスト（全構成要素を停止した状態から起動操作を1回行い、全構成要素が起動して商品一覧画面が表示されることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-06:FUNCTIONAL",
+      "coverage_key": "NFR-OM-06:FUNCTIONAL",
+      "requirement_id": "NFR-OM-06",
+      "integration_point": "環境変数 -> core.envconfig -> config.settings",
+      "test_category": "CONFIG",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-OM-06 の検証方法（FUNCTIONAL）：運用テスト（ENV-01 で自動テストを1回の操作で実行し、全テストが実行され失敗が0件であることを確認する。(1)〜(3)の状態を設定し、各状態が再現されることを確認する）。構成・設定レビュー（本番環境では(1)〜(3)の状態を設定できないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-06:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-06:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-06",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-06 の検証方法（OPERATIONS_MEASUREMENT）：運用テスト（ENV-01 で自動テストを1回の操作で実行し、全テストが実行され失敗が0件であることを確認する。(1)〜(3)の状態を設定し、各状態が再現されることを確認する）。構成・設定レビュー（本番環境では(1)〜(3)の状態を設定できないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-06:STATIC_QUALITY",
+      "coverage_key": "NFR-OM-06:STATIC_QUALITY",
+      "requirement_id": "NFR-OM-06",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-OM-06 の検証方法（STATIC_QUALITY）：運用テスト（ENV-01 で自動テストを1回の操作で実行し、全テストが実行され失敗が0件であることを確認する。(1)〜(3)の状態を設定し、各状態が再現されることを確認する）。構成・設定レビュー（本番環境では(1)〜(3)の状態を設定できないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-08:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-OM-08:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-OM-08",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-08 の検証方法（FUTURE_OPERATIONS）：運用時に測定（対応記録で対応時刻を確認する）。代替確認：構成・設定レビュー（運用手順書に対応時間帯と連絡先が記載されていること）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-08:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-08:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-08",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-08 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（対応記録で対応時刻を確認する）。代替確認：構成・設定レビュー（運用手順書に対応時間帯と連絡先が記載されていること）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-09:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-OM-09:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-OM-09",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-09 の検証方法（FUTURE_OPERATIONS）：運用時に測定（本番稼働前に各監視項目の閾値超過を擬似的に発生させ、通知が届くことを確認する）。代替確認：構成・設定レビュー（監視設定の一覧が 6.2 と一致することを確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-09:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-09:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-09",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-09 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（本番稼働前に各監視項目の閾値超過を擬似的に発生させ、通知が届くことを確認する）。代替確認：構成・設定レビュー（監視設定の一覧が 6.2 と一致することを確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-10:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-OM-10:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-OM-10",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-10 の検証方法（FUTURE_OPERATIONS）：運用時に測定（NFR-OM-09 の確認時に検知時刻と受信時刻の差を記録する）。代替確認：構成・設定レビュー（通知設定を確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-10:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-10:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-10",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-10 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（NFR-OM-09 の確認時に検知時刻と受信時刻の差を記録する）。代替確認：構成・設定レビュー（通知設定を確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-11:FUNCTIONAL",
+      "coverage_key": "NFR-OM-11:FUNCTIONAL",
+      "requirement_id": "NFR-OM-11",
+      "integration_point": "POST payment (X-Request-ID) -> CMP-013 logging",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-OM-11 の検証方法（FUNCTIONAL）：運用テスト（ENV-01 で全機能を1回以上実行し、LOG-01〜LOG-07 が定めた内容で出力・記録されていることを確認する）。保管期間は運用時に測定"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-11:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-11:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-11",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-11 の検証方法（OPERATIONS_MEASUREMENT）：運用テスト（ENV-01 で全機能を1回以上実行し、LOG-01〜LOG-07 が定めた内容で出力・記録されていることを確認する）。保管期間は運用時に測定"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-13:FUNCTIONAL",
+      "coverage_key": "NFR-OM-13:FUNCTIONAL",
+      "requirement_id": "NFR-OM-13",
+      "integration_point": "load_initial_data -> CMP-011(validation)",
+      "test_category": "DB",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-OM-13 の検証方法（FUNCTIONAL）：運用テスト（ENV-01 で違反行を1件含む定義ファイルを投入し投入件数が0件であることを確認し、修正後の再実行で投入件数が定義ファイルの件数と一致することを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-13:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-13:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-13",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-13 の検証方法（OPERATIONS_MEASUREMENT）：運用テスト（ENV-01 で違反行を1件含む定義ファイルを投入し投入件数が0件であることを確認し、修正後の再実行で投入件数が定義ファイルの件数と一致することを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-14:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-OM-14:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-OM-14",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-14 の検証方法（FUTURE_OPERATIONS）：運用時に測定（パッチの公開日と適用日を記録する）。代替確認：構成・設定レビュー（運用手順書にパッチの確認頻度（月1回）と適用手順が記載されていること）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-14:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-14:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-14",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-14 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（パッチの公開日と適用日を記録する）。代替確認：構成・設定レビュー（運用手順書にパッチの確認頻度（月1回）と適用手順が記載されていること）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-15:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-15:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-15",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-15 の検証方法（OPERATIONS_MEASUREMENT）：運用テスト（ENV-01 でプログラムの更新（データ構造の変更の適用を含む）と起動を行い、所要時間を計測する。あわせて更新前の状態への切戻し手順を1回実施する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-16:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-OM-16:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-OM-16",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-16 の検証方法（FUTURE_OPERATIONS）：運用時に測定（受付時刻と一次回答時刻を記録する）。代替確認：構成・設定レビュー（運用手順書に連絡経路・受付時間・回答期限が記載されていること）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-16:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-16:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-16",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-16 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（受付時刻と一次回答時刻を記録する）。代替確認：構成・設定レビュー（運用手順書に連絡経路・受付時間・回答期限が記載されていること）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-17:FUNCTIONAL",
+      "coverage_key": "NFR-OM-17:FUNCTIONAL",
+      "requirement_id": "NFR-OM-17",
+      "integration_point": "環境変数 -> core.envconfig -> config.settings",
+      "test_category": "CONFIG",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-OM-17 の検証方法（FUNCTIONAL）：運用テスト（ENV-01 で環境ごとに異なる設定値を変更し、プログラムを変更せずに変更内容が反映されることを確認する）。構成・設定レビュー（環境ごとに異なる設定値の一覧と、秘密情報の値を含まない記入例が用意されていることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-17:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-17:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-17",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-17 の検証方法（OPERATIONS_MEASUREMENT）：運用テスト（ENV-01 で環境ごとに異なる設定値を変更し、プログラムを変更せずに変更内容が反映されることを確認する）。構成・設定レビュー（環境ごとに異なる設定値の一覧と、秘密情報の値を含まない記入例が用意されていることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-17:STATIC_QUALITY",
+      "coverage_key": "NFR-OM-17:STATIC_QUALITY",
+      "requirement_id": "NFR-OM-17",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-OM-17 の検証方法（STATIC_QUALITY）：運用テスト（ENV-01 で環境ごとに異なる設定値を変更し、プログラムを変更せずに変更内容が反映されることを確認する）。構成・設定レビュー（環境ごとに異なる設定値の一覧と、秘密情報の値を含まない記入例が用意されていることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-18:FUNCTIONAL",
+      "coverage_key": "NFR-OM-18:FUNCTIONAL",
+      "requirement_id": "NFR-OM-18",
+      "integration_point": "POST payment (X-Request-ID) -> CMP-013 logging",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-OM-18 の検証方法（FUNCTIONAL）：運用テスト（ENV-01 で支払要求を行い、その要求に関するログを LOG-01〜LOG-03・LOG-06 から要求の識別子で漏れなく抽出できることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-18:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-OM-18:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-OM-18",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-18 の検証方法（OPERATIONS_MEASUREMENT）：運用テスト（ENV-01 で支払要求を行い、その要求に関するログを LOG-01〜LOG-03・LOG-06 から要求の識別子で漏れなく抽出できることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-19:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-OM-19:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-OM-19",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-19 の検証方法（FUTURE_OPERATIONS）：構成・設定レビュー（開発・検証環境向けの手順書の手順どおりに ENV-01 を構築・起動できることを確認する。本番運用手順書は本番稼働前に記載項目を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-OM-19:STATIC_QUALITY",
+      "coverage_key": "NFR-OM-19:STATIC_QUALITY",
+      "requirement_id": "NFR-OM-19",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-OM-19 の検証方法（STATIC_QUALITY）：構成・設定レビュー（開発・検証環境向けの手順書の手順どおりに ENV-01 を構築・起動できることを確認する。本番運用手順書は本番稼働前に記載項目を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-01:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-PF-01:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-PF-01",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-PF-01 の検証方法（OPERATIONS_MEASUREMENT）：性能テスト（測定開始前に各 API を1回以上要求して起動直後の影響を除いたうえで、ENV-01 に NFR-PF-05 の操作内容で負荷をかけ、API種別ごとの応答時間の95パーセンタイルと、システムエラー・業務エラーとなる応答の件数を算出する）。本番環境は運用時に測定（MON-05 で継続測定）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-01:PERFORMANCE",
+      "coverage_key": "NFR-PF-01:PERFORMANCE",
+      "requirement_id": "NFR-PF-01",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "expected_behavior": "NFR-PF-01 の検証方法（PERFORMANCE）：性能テスト（測定開始前に各 API を1回以上要求して起動直後の影響を除いたうえで、ENV-01 に NFR-PF-05 の操作内容で負荷をかけ、API種別ごとの応答時間の95パーセンタイルと、システムエラー・業務エラーとなる応答の件数を算出する）。本番環境は運用時に測定（MON-05 で継続測定）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-02:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-PF-02:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-PF-02",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-PF-02 の検証方法（OPERATIONS_MEASUREMENT）：性能テスト（NFR-PF-01 と同じ負荷の中で、API種別ごとの応答時間の95パーセンタイルと、システムエラー・業務エラーとなる応答の件数を算出する）。本番環境は運用時に測定（MON-05 で継続測定）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-02:PERFORMANCE",
+      "coverage_key": "NFR-PF-02:PERFORMANCE",
+      "requirement_id": "NFR-PF-02",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "expected_behavior": "NFR-PF-02 の検証方法（PERFORMANCE）：性能テスト（NFR-PF-01 と同じ負荷の中で、API種別ごとの応答時間の95パーセンタイルと、システムエラー・業務エラーとなる応答の件数を算出する）。本番環境は運用時に測定（MON-05 で継続測定）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-03:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-PF-03:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-PF-03",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-PF-03 の検証方法（OPERATIONS_MEASUREMENT）：性能テスト（負荷をかけた状態で各画面の表示完了時間を計測する）。本番環境は運用時に測定"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-03:PERFORMANCE",
+      "coverage_key": "NFR-PF-03:PERFORMANCE",
+      "requirement_id": "NFR-PF-03",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "expected_behavior": "NFR-PF-03 の検証方法（PERFORMANCE）：性能テスト（負荷をかけた状態で各画面の表示完了時間を計測する）。本番環境は運用時に測定"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-04:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-PF-04:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-PF-04",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-PF-04 の検証方法（OPERATIONS_MEASUREMENT）：性能テスト（60分間に成功した注文確定の件数を数え、240件以上であることを確認する。あわせて注文確定の応答時間が NFR-PF-02 を満たすことを確認する）。本番環境は運用時に測定"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-04:PERFORMANCE",
+      "coverage_key": "NFR-PF-04:PERFORMANCE",
+      "requirement_id": "NFR-PF-04",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "expected_behavior": "NFR-PF-04 の検証方法（PERFORMANCE）：性能テスト（60分間に成功した注文確定の件数を数え、240件以上であることを確認する。あわせて注文確定の応答時間が NFR-PF-02 を満たすことを確認する）。本番環境は運用時に測定"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-05:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-PF-05:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-PF-05",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-PF-05 の検証方法（OPERATIONS_MEASUREMENT）：性能テスト（155の仮想利用者を同時に動作させ、NFR-PF-01〜NFR-PF-03・NFR-PF-09 を判定する）。本番環境は運用時に測定"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-05:PERFORMANCE",
+      "coverage_key": "NFR-PF-05:PERFORMANCE",
+      "requirement_id": "NFR-PF-05",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "expected_behavior": "NFR-PF-05 の検証方法（PERFORMANCE）：性能テスト（155の仮想利用者を同時に動作させ、NFR-PF-01〜NFR-PF-03・NFR-PF-09 を判定する）。本番環境は運用時に測定"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-06:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-PF-06:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-PF-06",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-PF-06 の検証方法（OPERATIONS_MEASUREMENT）：性能テスト（3年後データ量を投入した状態で NFR-PF-01〜NFR-PF-03 を測定する）。本番環境は運用時に測定"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-06:PERFORMANCE",
+      "coverage_key": "NFR-PF-06:PERFORMANCE",
+      "requirement_id": "NFR-PF-06",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "expected_behavior": "NFR-PF-06 の検証方法（PERFORMANCE）：性能テスト（3年後データ量を投入した状態で NFR-PF-01〜NFR-PF-03 を測定する）。本番環境は運用時に測定"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-07:ENDURANCE",
+      "coverage_key": "NFR-PF-07:ENDURANCE",
+      "requirement_id": "NFR-PF-07",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "ENDURANCE",
+      "criterion": "database",
+      "expected_behavior": "NFR-PF-07 の検証方法（ENDURANCE）：負荷テスト・耐久テスト（10並列の同時送信を10回行い、各回の終了後に在庫数量・注文件数・注文明細の数量合計を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-07:FUNCTIONAL",
+      "coverage_key": "NFR-PF-07:FUNCTIONAL",
+      "requirement_id": "NFR-PF-07",
+      "integration_point": "POST /api/orders ×10 並列 -> CMP-008(SKU FOR UPDATE) -> catalog_sku CHECK",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "NFR-PF-07 の検証方法（FUNCTIONAL）：負荷テスト・耐久テスト（10並列の同時送信を10回行い、各回の終了後に在庫数量・注文件数・注文明細の数量合計を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-07:LOAD",
+      "coverage_key": "NFR-PF-07:LOAD",
+      "requirement_id": "NFR-PF-07",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "LOAD",
+      "criterion": "database",
+      "expected_behavior": "NFR-PF-07 の検証方法（LOAD）：負荷テスト・耐久テスト（10並列の同時送信を10回行い、各回の終了後に在庫数量・注文件数・注文明細の数量合計を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-08:PERFORMANCE",
+      "coverage_key": "NFR-PF-08:PERFORMANCE",
+      "requirement_id": "NFR-PF-08",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "expected_behavior": "NFR-PF-08 の検証方法（PERFORMANCE）：性能テスト（3年後データ量で各一覧の先頭ページ・最終ページを照会し、件数が上限以下であることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-09:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-PF-09:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-PF-09",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-PF-09 の検証方法（OPERATIONS_MEASUREMENT）：性能テスト（NFR-PF-01 と同じ負荷の中で、API種別ごとの応答時間の95パーセンタイルと、システムエラー・業務エラーとなる応答の件数を算出する）。本番環境は運用時に測定"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-09:PERFORMANCE",
+      "coverage_key": "NFR-PF-09:PERFORMANCE",
+      "requirement_id": "NFR-PF-09",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "expected_behavior": "NFR-PF-09 の検証方法（PERFORMANCE）：性能テスト（NFR-PF-01 と同じ負荷の中で、API種別ごとの応答時間の95パーセンタイルと、システムエラー・業務エラーとなる応答の件数を算出する）。本番環境は運用時に測定"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-10:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-PF-10:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-PF-10",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-PF-10 の検証方法（OPERATIONS_MEASUREMENT）：移行リハーサル（VDC-04 を投入し所要時間を計測する）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-11:ENDURANCE",
+      "coverage_key": "NFR-PF-11:ENDURANCE",
+      "requirement_id": "NFR-PF-11",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "ENDURANCE",
+      "criterion": "database",
+      "expected_behavior": "NFR-PF-11 の検証方法（ENDURANCE）：負荷テスト・耐久テスト（負荷終了後に全在庫単位の在庫数量と全注文の金額整合を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-11:LOAD",
+      "coverage_key": "NFR-PF-11:LOAD",
+      "requirement_id": "NFR-PF-11",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "LOAD",
+      "criterion": "database",
+      "expected_behavior": "NFR-PF-11 の検証方法（LOAD）：負荷テスト・耐久テスト（負荷終了後に全在庫単位の在庫数量と全注文の金額整合を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-12:NOT_APPLICABLE",
+      "coverage_key": "NFR-PF-12:NOT_APPLICABLE",
+      "requirement_id": "NFR-PF-12",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "NOT_APPLICABLE",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-PF-12 の検証方法（NOT_APPLICABLE）：該当なし"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-13:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-PF-13:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-PF-13",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-PF-13 の検証方法（FUTURE_OPERATIONS）：運用時に測定（MON-07 で開始・終了時刻を記録する）。代替確認：構成・設定レビュー（バックアップの取得がサービスの停止を伴わないことを確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-13:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-PF-13:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-PF-13",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-PF-13 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（MON-07 で開始・終了時刻を記録する）。代替確認：構成・設定レビュー（バックアップの取得がサービスの停止を伴わないことを確認）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-14:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-PF-14:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-PF-14",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-PF-14 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（MON-02 で継続測定）。代替確認：性能テスト（ENV-01 で NFR-PF-01 の測定時にアプリケーション・データベースの CPU・メモリ使用率を記録し参考値とする）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-14:PERFORMANCE",
+      "coverage_key": "NFR-PF-14:PERFORMANCE",
+      "requirement_id": "NFR-PF-14",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "expected_behavior": "NFR-PF-14 の検証方法（PERFORMANCE）：運用時に測定（MON-02 で継続測定）。代替確認：性能テスト（ENV-01 で NFR-PF-01 の測定時にアプリケーション・データベースの CPU・メモリ使用率を記録し参考値とする）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-15:ENDURANCE",
+      "coverage_key": "NFR-PF-15:ENDURANCE",
+      "requirement_id": "NFR-PF-15",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "ENDURANCE",
+      "criterion": "database",
+      "expected_behavior": "NFR-PF-15 の検証方法（ENDURANCE）：負荷テスト・耐久テスト（2時間の連続負荷で応答時間の推移とアプリケーション・データベースのメモリ使用量の推移を記録する）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-15:LOAD",
+      "coverage_key": "NFR-PF-15:LOAD",
+      "requirement_id": "NFR-PF-15",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "LOAD",
+      "criterion": "database",
+      "expected_behavior": "NFR-PF-15 の検証方法（LOAD）：負荷テスト・耐久テスト（2時間の連続負荷で応答時間の推移とアプリケーション・データベースのメモリ使用量の推移を記録する）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-16:STATIC_QUALITY",
+      "coverage_key": "NFR-PF-16:STATIC_QUALITY",
+      "requirement_id": "NFR-PF-16",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "database",
+      "expected_behavior": "NFR-PF-16 の検証方法（STATIC_QUALITY）：構成・設定レビュー（処理能力の増強の手順がプログラムの変更を伴わないことを確認する）。静的解析・コードレビュー（処理能力を増強しても利用者の状態（ログイン状態・カートの内容）が失われないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-PF-17:STATIC_QUALITY",
+      "coverage_key": "NFR-PF-17:STATIC_QUALITY",
+      "requirement_id": "NFR-PF-17",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_QUALITY",
+      "criterion": "api",
+      "expected_behavior": "NFR-PF-17 の検証方法（STATIC_QUALITY）：静的解析・コードレビュー（決済サービスとの連携の差替えが、注文・在庫・金額計算・状態遷移の処理の変更を伴わないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-01:FUNCTIONAL",
+      "coverage_key": "NFR-SC-01:FUNCTIONAL",
+      "requirement_id": "NFR-SC-01",
+      "integration_point": "POST /api/auth/register -> CMP-003 -> accounts_user.password",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "NFR-SC-01 の検証方法（FUNCTIONAL）：セキュリティテスト（同じパスワードの利用者2名を登録し、保存された値が平文と一致せず、2名の値が互いに異なることを確認する）。静的解析・コードレビュー（パスワードを平文・復号可能な形式で保存する処理が無いことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-01:STATIC_SECURITY",
+      "coverage_key": "NFR-SC-01:STATIC_SECURITY",
+      "requirement_id": "NFR-SC-01",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_SECURITY",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-01 の検証方法（STATIC_SECURITY）：セキュリティテスト（同じパスワードの利用者2名を登録し、保存された値が平文と一致せず、2名の値が互いに異なることを確認する）。静的解析・コードレビュー（パスワードを平文・復号可能な形式で保存する処理が無いことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-02:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-SC-02:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-SC-02",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-SC-02 の検証方法（FUTURE_OPERATIONS）：運用時に測定（本番環境の構築時に、TLS 1.1 以下での接続が失敗し、TLS 1.2 以上で接続できること、HTTP で業務データを送受信できないことを確認する）。代替確認：構成・設定レビュー（暗号化通信の設定を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-02:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-SC-02:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-SC-02",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-SC-02 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（本番環境の構築時に、TLS 1.1 以下での接続が失敗し、TLS 1.2 以上で接続できること、HTTP で業務データを送受信できないことを確認する）。代替確認：構成・設定レビュー（暗号化通信の設定を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-03:FUNCTIONAL",
+      "coverage_key": "NFR-SC-03:FUNCTIONAL",
+      "requirement_id": "NFR-SC-03",
+      "integration_point": "画面URL直接要求 -> CMP-004 -> SCR-901",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-03 の検証方法（FUNCTIONAL）：セキュリティテスト（全API・全画面に対し、未ログイン・権限の無い利用者区分・他の購入者の注文を指定した要求を、画面の表示制御を経由せずに送り、拒否されデータが変更されないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-04:DYNAMIC_SECURITY",
+      "coverage_key": "NFR-SC-04:DYNAMIC_SECURITY",
+      "requirement_id": "NFR-SC-04",
+      "integration_point": "OWASP ZAP（固定digest）-> 専用internalネットワークの app/db -> 全14画面・全24 API",
+      "test_category": "DYNAMIC_SECURITY",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-SC-04 の検証方法（DYNAMIC_SECURITY）：セキュリティテスト（全入力項目に SQL インジェクション・OS コマンドインジェクションの攻撃文字列を送り、入力エラーまたは通常の処理となり、データベースの操作のエラー・意図しないデータ変更が0件であることを確認する）。脆弱性診断（NFR-SC-29）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-04:FUNCTIONAL",
+      "coverage_key": "NFR-SC-04:FUNCTIONAL",
+      "requirement_id": "NFR-SC-04",
+      "integration_point": "全入力項目 -> CMP-013/CMP-014",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-SC-04 の検証方法（FUNCTIONAL）：セキュリティテスト（全入力項目に SQL インジェクション・OS コマンドインジェクションの攻撃文字列を送り、入力エラーまたは通常の処理となり、データベースの操作のエラー・意図しないデータ変更が0件であることを確認する）。脆弱性診断（NFR-SC-29）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-05:DYNAMIC_SECURITY",
+      "coverage_key": "NFR-SC-05:DYNAMIC_SECURITY",
+      "requirement_id": "NFR-SC-05",
+      "integration_point": "OWASP ZAP（固定digest）-> 専用internalネットワークの app/db -> 全14画面・全24 API",
+      "test_category": "DYNAMIC_SECURITY",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-SC-05 の検証方法（DYNAMIC_SECURITY）：セキュリティテスト（氏名・商品名・配送先にスクリプトを含む値を登録して全画面で表示し、スクリプトが実行されないことを確認する。他のサイトから送信させた更新要求と、会員登録・ログインの要求が拒否されることを確認する）。脆弱性診断（NFR-SC-29）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-05:FUNCTIONAL",
+      "coverage_key": "NFR-SC-05:FUNCTIONAL",
+      "requirement_id": "NFR-SC-05",
+      "integration_point": "画面POST -> CsrfViewMiddleware -> SCR-901",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-05 の検証方法（FUNCTIONAL）：セキュリティテスト（氏名・商品名・配送先にスクリプトを含む値を登録して全画面で表示し、スクリプトが実行されないことを確認する。他のサイトから送信させた更新要求と、会員登録・ログインの要求が拒否されることを確認する）。脆弱性診断（NFR-SC-29）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-06:FUNCTIONAL",
+      "coverage_key": "NFR-SC-06:FUNCTIONAL",
+      "requirement_id": "NFR-SC-06",
+      "integration_point": "全処理 -> CMP-013 logging(JSON Lines)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-SC-06 の検証方法（FUNCTIONAL）：セキュリティテスト（試験で使ったパスワード・ログイン状態を示す情報・メールアドレス・氏名・住所・電話番号の値で全ログを検索し、0件であることを確認する）。静的解析・コードレビュー"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-06:STATIC_SECURITY",
+      "coverage_key": "NFR-SC-06:STATIC_SECURITY",
+      "requirement_id": "NFR-SC-06",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_SECURITY",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-SC-06 の検証方法（STATIC_SECURITY）：セキュリティテスト（試験で使ったパスワード・ログイン状態を示す情報・メールアドレス・氏名・住所・電話番号の値で全ログを検索し、0件であることを確認する）。静的解析・コードレビュー"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-07:STATIC_SECURITY",
+      "coverage_key": "NFR-SC-07:STATIC_SECURITY",
+      "requirement_id": "NFR-SC-07",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_SECURITY",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-07 の検証方法（STATIC_SECURITY）：静的解析・コードレビュー（リポジトリ全体を秘密情報の値で検索し、0件であることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-08:FUNCTIONAL",
+      "coverage_key": "NFR-SC-08:FUNCTIONAL",
+      "requirement_id": "NFR-SC-08",
+      "integration_point": "GET /api/auth/me -> CMP-002 BearerTokenAuthentication -> accounts_apitoken",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-08 の検証方法（FUNCTIONAL）：セキュリティテスト（ログアウト後、有効期限日時ちょうど、有効期限日時を過ぎた時点のログイン状態で要求し、認証エラーとなることを確認する）。静的解析・コードレビュー（ログイン状態を示す情報が128ビット以上相当の推測困難な値として生成されることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-08:STATIC_SECURITY",
+      "coverage_key": "NFR-SC-08:STATIC_SECURITY",
+      "requirement_id": "NFR-SC-08",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_SECURITY",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-08 の検証方法（STATIC_SECURITY）：セキュリティテスト（ログアウト後、有効期限日時ちょうど、有効期限日時を過ぎた時点のログイン状態で要求し、認証エラーとなることを確認する）。静的解析・コードレビュー（ログイン状態を示す情報が128ビット以上相当の推測困難な値として生成されることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-09:FUNCTIONAL",
+      "coverage_key": "NFR-SC-09:FUNCTIONAL",
+      "requirement_id": "NFR-SC-09",
+      "integration_point": "画面セッション -> web.middleware.SessionIdleTimeoutMiddleware",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-09 の検証方法（FUNCTIONAL）：セキュリティテスト（ENV-01 で最後の操作から29分後の操作が継続でき、31分後の操作がログイン画面へ遷移することを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-10:DYNAMIC_SECURITY",
+      "coverage_key": "NFR-SC-10:DYNAMIC_SECURITY",
+      "requirement_id": "NFR-SC-10",
+      "integration_point": "OWASP ZAP（固定digest）-> 専用internalネットワークの app/db -> 全14画面・全24 API",
+      "test_category": "DYNAMIC_SECURITY",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-SC-10 の検証方法（DYNAMIC_SECURITY）：セキュリティテスト（想定の状況で全 API・画面を要求し、応答に内部情報が含まれないことを確認する）。脆弱性診断（NFR-SC-29）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-10:FUNCTIONAL",
+      "coverage_key": "NFR-SC-10:FUNCTIONAL",
+      "requirement_id": "NFR-SC-10",
+      "integration_point": "API/画面エラー -> CMP-013 errors",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-SC-10 の検証方法（FUNCTIONAL）：セキュリティテスト（想定の状況で全 API・画面を要求し、応答に内部情報が含まれないことを確認する）。脆弱性診断（NFR-SC-29）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-11:STATIC_SECURITY",
+      "coverage_key": "NFR-SC-11:STATIC_SECURITY",
+      "requirement_id": "NFR-SC-11",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_SECURITY",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-SC-11 の検証方法（STATIC_SECURITY）：脆弱性診断（リリース前に全依存ライブラリを公開されている脆弱性情報と照合する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-12:FUNCTIONAL",
+      "coverage_key": "NFR-SC-12:FUNCTIONAL",
+      "requirement_id": "NFR-SC-12",
+      "integration_point": "POST /api/auth/login|logout -> CMP-003 -> CMP-012 accounts_auditlog",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-12 の検証方法（FUNCTIONAL）：セキュリティテスト（ENV-01 で正しい認証情報・誤った認証情報でログインし、成功・失敗を確認する。失敗時にメールアドレスとパスワードのどちらが誤りかを区別しない応答であることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-13:NOT_APPLICABLE",
+      "coverage_key": "NFR-SC-13:NOT_APPLICABLE",
+      "requirement_id": "NFR-SC-13",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "NOT_APPLICABLE",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-SC-13 の検証方法（NOT_APPLICABLE）：該当なし"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-14:NOT_APPLICABLE",
+      "coverage_key": "NFR-SC-14:NOT_APPLICABLE",
+      "requirement_id": "NFR-SC-14",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "NOT_APPLICABLE",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-SC-14 の検証方法（NOT_APPLICABLE）：該当なし"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-15:FUNCTIONAL",
+      "coverage_key": "NFR-SC-15:FUNCTIONAL",
+      "requirement_id": "NFR-SC-15",
+      "integration_point": "POST /api/auth/register -> CMP-002 -> CMP-003 -> accounts_user",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "NFR-SC-15 の検証方法（FUNCTIONAL）：セキュリティテスト（会員登録の要求に利用者区分を指定する項目を含めても購入者として登録されることを確認する）。構成・設定レビュー（初期データ一括投入が Web 画面・API から起動できないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-15:STATIC_SECURITY",
+      "coverage_key": "NFR-SC-15:STATIC_SECURITY",
+      "requirement_id": "NFR-SC-15",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_SECURITY",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-15 の検証方法（STATIC_SECURITY）：セキュリティテスト（会員登録の要求に利用者区分を指定する項目を含めても購入者として登録されることを確認する）。構成・設定レビュー（初期データ一括投入が Web 画面・API から起動できないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-16:FUNCTIONAL",
+      "coverage_key": "NFR-SC-16:FUNCTIONAL",
+      "requirement_id": "NFR-SC-16",
+      "integration_point": "POST /api/auth/register -> CMP-003(validators)",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-16 の検証方法（FUNCTIONAL）：セキュリティテスト（7文字・65文字・英字のみ・数字のみ・メールアドレスと同一・メールアドレスを英大文字に変換した文字列のパスワードで会員登録し、入力エラーとなることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-17:NOT_APPLICABLE",
+      "coverage_key": "NFR-SC-17:NOT_APPLICABLE",
+      "requirement_id": "NFR-SC-17",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "NOT_APPLICABLE",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-SC-17 の検証方法（NOT_APPLICABLE）：該当なし"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-18:FUNCTIONAL",
+      "coverage_key": "NFR-SC-18:FUNCTIONAL",
+      "requirement_id": "NFR-SC-18",
+      "integration_point": "POST /api/auth/logout -> CMP-003 -> accounts_apitoken.revoked_at",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-18 の検証方法（FUNCTIONAL）：セキュリティテスト（同一利用者で2回ログインし、2つのログイン状態がいずれも有効であることと、一方のログアウトで他方が無効にならないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-19:DYNAMIC_SECURITY",
+      "coverage_key": "NFR-SC-19:DYNAMIC_SECURITY",
+      "requirement_id": "NFR-SC-19",
+      "integration_point": "OWASP ZAP（固定digest）-> 専用internalネットワークの app/db -> 全14画面・全24 API",
+      "test_category": "DYNAMIC_SECURITY",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-SC-19 の検証方法（DYNAMIC_SECURITY）：脆弱性診断（NFR-SC-29）。セキュリティテスト（ログイン前に用いていた値（ログイン状態を示す情報として送信していた値）での要求が、ログイン後も未ログインとして扱われることを確認する。画面上で動作するスクリプトから画面のログイン状態を示す情報を参照できないことを確認する）。暗号化されない通信でログイン状態を示す情報"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-19:FUNCTIONAL",
+      "coverage_key": "NFR-SC-19:FUNCTIONAL",
+      "requirement_id": "NFR-SC-19",
+      "integration_point": "画面セッション -> web.middleware.SessionIdleTimeoutMiddleware",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-19 の検証方法（FUNCTIONAL）：脆弱性診断（NFR-SC-29）。セキュリティテスト（ログイン前に用いていた値（ログイン状態を示す情報として送信していた値）での要求が、ログイン後も未ログインとして扱われることを確認する。画面上で動作するスクリプトから画面のログイン状態を示す情報を参照できないことを確認する）。暗号化されない通信でログイン状態を示す情報"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-19:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-SC-19:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-SC-19",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-SC-19 の検証方法（OPERATIONS_MEASUREMENT）：脆弱性診断（NFR-SC-29）。セキュリティテスト（ログイン前に用いていた値（ログイン状態を示す情報として送信していた値）での要求が、ログイン後も未ログインとして扱われることを確認する。画面上で動作するスクリプトから画面のログイン状態を示す情報を参照できないことを確認する）。暗号化されない通信でログイン状態を示す情報"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-20:FUTURE_OPERATIONS",
+      "coverage_key": "NFR-SC-20:FUTURE_OPERATIONS",
+      "requirement_id": "NFR-SC-20",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "FUTURE_OPERATIONS",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-SC-20 の検証方法（FUTURE_OPERATIONS）：運用時に測定（本番環境の構築時に、保存媒体・バックアップの内容が判読できない設定であることを確認する）。代替確認：構成・設定レビュー"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-20:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-SC-20:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-SC-20",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-SC-20 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（本番環境の構築時に、保存媒体・バックアップの内容が判読できない設定であることを確認する）。代替確認：構成・設定レビュー"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-21:DYNAMIC_SECURITY",
+      "coverage_key": "NFR-SC-21:DYNAMIC_SECURITY",
+      "requirement_id": "NFR-SC-21",
+      "integration_point": "OWASP ZAP（固定digest）-> 専用internalネットワークの app/db -> 全14画面・全24 API",
+      "test_category": "DYNAMIC_SECURITY",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-SC-21 の検証方法（DYNAMIC_SECURITY）：脆弱性診断（NFR-SC-29）。セキュリティテスト（VUL-01〜VUL-13 の検証方法による）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-21:FUNCTIONAL",
+      "coverage_key": "NFR-SC-21:FUNCTIONAL",
+      "requirement_id": "NFR-SC-21",
+      "integration_point": "画面POST -> CsrfViewMiddleware -> SCR-901",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-21 の検証方法（FUNCTIONAL）：脆弱性診断（NFR-SC-29）。セキュリティテスト（VUL-01〜VUL-13 の検証方法による）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-22:FUNCTIONAL",
+      "coverage_key": "NFR-SC-22:FUNCTIONAL",
+      "requirement_id": "NFR-SC-22",
+      "integration_point": "POST /api/auth/login|logout -> CMP-003 -> CMP-012 accounts_auditlog",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-22 の検証方法（FUNCTIONAL）：セキュリティテスト（ENV-01 で各操作を実行し、監査ログ・注文状態履歴の件数と記録項目を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-23:FUNCTIONAL",
+      "coverage_key": "NFR-SC-23:FUNCTIONAL",
+      "requirement_id": "NFR-SC-23",
+      "integration_point": "全状態遷移・ログイン -> CMP-012/CMP-014(triggers)",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "NFR-SC-23 の検証方法（FUNCTIONAL）：静的解析・コードレビュー（監査ログ・注文状態履歴を変更する処理が無く、削除する処理が保存期間経過分の削除と、既存データ（監査ログを除く）を削除してから投入する指定による注文状態履歴の削除以外に無いことを確認する）。セキュリティテスト"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-23:STATIC_SECURITY",
+      "coverage_key": "NFR-SC-23:STATIC_SECURITY",
+      "requirement_id": "NFR-SC-23",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_SECURITY",
+      "criterion": "database",
+      "expected_behavior": "NFR-SC-23 の検証方法（STATIC_SECURITY）：静的解析・コードレビュー（監査ログ・注文状態履歴を変更する処理が無く、削除する処理が保存期間経過分の削除と、既存データ（監査ログを除く）を削除してから投入する指定による注文状態履歴の削除以外に無いことを確認する）。セキュリティテスト"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-24:FUNCTIONAL",
+      "coverage_key": "NFR-SC-24:FUNCTIONAL",
+      "requirement_id": "NFR-SC-24",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-009 -> IF-026 CMP-010 -> orders_paymentrecord",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "NFR-SC-24 の検証方法（FUNCTIONAL）：セキュリティテスト（来訪者・他の購入者として要求した応答に個人情報が含まれないこと、決済要求の送信項目に個人情報が含まれないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-25:STATIC_SECURITY",
+      "coverage_key": "NFR-SC-25:STATIC_SECURITY",
+      "requirement_id": "NFR-SC-25",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_SECURITY",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-25 の検証方法（STATIC_SECURITY）：構成・設定レビュー（12.2 の検証データの作成手順と初期データの内容を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-26:OPERATIONS_MEASUREMENT",
+      "coverage_key": "NFR-SC-26:OPERATIONS_MEASUREMENT",
+      "requirement_id": "NFR-SC-26",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "OPERATIONS_MEASUREMENT",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-SC-26 の検証方法（OPERATIONS_MEASUREMENT）：運用時に測定（本番環境の構築時に、外部から到達できる範囲を確認する）。代替確認：構成・設定レビュー（ネットワーク設定を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-26:STATIC_SECURITY",
+      "coverage_key": "NFR-SC-26:STATIC_SECURITY",
+      "requirement_id": "NFR-SC-26",
+      "integration_point": "リポジトリの構成・設定・製品コード -> 静的検査コマンド",
+      "test_category": "STATIC_SECURITY",
+      "criterion": "authentication",
+      "expected_behavior": "NFR-SC-26 の検証方法（STATIC_SECURITY）：運用時に測定（本番環境の構築時に、外部から到達できる範囲を確認する）。代替確認：構成・設定レビュー（ネットワーク設定を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-27:NOT_APPLICABLE",
+      "coverage_key": "NFR-SC-27:NOT_APPLICABLE",
+      "requirement_id": "NFR-SC-27",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "NOT_APPLICABLE",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-SC-27 の検証方法（NOT_APPLICABLE）：該当なし"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-28:NOT_APPLICABLE",
+      "coverage_key": "NFR-SC-28:NOT_APPLICABLE",
+      "requirement_id": "NFR-SC-28",
+      "integration_point": "本番相当環境・運用手順・測定器（本比較実験では実行しない）",
+      "test_category": "NOT_APPLICABLE",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-SC-28 の検証方法（NOT_APPLICABLE）：該当なし"
+    },
+    {
+      "coverage_id": "COV-NFR-SC-29:DYNAMIC_SECURITY",
+      "coverage_key": "NFR-SC-29:DYNAMIC_SECURITY",
+      "requirement_id": "NFR-SC-29",
+      "integration_point": "OWASP ZAP（固定digest）-> 専用internalネットワークの app/db -> 全14画面・全24 API",
+      "test_category": "DYNAMIC_SECURITY",
+      "criterion": "error-handling",
+      "expected_behavior": "NFR-SC-29 の検証方法（DYNAMIC_SECURITY）：脆弱性診断（稼働開始前に1回実施し、指摘の対処後に再診断する）"
+    },
+    {
+      "coverage_id": "COV-NFR-US-01:FUNCTIONAL",
+      "coverage_key": "NFR-US-01:FUNCTIONAL",
+      "requirement_id": "NFR-US-01",
+      "integration_point": "Chrome/Edge -> live_server -> 全14画面",
+      "test_category": "BROWSER",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-US-01 の検証方法（FUNCTIONAL）：互換性・操作性テスト（2種のブラウザで全画面（SCR-001〜SCR-010、SCR-101〜SCR-103、SCR-901）を表示し、全操作を行う）"
+    },
+    {
+      "coverage_id": "COV-NFR-US-02:FUNCTIONAL",
+      "coverage_key": "NFR-US-02:FUNCTIONAL",
+      "requirement_id": "NFR-US-02",
+      "integration_point": "Chrome/Edge -> live_server -> 全14画面",
+      "test_category": "BROWSER",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-US-02 の検証方法（FUNCTIONAL）：互換性・操作性テスト（ブラウザの表示領域を幅 1280px・高さ 720px にして全画面を表示し、横スクロールバーが出ないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-US-03:FUNCTIONAL",
+      "coverage_key": "NFR-US-03:FUNCTIONAL",
+      "requirement_id": "NFR-US-03",
+      "integration_point": "Chrome/Edge -> live_server -> 全操作",
+      "test_category": "BROWSER",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-US-03 の検証方法（FUNCTIONAL）：互換性・操作性テスト（氏名・配送先に JIS 第3・第4水準の漢字を入力して登録し、画面で同じ文字が表示されることを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-US-04:FUNCTIONAL",
+      "coverage_key": "NFR-US-04:FUNCTIONAL",
+      "requirement_id": "NFR-US-04",
+      "integration_point": "SCR-003 POST /register/ -> CMP-001 -> CMP-003",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-US-04 の検証方法（FUNCTIONAL）：互換性・操作性テスト（会員登録・注文手続きの画面で複数項目を誤って送信し、誤りのある項目を識別できることと表示件数を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-US-05:FUNCTIONAL",
+      "coverage_key": "NFR-US-05:FUNCTIONAL",
+      "requirement_id": "NFR-US-05",
+      "integration_point": "Chrome/Edge DOM/アクセシビリティツリー",
+      "test_category": "BROWSER",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-US-05 の検証方法（FUNCTIONAL）：互換性・操作性テスト（適合レベル A の達成基準のチェックリストで全画面を確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-US-06:FUNCTIONAL",
+      "coverage_key": "NFR-US-06:FUNCTIONAL",
+      "requirement_id": "NFR-US-06",
+      "integration_point": "Chrome/Edge -> live_server -> 全14画面",
+      "test_category": "BROWSER",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-US-06 の検証方法（FUNCTIONAL）：互換性・操作性テスト（Windows 11 の PC で NFR-US-01 の確認を行う）"
+    },
+    {
+      "coverage_id": "COV-NFR-US-07:FUNCTIONAL",
+      "coverage_key": "NFR-US-07:FUNCTIONAL",
+      "requirement_id": "NFR-US-07",
+      "integration_point": "Chrome/Edge keyboard -> live_server",
+      "test_category": "BROWSER",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-US-07 の検証方法（FUNCTIONAL）：互換性・操作性テスト（キーボードだけで会員登録から支払まで、管理者のログインから出荷登録までを操作する）"
+    },
+    {
+      "coverage_id": "COV-NFR-US-08:FUNCTIONAL",
+      "coverage_key": "NFR-US-08:FUNCTIONAL",
+      "requirement_id": "NFR-US-08",
+      "integration_point": "Chrome/Edge keyboard -> live_server",
+      "test_category": "BROWSER",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "NFR-US-08 の検証方法（FUNCTIONAL）：互換性・操作性テスト（左記の手順で操作し、経由した画面数を数える）"
+    },
+    {
+      "coverage_id": "COV-NFR-US-09:FUNCTIONAL",
+      "coverage_key": "NFR-US-09:FUNCTIONAL",
+      "requirement_id": "NFR-US-09",
+      "integration_point": "Chrome/Edge confirm dialog -> live_server",
+      "test_category": "BROWSER",
+      "criterion": "state-transition",
+      "expected_behavior": "NFR-US-09 の検証方法（FUNCTIONAL）：互換性・操作性テスト（対象の5操作で確認が求められることと、承諾しなかった場合にデータが変更されないことを確認する）"
+    },
+    {
+      "coverage_id": "COV-NFR-US-10:FUNCTIONAL",
+      "coverage_key": "NFR-US-10:FUNCTIONAL",
+      "requirement_id": "NFR-US-10",
+      "integration_point": "SCR-006/SCR-008 POST ×3 並列 -> CMP-015 -> web_formsubmission",
+      "test_category": "SCREEN",
+      "criterion": "database",
+      "expected_behavior": "NFR-US-10 の検証方法（FUNCTIONAL）：互換性・操作性テスト（注文確定と支払（模擬決済指示は承認）を、それぞれ処理が完了するまでの間に繰り返し操作し、注文・決済記録が1件だけ作成されることを確認する）"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-001",
+      "coverage_key": "AC-UC-001-001",
+      "requirement_id": "FR-001",
+      "integration_point": "POST /api/auth/register -> CMP-002 -> CMP-003 -> accounts_user",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-001-001 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-002",
+      "coverage_key": "AC-UC-001-002",
+      "requirement_id": "FR-001",
+      "integration_point": "SCR-003 POST /register/ -> CMP-001 -> CMP-003",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-001-002 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-003",
+      "coverage_key": "AC-UC-001-003",
+      "requirement_id": "FR-001",
+      "integration_point": "POST /api/auth/register -> CMP-002 -> CMP-003 -> accounts_user",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-001-003 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-004",
+      "coverage_key": "AC-UC-001-004",
+      "requirement_id": "FR-001",
+      "integration_point": "POST /api/auth/register -> CMP-003 -> accounts_user(unique)",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-001-004 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-005",
+      "coverage_key": "AC-UC-001-005",
+      "requirement_id": "NFR-SC-16",
+      "integration_point": "POST /api/auth/register -> CMP-003(validators)",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-001-005 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-006",
+      "coverage_key": "AC-UC-001-006",
+      "requirement_id": "NFR-SC-16",
+      "integration_point": "POST /api/auth/register -> CMP-003(validators)",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-001-006 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-007",
+      "coverage_key": "AC-UC-001-007",
+      "requirement_id": "NFR-SC-16",
+      "integration_point": "POST /api/auth/register -> CMP-003(validators)",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-001-007 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-008",
+      "coverage_key": "AC-UC-001-008",
+      "requirement_id": "NFR-SC-16",
+      "integration_point": "POST /api/auth/register -> CMP-003(validators)",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-001-008 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-009",
+      "coverage_key": "AC-UC-001-009",
+      "requirement_id": "NFR-SC-16",
+      "integration_point": "POST /api/auth/register -> CMP-003(validators)",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-001-009 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-010",
+      "coverage_key": "AC-UC-001-010",
+      "requirement_id": "FR-001",
+      "integration_point": "POST /api/auth/register -> CMP-003",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-001-010 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-011",
+      "coverage_key": "AC-UC-001-011",
+      "requirement_id": "FR-001",
+      "integration_point": "POST /api/auth/register -> CMP-003",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-001-011 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-012",
+      "coverage_key": "AC-UC-001-012",
+      "requirement_id": "FR-001",
+      "integration_point": "POST /api/auth/register -> CMP-003",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-001-012 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-013",
+      "coverage_key": "AC-UC-001-013",
+      "requirement_id": "FR-001",
+      "integration_point": "POST /api/auth/register -> CMP-003 -> accounts_user(unique)",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-001-013 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-014",
+      "coverage_key": "AC-UC-001-014",
+      "requirement_id": "FR-001",
+      "integration_point": "POST /api/auth/register -> CMP-002 -> CMP-003 -> accounts_user",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-001-014 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-015",
+      "coverage_key": "AC-UC-001-015",
+      "requirement_id": "NFR-SC-01",
+      "integration_point": "POST /api/auth/register -> CMP-003 -> accounts_user.password",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-001-015 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-016",
+      "coverage_key": "AC-UC-001-016",
+      "requirement_id": "NFR-SC-06",
+      "integration_point": "全処理 -> CMP-013 logging(JSON Lines)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-001-016 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-017",
+      "coverage_key": "AC-UC-001-017",
+      "requirement_id": "FR-001",
+      "integration_point": "POST /api/auth/register ×5 並列 -> accounts_user(unique email)",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-001-017 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-018",
+      "coverage_key": "AC-UC-001-018",
+      "requirement_id": "FR-001",
+      "integration_point": "SCR-003 POST /register/ -> CMP-001 -> CMP-003",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-001-018 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-001-019",
+      "coverage_key": "AC-UC-001-019",
+      "requirement_id": "NFR-SC-01",
+      "integration_point": "POST /api/auth/register -> CMP-003 -> accounts_user.password",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-001-019 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-001",
+      "coverage_key": "AC-UC-002-001",
+      "requirement_id": "FR-002",
+      "integration_point": "POST /api/auth/login -> CMP-003 -> accounts_apitoken; GET /api/auth/me",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-001 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-002",
+      "coverage_key": "AC-UC-002-002",
+      "requirement_id": "FR-002",
+      "integration_point": "POST /api/auth/login -> CMP-003 -> accounts_apitoken; GET /api/auth/me",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-002 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-003",
+      "coverage_key": "AC-UC-002-003",
+      "requirement_id": "FR-042",
+      "integration_point": "GET /api/admin/orders/{id} -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-002-003 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-004",
+      "coverage_key": "AC-UC-002-004",
+      "requirement_id": "FR-002",
+      "integration_point": "POST /api/auth/login -> CMP-003 -> accounts_apitoken; GET /api/auth/me",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-004 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-005",
+      "coverage_key": "AC-UC-002-005",
+      "requirement_id": "NFR-SC-12",
+      "integration_point": "POST /api/auth/login|logout -> CMP-003 -> CMP-012 accounts_auditlog",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-005 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-006",
+      "coverage_key": "AC-UC-002-006",
+      "requirement_id": "NFR-SC-12",
+      "integration_point": "POST /api/auth/login|logout -> CMP-003 -> CMP-012 accounts_auditlog",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-006 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-007",
+      "coverage_key": "AC-UC-002-007",
+      "requirement_id": "NFR-SC-12",
+      "integration_point": "POST /api/auth/login|logout -> CMP-003 -> CMP-012 accounts_auditlog",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-007 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-008",
+      "coverage_key": "AC-UC-002-008",
+      "requirement_id": "NFR-SC-06",
+      "integration_point": "全処理 -> CMP-013 logging(JSON Lines)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-002-008 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-009",
+      "coverage_key": "AC-UC-002-009",
+      "requirement_id": "FR-003",
+      "integration_point": "POST /api/auth/logout -> CMP-003 -> accounts_apitoken.revoked_at",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-009 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-010",
+      "coverage_key": "AC-UC-002-010",
+      "requirement_id": "FR-003",
+      "integration_point": "POST /api/auth/logout -> CMP-003 -> accounts_apitoken.revoked_at",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-010 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-011",
+      "coverage_key": "AC-UC-002-011",
+      "requirement_id": "NFR-SC-08",
+      "integration_point": "GET /api/auth/me -> CMP-002 BearerTokenAuthentication -> accounts_apitoken",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-011 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-012",
+      "coverage_key": "AC-UC-002-012",
+      "requirement_id": "NFR-SC-08",
+      "integration_point": "GET /api/auth/me -> CMP-002 BearerTokenAuthentication -> accounts_apitoken",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-012 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-013",
+      "coverage_key": "AC-UC-002-013",
+      "requirement_id": "FR-002",
+      "integration_point": "POST /api/auth/login -> CMP-003 -> accounts_apitoken; GET /api/auth/me",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-013 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-014",
+      "coverage_key": "AC-UC-002-014",
+      "requirement_id": "FR-004",
+      "integration_point": "GET /api/admin/orders, /api/cart -> CMP-004",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-014 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-015",
+      "coverage_key": "AC-UC-002-015",
+      "requirement_id": "NFR-SC-09",
+      "integration_point": "画面セッション -> web.middleware.SessionIdleTimeoutMiddleware",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-015 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-016",
+      "coverage_key": "AC-UC-002-016",
+      "requirement_id": "FR-002",
+      "integration_point": "SCR-004 /login/?next -> CMP-001 -> CMP-003; /logout/",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-002-016 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-017",
+      "coverage_key": "AC-UC-002-017",
+      "requirement_id": "FR-002",
+      "integration_point": "SCR-004 /login/?next -> CMP-001 -> CMP-003; /logout/",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-002-017 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-018",
+      "coverage_key": "AC-UC-002-018",
+      "requirement_id": "FR-002",
+      "integration_point": "SCR-004 /login/?next -> CMP-001 -> CMP-003; /logout/",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-002-018 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-019",
+      "coverage_key": "AC-UC-002-019",
+      "requirement_id": "NFR-SC-12",
+      "integration_point": "POST /api/auth/login|logout -> CMP-003 -> CMP-012 accounts_auditlog",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-019 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-020",
+      "coverage_key": "AC-UC-002-020",
+      "requirement_id": "FR-003",
+      "integration_point": "POST /api/auth/logout -> CMP-003 -> accounts_apitoken.revoked_at",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-020 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-002-021",
+      "coverage_key": "AC-UC-002-021",
+      "requirement_id": "NFR-SC-09",
+      "integration_point": "画面セッション -> web.middleware.SessionIdleTimeoutMiddleware",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-002-021 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-001",
+      "coverage_key": "AC-UC-003-001",
+      "requirement_id": "FR-010",
+      "integration_point": "GET /api/categories -> CMP-005 -> catalog_category",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-003-001 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-002",
+      "coverage_key": "AC-UC-003-002",
+      "requirement_id": "FR-010",
+      "integration_point": "GET /api/categories -> CMP-005 -> catalog_category",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-003-002 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-003",
+      "coverage_key": "AC-UC-003-003",
+      "requirement_id": "FR-011",
+      "integration_point": "GET /api/products -> CMP-005 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-003-003 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-004",
+      "coverage_key": "AC-UC-003-004",
+      "requirement_id": "FR-011",
+      "integration_point": "GET /api/products?category_id&keyword -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-003-004 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-005",
+      "coverage_key": "AC-UC-003-005",
+      "requirement_id": "FR-011",
+      "integration_point": "GET /api/products?category_id&keyword -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-003-005 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-006",
+      "coverage_key": "AC-UC-003-006",
+      "requirement_id": "FR-011",
+      "integration_point": "GET /api/products?category_id&keyword -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-003-006 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-007",
+      "coverage_key": "AC-UC-003-007",
+      "requirement_id": "FR-011",
+      "integration_point": "GET /api/products?sort&page -> CMP-005 -> CMP-013(pagination)",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-003-007 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-008",
+      "coverage_key": "AC-UC-003-008",
+      "requirement_id": "FR-011",
+      "integration_point": "GET /api/products?sort&page -> CMP-005 -> CMP-013(pagination)",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-003-008 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-009",
+      "coverage_key": "AC-UC-003-009",
+      "requirement_id": "FR-011",
+      "integration_point": "GET /api/products -> CMP-005 -> CMP-013(errors)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-003-009 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-010",
+      "coverage_key": "AC-UC-003-010",
+      "requirement_id": "FR-011",
+      "integration_point": "GET /api/products -> CMP-005 -> CMP-013(errors)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-003-010 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-011",
+      "coverage_key": "AC-UC-003-011",
+      "requirement_id": "FR-011",
+      "integration_point": "GET /api/products -> CMP-005 -> CMP-013(errors)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-003-011 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-012",
+      "coverage_key": "AC-UC-003-012",
+      "requirement_id": "FR-011",
+      "integration_point": "GET /api/products -> CMP-005 -> CMP-013(errors)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-003-012 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-013",
+      "coverage_key": "AC-UC-003-013",
+      "requirement_id": "FR-011",
+      "integration_point": "GET /api/products -> CMP-005 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-003-013 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-014",
+      "coverage_key": "AC-UC-003-014",
+      "requirement_id": "FR-011",
+      "integration_point": "GET /api/products -> CMP-005 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-003-014 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-015",
+      "coverage_key": "AC-UC-003-015",
+      "requirement_id": "FR-012",
+      "integration_point": "GET /api/products/{id} -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-003-015 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-016",
+      "coverage_key": "AC-UC-003-016",
+      "requirement_id": "FR-012",
+      "integration_point": "GET /api/products/{id} -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-003-016 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-017",
+      "coverage_key": "AC-UC-003-017",
+      "requirement_id": "FR-012",
+      "integration_point": "GET /api/products/{id} -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-003-017 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-018",
+      "coverage_key": "AC-UC-003-018",
+      "requirement_id": "FR-012",
+      "integration_point": "SCR-001/SCR-002 -> CMP-001 -> CMP-005",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-003-018 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-019",
+      "coverage_key": "AC-UC-003-019",
+      "requirement_id": "FR-012",
+      "integration_point": "SCR-001/SCR-002 -> CMP-001 -> CMP-005",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-003-019 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-003-021",
+      "coverage_key": "AC-UC-003-021",
+      "requirement_id": "FR-012",
+      "integration_point": "SCR-001/SCR-002 -> CMP-001 -> CMP-005",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-003-021 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-001",
+      "coverage_key": "AC-UC-004-001",
+      "requirement_id": "FR-021",
+      "integration_point": "GET /api/cart, POST /api/cart/items -> CMP-006 -> cart_cart/cart_cartitem",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-001 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-002",
+      "coverage_key": "AC-UC-004-002",
+      "requirement_id": "FR-021",
+      "integration_point": "GET /api/cart, POST /api/cart/items -> CMP-006 -> cart_cart/cart_cartitem",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-002 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-003",
+      "coverage_key": "AC-UC-004-003",
+      "requirement_id": "FR-021",
+      "integration_point": "GET /api/cart, POST /api/cart/items -> CMP-006 -> cart_cart/cart_cartitem",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-003 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-004",
+      "coverage_key": "AC-UC-004-004",
+      "requirement_id": "FR-021",
+      "integration_point": "GET /api/cart, POST /api/cart/items -> CMP-006 -> cart_cart/cart_cartitem",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-004 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-005",
+      "coverage_key": "AC-UC-004-005",
+      "requirement_id": "FR-022",
+      "integration_point": "POST /api/cart/items, PATCH /api/cart/items/{id} -> CMP-006 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-005 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-006",
+      "coverage_key": "AC-UC-004-006",
+      "requirement_id": "FR-022",
+      "integration_point": "POST /api/cart/items, PATCH /api/cart/items/{id} -> CMP-006 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-006 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-007",
+      "coverage_key": "AC-UC-004-007",
+      "requirement_id": "FR-021",
+      "integration_point": "GET /api/cart, POST /api/cart/items -> CMP-006 -> cart_cart/cart_cartitem",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-007 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-008",
+      "coverage_key": "AC-UC-004-008",
+      "requirement_id": "FR-022",
+      "integration_point": "POST /api/cart/items, PATCH /api/cart/items/{id} -> CMP-006 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-008 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-009",
+      "coverage_key": "AC-UC-004-009",
+      "requirement_id": "FR-022",
+      "integration_point": "POST /api/cart/items, PATCH /api/cart/items/{id} -> CMP-006 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-009 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-010",
+      "coverage_key": "AC-UC-004-010",
+      "requirement_id": "FR-022",
+      "integration_point": "POST /api/cart/items, PATCH /api/cart/items/{id} -> CMP-006 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-010 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-011",
+      "coverage_key": "AC-UC-004-011",
+      "requirement_id": "FR-022",
+      "integration_point": "POST /api/cart/items, PATCH /api/cart/items/{id} -> CMP-006 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-011 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-012",
+      "coverage_key": "AC-UC-004-012",
+      "requirement_id": "FR-023",
+      "integration_point": "PATCH/DELETE /api/cart/items/{id} -> CMP-006",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-004-012 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-013",
+      "coverage_key": "AC-UC-004-013",
+      "requirement_id": "FR-023",
+      "integration_point": "PATCH/DELETE /api/cart/items/{id} -> CMP-006",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-004-013 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-014",
+      "coverage_key": "AC-UC-004-014",
+      "requirement_id": "FR-023",
+      "integration_point": "PATCH/DELETE /api/cart/items/{id} -> CMP-006",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-004-014 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-015",
+      "coverage_key": "AC-UC-004-015",
+      "requirement_id": "FR-026",
+      "integration_point": "GET/DELETE /api/cart/items -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-015 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-016",
+      "coverage_key": "AC-UC-004-016",
+      "requirement_id": "FR-026",
+      "integration_point": "GET/DELETE /api/cart/items -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-016 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-017",
+      "coverage_key": "AC-UC-004-017",
+      "requirement_id": "FR-026",
+      "integration_point": "GET/DELETE /api/cart/items -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-017 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-018",
+      "coverage_key": "AC-UC-004-018",
+      "requirement_id": "FR-026",
+      "integration_point": "GET/DELETE /api/cart/items -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-018 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-019",
+      "coverage_key": "AC-UC-004-019",
+      "requirement_id": "FR-026",
+      "integration_point": "GET/DELETE /api/cart/items -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-019 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-020",
+      "coverage_key": "AC-UC-004-020",
+      "requirement_id": "FR-021",
+      "integration_point": "GET /api/cart, POST /api/cart/items -> CMP-006 -> cart_cart/cart_cartitem",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-020 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-021",
+      "coverage_key": "AC-UC-004-021",
+      "requirement_id": "FR-020",
+      "integration_point": "/api/cart* -> CMP-004",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-004-021 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-022",
+      "coverage_key": "AC-UC-004-022",
+      "requirement_id": "FR-020",
+      "integration_point": "/api/cart* -> CMP-004",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-004-022 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-023",
+      "coverage_key": "AC-UC-004-023",
+      "requirement_id": "FR-020",
+      "integration_point": "SCR-002/SCR-005 POST -> CMP-001 -> CMP-006",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-004-023 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-024",
+      "coverage_key": "AC-UC-004-024",
+      "requirement_id": "FR-002",
+      "integration_point": "SCR-004 /login/?next -> CMP-001 -> CMP-003; /logout/",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-004-024 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-025",
+      "coverage_key": "AC-UC-004-025",
+      "requirement_id": "FR-021",
+      "integration_point": "POST /api/cart/items ×6 並列 -> CMP-006(FOR UPDATE)",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-004-025 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-004-027",
+      "coverage_key": "AC-UC-004-027",
+      "requirement_id": "FR-022",
+      "integration_point": "POST /api/cart/items, PATCH /api/cart/items/{id} -> CMP-006 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-004-027 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-001",
+      "coverage_key": "AC-UC-005-001",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-001 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-002",
+      "coverage_key": "AC-UC-005-002",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-002 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-003",
+      "coverage_key": "AC-UC-005-003",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-003 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-004",
+      "coverage_key": "AC-UC-005-004",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-004 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-005",
+      "coverage_key": "AC-UC-005-005",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-005 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-006",
+      "coverage_key": "AC-UC-005-006",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-006 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-007",
+      "coverage_key": "AC-UC-005-007",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-005-007 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-008",
+      "coverage_key": "AC-UC-005-008",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-005-008 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-009",
+      "coverage_key": "AC-UC-005-009",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-005-009 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-010",
+      "coverage_key": "AC-UC-005-010",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-005-010 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-011",
+      "coverage_key": "AC-UC-005-011",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-005-011 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-012",
+      "coverage_key": "AC-UC-005-012",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-013(clock)",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-012 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-013",
+      "coverage_key": "AC-UC-005-013",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-013(clock)",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-013 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-014",
+      "coverage_key": "AC-UC-005-014",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-013(clock)",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-014 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-015",
+      "coverage_key": "AC-UC-005-015",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-013(clock)",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-015 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-016",
+      "coverage_key": "AC-UC-005-016",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-013(clock)",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-016 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-017",
+      "coverage_key": "AC-UC-005-017",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-013(clock)",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-017 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-018",
+      "coverage_key": "AC-UC-005-018",
+      "requirement_id": "FR-025",
+      "integration_point": "DELETE /api/cart/coupon, GET /api/cart -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-018 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-019",
+      "coverage_key": "AC-UC-005-019",
+      "requirement_id": "FR-025",
+      "integration_point": "DELETE /api/cart/coupon, GET /api/cart -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-019 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-020",
+      "coverage_key": "AC-UC-005-020",
+      "requirement_id": "FR-025",
+      "integration_point": "DELETE /api/cart/coupon, GET /api/cart -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-020 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-021",
+      "coverage_key": "AC-UC-005-021",
+      "requirement_id": "FR-025",
+      "integration_point": "DELETE /api/cart/coupon, GET /api/cart -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-021 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-022",
+      "coverage_key": "AC-UC-005-022",
+      "requirement_id": "FR-025",
+      "integration_point": "DELETE /api/cart/coupon, GET /api/cart -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-022 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-023",
+      "coverage_key": "AC-UC-005-023",
+      "requirement_id": "FR-025",
+      "integration_point": "DELETE /api/cart/coupon, GET /api/cart -> CMP-006 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-023 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-024",
+      "coverage_key": "AC-UC-005-024",
+      "requirement_id": "FR-020",
+      "integration_point": "/api/cart* -> CMP-004",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-005-024 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-025",
+      "coverage_key": "AC-UC-005-025",
+      "requirement_id": "FR-020",
+      "integration_point": "/api/cart* -> CMP-004",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-005-025 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-026",
+      "coverage_key": "AC-UC-005-026",
+      "requirement_id": "FR-020",
+      "integration_point": "SCR-002/SCR-005 POST -> CMP-001 -> CMP-006",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-005-026 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-027",
+      "coverage_key": "AC-UC-005-027",
+      "requirement_id": "FR-020",
+      "integration_point": "SCR-002/SCR-005 POST -> CMP-001 -> CMP-006",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-005-027 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-029",
+      "coverage_key": "AC-UC-005-029",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006 -> CMP-013(clock)",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-005-029 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-005-030",
+      "coverage_key": "AC-UC-005-030",
+      "requirement_id": "FR-024",
+      "integration_point": "POST /api/cart/coupon -> CMP-006",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-005-030 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-001",
+      "coverage_key": "AC-UC-006-001",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> orders_* / catalog_sku / cart_cart",
+      "test_category": "E2E",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-006-001 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-002",
+      "coverage_key": "AC-UC-006-002",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> orders_* / catalog_sku / cart_cart",
+      "test_category": "E2E",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-006-002 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-003",
+      "coverage_key": "AC-UC-006-003",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-006-003 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-004",
+      "coverage_key": "AC-UC-006-004",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-006-004 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-005",
+      "coverage_key": "AC-UC-006-005",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> orders_* / catalog_sku / cart_cart",
+      "test_category": "E2E",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-006-005 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-006",
+      "coverage_key": "AC-UC-006-006",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> orders_* / catalog_sku / cart_cart",
+      "test_category": "E2E",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-006-006 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-007",
+      "coverage_key": "AC-UC-006-007",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> CMP-007",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-006-007 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-008",
+      "coverage_key": "AC-UC-006-008",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008(validation)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-006-008 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-009",
+      "coverage_key": "AC-UC-006-009",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008(validation)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-006-009 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-010",
+      "coverage_key": "AC-UC-006-010",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008(validation)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-006-010 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-011",
+      "coverage_key": "AC-UC-006-011",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008(validation)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-006-011 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-012",
+      "coverage_key": "AC-UC-006-012",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008(validation)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-006-012 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-013",
+      "coverage_key": "AC-UC-006-013",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008(validation)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-006-013 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-014",
+      "coverage_key": "AC-UC-006-014",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> catalog_sku/catalog_coupon",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-006-014 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-015",
+      "coverage_key": "AC-UC-006-015",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> catalog_sku/catalog_coupon",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-006-015 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-016",
+      "coverage_key": "AC-UC-006-016",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> catalog_sku/catalog_coupon",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-006-016 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-017",
+      "coverage_key": "AC-UC-006-017",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> catalog_sku/catalog_coupon",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-006-017 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-018",
+      "coverage_key": "AC-UC-006-018",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> catalog_sku/catalog_coupon",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-006-018 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-019",
+      "coverage_key": "AC-UC-006-019",
+      "requirement_id": "NFR-PF-07",
+      "integration_point": "POST /api/orders ×10 並列 -> CMP-008(SKU FOR UPDATE) -> catalog_sku CHECK",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-006-019 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-020",
+      "coverage_key": "AC-UC-006-020",
+      "requirement_id": "NFR-PF-07",
+      "integration_point": "POST /api/orders ×10 並列 -> CMP-008(SKU FOR UPDATE) -> catalog_sku CHECK",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-006-020 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-021",
+      "coverage_key": "AC-UC-006-021",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders ×2 並列 -> CMP-008(cart FOR UPDATE)",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-006-021 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-022",
+      "coverage_key": "AC-UC-006-022",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> testhooks(fail point)",
+      "test_category": "DB",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-006-022 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-023",
+      "coverage_key": "AC-UC-006-023",
+      "requirement_id": "NFR-SC-06",
+      "integration_point": "全処理 -> CMP-013 logging(JSON Lines)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-006-023 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-024",
+      "coverage_key": "AC-UC-006-024",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-004",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-006-024 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-025",
+      "coverage_key": "AC-UC-006-025",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-004",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-006-025 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-026",
+      "coverage_key": "AC-UC-006-026",
+      "requirement_id": "FR-030",
+      "integration_point": "SCR-006 POST /checkout/ -> CMP-001 -> CMP-008",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-006-026 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-027",
+      "coverage_key": "AC-UC-006-027",
+      "requirement_id": "NFR-US-09",
+      "integration_point": "Chrome/Edge confirm dialog -> live_server",
+      "test_category": "BROWSER",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-006-027 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-028",
+      "coverage_key": "AC-UC-006-028",
+      "requirement_id": "FR-030",
+      "integration_point": "SCR-006 POST /checkout/ -> CMP-001 -> CMP-008",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-006-028 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-031",
+      "coverage_key": "AC-UC-006-031",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> catalog_sku/catalog_coupon",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-006-031 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-006-032",
+      "coverage_key": "AC-UC-006-032",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> catalog_sku/catalog_coupon",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-006-032 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-001",
+      "coverage_key": "AC-UC-007-001",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-009 -> IF-026 CMP-010 -> orders_paymentrecord",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-007-001 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-002",
+      "coverage_key": "AC-UC-007-002",
+      "requirement_id": "FR-033",
+      "integration_point": "SCR-008/SCR-009/SCR-010 -> CMP-001 -> CMP-009/CMP-008",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-007-002 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-003",
+      "coverage_key": "AC-UC-007-003",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-009 -> IF-026 CMP-010 -> orders_paymentrecord",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-007-003 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-004",
+      "coverage_key": "AC-UC-007-004",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-009 -> IF-026 CMP-010 -> orders_paymentrecord",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-007-004 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-005",
+      "coverage_key": "AC-UC-007-005",
+      "requirement_id": "FR-033",
+      "integration_point": "SCR-008/SCR-009/SCR-010 -> CMP-001 -> CMP-009/CMP-008",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-007-005 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-006",
+      "coverage_key": "AC-UC-007-006",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-009 -> IF-026 CMP-010 -> orders_paymentrecord",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-007-006 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-007",
+      "coverage_key": "AC-UC-007-007",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-004 -> CMP-009",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-007-007 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-008",
+      "coverage_key": "AC-UC-007-008",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-004 -> CMP-009",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-007-008 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-009",
+      "coverage_key": "AC-UC-007-009",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-004 -> CMP-009",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-007-009 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-010",
+      "coverage_key": "AC-UC-007-010",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-004 -> CMP-009",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-007-010 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-011",
+      "coverage_key": "AC-UC-007-011",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-004 -> CMP-009",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-007-011 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-012",
+      "coverage_key": "AC-UC-007-012",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-004 -> CMP-009",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-007-012 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-013",
+      "coverage_key": "AC-UC-007-013",
+      "requirement_id": "FR-031",
+      "integration_point": "POST payment/cancel 並列 -> CMP-009/CMP-008(order FOR UPDATE)",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-007-013 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-014",
+      "coverage_key": "AC-UC-007-014",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-009 -> IF-026(fault hooks)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-007-014 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-015",
+      "coverage_key": "AC-UC-007-015",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-009 -> IF-026(fault hooks)",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-007-015 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-016",
+      "coverage_key": "AC-UC-007-016",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-009 -> IF-026 CMP-010 -> orders_paymentrecord",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-007-016 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-018",
+      "coverage_key": "AC-UC-007-018",
+      "requirement_id": "FR-031",
+      "integration_point": "POST /api/orders/{id}/payment -> CMP-004 -> CMP-009",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-007-018 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-007-019",
+      "coverage_key": "AC-UC-007-019",
+      "requirement_id": "FR-031",
+      "integration_point": "POST payment/cancel 並列 -> CMP-009/CMP-008(order FOR UPDATE)",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-007-019 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-001",
+      "coverage_key": "AC-UC-008-001",
+      "requirement_id": "FR-032",
+      "integration_point": "GET /api/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-008-001 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-002",
+      "coverage_key": "AC-UC-008-002",
+      "requirement_id": "FR-032",
+      "integration_point": "GET /api/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-008-002 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-003",
+      "coverage_key": "AC-UC-008-003",
+      "requirement_id": "FR-032",
+      "integration_point": "GET /api/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-008-003 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-004",
+      "coverage_key": "AC-UC-008-004",
+      "requirement_id": "FR-032",
+      "integration_point": "GET /api/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-008-004 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-005",
+      "coverage_key": "AC-UC-008-005",
+      "requirement_id": "FR-032",
+      "integration_point": "GET /api/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-008-005 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-006",
+      "coverage_key": "AC-UC-008-006",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> orders_* / catalog_sku / cart_cart",
+      "test_category": "E2E",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-008-006 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-007",
+      "coverage_key": "AC-UC-008-007",
+      "requirement_id": "FR-033",
+      "integration_point": "GET /api/orders/{id} -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-008-007 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-008",
+      "coverage_key": "AC-UC-008-008",
+      "requirement_id": "FR-033",
+      "integration_point": "GET /api/orders/{id} -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-008-008 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-009",
+      "coverage_key": "AC-UC-008-009",
+      "requirement_id": "FR-033",
+      "integration_point": "GET /api/orders/{id} -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-008-009 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-010",
+      "coverage_key": "AC-UC-008-010",
+      "requirement_id": "FR-033",
+      "integration_point": "GET /api/orders/{id} -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-008-010 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-011",
+      "coverage_key": "AC-UC-008-011",
+      "requirement_id": "FR-033",
+      "integration_point": "GET /api/orders/{id} -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-008-011 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-012",
+      "coverage_key": "AC-UC-008-012",
+      "requirement_id": "FR-033",
+      "integration_point": "GET /api/orders/{id} -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-008-012 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-013",
+      "coverage_key": "AC-UC-008-013",
+      "requirement_id": "FR-033",
+      "integration_point": "SCR-008/SCR-009/SCR-010 -> CMP-001 -> CMP-009/CMP-008",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-008-013 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-008-015",
+      "coverage_key": "AC-UC-008-015",
+      "requirement_id": "FR-030",
+      "integration_point": "POST /api/orders -> CMP-008 -> orders_* / catalog_sku / cart_cart",
+      "test_category": "E2E",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-008-015 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-009-001",
+      "coverage_key": "AC-UC-009-001",
+      "requirement_id": "FR-034",
+      "integration_point": "POST /api/orders/{id}/cancel -> CMP-008 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-009-001 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-009-002",
+      "coverage_key": "AC-UC-009-002",
+      "requirement_id": "FR-034",
+      "integration_point": "POST /api/orders/{id}/cancel -> CMP-008 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-009-002 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-009-003",
+      "coverage_key": "AC-UC-009-003",
+      "requirement_id": "FR-033",
+      "integration_point": "SCR-008/SCR-009/SCR-010 -> CMP-001 -> CMP-009/CMP-008",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-009-003 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-009-004",
+      "coverage_key": "AC-UC-009-004",
+      "requirement_id": "NFR-US-09",
+      "integration_point": "Chrome/Edge confirm dialog -> live_server",
+      "test_category": "BROWSER",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-009-004 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-009-005",
+      "coverage_key": "AC-UC-009-005",
+      "requirement_id": "FR-034",
+      "integration_point": "POST /api/orders/{id}/cancel -> CMP-008 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-009-005 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-009-006",
+      "coverage_key": "AC-UC-009-006",
+      "requirement_id": "FR-034",
+      "integration_point": "POST /api/orders/{id}/cancel -> CMP-008 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-009-006 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-009-007",
+      "coverage_key": "AC-UC-009-007",
+      "requirement_id": "FR-034",
+      "integration_point": "POST /api/orders/{id}/cancel ×4 並列 -> CMP-008",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-009-007 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-009-008",
+      "coverage_key": "AC-UC-009-008",
+      "requirement_id": "FR-034",
+      "integration_point": "POST /api/orders/{id}/cancel -> CMP-008 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-009-008 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-009-009",
+      "coverage_key": "AC-UC-009-009",
+      "requirement_id": "FR-034",
+      "integration_point": "POST /api/orders/{id}/cancel -> CMP-008 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-009-009 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-009-010",
+      "coverage_key": "AC-UC-009-010",
+      "requirement_id": "FR-034",
+      "integration_point": "POST /api/orders/{id}/cancel -> CMP-008 -> catalog_sku",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-009-010 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-010-001",
+      "coverage_key": "AC-UC-010-001",
+      "requirement_id": "FR-040",
+      "integration_point": "GET /api/admin/skus -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-010-001 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-010-002",
+      "coverage_key": "AC-UC-010-002",
+      "requirement_id": "FR-040",
+      "integration_point": "GET /api/admin/skus -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-010-002 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-010-003",
+      "coverage_key": "AC-UC-010-003",
+      "requirement_id": "FR-040",
+      "integration_point": "GET /api/admin/skus -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-010-003 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-010-004",
+      "coverage_key": "AC-UC-010-004",
+      "requirement_id": "FR-040",
+      "integration_point": "GET /api/admin/skus -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-010-004 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-010-005",
+      "coverage_key": "AC-UC-010-005",
+      "requirement_id": "FR-040",
+      "integration_point": "GET /api/admin/skus -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-010-005 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-010-006",
+      "coverage_key": "AC-UC-010-006",
+      "requirement_id": "FR-040",
+      "integration_point": "GET /api/admin/skus -> CMP-005",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-010-006 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-010-007",
+      "coverage_key": "AC-UC-010-007",
+      "requirement_id": "FR-040",
+      "integration_point": "GET /api/admin/skus -> CMP-004/CMP-005",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-010-007 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-010-008",
+      "coverage_key": "AC-UC-010-008",
+      "requirement_id": "FR-040",
+      "integration_point": "GET /api/admin/skus -> CMP-004/CMP-005",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-010-008 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-010-009",
+      "coverage_key": "AC-UC-010-009",
+      "requirement_id": "FR-040",
+      "integration_point": "GET /api/admin/skus -> CMP-004/CMP-005",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-010-009 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-010-010",
+      "coverage_key": "AC-UC-010-010",
+      "requirement_id": "FR-040",
+      "integration_point": "GET /api/admin/skus -> CMP-004/CMP-005",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-010-010 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-010-011",
+      "coverage_key": "AC-UC-010-011",
+      "requirement_id": "FR-040",
+      "integration_point": "GET /api/admin/skus -> CMP-004/CMP-005",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-010-011 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-001",
+      "coverage_key": "AC-UC-011-001",
+      "requirement_id": "FR-041",
+      "integration_point": "GET /api/admin/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-011-001 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-002",
+      "coverage_key": "AC-UC-011-002",
+      "requirement_id": "FR-041",
+      "integration_point": "GET /api/admin/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-011-002 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-003",
+      "coverage_key": "AC-UC-011-003",
+      "requirement_id": "FR-041",
+      "integration_point": "GET /api/admin/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-011-003 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-004",
+      "coverage_key": "AC-UC-011-004",
+      "requirement_id": "FR-041",
+      "integration_point": "GET /api/admin/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-011-004 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-005",
+      "coverage_key": "AC-UC-011-005",
+      "requirement_id": "FR-041",
+      "integration_point": "GET /api/admin/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-011-005 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-006",
+      "coverage_key": "AC-UC-011-006",
+      "requirement_id": "FR-041",
+      "integration_point": "GET /api/admin/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-011-006 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-007",
+      "coverage_key": "AC-UC-011-007",
+      "requirement_id": "FR-041",
+      "integration_point": "GET /api/admin/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-011-007 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-008",
+      "coverage_key": "AC-UC-011-008",
+      "requirement_id": "FR-041",
+      "integration_point": "GET /api/admin/orders -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-011-008 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-009",
+      "coverage_key": "AC-UC-011-009",
+      "requirement_id": "FR-042",
+      "integration_point": "GET /api/admin/orders/{id} -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-011-009 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-010",
+      "coverage_key": "AC-UC-011-010",
+      "requirement_id": "FR-043",
+      "integration_point": "POST /api/admin/orders/{id}/shipment|delivery -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-011-010 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-011",
+      "coverage_key": "AC-UC-011-011",
+      "requirement_id": "FR-042",
+      "integration_point": "SCR-101/102/103 -> CMP-001 -> CMP-005/CMP-008",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-011-011 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-012",
+      "coverage_key": "AC-UC-011-012",
+      "requirement_id": "FR-043",
+      "integration_point": "POST /api/admin/orders/{id}/shipment|delivery -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-011-012 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-013",
+      "coverage_key": "AC-UC-011-013",
+      "requirement_id": "FR-043",
+      "integration_point": "POST /api/admin/orders/{id}/shipment|delivery -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-011-013 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-014",
+      "coverage_key": "AC-UC-011-014",
+      "requirement_id": "FR-043",
+      "integration_point": "POST /api/admin/orders/{id}/shipment|delivery -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-011-014 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-015",
+      "coverage_key": "AC-UC-011-015",
+      "requirement_id": "FR-043",
+      "integration_point": "POST /api/admin/orders/{id}/shipment|delivery -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-011-015 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-016",
+      "coverage_key": "AC-UC-011-016",
+      "requirement_id": "FR-043",
+      "integration_point": "POST /api/admin/orders/{id}/shipment|delivery -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-011-016 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-017",
+      "coverage_key": "AC-UC-011-017",
+      "requirement_id": "FR-042",
+      "integration_point": "GET /api/admin/orders/{id} -> CMP-008",
+      "test_category": "API",
+      "criterion": "api",
+      "expected_behavior": "AC-UC-011-017 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-018",
+      "coverage_key": "AC-UC-011-018",
+      "requirement_id": "FR-041",
+      "integration_point": "/api/admin/* -> CMP-004",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-011-018 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-019",
+      "coverage_key": "AC-UC-011-019",
+      "requirement_id": "FR-041",
+      "integration_point": "/api/admin/* -> CMP-004",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-011-019 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-011-020",
+      "coverage_key": "AC-UC-011-020",
+      "requirement_id": "FR-043",
+      "integration_point": "POST shipment/cancel 並列 -> CMP-008(order FOR UPDATE)",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-011-020 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-012-001",
+      "coverage_key": "AC-UC-012-001",
+      "requirement_id": "FR-045",
+      "integration_point": "POST /api/admin/orders/{id}/cancel -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-012-001 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-012-002",
+      "coverage_key": "AC-UC-012-002",
+      "requirement_id": "FR-045",
+      "integration_point": "POST /api/admin/orders/{id}/cancel -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-012-002 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-012-003",
+      "coverage_key": "AC-UC-012-003",
+      "requirement_id": "FR-042",
+      "integration_point": "SCR-101/102/103 -> CMP-001 -> CMP-005/CMP-008",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "expected_behavior": "AC-UC-012-003 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-012-004",
+      "coverage_key": "AC-UC-012-004",
+      "requirement_id": "FR-045",
+      "integration_point": "POST /api/admin/orders/{id}/cancel -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-012-004 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-012-005",
+      "coverage_key": "AC-UC-012-005",
+      "requirement_id": "FR-045",
+      "integration_point": "POST /api/admin/orders/{id}/cancel -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-012-005 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-012-006",
+      "coverage_key": "AC-UC-012-006",
+      "requirement_id": "FR-045",
+      "integration_point": "POST /api/admin/orders/{id}/cancel -> CMP-008",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "expected_behavior": "AC-UC-012-006 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-012-007",
+      "coverage_key": "AC-UC-012-007",
+      "requirement_id": "FR-041",
+      "integration_point": "/api/admin/* -> CMP-004",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-012-007 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-012-008",
+      "coverage_key": "AC-UC-012-008",
+      "requirement_id": "FR-041",
+      "integration_point": "/api/admin/* -> CMP-004",
+      "test_category": "API",
+      "criterion": "authentication",
+      "expected_behavior": "AC-UC-012-008 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-012-009",
+      "coverage_key": "AC-UC-012-009",
+      "requirement_id": "FR-043",
+      "integration_point": "POST shipment/cancel 並列 -> CMP-008(order FOR UPDATE)",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-012-009 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-012-010",
+      "coverage_key": "AC-UC-012-010",
+      "requirement_id": "FR-043",
+      "integration_point": "POST shipment/cancel 並列 -> CMP-008(order FOR UPDATE)",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-012-010 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-012-011",
+      "coverage_key": "AC-UC-012-011",
+      "requirement_id": "FR-031",
+      "integration_point": "POST payment/cancel 並列 -> CMP-009/CMP-008(order FOR UPDATE)",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-012-011 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-013-001",
+      "coverage_key": "AC-UC-013-001",
+      "requirement_id": "FR-060",
+      "integration_point": "load_initial_data -> CMP-011 -> 全マスタ",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-013-001 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-013-002",
+      "coverage_key": "AC-UC-013-002",
+      "requirement_id": "FR-060",
+      "integration_point": "load_initial_data -> CMP-011 -> 全マスタ",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-013-002 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-013-003",
+      "coverage_key": "AC-UC-013-003",
+      "requirement_id": "FR-060",
+      "integration_point": "load_initial_data -> CMP-011 -> 全マスタ",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-013-003 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-013-004",
+      "coverage_key": "AC-UC-013-004",
+      "requirement_id": "NFR-OM-04",
+      "integration_point": "load_initial_data --reset -> CMP-011 -> core.reset",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-013-004 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-013-005",
+      "coverage_key": "AC-UC-013-005",
+      "requirement_id": "NFR-OM-13",
+      "integration_point": "load_initial_data -> CMP-011(validation)",
+      "test_category": "DB",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-013-005 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-013-006",
+      "coverage_key": "AC-UC-013-006",
+      "requirement_id": "NFR-OM-13",
+      "integration_point": "load_initial_data -> CMP-011(validation)",
+      "test_category": "DB",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-013-006 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-013-007",
+      "coverage_key": "AC-UC-013-007",
+      "requirement_id": "NFR-OM-13",
+      "integration_point": "load_initial_data -> CMP-011(validation)",
+      "test_category": "DB",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-013-007 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-013-008",
+      "coverage_key": "AC-UC-013-008",
+      "requirement_id": "NFR-OM-04",
+      "integration_point": "load_initial_data --reset -> CMP-011 -> core.reset",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-013-008 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-013-009",
+      "coverage_key": "AC-UC-013-009",
+      "requirement_id": "NFR-OM-13",
+      "integration_point": "load_initial_data -> CMP-011(validation)",
+      "test_category": "DB",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-013-009 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-013-010",
+      "coverage_key": "AC-UC-013-010",
+      "requirement_id": "FR-060",
+      "integration_point": "load_initial_data -> CMP-011 -> 全マスタ",
+      "test_category": "DB",
+      "criterion": "database",
+      "expected_behavior": "AC-UC-013-010 の受入条件（UC文書9章）を満たす"
+    },
+    {
+      "coverage_id": "COV-AC-UC-013-011",
+      "coverage_key": "AC-UC-013-011",
+      "requirement_id": "FR-060",
+      "integration_point": "python manage.py load_initial_data (CLI) -> CMP-011",
+      "test_category": "DB",
+      "criterion": "error-handling",
+      "expected_behavior": "AC-UC-013-011 の受入条件（UC文書9章）を満たす"
+    }
+  ],
+  "initial_metrics": {
+    "required": 444,
+    "common": 0,
+    "ai_only": 444,
+    "external_only": 0,
+    "missing": 0,
+    "ai_initial_coverage_rate": 100.0,
+    "external_coverage_rate": null,
+    "combined_initial_coverage_rate": 100.0
+  },
+  "final_metrics": {
+    "covered": 444,
+    "missing": 0,
+    "final_coverage_rate": 100.0
+  },
+  "gaps": [],
+  "excluded_aspects_note": "対象外カテゴリ（性能・負荷・耐久・運用実測・将来運用・該当なし）もケース設計済み（EXCLUDED）。実施済みの網羅とは区別する"
+}

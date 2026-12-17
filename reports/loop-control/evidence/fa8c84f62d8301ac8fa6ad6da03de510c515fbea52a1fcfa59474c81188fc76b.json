@@ -1,0 +1,395 @@
+{
+  "status": "SUCCESS",
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "phase": "ARCHITECTURE",
+  "repair_cycle": 2,
+  "repair_cycle_max": 3,
+  "parent_issue": "UNRESOLVED-b8b24d1a52daba35",
+  "source_revision": "git-cd2b7ee5c144+working-tree-sources-c2a3be842dc36bef",
+  "artifacts": [
+    {
+      "artifact_id": "DES-001",
+      "path": "docs/architecture/system-architecture.md",
+      "sha256": "d4a1fc592c2ecd5dc0ad58896ec431b1005f1fe8e48c434d93b28b95fb033e52"
+    },
+    {
+      "artifact_id": "DES-002",
+      "path": "docs/architecture/technology-stack.md",
+      "sha256": "a4371aeac97448df359b9835faa9c881d47d00f9657e057cb27ee5ea57ee6317"
+    },
+    {
+      "artifact_id": "DES-003",
+      "path": "docs/architecture/data-model.md",
+      "sha256": "b3a0e85946797ea58c40afadf1db1ee19ee69fc668389360d9f8786043eab669"
+    },
+    {
+      "artifact_id": "DES-004",
+      "path": "docs/architecture/component-design.md",
+      "sha256": "310ad60d78ad35112d840a5b72d22e944c11f5e46086884c400b42d4549601e0"
+    },
+    {
+      "artifact_id": "DES-005",
+      "path": "docs/architecture/interface-contract.md",
+      "sha256": "08e2c27f98b8bf2c6a9eca9a51bcc5fcc1ef43e5e2d2f307c33deffa44dba8e1"
+    },
+    {
+      "artifact_id": "DES-006",
+      "path": "docs/architecture/sequence-diagrams.md",
+      "sha256": "9684845df014178292535cad7760f94bb045e450676bf03c4828518ed9c9e6cb"
+    },
+    {
+      "artifact_id": "DES-007",
+      "path": "docs/architecture/data-flow.md",
+      "sha256": "75a2fd6c88b20a80a3108779ef3aa5f24e039c68ba23c9e1fe2dc2eb794f57c2"
+    },
+    {
+      "artifact_id": "DES-008",
+      "path": "docs/architecture/error-handling.md",
+      "sha256": "1a7ebd0e9b2d20b930424a037b7e94f36ed82ef466dbf156c324c10826ba39c2"
+    },
+    {
+      "artifact_id": "DES-009",
+      "path": "docs/architecture/non-functional-design.md",
+      "sha256": "9c191b7d121c3298b1c302bec6a8536e0c24de0da07066d69d0648c5c90d00c6"
+    },
+    {
+      "artifact_id": "DES-010",
+      "path": "docs/architecture/test-strategy.md",
+      "sha256": "72c7d2089c99cb077b5d8d3ae50c5cdaeff50c890f4e259c1847d3cd170c47fa"
+    },
+    {
+      "artifact_id": "DES-011",
+      "path": "docs/architecture/implementation-task-list.md",
+      "sha256": "73bcb66a3f6aad417d7dc22d2f6df8de7fa0075377ffc2af951c222c780acf0e"
+    },
+    {
+      "path": "reports/architecture/design-manifest.json",
+      "sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2"
+    },
+    {
+      "path": "reports/architecture/validation-result.json",
+      "sha256": "91dcad49cf445128d39fa2ff761d2120988b57003cd8a9d1523091ddc743c083"
+    },
+    {
+      "path": "reports/architecture/cross-artifact-consistency.json",
+      "sha256": "91dcad49cf445128d39fa2ff761d2120988b57003cd8a9d1523091ddc743c083"
+    },
+    {
+      "path": "reports/architecture/cross-artifact-consistency.md",
+      "sha256": "0d7a1f0c1d64049fe4b70af33f3483279fc7bf73034d41be139da6a58c3201a3"
+    }
+  ],
+  "manifest_path": "reports/architecture/design-manifest.json",
+  "design_manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2",
+  "validation": {
+    "command": "python .github/skills/architecture/scripts/validate_design.py --stage final",
+    "exit_code": 0,
+    "status": "PASS",
+    "result_path": "reports/architecture/validation-result.json",
+    "result_sha256": "91dcad49cf445128d39fa2ff761d2120988b57003cd8a9d1523091ddc743c083",
+    "analysis_paths": [
+      "reports/architecture/cross-artifact-consistency.json",
+      "reports/architecture/cross-artifact-consistency.md"
+    ],
+    "scope": "STRUCTURE_AND_LINKS; semantic review remains independent (Quality/Security/Traceability)",
+    "fr_coverage": "26/26 FR mapped to design and TASK"
+  },
+  "traceability_self_check": {
+    "command": "python .github/skills/traceability-audit/scripts/trace_check.py --scope ARCHITECTURE --no-write",
+    "exit_code": 1,
+    "unknown_id_c01": 0,
+    "remaining": "C01 assurance input packet changed（親による packet 再構築と独立再監査が必要）、C11 生成物の再生成差分7件（正式監査で再生成）。正本中の未定義ID参照は0件（新設の EC-029〜EC-031 は DES-008 で定義済み）",
+    "note": "自己確認であり正式な Traceability 監査の代替ではない"
+  },
+  "resolved_issues": [
+    {
+      "issue_id": "QR-ARC-007",
+      "parent_issue": "UNRESOLVED-b8b24d1a52daba35",
+      "severity": "MEDIUM",
+      "related_security_observation": "OBS-ARC-07",
+      "response": "(a) 画面経路：Django の SessionMiddleware を派生クラス web/middleware.py の LoginStateSessionMiddleware に置き換え、応答時のセッション保存が更新0件（UpdateError／SessionInterrupted）かつ当該セッション行が存在しない場合（--reset による削除、同じセッションの並行ログアウト）は 400 を返さず、ビューの応答を破棄して未ログインの新しいセッションを発行し、ログインを要する画面・操作は SCR-004（認証エラーの文言、next は元画面のGETパス、POST は再実行しない）へ302、来訪者も可の画面はビューの応答を維持する。サービスの AuthenticationRequired（context processor 由来を含む）も同じ扱い。行が存在する保存失敗（DB障害）は 500。代替案4件（Django 標準の 400、最終操作時刻のセッション外管理、--reset で django_session を削除しない、投入前の画面を返し Cookie だけ削除）と不採用理由を DES-001 設計根拠『ログイン状態の喪失時の画面応答』に記録。(b) 管理者照会：list_skus_admin(actor, query)、list_suppliers(actor)、search_orders_admin(actor, query)、get_order_admin(actor, order_id) に統一し、read_snapshot 内の最初の問合せで ensure_actor により要求者の存在を確認（購入者向け照会と同じ）。併せて Quality 観察（判定順 401 優先）に対応：ログインを要する更新・ログアウトはトランザクションの最初の文で lock_actor（要求者の利用者行の SELECT … FOR KEY SHARE）を行い、それより前にDBを読まない。ログイン（login_api／login_web）も最初の文で照合対象の利用者行を FOR KEY SHARE で取得してから照合（--reset 中の 500 を防止）。--reset の LOCK TABLE は accounts_user を先頭にロックし、ロック順『要求者の利用者行→カート→注文→在庫単位』と逆転しないためデッドロックが起きない。DES-010 照会の一貫性の検証方針に、--reset と並行するログイン中の画面要求（SessionStore.save の試験側ラップ）、管理者照会・購入者照会（認証の戻りの試験側ラップ）、判定順（401>404）、並行試行での 400／500／40P01 が0件の4ケース群と、レジストリの単体試験を追加。EC-024 を更新し EC-029（画面のセッション保存失敗）・EC-030（認証通過後に確定した照会）・EC-031（並行する更新・ログイン・ログアウト）を新設",
+      "artifacts": [
+        "docs/architecture/system-architecture.md",
+        "docs/architecture/technology-stack.md",
+        "docs/architecture/data-model.md",
+        "docs/architecture/component-design.md",
+        "docs/architecture/interface-contract.md",
+        "docs/architecture/sequence-diagrams.md",
+        "docs/architecture/data-flow.md",
+        "docs/architecture/error-handling.md",
+        "docs/architecture/non-functional-design.md",
+        "docs/architecture/test-strategy.md",
+        "docs/architecture/implementation-task-list.md"
+      ],
+      "design_ids": [
+        "IF-001",
+        "IF-003",
+        "IF-004",
+        "IF-027",
+        "IF-028",
+        "IF-029",
+        "SEQ-002",
+        "SEQ-003",
+        "SEQ-005",
+        "SEQ-006",
+        "SEQ-007",
+        "SEQ-008",
+        "SEQ-009",
+        "SEQ-010",
+        "SEQ-011",
+        "SEQ-012",
+        "SEQ-013",
+        "SEQ-014",
+        "SEQ-015",
+        "EC-024",
+        "EC-029",
+        "EC-030",
+        "EC-031",
+        "CMP-001",
+        "CMP-003",
+        "CMP-005",
+        "CMP-006",
+        "CMP-008",
+        "CMP-009",
+        "CMP-011",
+        "CMP-013",
+        "DF-002",
+        "DF-005",
+        "DF-007",
+        "DF-009",
+        "DF-010",
+        "DF-011",
+        "DES-010",
+        "TASK-006",
+        "TASK-008",
+        "TASK-010",
+        "TASK-011",
+        "TASK-012",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015"
+      ]
+    },
+    {
+      "issue_id": "QR-ARC-008",
+      "parent_issue": "UNRESOLVED-b8b24d1a52daba35",
+      "severity": "LOW",
+      "response": "(a) TASK-006 の要求者の確認関数（lock_actor・ensure_actor）を使う TASK-008／010／011／012／013／014 に TASK-006 依存を付与し、管理者向け list_suppliers を TASK-007 から TASK-013 へ移して TASK-007 の依存不足を解消。Wave を依存グラフの最長路で再計算（10 Wave）し、依存図を更新。(b) --reset の削除対象を、所有アプリ（accounts・catalog・cart・orders・web）が AppConfig.ready() で core.reset の削除対象レジストリへ（削除順位、モデル）として登録する方式に確定。operations はレジストリだけを参照し、登録集合の一致を実行時に検証してから、accounts_user 先頭の LOCK TABLE（登録モデルの db_table を quote_name で引用した識別子だけの文）と ORM の QuerySet.delete() で削除する。operations から web への import は発生せず（依存ルール維持）、生SQLの DELETE も使わない（DES-009 の生SQL限定を維持し、LOCK TABLE の文の組立て方を明記）。DES-004 依存ルール（サービス間依存の範囲、レジストリ）、DES-003 データ所有責任（django_session は web）、DES-001 設計根拠『--reset の削除対象の所有と依存』（代替案3件）、TASK-003・TASK-009 に反映",
+      "artifacts": [
+        "docs/architecture/implementation-task-list.md",
+        "docs/architecture/component-design.md",
+        "docs/architecture/data-model.md",
+        "docs/architecture/non-functional-design.md",
+        "docs/architecture/interface-contract.md",
+        "docs/architecture/system-architecture.md",
+        "docs/architecture/sequence-diagrams.md",
+        "docs/architecture/data-flow.md"
+      ]
+    },
+    {
+      "issue_id": "OBS-ARC-08",
+      "severity": "OBSERVATION",
+      "response": "settings_test は MC_ENVIRONMENT=production の明示時に読込み拒否（既存）を維持。DJANGO_ALLOW_ASYNC_UNSAFE が config/settings.py・compose.yaml・.env.example・Dockerfile に含まれないことと、検証環境の compose.yaml で db の 5432 を 127.0.0.1 にだけ公開することを DES-009（Maintainability・Security）、DES-010 Static Quality、TASK-001・TASK-019 に追加",
+      "artifacts": [
+        "docs/architecture/non-functional-design.md",
+        "docs/architecture/test-strategy.md",
+        "docs/architecture/implementation-task-list.md"
+      ]
+    },
+    {
+      "issue_id": "OBS-ARC-02",
+      "severity": "OBSERVATION",
+      "response": "画面・APIの全応答（静的ファイルを除く）に Cache-Control: no-store を付与（IF-028 Response Schema、CMP-013、DES-009 Security、TASK-002）",
+      "artifacts": [
+        "docs/architecture/interface-contract.md",
+        "docs/architecture/component-design.md",
+        "docs/architecture/non-functional-design.md",
+        "docs/architecture/implementation-task-list.md"
+      ]
+    }
+  ],
+  "prior_cycle_resolved_issue_ids": [
+    "UNRESOLVED-2341a3680f04d697",
+    "QR-ARC-001",
+    "QR-ARC-002",
+    "QR-ARC-003",
+    "QR-ARC-004",
+    "QR-ARC-005",
+    "QR-ARC-006",
+    "SR-ARC-001",
+    "SR-ARC-002",
+    "TRACE-ADVISORY-UNREFERENCED-NFR"
+  ],
+  "task_summary": {
+    "task_count": 19,
+    "mandatory": 19,
+    "optional": 0,
+    "waves": 10,
+    "wave_table": {
+      "1": [
+        "TASK-001"
+      ],
+      "2": [
+        "TASK-002",
+        "TASK-003"
+      ],
+      "3": [
+        "TASK-004",
+        "TASK-005"
+      ],
+      "4": [
+        "TASK-006",
+        "TASK-007"
+      ],
+      "5": [
+        "TASK-008",
+        "TASK-009"
+      ],
+      "6": [
+        "TASK-010",
+        "TASK-015"
+      ],
+      "7": [
+        "TASK-011",
+        "TASK-013",
+        "TASK-016"
+      ],
+      "8": [
+        "TASK-012",
+        "TASK-014"
+      ],
+      "9": [
+        "TASK-017",
+        "TASK-018"
+      ],
+      "10": [
+        "TASK-019"
+      ]
+    }
+  },
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "design_required": [],
+  "requirement_errors": [],
+  "unresolved_issues": [],
+  "errors": [],
+  "notes": [
+    "ADDR文書・ADDR ID・ADDR request/result は作成していない（SPEC_DRIVEN_DESIGN）。",
+    "要件本文・Steering・Templateは変更していない（manifest の sources 25件の hash は不変）。",
+    "設計Gate（--write-design-gate）は実行していない。独立Assurance（Quality/Security/Traceability）の再実行と packet 再構築は親が行う。",
+    "UNRESOLVED-b8b24d1a52daba35 の解消判定は独立 Quality の再検査による（本結果は Producer の自己検証であり PASS の代替ではない）。",
+    "完了は EXPERIMENT_EXECUTION_TARGETS 内の完了であり、全NFRの達成を意味しない。"
+  ],
+  "change_log": [
+    {
+      "change_id": "DR-IMPL-001-RESPONSE",
+      "date": "2026-12-17",
+      "trigger": {
+        "phase": "IMPLEMENTATION",
+        "type": "DESIGN_REQUIRED",
+        "id": "DR-IMPL-001",
+        "severity": "LOW",
+        "source": "reports/implementation/producer-result.json#design_required"
+      },
+      "repair_cycle_unchanged": 2,
+      "summary": "DES-009 Security ??SQL????ORM??????SQL????????????????????????????? FOR KEY SHARE?Manager.raw ?????WHERE id = %s?WHERE email = %s?????????Django ORM ? select_for_update ? FOR UPDATE?FOR NO KEY UPDATE ??? FOR KEY SHARE ?????????????????? SELECT nextval('orders_order_number_seq')?????????????????????FOR KEY SHARE ? ORM ?????????????????????????????????????f-string?format ?????? LOCK TABLE ? quote_name ????????????SQL??????????????????????????????????SQL????????????????????????????? DES-010 Static Security ????????DES-001/003/004/005/006/011 ? lock_actor?????????????????????????",
+      "changed_artifacts": [
+        {
+          "artifact_id": "DES-009",
+          "path": "docs/architecture/non-functional-design.md",
+          "design_ids": [
+            "Security ???????????????????",
+            "????????"
+          ]
+        },
+        {
+          "artifact_id": "DES-001",
+          "path": "docs/architecture/system-architecture.md",
+          "design_ids": [
+            "?????????????"
+          ]
+        },
+        {
+          "artifact_id": "DES-003",
+          "path": "docs/architecture/data-model.md",
+          "design_ids": [
+            "??????????orders_order_number_seq?"
+          ]
+        },
+        {
+          "artifact_id": "DES-004",
+          "path": "docs/architecture/component-design.md",
+          "design_ids": [
+            "CMP-003",
+            "CMP-008",
+            "CMP-014",
+            "?????"
+          ]
+        },
+        {
+          "artifact_id": "DES-005",
+          "path": "docs/architecture/interface-contract.md",
+          "design_ids": [
+            "IF-015",
+            "IF-029"
+          ]
+        },
+        {
+          "artifact_id": "DES-006",
+          "path": "docs/architecture/sequence-diagrams.md",
+          "design_ids": [
+            "SEQ-007"
+          ]
+        },
+        {
+          "artifact_id": "DES-010",
+          "path": "docs/architecture/test-strategy.md",
+          "design_ids": [
+            "Static Security"
+          ]
+        },
+        {
+          "artifact_id": "DES-011",
+          "path": "docs/architecture/implementation-task-list.md",
+          "design_ids": [
+            "TASK-006",
+            "TASK-008"
+          ]
+        }
+      ],
+      "unchanged_artifacts": [
+        "DES-002",
+        "DES-007",
+        "DES-008"
+      ],
+      "implementation_alignment": {
+        "result": "NO_DIFFERENCE",
+        "checked_sites": [
+          "app/accounts/services.py:76 (lock_actor, Manager.raw WHERE id = %s FOR KEY SHARE) -> ?",
+          "app/accounts/services.py:152 (_lock_user_by_email, Manager.raw WHERE email = %s FOR KEY SHARE) -> ?",
+          "app/orders/services.py:339 (SELECT nextval('orders_order_number_seq')) -> ?",
+          "app/core/db.py:25 (SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY) -> ?",
+          "app/operations/seed_loader.py:501 (LOCK TABLE quote_name identifiers IN EXCLUSIVE MODE) -> ?",
+          "app/operations/seed_loader.py:532 (category id nextval FROM generate_series(1, %s)) -> ?",
+          "app/operations/seed_loader.py:654 (SELECT pg_advisory_xact_lock(%s), constant key) -> ?",
+          "app/accounts/migrations/0002_auditlog_no_update.py:29 (RunSQL fixed trigger) -> ?",
+          "app/orders/migrations/0002_order_number_seq_history_no_update.py:33 (RunSQL fixed sequence/trigger) -> ?"
+        ],
+        "production_code_changed": false
+      },
+      "manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2",
+      "validation": {
+        "command": "python .github/skills/architecture/scripts/validate_design.py --stage final",
+        "exit_code": 0,
+        "status": "PASS"
+      },
+      "downstream_effect": "?? manifest ? sha256 ??????????? design-gate.json?architecture-gate.json ? ARCHITECTURE ??? Quality/Security/Traceability ?????? manifest ????????????Gate ?????????????SDLCOrchestrator?????DES-010 Static Security ??SQL?????????????????????????????"
+    }
+  ]
+}

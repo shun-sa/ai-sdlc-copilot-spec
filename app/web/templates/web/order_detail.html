@@ -1,0 +1,20 @@
+{# trace: CMP-001, IF-028, SEQ-009, SEQ-010 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block content %}
+{% if order.status == "paid" or order.status == "cancelled" and order.paid_at %}
+<p class="notice">支払済の注文をキャンセルした場合、返金は当社が5営業日以内に行います。</p>
+{% endif %}
+{% include "web/_order_body.html" %}
+<div class="actions">
+  {% if order.can_pay %}<a class="button-link" href="{% url 'web:order-payment' order.order_id %}">支払う</a>{% endif %}
+  {% if order.can_cancel %}
+  <form class="inline-form" method="post" action="{% url 'web:order-cancel' order.order_id %}" data-confirm="{{ cancel_message }}">
+    {% csrf_token %}
+    <input type="hidden" name="submission_token" value="{% submission_token %}">
+    <button type="submit">キャンセルする</button>
+  </form>
+  {% endif %}
+</div>
+<p><a href="{% url 'web:order-list' %}">注文履歴へ戻る</a></p>
+{% endblock %}

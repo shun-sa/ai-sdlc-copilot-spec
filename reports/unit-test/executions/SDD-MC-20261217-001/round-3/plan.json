@@ -1,0 +1,6134 @@
+{
+  "schema_version": 1,
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "phase": "UNIT_TEST",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "sources": {
+    "requirements": "docs/requirements/",
+    "design": [
+      "docs/architecture/test-strategy.md",
+      "docs/architecture/implementation-task-list.md"
+    ],
+    "policy": ".github/skills/unit-test/policy/unit-test-policy.yaml",
+    "criteria_directory": ".github/skills/unit-test/criteria"
+  },
+  "database_strategy": {
+    "service_and_domain": "純粋規則（CMP-007 計算・検証関数・遷移表・許可区分表）は DB なし",
+    "orm_functions": "使い捨ての PostgreSQL 16 試験用DB（pytest-django が test_<DB名>_unit を作成・破棄。利用中DB・結合試験の試験用DBと共有しない）"
+  },
+  "cases": [
+    {
+      "case_id": "UT-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-026 計算例1〜6：小計・割引額・割引後小計・送料・消費税額・合計",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_pricing.py::test_calculation_examples_1_to_6"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "FR-026 計算例1〜6：小計・割引額・割引後小計・送料・消費税額・合計。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "計算例7：明細0件でクーポン適用中は全金額0、適用不可・理由「カート明細0件」",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_pricing.py::test_calculation_example_7_empty_cart_with_coupon"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "計算例7：明細0件でクーポン適用中は全金額0、適用不可・理由「カート明細0件」。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_empty_cart_without_coupon_is_all_zero_and_no_applicability",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_pricing.py::test_empty_cart_without_coupon_is_all_zero_and_no_applicability"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_empty_cart_without_coupon_is_all_zero_and_no_applicability",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "手順6：割引後小計 5,000円以上は送料0円、未満は500円（境界 4,999／5,000）",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_pricing.py::test_shipping_fee_boundary_on_discounted_subtotal"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "手順6：割引後小計 5,000円以上は送料0円、未満は500円（境界 4,999／5,000）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "送料は割引後小計で判定する（小計6,000円・定額1,001円引き→割引後4,999円で送料500円）",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_pricing.py::test_shipping_is_judged_after_discount"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "送料は割引後小計で判定する（小計6,000円・定額1,001円引き→割引後4,999円で送料500円）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "手順3①：有効開始日時ちょうど・有効終了日時ちょうど（ミリ秒以下切捨て）は有効、その前後は不可",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_pricing.py::test_period_boundaries_are_inclusive_and_second_based"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "手順3①：有効開始日時ちょうど・有効終了日時ちょうど（ミリ秒以下切捨て）は有効、その前後は不可。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "手順3②：小計≧最低購入金額で可（3,000円に対し 2,999 は不可・3,000 は可）",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_pricing.py::test_minimum_amount_boundary"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "手順3②：小計≧最低購入金額で可（3,000円に対し 2,999 は不可・3,000 は可）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "手順3：①（期間）を②（最低購入金額）より先に判定する",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_pricing.py::test_period_is_judged_before_minimum_amount"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "手順3：①（期間）を②（最低購入金額）より先に判定する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_percent_discount_truncates_and_fixed_is_capped",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_pricing.py::test_percent_discount_truncates_and_fixed_is_capped"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_percent_discount_truncates_and_fixed_is_capped",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-010",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "性質：割引後小計＝小計−割引額、合計＝割引後小計＋送料＋消費税額、全金額0以上、税は切捨て",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_pricing.py::test_amount_invariants_hold_for_generated_carts"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "性質：割引後小計＝小計−割引額、合計＝割引後小計＋送料＋消費税額、全金額0以上、税は切捨て。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-011",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-32：税込価格＝税抜価格×110÷100 の1円未満切り捨て（総額表示 NFR-LG-02）",
+      "requirement_id": "NFR-LG-02, FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_pricing.py::test_price_including_tax_truncates"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "CMN-32：税込価格＝税抜価格×110÷100 の1円未満切り捨て（総額表示 NFR-LG-02）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-02",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-012",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "5.1 ???????????????????????????????????????????????????",
+      "requirement_id": "FR-001, FR-002, FR-010, FR-011, FR-012, NFR-SC-03",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-004"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_access_state.py::test_permission_table_operations_for_everyone"
+      ],
+      "criteria": [
+        "normal-case",
+        "security"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "5.1 ???????????????????????????????????????????????????",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-013",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "5.1 ??????????????????????????????????????CMN-02??",
+      "requirement_id": "FR-003, FR-004, NFR-SC-03",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-004"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_access_state.py::test_permission_table_operations_for_logged_in_users"
+      ],
+      "criteria": [
+        "normal-case",
+        "security"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "5.1 ??????????????????????????????????????CMN-02??",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-003",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-014",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "5.1 ????????????????????????????????????????CMN-02?CMN-03??",
+      "requirement_id": "FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-030, FR-031, FR-032, FR-033, FR-034",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-004"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_access_state.py::test_permission_table_buyer_operations"
+      ],
+      "criteria": [
+        "normal-case",
+        "security"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "5.1 ????????????????????????????????????????CMN-02?CMN-03??",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-015",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "5.1 ????????????????????????????????????CMN-02?CMN-03??",
+      "requirement_id": "FR-040, FR-041, FR-042, FR-043, FR-044, FR-045, NFR-SC-03",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-004"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_access_state.py::test_permission_table_admin_operations"
+      ],
+      "criteria": [
+        "normal-case",
+        "security"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "5.1 ????????????????????????????????????CMN-02?CMN-03??",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-016",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "表に無い操作は拒否し（ログイン要）、区分が購入者・管理者でない利用者は許可しない",
+      "requirement_id": "NFR-SC-03",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-004"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_access_state.py::test_unknown_operation_and_unknown_role_are_denied"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "表に無い操作は拒否し（ログイン要）、区分が購入者・管理者でない利用者は許可しない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-03",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-017",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_actor_authentication_state",
+      "requirement_id": "NFR-SC-12",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-004"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_access_state.py::test_actor_authentication_state"
+      ],
+      "criteria": [
+        "normal-case",
+        "security"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_actor_authentication_state",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-12",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-018",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "機能要件 8.1 遷移表：支払は注文受付のみ、キャンセルは注文受付・支払済、出荷は支払済、配達完了は出荷済のみ",
+      "requirement_id": "FR-031, FR-034, FR-043, FR-044, FR-045",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_access_state.py::test_order_state_transition_table"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "機能要件 8.1 遷移表：支払は注文受付のみ、キャンセルは注文受付・支払済、出荷は支払済、配達完了は出荷済のみ。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-019",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "注文確定（なし→注文受付）だけが初期遷移",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_access_state.py::test_initial_transition_and_labels"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "注文確定（なし→注文受付）だけが初期遷移。状態の表示名は MSG-06 の5種。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-020",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-35：ページ番号は1以上の整数、省略時は1",
+      "requirement_id": "FR-011, FR-032, FR-040, FR-041",
+      "related_adr": null,
+      "related_design_ids": [
+        "IF-001",
+        "EC-014"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_page_number_must_be_integer_of_one_or_more"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "invalid-input"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "CMN-35：ページ番号は1以上の整数、省略時は1。整数でない・1未満は入力エラー。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-021",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-35：総ページ数＝総件数÷件数の切上げ（0件は0）",
+      "requirement_id": "FR-011, FR-032, FR-040, FR-041",
+      "related_adr": null,
+      "related_design_ids": [
+        "IF-001",
+        "EC-014"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_total_pages_and_slice_bounds"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "CMN-35：総ページ数＝総件数÷件数の切上げ（0件は0）。総ページ数超過は0件（範囲外でもエラーにしない）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-022",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-18：識別子として解釈できない値は対象なし（None）として扱う",
+      "requirement_id": "FR-012",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_identifier_interpretation"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "CMN-18：識別子として解釈できない値は対象なし（None）として扱う。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-023",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-18：4301桁の数字列は該当データなし（対象なし）であり、例外で処理を中断しない",
+      "requirement_id": "FR-012",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_identifier_with_more_than_4300_digits_is_not_found_instead_of_error"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "invalid-input"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "CMN-18：4301桁の数字列は該当データなし（対象なし）であり、例外で処理を中断しない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-024",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-15：前後の空白（半角・全角スペース・タブ・改行）を除去し、中間の空白は残す",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_text_normalization_strips_halfwidth_fullwidth_tab_newline"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "CMN-15：前後の空白（半角・全角スペース・タブ・改行）を除去し、中間の空白は残す。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-025",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "要求の識別子：1〜128文字・英数字と . _ : - だけを引き継ぎ、それ以外は新しい識別子を採番する",
+      "requirement_id": "NFR-OM-18",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_request_id_accepts_only_safe_values_otherwise_generates_uuid4"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "要求の識別子：1〜128文字・英数字と . _ : - だけを引き継ぎ、それ以外は新しい識別子を採番する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-18",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-026",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-OM-01：日時（+09:00）・重要度・要求ID・要求の種類・要求先・応答結果・利用者・処理時間を JSON 1行で出力し、 許可していない項目（メールアドレス・Cookie 等）は出力しない（NFR-SC-06）",
+      "requirement_id": "NFR-OM-01, NFR-OM-18, NFR-SC-06",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_access_log_is_json_with_required_fields_and_allowlist"
+      ],
+      "criteria": [
+        "normal-case",
+        "security"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "NFR-OM-01：日時（+09:00）・重要度・要求ID・要求の種類・要求先・応答結果・利用者・処理時間を JSON 1行で出力し、 許可していない項目（メールアドレス・Cookie 等）は出力しない（NFR-SC-06）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-027",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "エラーログは例外の型・発生箇所だけを出力し、例外メッセージ（入力値を含み得る）を出力しない",
+      "requirement_id": "NFR-OM-01, NFR-SC-06",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_error_log_records_location_but_not_exception_message"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "エラーログは例外の型・発生箇所だけを出力し、例外メッセージ（入力値を含み得る）を出力しない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-028",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "アプリ外のロガーの記録は process（ロガー名）だけ、例外付き記録は型・発生箇所だけを出力する",
+      "requirement_id": "NFR-OM-01, NFR-SC-06",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_foreign_records_and_exc_info_are_reduced_to_allowlisted_fields"
+      ],
+      "criteria": [
+        "normal-case",
+        "security"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "アプリ外のロガーの記録は process（ロガー名）だけ、例外付き記録は型・発生箇所だけを出力する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-029",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_job_and_integration_logs_use_their_allowlists",
+      "requirement_id": "NFR-OM-01, NFR-SC-06",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_job_and_integration_logs_use_their_allowlists"
+      ],
+      "criteria": [
+        "normal-case",
+        "security"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_job_and_integration_logs_use_their_allowlists",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-030",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-OM-17：未設定は安全側（production 扱い・DEBUG 無効・試験フック無効・Secure Cookie 有効）",
+      "requirement_id": "NFR-OM-17",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_environment_defaults_are_safe_when_unset"
+      ],
+      "criteria": [
+        "normal-case",
+        "exception"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "NFR-OM-17：未設定は安全側（production 扱い・DEBUG 無効・試験フック無効・Secure Cookie 有効）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-031",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "production での DEBUG・試験フック・非Secure Cookie、未知の環境区分、必須の秘密値欠落は起動を拒否する",
+      "requirement_id": "NFR-OM-17",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_forbidden_production_combinations_refuse_to_start"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "production での DEBUG・試験フック・非Secure Cookie、未知の環境区分、必須の秘密値欠落は起動を拒否する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-032",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_verification_and_test_environments_allow_hooks_but_settings_test_rejects_production",
+      "requirement_id": "NFR-OM-06, NFR-OM-17",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_verification_and_test_environments_allow_hooks_but_settings_test_rejects_production"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_verification_and_test_environments_allow_hooks_but_settings_test_rejects_production",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-033",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_production_settings_enable_transport_security",
+      "requirement_id": "NFR-OM-17",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_production_settings_enable_transport_security"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_production_settings_enable_transport_security",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-034",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_gunicorn_worker_counts_come_from_environment",
+      "requirement_id": "NFR-OM-17",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_gunicorn_worker_counts_come_from_environment"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_gunicorn_worker_counts_come_from_environment",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-035",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "DES-010・NFR-OM-17：環境変数を未設定にして config.settings を読むと production 扱い・DEBUG 無効・ 試験フック無効・Secure Cookie 有効",
+      "requirement_id": "NFR-OM-17",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_product_settings_module_is_safe_by_default"
+      ],
+      "criteria": [
+        "normal-case",
+        "exception"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "DES-010・NFR-OM-17：環境変数を未設定にして config.settings を読むと production 扱い・DEBUG 無効・ 試験フック無効・Secure Cookie 有効。秘密値の欠落は起動拒否。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-036",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-OM-06(1)：判定用の現在日時を秒未満を含めて設定でき、業務時刻は JST・秒未満切捨て",
+      "requirement_id": "NFR-OM-06, NFR-EN-04",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_clock_override_is_jst_and_truncated_to_seconds"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "NFR-OM-06(1)：判定用の現在日時を秒未満を含めて設定でき、業務時刻は JST・秒未満切捨て。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-037",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-OM-06：(1)時計 (2)決済模擬の障害 (3)注文確定途中の障害は、本番環境では設定できない",
+      "requirement_id": "NFR-OM-06",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_test_states_cannot_be_set_in_production"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "NFR-OM-06：(1)時計 (2)決済模擬の障害 (3)注文確定途中の障害は、本番環境では設定できない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-038",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_test_hooks_validate_modes_and_fail_points",
+      "requirement_id": "NFR-OM-06",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_test_hooks_validate_modes_and_fail_points"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_test_hooks_validate_modes_and_fail_points",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-039",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-060 手順9：監査ログ以外の全データ＋画面セッションを、a ccounts_user を先頭にロックし子→親の固定順で削除する",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_reset_registry_matches_all_business_tables_and_fixed_order"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "FR-060 手順9：監査ログ以外の全データ＋画面セッションを、a ccounts_user を先頭にロックし子→親の固定順で削除する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-040",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_reset_registry_rejects_duplicate_order",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_reset_registry_rejects_duplicate_order"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_reset_registry_rejects_duplicate_order",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-041",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-060 6.26.9：照会は1つのスナップショット（REPEATABLE READ・READ ONLY）で行い、途中の状態を返さない",
+      "requirement_id": "FR-060, FR-011",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-013",
+        "IF-029"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_core_infra.py::test_read_snapshot_is_repeatable_read_and_read_only"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-060 6.26.9：照会は1つのスナップショット（REPEATABLE READ・READ ONLY）で行い、途中の状態を返さない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-042",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-001 手順1・4・5：メールアドレスは前後空白除去・英 小文字化、氏名は前後空白除去、区分は購入者、登録日時は処理時刻",
+      "requirement_id": "FR-001, NFR-SC-01",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "IF-002"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_register_normalizes_and_creates_buyer_without_login"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-001 手順1・4・5：メールアドレスは前後空白除去・英 小文字化、氏名は前後空白除去、区分は購入者、登録日時は処理時刻。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-043",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-SC-01：同じパスワードの利用者2名の保存値は平文と一致せず互いに異なる",
+      "requirement_id": "FR-001, NFR-SC-01",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "IF-002"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_same_password_users_have_different_stored_values"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "NFR-SC-01：同じパスワードの利用者2名の保存値は平文と一致せず互いに異なる。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-044",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-001-01：条件を満たさない全項目をまとめて通知し、登録しない（CMN-16）",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "IF-002"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_register_reports_every_invalid_field_at_once"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-001-01：条件を満たさない全項目をまとめて通知し、登録しない（CMN-16）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-045",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "6.1.3：8〜64文字、英字・数字を各1以上、英小文字化した値≠正規化後のメールアドレス、前後空白は除去しない",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "IF-002"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_password_rules_boundaries"
+      ],
+      "criteria": [
+        "normal-case",
+        "security"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "6.1.3：8〜64文字、英字・数字を各1以上、英小文字化した値≠正規化後のメールアドレス、前後空白は除去しない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-046",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "6.1.3：正規化後254文字以下でメールアドレスの形式（ローカル部64文字以下）",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_email_rules_boundaries"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "6.1.3：正規化後254文字以下でメールアドレスの形式（ローカル部64文字以下）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-047",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_name_and_confirmation_boundaries",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_name_and_confirmation_boundaries"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_name_and_confirmation_boundaries",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-048",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_register_confirmation_mismatch_and_types",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "IF-002"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_register_confirmation_mismatch_and_types"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_register_confirmation_mismatch_and_types",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-049",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-001-02：正規化後のメールアドレスが登録済み（購入者・管理者を問わない）は業務エラーで登録しない",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "IF-002"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_register_duplicate_email_including_admin_is_business_error"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-001-02：正規化後のメールアドレスが登録済み（購入者・管理者を問わない）は業務エラーで登録しない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-050",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-001-03：登録中のシステム障害は例外を伝播し、利用者を登録しない",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "IF-002"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_register_system_failure_propagates_without_partial_data"
+      ],
+      "criteria": [
+        "normal-case",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-001-03：登録中のシステム障害は例外を伝播し、利用者を登録しない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-051",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-002 手順7〜9：新しいログイン状態（24時間）を開始し、既存のログイン状態は有効のまま",
+      "requirement_id": "FR-002, NFR-SC-08, NFR-SC-18, NFR-SC-22",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "CMP-012",
+        "IF-003"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_api_login_issues_new_token_keeps_existing_and_audits"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-002 手順7〜9：新しいログイン状態（24時間）を開始し、既存のログイン状態は有効のまま。成功を監査記録する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-052",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-002-02：利用者不存在・パスワード不一致を区別せず認証失敗とし、監査ログにログイン失敗を記録する",
+      "requirement_id": "FR-002, NFR-SC-22",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "CMP-012",
+        "IF-003"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_login_failure_is_indistinguishable_and_audited"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-002-02：利用者不存在・パスワード不一致を区別せず認証失敗とし、監査ログにログイン失敗を記録する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-053",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-002-01：未入力の全項目を通知し、監査ログは記録しない",
+      "requirement_id": "FR-002",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "IF-003"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_login_missing_fields_are_input_errors_without_audit"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-002-01：未入力の全項目を通知し、監査ログは記録しない。形式の判定は行わない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-054",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-003・CMN-12：要求したログイン状態だけを解除し、同じ利用者の他のログイン状態は有効のまま",
+      "requirement_id": "FR-003, NFR-SC-08, NFR-SC-22",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "CMP-012",
+        "IF-004"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_api_logout_revokes_only_requesting_token"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-003・CMN-12：要求したログイン状態だけを解除し、同じ利用者の他のログイン状態は有効のまま。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-003",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-055",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "ログイン状態の利用者が存在しない（--reset で削除済み）・未ログインは認証エラー",
+      "requirement_id": "FR-003, FR-004",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "IF-004",
+        "IF-005"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_deleted_or_anonymous_actor_is_authentication_error"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "ログイン状態の利用者が存在しない（--reset で削除済み）・未ログインは認証エラー。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-003",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-056",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_get_me_returns_own_profile",
+      "requirement_id": "FR-004",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "IF-005"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_get_me_returns_own_profile"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_get_me_returns_own_profile",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-004",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-057",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-09・CMN-29：ログイン状態は 処理時刻（秒）＜有効期限 の間だけ有効",
+      "requirement_id": "FR-002, NFR-SC-08",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_token_validity_boundary_and_format"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "CMN-09・CMN-29：ログイン状態は 処理時刻（秒）＜有効期限 の間だけ有効。形式不正・失効は無効。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-058",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-SC-08：ログイン状態を示す情報は推測困難な値（256ビット乱数、DBには SHA-256 だけ）",
+      "requirement_id": "FR-002, NFR-SC-08",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_generated_tokens_are_unpredictable_256bit_values"
+      ],
+      "criteria": [
+        "normal-case",
+        "security"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "NFR-SC-08：ログイン状態を示す情報は推測困難な値（256ビット乱数、DBには SHA-256 だけ）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-059",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-SC-23：監査ログは追記のみ（UPDATE はDBで拒否される）",
+      "requirement_id": "NFR-SC-23, NFR-SC-22",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-012"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_audit_log_is_append_only"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "NFR-SC-23：監査ログは追記のみ（UPDATE はDBで拒否される）。詳細には件数だけを記録する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-23",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-060",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "画面のログイン（FR-002）：セッションキーを再生成し、最終操作時刻を処理時刻にする",
+      "requirement_id": "FR-002",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_web_login_regenerates_session_and_sets_last_activity"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "画面のログイン（FR-002）：セッションキーを再生成し、最終操作時刻を処理時刻にする。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-061",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_web_logout_audits_then_ends_session",
+      "requirement_id": "FR-003, NFR-SC-22",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003",
+        "CMP-012",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_web_logout_audits_then_ends_session"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_web_logout_audits_then_ends_session",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-003",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-062",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-19：同一メールアドレスの同時登録の後着は、一意制約違反をメールアドレス登録済みの業務エラーとする",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-003"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_accounts.py::test_concurrent_registration_unique_violation_maps_to_business_error"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "CMN-19：同一メールアドレスの同時登録の後着は、一意制約違反をメールアドレス登録済みの業務エラーとする。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-063",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-010 手順2：深さ優先順",
+      "requirement_id": "FR-010",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-006"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_categories_depth_first_by_display_order_name_and_registration"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-010 手順2：深さ優先順。同じ親の中は表示順→分類名（コードポイント）→登録順。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-010",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-064",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_categories_empty_list",
+      "requirement_id": "FR-010",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-006"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_categories_empty_list"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_categories_empty_list",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-010",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-065",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-011 手順3・7・9：公開かつ在庫単位1件以上（在庫0のみも含む）を新着順",
+      "requirement_id": "FR-011, NFR-LG-02",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_search_default_is_published_products_with_skus_newest_first"
+      ],
+      "criteria": [
+        "normal-case",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-011 手順3・7・9：公開かつ在庫単位1件以上（在庫0のみも含む）を新着順。最低税抜・税込価格と在庫有無。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-066",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_search_sort_orders",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_search_sort_orders"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_search_sort_orders",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-067",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "同値は新着順で後に登録された商品から、価格順・商品名順で先に登録された商品から（CMN-39）",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_search_ties_follow_registration_order"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "同値は新着順で後に登録された商品から、価格順・商品名順で先に登録された商品から（CMN-39）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-068",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "手順4・5：分類は配下の全分類を含む",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_search_category_includes_descendants_and_keyword_is_case_insensitive"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "手順4・5：分類は配下の全分類を含む。キーワードは商品名または商品説明の部分一致（大小区別なし）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-069",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-011-01：分類ID未登録・キーワード51文字以上・並び順不正・ページ不正を全項目まとめて通知する",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_search_keyword_boundary_and_all_invalid_fields"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-011-01：分類ID未登録・キーワード51文字以上・並び順不正・ページ不正を全項目まとめて通知する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-070",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "手順8：1ページ20件",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-007",
+        "EC-014"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_search_pages_of_twenty_and_beyond_last_page_is_empty"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "手順8：1ページ20件。総ページ数を超えるページ番号は0件の一覧（エラーにしない）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-071",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-35：1以上の整数で総ページ数を超えるページ番号は0件の一覧であり、桁数が多くても例外にしない",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-007",
+        "EC-014"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_search_page_with_more_than_4300_digits_returns_empty_page"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "CMN-35：1以上の整数で総ページ数を超えるページ番号は0件の一覧であり、桁数が多くても例外にしない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-072",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-012：公開商品の詳細",
+      "requirement_id": "FR-012, NFR-LG-02",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-008"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_product_detail_with_skus_in_code_point_order"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-012：公開商品の詳細。在庫単位は SKU のコードポイント順、税込価格・在庫有無を返す。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-073",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-012：存在しない・非公開・在庫単位なし・解釈不能を区別せず対象なしとする",
+      "requirement_id": "FR-012",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-008"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_product_detail_not_found_cases_are_indistinguishable"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-012：存在しない・非公開・在庫単位なし・解釈不能を区別せず対象なしとする。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-074",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-040 手順5・10・12：非公開商品・在庫0を含む全在庫単位を SKU 昇順で返し、在庫5以下を低在庫とする",
+      "requirement_id": "FR-040",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-020"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_admin_sku_list_includes_unpublished_and_zero_stock_in_sku_order"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-040 手順5・10・12：非公開商品・在庫0を含む全在庫単位を SKU 昇順で返し、在庫5以下を低在庫とする。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-075",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-040 手順6〜9：SKU 前方一致（大小区別なし）、商品 名部分一致、仕入先完全一致、低在庫のみ を「かつ」で組み合わせる",
+      "requirement_id": "FR-040",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-020"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_admin_sku_filters_are_combined_with_and"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-040 手順6〜9：SKU 前方一致（大小区別なし）、商品 名部分一致、仕入先完全一致、低在庫のみ を「かつ」で組み合わせる。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-076",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-040-03：SKU 33文字以上・商品名101文字以上・未登録の仕入先・低在庫のみ不正・ページ不正を全項目通知する",
+      "requirement_id": "FR-040",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-020"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_admin_sku_list_reports_all_invalid_conditions"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-040-03：SKU 33文字以上・商品名101文字以上・未登録の仕入先・低在庫のみ不正・ページ不正を全項目通知する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-077",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_admin_queries_require_existing_actor_and_suppliers_are_code_ordered",
+      "requirement_id": "FR-040",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-005",
+        "IF-020"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_catalog.py::test_admin_queries_require_existing_actor_and_suppliers_are_code_ordered"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_admin_queries_require_existing_actor_and_suppliers_are_code_ordered",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-078",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-020：利用中カートが無い場合は明細0件・クーポンなしで作成し、金額はすべて0円",
+      "requirement_id": "FR-020, FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-009"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_get_cart_creates_empty_active_cart_once"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-020：利用中カートが無い場合は明細0件・クーポンなしで作成し、金額はすべて0円。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-079",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-020：明細はカートへ追加した順",
+      "requirement_id": "FR-020, FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-009"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_get_cart_lists_items_in_added_order_with_current_price"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-020：明細はカートへ追加した順。金額は現在の税抜価格で FR-026 により算出する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-080",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-021 手順6・9：同一在庫単位は1行で合算",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-010"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_add_item_creates_line_and_merges_same_sku"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-021 手順6・9：同一在庫単位は1行で合算。在庫単位の在庫数量は変更しない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-081",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-021-05：合算数量が10を超える（既存8＋3＝11、明細なしで11）は業務エラーで明細は変わらない",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-010"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_add_item_quantity_limit_ten_per_sku"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-021-05：合算数量が10を超える（既存8＋3＝11、明細なしで11）は業務エラーで明細は変わらない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-082",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-021-06：合算数量が在庫数量を超える（在庫0を含む）は在庫不足",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-010"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_add_item_stock_boundary"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-021-06：合算数量が在庫数量を超える（在庫0を含む）は在庫不足。在庫数量ちょうどは追加できる。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-083",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-021-03：在庫単位IDの未入力・整数でない値、数量の未入力・整数でない・0以下を全項目通知する",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-010"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_add_item_input_errors_list_all_fields"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-021-03：在庫単位IDの未入力・整数でない値、数量の未入力・整数でない・0以下を全項目通知する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-084",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-021-04：存在しない・非公開商品の在庫単位は区別せず対象なし",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-010"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_add_item_unknown_or_unpublished_sku_is_not_found"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-021-04：存在しない・非公開商品の在庫単位は区別せず対象なし。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-085",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_cart_operations_require_existing_actor",
+      "requirement_id": "FR-021, FR-020",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-010"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_cart_operations_require_existing_actor"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_cart_operations_require_existing_actor",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-086",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-022：変更後の数量は1以上10以下かつ在庫数量以下（境界 10／11、在庫ちょうど／超過）",
+      "requirement_id": "FR-022",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-011"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_change_quantity_boundaries"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-022：変更後の数量は1以上10以下かつ在庫数量以下（境界 10／11、在庫ちょうど／超過）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-022",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-087",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-022：数量の入力エラーは対象判定より先",
+      "requirement_id": "FR-022",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-011"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_change_quantity_input_and_target_errors"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-022：数量の入力エラーは対象判定より先。他人・削除済み・解釈不能な明細IDは対象なし。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-022",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-088",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-023：明細を削除してもクーポンの適用は変更しない",
+      "requirement_id": "FR-023",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-012"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_remove_item_keeps_coupon_and_second_delete_is_not_found"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-023：明細を削除してもクーポンの適用は変更しない。削除済み明細の再削除は対象なし（CMN-19）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-023",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-089",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-024 手順3・11・12：前後空白除去・英大文字化したコードで適用し、FR-026 の割引額を反映する",
+      "requirement_id": "FR-024, FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_apply_coupon_normalizes_code_and_discounts"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-024 手順3・11・12：前後空白除去・英大文字化したコードで適用し、FR-026 の割引額を反映する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-024",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-090",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-024 判定順：入力→明細0件→適用中→存在→開始前→終了後→最低購入金額",
+      "requirement_id": "FR-024",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_apply_coupon_judgement_order"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-024 判定順：入力→明細0件→適用中→存在→開始前→終了後→最低購入金額。各エラーで適用状態は変わらない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-024",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-091",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-024-07〜09：期間エラーは有効開始・終了日時、最低購入金額エラーは最低購入金額と現在の小計を通知する",
+      "requirement_id": "FR-024",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_apply_coupon_error_contexts"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-024-07〜09：期間エラーは有効開始・終了日時、最低購入金額エラーは最低購入金額と現在の小計を通知する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-024",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-092",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-025：適用中のクーポンを解除する",
+      "requirement_id": "FR-025",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-014"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_remove_coupon_is_idempotent"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-025：適用中のクーポンを解除する。未適用でも正常終了し、利用中カートが無ければ作成する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-025",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-093",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-026 手順3：条件を満たさなくなったクーポンは自動で外さず、適用不可と理由を返す",
+      "requirement_id": "FR-020, FR-026",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-009"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_cart_shows_inapplicable_coupon_without_removing_it"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-026 手順3：条件を満たさなくなったクーポンは自動で外さず、適用不可と理由を返す。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-094",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "同時作成で一意制約違反となった場合は、先に作成された利用中カートを使う（CMN-19）",
+      "requirement_id": "FR-020",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-009"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_concurrent_cart_creation_falls_back_to_existing_cart"
+      ],
+      "criteria": [
+        "normal-case",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "同時作成で一意制約違反となった場合は、先に作成された利用中カートを使う（CMN-19）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-095",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_add_item_for_unpublished_check_uses_product_state",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-006",
+        "IF-010"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_cart.py::test_add_item_for_unpublished_check_uses_product_state"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_add_item_for_unpublished_check_uses_product_state",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-096",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-030 手順10〜18：在庫引当、注文（注文受付）・明細（追加順）・配送先・履歴の登録、カートを注文済にする",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_place_order_creates_order_items_address_history_and_reserves_stock"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-030 手順10〜18：在庫引当、注文（注文受付）・明細（追加順）・配送先・履歴の登録、カートを注文済にする。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-097",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_order_numbers_are_unique_and_increasing",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_order_numbers_are_unique_and_increasing"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_order_numbers_are_unique_and_increasing",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-098",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-030-03：配送先の全項目を判定し、条件を満たさない全項目を通知する（データは変更しない）",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_shipping_validation_reports_every_field"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-030-03：配送先の全項目を判定し、条件を満たさない全項目を通知する（データは変更しない）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-099",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "6.15.3 境界：受取人50/51、郵便番号2形式、都道府県 01〜47（JIS X 0401）、住所1 100/101、電話10〜11桁",
+      "requirement_id": "FR-030, NFR-LG-09",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_shipping_field_boundaries"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "6.15.3 境界：受取人50/51、郵便番号2形式、都道府県 01〜47（JIS X 0401）、住所1 100/101、電話10〜11桁。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-100",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_prefecture_codes_follow_jis_x_0401",
+      "requirement_id": "NFR-LG-09",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_prefecture_codes_follow_jis_x_0401"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_prefecture_codes_follow_jis_x_0401",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-09",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-101",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-030-04：明細0件（利用中カートなしを含む）は業務エラー",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_place_order_empty_cart_does_not_create_cart"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-030-04：明細0件（利用中カートなしを含む）は業務エラー。利用中カートを作成しない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-102",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-030-05：非公開商品の明細の在庫単位IDを全件（追加順）通知し、在庫・カートを変更しない",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_place_order_rejects_unpublished_products_listing_all_in_added_order"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-030-05：非公開商品の明細の在庫単位IDを全件（追加順）通知し、在庫・カートを変更しない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-103",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-030 手順7：有効終了日時ちょうどは確定でき、1秒後は有効期間終了（クーポンは外さない）",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_place_order_coupon_period_boundaries_seconds"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-030 手順7：有効終了日時ちょうどは確定でき、1秒後は有効期間終了（クーポンは外さない）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-104",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-030-09：確定時刻の小計が最低購入金額未満は業務エラー（最低購入金額・現在の小計を通知）",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_place_order_minimum_amount_rechecked"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-030-09：確定時刻の小計が最低購入金額未満は業務エラー（最低購入金額・現在の小計を通知）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-105",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-030-10 例：A 3個（在庫5）・B 2個（在庫1）・C 4個（在庫0）→ B と C を通知し、在庫は 5・1・0 のまま",
+      "requirement_id": "FR-030, NFR-PF-07",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_place_order_out_of_stock_lists_all_shortages_and_reserves_nothing"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-030-10 例：A 3個（在庫5）・B 2個（在庫1）・C 4個（在庫0）→ B と C を通知し、在庫は 5・1・0 のまま。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-106",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-PF-07（機能観点）：在庫5の在庫単位に1個ずつの注文を順に確定すると5件成功し、6件目以降は在庫不足",
+      "requirement_id": "FR-030, NFR-PF-07",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_sequential_orders_never_drive_stock_negative"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "NFR-PF-07（機能観点）：在庫5の在庫単位に1個ずつの注文を順に確定すると5件成功し、6件目以降は在庫不足。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-107",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-030-11・NFR-OM-06(3)：在庫減算後の障害では在庫・注文・カートのいずれも処理前の状態から変化しない",
+      "requirement_id": "FR-030, NFR-OM-06",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_failure_after_stock_reservation_rolls_back_everything"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-030-11・NFR-OM-06(3)：在庫減算後の障害では在庫・注文・カートのいずれも処理前の状態から変化しない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-108",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_place_order_requires_existing_actor",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_place_order_requires_existing_actor"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_place_order_requires_existing_actor",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-109",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-032：本人の全状態の注文を注文日時降順（同値は注文番号降順）で20件ずつ",
+      "requirement_id": "FR-032",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-017"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_order_history_is_own_orders_newest_first_with_paging"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-032：本人の全状態の注文を注文日時降順（同値は注文番号降順）で20件ずつ。合計点数を返す。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-032",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-110",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-033・CMN-04：他人の注文・解釈不能な値は対象なし",
+      "requirement_id": "FR-033, NFR-SC-24",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-018"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_buyer_detail_hides_other_buyers_and_payment_records"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-033・CMN-04：他人の注文・解釈不能な値は対象なし。購入者向け詳細は決済記録・実行者IDを含めない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-033",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-111",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-034：注文受付・支払済の注文をキャンセルし、在庫を1回だけ戻す",
+      "requirement_id": "FR-034",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-019"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_buyer_cancel_returns_stock_once_and_records_history"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-034：注文受付・支払済の注文をキャンセルし、在庫を1回だけ戻す。決済記録は変更しない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-034",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-112",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_buyer_cannot_cancel_shipped_or_delivered",
+      "requirement_id": "FR-034",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-019"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_buyer_cannot_cancel_shipped_or_delivered"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_buyer_cannot_cancel_shipped_or_delivered",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-034",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-113",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_buyer_cannot_cancel_other_buyers_order",
+      "requirement_id": "FR-034",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-019"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_buyer_cannot_cancel_other_buyers_order"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_buyer_cannot_cancel_other_buyers_order",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-034",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-114",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-045：商品の公開状態にかかわらず在庫を戻し、実行者は管理者として履歴に記録する",
+      "requirement_id": "FR-045",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-025"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_admin_cancel_returns_stock_even_if_product_unpublished"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-045：商品の公開状態にかかわらず在庫を戻し、実行者は管理者として履歴に記録する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-045",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-115",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-043：支払済だけを出荷済にし、出荷日時・配送伝票番号（ 大小文字は変換しない）を記録",
+      "requirement_id": "FR-043, FR-044, NFR-SC-23",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-023",
+        "IF-024"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_ship_then_deliver"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-043：支払済だけを出荷済にし、出荷日時・配送伝票番号（ 大小文字は変換しない）を記録。FR-044：出荷済だけ配達完了。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-043",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-116",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_ship_without_tracking_number_and_state_errors",
+      "requirement_id": "FR-043",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-023"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_ship_without_tracking_number_and_state_errors"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_ship_without_tracking_number_and_state_errors",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-043",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-117",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-043-03：配送伝票番号は30文字以下・半角英字・数字・ハイフンのみ（0文字は指定なし）",
+      "requirement_id": "FR-043",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-023"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_tracking_number_rules"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "E-043-03：配送伝票番号は30文字以下・半角英字・数字・ハイフンのみ（0文字は指定なし）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-043",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-118",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_deliver_requires_shipped",
+      "requirement_id": "FR-044",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-024"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_deliver_requires_shipped"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_deliver_requires_shipped",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-044",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-119",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-042：購入者を問わず取得し、購入者情報・決済記録（処理日時順）・操作可否を返す",
+      "requirement_id": "FR-042, NFR-SC-24",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-022"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_admin_detail_includes_buyer_payments_and_operations"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-042：購入者を問わず取得し、購入者情報・決済記録（処理日時順）・操作可否を返す。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-042",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-120",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-041：注文番号完全一致・状態（複数は「または」）・注文日の両端（JST）・メール部分一致を「かつ」で絞り込む",
+      "requirement_id": "FR-041",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-021"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_admin_order_search_conditions"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-041：注文番号完全一致・状態（複数は「または」）・注文日の両端（JST）・メール部分一致を「かつ」で絞り込む。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-041",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-121",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-041-03：注文番号形式・状態の値・実在しない日付・開始＞終了・メール255文字以上・ページ不正を全項目通知する",
+      "requirement_id": "FR-041",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-008",
+        "IF-021"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_orders.py::test_admin_order_search_input_errors"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-041-03：注文番号形式・状態の値・実在しない日付・開始＞終了・メール255文字以上・ページ不正を全項目通知する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-041",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-122",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-031 手順8：承認は決済記録（承認・金額＝注文の合計・取引参照番号）・支払済・履歴を記録する",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-009",
+        "IF-016"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_payments.py::test_approved_payment_marks_paid_and_records_once"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-031 手順8：承認は決済記録（承認・金額＝注文の合計・取引参照番号）・支払済・履歴を記録する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-123",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-031-06：否認は決済記録（否認）だけを残し、注文受付のまま",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-009",
+        "IF-016"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_payments.py::test_declined_payment_keeps_created_and_records_decline"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-031-06：否認は決済記録（否認）だけを残し、注文受付のまま。再度支払える。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-124",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-031-07・IF-01-EXC-04：接続不可・応答不正は連携エラーの決済記録（取引参照番号なし）を残し、注文受付のまま",
+      "requirement_id": "FR-031, NFR-OM-06",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-009",
+        "CMP-010",
+        "IF-016",
+        "IF-026"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_payments.py::test_integration_errors_record_error_and_keep_created"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-031-07・IF-01-EXC-04：接続不可・応答不正は連携エラーの決済記録（取引参照番号なし）を残し、注文受付のまま。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-125",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "手順7・11：待機上限を超えた応答は反映せず連携エラーとする（上限は設定値",
+      "requirement_id": "FR-031, NFR-OM-06",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-009",
+        "IF-016"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_payments.py::test_response_after_timeout_is_discarded"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "手順7・11：待機上限を超えた応答は反映せず連携エラーとする（上限は設定値。試験では短縮）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-126",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_delayed_response_within_limit_is_accepted",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-009",
+        "IF-016"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_payments.py::test_delayed_response_within_limit_is_accepted"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_delayed_response_within_limit_is_accepted",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-127",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-031-03〜05：指示不正・他人の注文・注文受付以外では決済要求を送信せず、データを変更しない",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-009",
+        "IF-016"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_payments.py::test_validation_target_and_state_errors_send_no_request"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-031-03〜05：指示不正・他人の注文・注文受付以外では決済要求を送信せず、データを変更しない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-128",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-SC-24：決済サービスへの要求は注文番号・決済金額・通貨・模擬決済指示だけ",
+      "requirement_id": "FR-031, NFR-SC-24",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-009",
+        "IF-026"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_payments.py::test_payment_request_contains_no_personal_information"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "NFR-SC-24：決済サービスへの要求は注文番号・決済金額・通貨・模擬決済指示だけ。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-129",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "手順7：取引参照番号「MOCK-」＋半角英数字16文字・処理日時（承認）、否認理由・処理日時（否認）以外は応答不正",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-009",
+        "IF-026"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_payments.py::test_response_format_validation"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "手順7：取引参照番号「MOCK-」＋半角英数字16文字・処理日時（承認）、否認理由・処理日時（否認）以外は応答不正。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-130",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMP-010：承認は取引参照番号（MOCK-＋英大文字・数字16文字）と処理日時、否認は否認理由 DECLINED と処理日時",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-010",
+        "IF-026"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_payments.py::test_mock_gateway_approves_and_declines"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "CMP-010：承認は取引参照番号（MOCK-＋英大文字・数字16文字）と処理日時、否認は否認理由 DECLINED と処理日時。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-131",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_gateway_is_resolved_from_settings_and_must_implement_interface",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-009",
+        "IF-026"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_payments.py::test_gateway_is_resolved_from_settings_and_must_implement_interface"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_gateway_is_resolved_from_settings_and_must_implement_interface",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-132",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_instruction_defaults_to_approve",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-009",
+        "IF-016"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_payments.py::test_instruction_defaults_to_approve"
+      ],
+      "criteria": [
+        "normal-case",
+        "exception"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_instruction_defaults_to_approve",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-133",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-060 手順4・10・11：正規化・既定値設定のうえ記載順に登録し、件数付きの監査ログ（成功）を1件記録する",
+      "requirement_id": "FR-060, NFR-SC-01, NFR-EN-04",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_load_registers_all_rows_with_defaults_and_audit"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-060 手順4・10・11：正規化・既定値設定のうえ記載順に登録し、件数付きの監査ログ（成功）を1件記録する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-134",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "同梱の定義ファイル（app/seed/initial_data.json）が違反なく投入でき、管理者は投入でのみ作成される",
+      "requirement_id": "FR-060, NFR-SC-15",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_bundled_initial_data_loads"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "同梱の定義ファイル（app/seed/initial_data.json）が違反なく投入でき、管理者は投入でのみ作成される。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-135",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-060-04：判定を中断せず全行・全項目の値域違反を記録し、何も登録しない",
+      "requirement_id": "FR-060, NFR-OM-13",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_value_domain_violations_are_all_reported_and_nothing_loaded"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-060-04：判定を中断せず全行・全項目の値域違反を記録し、何も登録しない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-136",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-060-05：定義ファイル内の重複は2回目以降の行、登録済みとの重複は追加投入（--reset なし）時だけ違反",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_uniqueness_reports_second_occurrence_and_existing_keys"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-060-05：定義ファイル内の重複は2回目以降の行、登録済みとの重複は追加投入（--reset なし）時だけ違反。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-137",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-060-05：参照先なし・4階層目以降・循環・同じ商品での分類の重複指定を違反とする",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_reference_depth_and_cycle_violations"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-060-05：参照先なし・4階層目以降・循環・同じ商品での分類の重複指定を違反とする。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-138",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "--reset なしの追加投入は登録済みの分類・商品・仕入先を参照先に含める",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_additional_load_can_reference_existing_rows"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "--reset なしの追加投入は登録済みの分類・商品・仕入先を参照先に含める。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-139",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-060 手順9・NFR-OM-04：--reset は監査ログ以外の全データ（注文・カート・トークン・セッション等）を削除する",
+      "requirement_id": "FR-060, NFR-OM-04",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_reset_deletes_all_business_data_but_keeps_audit_log"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-060 手順9・NFR-OM-04：--reset は監査ログ以外の全データ（注文・カート・トークン・セッション等）を削除する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-140",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "二重実行防止：同じ定義ファイルを --reset なしで再実行すると全行が業務キー重複となり、データは増えない",
+      "requirement_id": "FR-060, NFR-OM-13",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_rerun_without_reset_is_duplicate_and_adds_nothing"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "二重実行防止：同じ定義ファイルを --reset なしで再実行すると全行が業務キー重複となり、データは増えない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-141",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-060-03：UTF-8 でない・記載形式の誤りは解釈できない旨と理由を示す",
+      "requirement_id": "FR-060, NFR-EN-04",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_unparseable_files_are_input_errors"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "E-060-03：UTF-8 でない・記載形式の誤りは解釈できない旨と理由を示す。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-142",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_missing_file_is_reported",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_missing_file_is_reported"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_missing_file_is_reported",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-143",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-060-04/05 の通知：データ名・行番号・項目名・理由だけを全件示し、値（メール・パスワード・氏名）は示さない",
+      "requirement_id": "FR-060, NFR-SC-06, NFR-OM-13",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_command_reports_violations_without_values_and_audits_failure"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-060-04/05 の通知：データ名・行番号・項目名・理由だけを全件示し、値（メール・パスワード・氏名）は示さない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-144",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_command_success_prints_counts_only",
+      "requirement_id": "FR-060, NFR-SC-06",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_command_success_prints_counts_only"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_command_success_prints_counts_only",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-145",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-060-01：定義ファイル未指定・指定できない実行条件は終了コード2、監査ログに失敗を1件記録する",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_command_argument_errors_exit_2_and_audit_failure"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-060-01：定義ファイル未指定・指定できない実行条件は終了コード2、監査ログに失敗を1件記録する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-146",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_command_missing_file_exit_1",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_command_missing_file_exit_1"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_command_missing_file_exit_1",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-147",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-060-06：登録中のシステム障害は削除・登録を取り消し、システム障害の旨と監査ログ（失敗）を残す",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_command_system_error_rolls_back_and_audits"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-060-06：登録中のシステム障害は削除・登録を取り消し、システム障害の旨と監査ログ（失敗）を残す。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-148",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_integrity_error_during_insert_is_duplicate_business_error",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_integrity_error_during_insert_is_duplicate_business_error"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_integrity_error_during_insert_is_duplicate_business_error",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-149",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_reset_refuses_when_registry_differs",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_seed_loader.py::test_reset_refuses_when_registry_differs"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_reset_refuses_when_registry_differs",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-150",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "IF-002〜IF-005：会員登録 201、ログイン（トークン・有効期限・利用者情報）、本人照会、ログアウト 204 後は 401",
+      "requirement_id": "FR-001, FR-002, FR-003, FR-004, NFR-SC-08",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-002",
+        "IF-003",
+        "IF-004",
+        "IF-005"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_register_login_me_logout_flow"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "IF-002〜IF-005：会員登録 201、ログイン（トークン・有効期限・利用者情報）、本人照会、ログアウト 204 後は 401。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-151",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_login_failure_and_input_error_bodies",
+      "requirement_id": "FR-002",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-003"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_login_failure_and_input_error_bodies"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_login_failure_and_input_error_bodies",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-152",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-02・CMN-03：未ログイン・期限切れ・失効は401、区分違いは403",
+      "requirement_id": "NFR-SC-03, NFR-SC-08",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-004",
+        "IF-001"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_authentication_and_role_checks"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "CMN-02・CMN-03：未ログイン・期限切れ・失効は401、区分違いは403。認証不要の操作では不正トークンを無視する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-03",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-153",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "IF-001：UTF-8 の JSON、要求ID（X-Request-ID）の引継ぎ、no-store、未定義パス 404・未定義メソッド 405",
+      "requirement_id": "NFR-SC-10, NFR-EN-04, NFR-OM-18",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-001"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_common_contract_headers_and_undefined_paths"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "IF-001：UTF-8 の JSON、要求ID（X-Request-ID）の引継ぎ、no-store、未定義パス 404・未定義メソッド 405。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-154",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_unparseable_body_is_validation_error_on_body",
+      "requirement_id": "FR-021, NFR-SC-10",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-001",
+        "IF-010"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_unparseable_body_is_validation_error_on_body"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_unparseable_body_is_validation_error_on_body",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-155",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-SC-10：システムエラーは利用者向けの文言だけを返し、例外メッセージ・スタックトレースを含めない",
+      "requirement_id": "FR-021, NFR-SC-10",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-001"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_system_error_hides_internal_details"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "NFR-SC-10：システムエラーは利用者向けの文言だけを返し、例外メッセージ・スタックトレースを含めない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-156",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_catalog_endpoints",
+      "requirement_id": "FR-010, FR-011, FR-012, NFR-EN-04",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-006",
+        "IF-007",
+        "IF-008"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_catalog_endpoints"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_catalog_endpoints",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-010",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-157",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_cart_endpoints",
+      "requirement_id": "FR-020, FR-021, FR-022, FR-023, FR-024, FR-025",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-009",
+        "IF-010",
+        "IF-011",
+        "IF-012",
+        "IF-013",
+        "IF-014"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_cart_endpoints"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_cart_endpoints",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-158",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_order_endpoints",
+      "requirement_id": "FR-030, FR-031, FR-032, FR-033, FR-034",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-015",
+        "IF-016",
+        "IF-017",
+        "IF-018",
+        "IF-019"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_order_endpoints"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_order_endpoints",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-159",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_payment_error_statuses",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-016"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_payment_error_statuses"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_payment_error_statuses",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-160",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_admin_endpoints",
+      "requirement_id": "FR-040, FR-041, FR-042, FR-043, FR-044, FR-045",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-020",
+        "IF-021",
+        "IF-022",
+        "IF-023",
+        "IF-024",
+        "IF-025"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_admin_endpoints"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_admin_endpoints",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-161",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-18：識別子として解釈できない（桁数過多の）注文IDは対象なし 404 とし、500 にしない",
+      "requirement_id": "FR-033",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-018"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_order_id_with_more_than_4300_digits_is_not_found"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "CMN-18：識別子として解釈できない（桁数過多の）注文IDは対象なし 404 とし、500 にしない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-033",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-162",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "--reset 等で利用者が削除された後のトークンは認証エラー",
+      "requirement_id": "FR-004",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-005"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_deleted_user_token_is_authentication_error"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "--reset 等で利用者が削除された後のトークンは認証エラー。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-004",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-163",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-32・UI-25：税込価格を主表示し税抜価格を併記する（例「1,100円（税込）／1,000円（税抜）」）",
+      "requirement_id": "NFR-LG-02, SCR-010",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_presentation.py::test_price_pair_shows_tax_included_first"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "CMN-32・UI-25：税込価格を主表示し税抜価格を併記する（例「1,100円（税込）／1,000円（税抜）」）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-02",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-164",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "UI-23／UI-24／UI-32：金額は3桁区切り＋円、日時は JST の YYYY/MM/DD HH:MM、未設定は「－」",
+      "requirement_id": "FR-033, SCR-010",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_presentation.py::test_amount_datetime_and_unset_formats"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "UI-23／UI-24／UI-32：金額は3桁区切り＋円、日時は JST の YYYY/MM/DD HH:MM、未設定は「－」。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-033",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-165",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "UI-27／UI-33：コード値ではなく表示名",
+      "requirement_id": "FR-033, FR-042, SCR-010, SCR-103",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_presentation.py::test_display_names_and_postal_code"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "UI-27／UI-33：コード値ではなく表示名。郵便番号は 123-4567 形式。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-033",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-166",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_form_helper_filters",
+      "requirement_id": "FR-033, SCR-010",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_presentation.py::test_form_helper_filters"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "test_form_helper_filters",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-033",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-167",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "IF-001：日時は +09:00 付き秒精度の ISO 8601、日付は YYYY-MM-DD、なしは null、データクラスは項目名のまま",
+      "requirement_id": "NFR-EN-04, FR-033",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-001"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_presentation.py::test_json_representation_rules"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "IF-001：日時は +09:00 付き秒精度の ISO 8601、日付は YYYY-MM-DD、なしは null、データクラスは項目名のまま。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-EN-04",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-168",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-003-OP01：登録後は SCR-004 へ遷移し完了メッセージを表示する（自動ログインしない）",
+      "requirement_id": "FR-001, SCR-003",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-001"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_register_screen_success_goes_to_login_without_auto_login"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-003-OP01：登録後は SCR-004 へ遷移し完了メッセージを表示する（自動ログインしない）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-169",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-001-01／02：入力エラーは全項目を表示し、入力値（パスワードを除く）を保持して再表示する",
+      "requirement_id": "FR-001, SCR-003",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-001"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_register_screen_errors_keep_inputs_except_passwords"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-001-01／02：入力エラーは全項目を表示し、入力値（パスワードを除く）を保持して再表示する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-170",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-002 手順9：戻り先があればその画面、なければ購入者は SCR-001、管理者は SCR-102 へ遷移する",
+      "requirement_id": "FR-002, SCR-004",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-002"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_login_screen_redirects_by_role_and_honors_safe_next"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-002 手順9：戻り先があればその画面、なければ購入者は SCR-001、管理者は SCR-102 へ遷移する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-171",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "戻り先（オープンリダイレクト防止）：同一サイト内の画面パスだけを採用する",
+      "requirement_id": "FR-002, SCR-004",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "SEQ-002"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_return_path_accepts_only_same_site_screens"
+      ],
+      "criteria": [
+        "normal-case"
+      ],
+      "database_strategy": "NOT_APPLICABLE",
+      "expected_result": "戻り先（オープンリダイレクト防止）：同一サイト内の画面パスだけを採用する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-172",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_login_screen_errors",
+      "requirement_id": "FR-002, SCR-004",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-002"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_login_screen_errors"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_login_screen_errors",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-173",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "UI-20：ログアウトすると SCR-001 へ遷移し「ログアウトしました",
+      "requirement_id": "FR-003, SCR-901",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-003"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_logout_screen"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "UI-20：ログアウトすると SCR-001 へ遷移し「ログアウトしました。」を表示する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-003",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-174",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-02／03：未ログインは SCR-004（戻り先付き）、区分違いは SCR-901（権限なし 403）",
+      "requirement_id": "FR-020, FR-004, NFR-SC-03, SCR-004, SCR-901",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-004",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_screen_access_control"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "CMN-02／03：未ログインは SCR-004（戻り先付き）、区分違いは SCR-901（権限なし 403）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-175",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-SC-09・CMN-10：最終操作から29分59秒は継続、30分経過で切断し SCR-004 へ（戻り先・切断メッセージ付き）",
+      "requirement_id": "NFR-SC-09, FR-020, SCR-004",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_idle_timeout_thirty_minutes_boundary"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "security",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "NFR-SC-09・CMN-10：最終操作から29分59秒は継続、30分経過で切断し SCR-004 へ（戻り先・切断メッセージ付き）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-09",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-176",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_session_without_last_activity_is_disconnected",
+      "requirement_id": "NFR-SC-09, FR-020",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_session_without_last_activity_is_disconnected"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_session_without_last_activity_is_disconnected",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-09",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-177",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-US-10・CMN-22：同じ送信トークンの再送は1回分だけ反映し、先行要求の結果画面へ誘導する",
+      "requirement_id": "NFR-US-10, FR-021",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-015",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_duplicate_submission_is_applied_once"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "NFR-US-10・CMN-22：同じ送信トークンの再送は1回分だけ反映し、先行要求の結果画面へ誘導する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-10",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-178",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "他のセッションのトークン・形式不正のトークンは受け付けず SCR-901（403）",
+      "requirement_id": "NFR-US-10, NFR-SC-05, FR-021, SCR-901",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-015",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_invalid_or_foreign_submission_token_is_rejected"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "他のセッションのトークン・形式不正のトークンは受け付けず SCR-901（403）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-10",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-179",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "処理中の重複要求が待機上限を超えたら SCR-901（500）",
+      "requirement_id": "NFR-US-10, FR-021, SCR-901",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-015",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_guard_wait_timeout_and_vanished_token"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "security",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "処理中の重複要求が待機上限を超えたら SCR-901（500）。待 機中にトークンが消えた（--reset）場合はログイン状態の喪失。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-10",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-180",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_guard_records_result_and_expires_old_tokens",
+      "requirement_id": "NFR-US-10",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-015"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_guard_records_result_and_expires_old_tokens"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_guard_records_result_and_expires_old_tokens",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-10",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-181",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-SC-10：SCR-901 は利用者向けの文言だけを表示する（404・403・500・CSRF 失敗）",
+      "requirement_id": "NFR-SC-10, SCR-901",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_error_pages_do_not_expose_internals"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "invalid-input",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "NFR-SC-10：SCR-901 は利用者向けの文言だけを表示する（404・403・500・CSRF 失敗）。/api は JSON。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-182",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-SC-05：画面からの更新・ログインは他サイトから送信させた要求を受け付けない（CSRF 検証失敗は 403）",
+      "requirement_id": "NFR-SC-05, SCR-004",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_csrf_is_enforced_for_screen_posts"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "NFR-SC-05：画面からの更新・ログインは他サイトから送信させた要求を受け付けない（CSRF 検証失敗は 403）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-05",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-183",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "NFR-SC-05：画面に出力する値に含まれるスクリプトは実行されない（エスケープ）",
+      "requirement_id": "NFR-SC-05, FR-011",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_output_is_escaped"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "NFR-SC-05：画面に出力する値に含まれるスクリプトは実行されない（エスケープ）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-05",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-184",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "EC-029：応答時の保存でセッション行が消えていた（--reset）場合は 400 にせず、ログイン要の操作は SCR-004 へ",
+      "requirement_id": "FR-003, NFR-SC-09",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "EC-029"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_lost_session_row_is_treated_as_logged_out"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "EC-029：応答時の保存でセッション行が消えていた（--reset）場合は 400 にせず、ログイン要の操作は SCR-004 へ。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-003",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-185",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_auth_screens_reject_other_methods",
+      "requirement_id": "FR-001, FR-002, SCR-003",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_auth_screens_reject_other_methods"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_auth_screens_reject_other_methods",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-186",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "--reset ????????????????????????????????????????? SCR-004??",
+      "requirement_id": "FR-002, SCR-004",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_auth.py::test_deleted_user_session_is_logged_out_on_screen"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "--reset ????????????????????????????????????????? SCR-004??",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-187",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-001：商品分類一覧と検索結果",
+      "requirement_id": "FR-011, FR-010, NFR-LG-02, SCR-001",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-004"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_product_list_shows_categories_prices_and_stock"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-001：商品分類一覧と検索結果。価格は税込主・税抜併記（総額表示）、在庫有無を表示する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-188",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "E-011-01：検索条件の誤りは画面で通知し、入力値を保持する",
+      "requirement_id": "FR-011, SCR-001",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-004"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_product_list_search_errors_and_empty_result"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "E-011-01：検索条件の誤りは画面で通知し、入力値を保持する。0件は「該当する商品はありません。」。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-189",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_product_list_pager_keeps_conditions",
+      "requirement_id": "FR-011, SCR-001",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-004"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_product_list_pager_keeps_conditions"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_product_list_pager_keeps_conditions",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-190",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-002：商品詳細（規格・税込／税抜価格・在庫）",
+      "requirement_id": "FR-012, SCR-002, SCR-901",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-004"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_product_detail_and_not_found"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-002：商品詳細（規格・税込／税抜価格・在庫）。非公開・存在しない商品は SCR-901（対象なし 404）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-191",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "CMN-18：解釈できない（桁数過多の）商品IDは SCR-901（対象なし 404）とし、500 にしない",
+      "requirement_id": "FR-012, SCR-901",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_product_detail_with_more_than_4300_digit_id_is_not_found"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "CMN-18：解釈できない（桁数過多の）商品IDは SCR-901（対象なし 404）とし、500 にしない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-192",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-002 カートに入れる：成功・数量の入力エラー・上限超過・在庫不足の文言（UI要件）と、商品詳細に留まること",
+      "requirement_id": "FR-021, SCR-002",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-005"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_add_to_cart_messages"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-002 カートに入れる：成功・数量の入力エラー・上限超過・在庫不足の文言（UI要件）と、商品詳細に留まること。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-193",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-021 手順7（QR-IMP-003）：4301桁の整数の数量は 合算数量が10を超えるため上限超過の業務エラーとし、500 にしない",
+      "requirement_id": "FR-021, SCR-002",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-005"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_add_to_cart_with_huge_quantity_is_limit_error_not_system_error"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "invalid-input",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-021 手順7（QR-IMP-003）：4301桁の整数の数量は 合算数量が10を超えるため上限超過の業務エラーとし、500 にしない。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-194",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "FR-021 手順4（QR-IMP-003）：4301桁の在庫単位IDは該当する在庫単位がなく対象なし（SCR-901 404）とする",
+      "requirement_id": "FR-021, SCR-901",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-005"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_add_to_cart_with_huge_sku_id_is_not_found_not_system_error"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "FR-021 手順4（QR-IMP-003）：4301桁の在庫単位IDは該当する在庫単位がなく対象なし（SCR-901 404）とする。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-195",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-005：0件は「カートに商品がありません",
+      "requirement_id": "FR-020, FR-026, SCR-005",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-005"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_cart_screen_amounts_and_empty_message"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-005：0件は「カートに商品がありません。」。金額内訳6項目と明細（税抜）を表示する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-196",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-005 数量を変更（FR-022）：成功・入力エラー・在庫不足・上限超過の文言を表示し、カートに留まる",
+      "requirement_id": "FR-022, SCR-005",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-005"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_cart_quantity_change_screen"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-005 数量を変更（FR-022）：成功・入力エラー・在庫不足・上限超過の文言を表示し、カートに留まる。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-022",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-197",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-005 削除（FR-023）：削除してカートに留まり「カートから削除しました",
+      "requirement_id": "FR-023, SCR-005",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-005"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_cart_item_delete_screen"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-005 削除（FR-023）：削除してカートに留まり「カートから削除しました。」。削除済み明細は SCR-901（404）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-023",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-198",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-005-OP03：クーポンの業務エラー文言（存在しない・期間前・期間終了・最低購入金額・適用中）と適用・解除",
+      "requirement_id": "FR-024, FR-025, SCR-005",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-006"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_coupon_screen_messages"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-005-OP03：クーポンの業務エラー文言（存在しない・期間前・期間終了・最低購入金額・適用中）と適用・解除。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-024",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-199",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-006：受取人氏名の初期値は氏名、確認文言に合計",
+      "requirement_id": "FR-030, SCR-006, SCR-007",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_checkout_flow"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-006：受取人氏名の初期値は氏名、確認文言に合計。確定後は SCR-007（注文番号・合計）へ遷移する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-200",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-006-OP01：在庫不足は不足する全在庫単位、非公開・クーポン期間・最低購入金額は理由と操作を表示する",
+      "requirement_id": "FR-030, SCR-006",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-007"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_checkout_business_error_messages"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-006-OP01：在庫不足は不足する全在庫単位、非公開・クーポン期間・最低購入金額は理由と操作を表示する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-201",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-008：否認・連携エラーは本画面に理由、承認は SCR-010 へ遷移し「支払が完了しました",
+      "requirement_id": "FR-031, SCR-008, SCR-010",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-008"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_payment_screen"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-008：否認・連携エラーは本画面に理由、承認は SCR-010 へ遷移し「支払が完了しました。」。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-202",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_payment_post_after_status_change_redirects_to_detail",
+      "requirement_id": "FR-031, SCR-010",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-008"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_payment_post_after_status_change_redirects_to_detail"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_payment_post_after_status_change_redirects_to_detail",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-203",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-009／SCR-010：履歴一覧・詳細（決済記録は表示しない）とキャンセル（支払済は返金の案内を併記）",
+      "requirement_id": "FR-032, FR-033, FR-034, SCR-009, SCR-010",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-009",
+        "SEQ-010"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_shop.py::test_order_history_detail_and_cancel"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-009／SCR-010：履歴一覧・詳細（決済記録は表示しない）とキャンセル（支払済は返金の案内を併記）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-032",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-204",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-101：全在庫単位（非公開・在庫0を含む）を表示し、仕入先の選択肢・条件の保持・入力エラー・0件表示を行う",
+      "requirement_id": "FR-040, SCR-101",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-011"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_admin.py::test_sku_list_screen"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-101：全在庫単位（非公開・在庫0を含む）を表示し、仕入先の選択肢・条件の保持・入力エラー・0件表示を行う。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-205",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-102：注文一覧の検索と、注文詳細の「注文一覧へ戻る」で検索条件を復元する",
+      "requirement_id": "FR-041, SCR-102",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-012"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_admin.py::test_order_list_screen_and_restored_query"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-102：注文一覧の検索と、注文詳細の「注文一覧へ戻る」で検索条件を復元する。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-041",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-206",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-103：購入者情報・決済記録（結果の表示名）・操作可否",
+      "requirement_id": "FR-042, NFR-SC-24, SCR-103",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-012"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_admin.py::test_order_detail_screen_shows_buyer_and_payments"
+      ],
+      "criteria": [
+        "normal-case",
+        "security",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-103：購入者情報・決済記録（結果の表示名）・操作可否。存在しない注文は SCR-901（404）。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-042",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-207",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "SCR-103：出荷登録（伝票番号の入力エラー・状態不正の文言）と配達完了登録",
+      "requirement_id": "FR-043, FR-044, SCR-103",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-012"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_admin.py::test_ship_and_deliver_screens"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "SCR-103：出荷登録（伝票番号の入力エラー・状態不正の文言）と配達完了登録。",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-043",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-208",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_admin_cancel_screen",
+      "requirement_id": "FR-045, SCR-103",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "SEQ-010"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_admin.py::test_admin_cancel_screen"
+      ],
+      "criteria": [
+        "normal-case",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_admin_cancel_screen",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-045",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-209",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "test_admin_screens_reject_buyers_and_visitors",
+      "requirement_id": "FR-040, FR-041, SCR-101, SCR-102",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_web_admin.py::test_admin_screens_reject_buyers_and_visitors"
+      ],
+      "criteria": [
+        "normal-case",
+        "invalid-input",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "test_admin_screens_reject_buyers_and_visitors",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    },
+    {
+      "case_id": "UT-EX-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "同一在庫単位への10並列の注文確定を10回繰り返す負荷・耐久実測",
+      "requirement_id": "NFR-PF-07",
+      "related_adr": null,
+      "related_design_ids": [
+        "DES-009",
+        "DES-010",
+        "CMP-008"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATABLE",
+      "test_nodes": [],
+      "criteria": [
+        "boundary-value"
+      ],
+      "database_strategy": "CONTAINER",
+      "procedure": "初期在庫数量5の在庫単位を1個ずつカートに入れた購入者10人が注文確定を同時送信（10並列）し、各回終了後に在庫数量・注文件数・注文明細の数量合計を確認する。これを10回繰り返す。",
+      "expected_result": "10回すべてで在庫数量0以上、引当合計5以下、成功5件・在庫不足5件。",
+      "execution_conditions": [
+        "ENV-01",
+        "3年後データ量または全機能の実行後ログ"
+      ],
+      "execution_scope": {
+        "category": "LOAD",
+        "basis_requirement_id": "NFR-PF-07",
+        "reason": "負荷・耐久の実測（10並列×10回）。今回の比較実験ではケース設計まで。機能観点（在庫が0未満にならない・在庫不足の通知）は UT の FUNCTIONAL ケースと結合試験で実施する"
+      }
+    },
+    {
+      "case_id": "UT-EX-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "3年後データ量での一覧照会の応答件数の性能実測",
+      "requirement_id": "NFR-PF-08",
+      "related_adr": null,
+      "related_design_ids": [
+        "DES-009",
+        "DES-010",
+        "CMP-005"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATABLE",
+      "test_nodes": [],
+      "criteria": [
+        "boundary-value"
+      ],
+      "database_strategy": "CONTAINER",
+      "procedure": "3年後データ量を投入した ENV-01 で FR-011・FR-032・FR-040・FR-041 の先頭・最終ページと FR-010 を照会し、1回の応答件数を数える。",
+      "expected_result": "各一覧の1回の応答が50件以下（商品分類一覧は45件以下）。",
+      "execution_conditions": [
+        "ENV-01",
+        "3年後データ量または全機能の実行後ログ"
+      ],
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-08",
+        "reason": "大規模データを前提とする性能実測。今回の比較実験ではケース設計まで（ページサイズ20／50件の機能規則は FR-011・FR-040 等の FUNCTIONAL ケースで実施）"
+      }
+    },
+    {
+      "case_id": "UT-EX-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "全機能実行後のログ全行の運用実測（解析可否・必須項目の有無）",
+      "requirement_id": "NFR-OM-01",
+      "related_adr": null,
+      "related_design_ids": [
+        "DES-009",
+        "DES-010",
+        "CMP-013"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATABLE",
+      "test_nodes": [],
+      "criteria": [
+        "boundary-value"
+      ],
+      "database_strategy": "CONTAINER",
+      "procedure": "ENV-01 で全機能を1回以上実行した後に出力されたログ全行を機械的に解析し、要求ごとのログに必須の情報が含まれることを確認する。",
+      "expected_result": "全行が機械的に解析でき、要求ごとのログの全件に必須の情報（未ログイン時の利用者を除く）が含まれる。",
+      "execution_conditions": [
+        "ENV-01",
+        "3年後データ量または全機能の実行後ログ"
+      ],
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "運用環境でのログ全行の運用実測。今回の比較実験ではケース設計まで（JSONログの必須項目・許可リストの機能規則は FUNCTIONAL ケースで実施）"
+      }
+    },
+    {
+      "case_id": "UT-210",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "title": "FR-021 手順7・E-021-05／IF-010（SR-IMPL-001）：同一在庫単位が既にカートにある状態で4300桁の整数の数量を追加すると、合算数量（4301桁）が10を超えるため 409 QUANTITY_LIMIT_EXCEEDED とし、カートを変更しない（500 にしない）",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "related_design_ids": [
+        "CMP-002",
+        "IF-001",
+        "IF-010"
+      ],
+      "test_level": "UNIT",
+      "execution_type": "AUTOMATED",
+      "test_nodes": [
+        "tests/unit/test_unit_api.py::test_add_with_4300_digit_quantity_whose_combined_quantity_has_4301_digits_is_limit_error"
+      ],
+      "criteria": [
+        "normal-case",
+        "boundary-value",
+        "exception",
+        "database"
+      ],
+      "database_strategy": "CONTAINER",
+      "expected_result": "POST /api/cart/items（既存1個の在庫単位へ数量 10^4300−1）は 409、error.code=QUANTITY_LIMIT_EXCEEDED、context={sku_id: 対象の在庫単位ID, limit: 10, current_quantity: 1, requested_quantity: 合算数量 10^4300}（E-021-05 の出力：対象の在庫単位ID・上限数量10・現在のカート内数量・要求後の数量＝合算数量、IF-010 の Error Contract）。カートは変更しない（明細の数量は1のまま）。",
+      "gap_fill": {
+        "added_at_round": 3,
+        "source": "reports/security-review/security-review-report.md SR-IMPL-001（LOW）",
+        "reason": "INITIAL 計画は4301桁以上の入力値（UT-023・UT-071・UT-161・UT-191・UT-193・UT-194）を扱ったが、入力は変換上限内（4300桁）で既存数量との加算結果が4301桁になる境界（合算数量の桁あふれ）を欠いていた。FR-021 手順7・E-021-05 と IF-010 の Error Contract から期待値を導出し、既存ケースは変更せず追加する。"
+      },
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "要件の機能規則を単体試験で検証する（実施対象：FUNCTIONAL）"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "signature": {"origin_phase": "REQUIREMENTS", "classification": "REQUIREMENT_ERROR", "artifact": "docs/requirements/use-cases/UC-002.md", "requirement_reference": "FR-004", "test_case": "", "stable_error_type": "requirements_quality_inconsistency"},
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "SDD-MC-20261217-001-req-qr-0",
+  "validation_result": "reports/quality-review/validation-result.json",
+  "repair": "",
+  "impact": "QR-REQ-001: UC-002 ALT-01/AC-UC-002-003とUI-06/FR-004(ASM-REQ-10)の管理者氏名表示が不整合。設計・結合試験の解釈が不定",
+  "recommended_route": "REQUIREMENTS"
+}

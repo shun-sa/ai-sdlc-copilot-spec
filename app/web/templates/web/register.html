@@ -1,0 +1,41 @@
+{# trace: CMP-001, IF-028, SEQ-001 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block content %}
+<p>会員登録後、ログイン画面からログインしてください。</p>
+<form class="form" method="post" action="{% url 'web:register' %}" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="submission_token" value="{% submission_token %}">
+  {% with error=errors|field_error:"email" %}
+  <div class="field">
+    <label for="register-email">メールアドレス<span class="required">（必須）</span></label>
+    <input type="email" id="register-email" name="email" value="{{ values.email }}" autocomplete="email" required{% if error %} aria-invalid="true" aria-describedby="register-email-error"{% endif %}>
+    {% if error %}<p class="field-error" id="register-email-error">{{ error }}</p>{% endif %}
+  </div>
+  {% endwith %}
+  {% with error=errors|field_error:"password" %}
+  <div class="field">
+    <label for="register-password">パスワード<span class="required">（必須）</span></label>
+    <input type="password" id="register-password" name="password" value="" autocomplete="new-password" required aria-describedby="register-password-rule{% if error %} register-password-error{% endif %}"{% if error %} aria-invalid="true"{% endif %}>
+    <p class="field-hint" id="register-password-rule">8〜64文字で、英字と数字をそれぞれ1文字以上含めてください。メールアドレスと同じ文字列（英字の大文字・小文字の違いは区別しない）は使用できません。</p>
+    {% if error %}<p class="field-error" id="register-password-error">{{ error }}</p>{% endif %}
+  </div>
+  {% endwith %}
+  {% with error=errors|field_error:"password_confirmation" %}
+  <div class="field">
+    <label for="register-password-confirmation">パスワード（確認）<span class="required">（必須）</span></label>
+    <input type="password" id="register-password-confirmation" name="password_confirmation" value="" autocomplete="new-password" required{% if error %} aria-invalid="true" aria-describedby="register-password-confirmation-error"{% endif %}>
+    {% if error %}<p class="field-error" id="register-password-confirmation-error">{{ error }}</p>{% endif %}
+  </div>
+  {% endwith %}
+  {% with error=errors|field_error:"name" %}
+  <div class="field">
+    <label for="register-name">氏名<span class="required">（必須）</span></label>
+    <input type="text" id="register-name" name="name" value="{{ values.name }}" autocomplete="name" required{% if error %} aria-invalid="true" aria-describedby="register-name-error"{% endif %}>
+    {% if error %}<p class="field-error" id="register-name-error">{{ error }}</p>{% endif %}
+  </div>
+  {% endwith %}
+  <div class="actions"><button type="submit">登録する</button></div>
+</form>
+<p><a href="{% url 'web:login' %}">ログイン画面へ</a></p>
+{% endblock %}

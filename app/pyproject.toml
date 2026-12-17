@@ -1,0 +1,28 @@
+# trace: DES-002, DES-009
+[project]
+name = "minicommerce"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = ["staticfiles"]
+
+[tool.ruff.lint]
+# PEP 8 相当（E/W）、未使用コード（F）、import 整理（I）、バグになりやすい書き方（B）、
+# 簡略化（SIM）、禁止API（TID251：業務コードでの現在時刻の直接取得）
+select = ["E", "W", "F", "I", "B", "SIM", "TID", "UP", "C4"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"*/migrations/*.py" = ["E501"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"datetime.datetime.now".msg = "業務の現在時刻は core.clock.now() から取得する（DES-004 依存ルール）"
+"datetime.datetime.utcnow".msg = "業務の現在時刻は core.clock.now() から取得する（DES-004 依存ルール）"
+"datetime.datetime.today".msg = "業務の現在時刻は core.clock.now() から取得する（DES-004 依存ルール）"
+"django.utils.timezone.now".msg = "業務の現在時刻は core.clock.now() から取得する（DES-004 依存ルール）"
+
+[tool.ruff.lint.isort]
+known-first-party = ["config", "core", "accounts", "catalog", "cart", "orders", "payments", "operations", "pricing", "web", "api"]

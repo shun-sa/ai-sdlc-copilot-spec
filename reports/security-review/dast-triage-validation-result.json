@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "validation_kind": "DYNAMIC_SECURITY_TRIAGE",
+  "audit_scope": "INTEGRATION_TEST",
+  "run_id": "SDD-MC-20261217-001",
+  "raw_sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+  "report": {
+    "path": "reports/security-review/dast-triage-report.json",
+    "sha256": "2af44a2321f9eb9a37cd374f3a0bd79cbb073ecee6b2da98eec2fd2bb983013e"
+  },
+  "finding_ids": [
+    "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd"
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "status": "PASS",
+  "reviewer": "SecurityReview Agent",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "run_id": "SDD-MC-20261217-001",
+  "audit_scope": "ARCHITECTURE",
+  "review_trigger": "DESIGN_REQUIRED QR-IMP-006（NUL 入力の扱い）に対する ARCHITECTURE 設計修正（DES-008 EC-032〜EC-037、DES-005/006/007/009/010、TASK）後の独立再監査。正本・コードは修正していない",
+  "generated_at": "2026-12-17T20:49:36+09:00",
+  "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+  "design_manifest": {
+    "path": "reports/architecture/design-manifest.json",
+    "sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+    "design_documents": [
+      {
+        "path": "docs/architecture/system-architecture.md",
+        "sha256": "d4a1fc592c2ecd5dc0ad58896ec431b1005f1fe8e48c434d93b28b95fb033e52"
+      },
+      {
+        "path": "docs/architecture/technology-stack.md",
+        "sha256": "023dfbb03f25ac1bf14766a7fb82b1438e02c7021925c2eed1df6be9253a347e"
+      },
+      {
+        "path": "docs/architecture/data-model.md",
+        "sha256": "b3a0e85946797ea58c40afadf1db1ee19ee69fc668389360d9f8786043eab669"
+      },
+      {
+        "path": "docs/architecture/component-design.md",
+        "sha256": "d10a0de593ceab443044e2ab49a4ddf231bf1d59f01724774619c69fa4aa03e7"
+      },
+      {
+        "path": "docs/architecture/interface-contract.md",
+        "sha256": "da0f820b034ec5a9a3fa32f73dc70237770c1d3735c7c5d47d7806b52ca9d9ff"
+      },
+      {
+        "path": "docs/architecture/data-flow.md",
+        "sha256": "5379a71deca070c26936a2ba7e390a71c980afb278eee8c2398a1aa6eca2316f"
+      },
+      {
+        "path": "docs/architecture/sequence-diagrams.md",
+        "sha256": "5472b0faefb4dbb3a9e6d0271b502116d908eda2de2d1c499fe286ef82fcc6bf"
+      },
+      {
+        "path": "docs/architecture/error-handling.md",
+        "sha256": "8c5a4e404c5a36095dff6e4552c293d1b1850bddfa304482365c79ae0a400365"
+      },
+      {
+        "path": "docs/architecture/non-functional-design.md",
+        "sha256": "75e67ea91fb3bb275419ae1b3e0b676b59877defafcda3466232298bc79c8eea"
+      },
+      {
+        "path": "docs/architecture/test-strategy.md",
+        "sha256": "b8afd10499bcc846901017b9e075ea66575f2bf6bd04347023fa93b15e7b7e67"
+      },
+      {
+        "path": "docs/architecture/implementation-task-list.md",
+        "sha256": "db60aa1ea8c237f20036913e9faead8d63dfedf34381db0b3d94390e9d5d0ee6"
+      }
+    ],
+    "gate": {
+      "path": "reports/architecture/architecture-gate.json",
+      "sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+      "status": "PASS",
+      "bound_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+      "note": "旧 manifest 束縛。親が再発行（OBS-ARC-GATE-01）"
+    },
+    "validation": {
+      "path": "reports/architecture/validation-result.json",
+      "sha256": "11878406358c23af9d151724d1d85c40eab219b1a720a9c2b81ea42893368d21",
+      "status": "PASS"
+    }
+  },
+  "policy": {
+    "path": ".github/skills/security-review/policy/security-review-policy.yaml",
+    "sha256": "24e6d8dbb2796a6edc092d747f2f36acbf48cdc3fa620a89ada7943dac2c659e",
+    "effective_policy": "workflow_profile.effective_policy(root, policy, 'security-review')"
+  },
+  "criteria_source": {
+    "directory": ".github/skills/security-review/criteria",
+    "pattern": "*.criterion.md",
+    "loaded": 8,
+    "files": [
+      {
+        "name": "authentication-authorization.criterion.md",
+        "sha256": "7dee7b307a9e75835776a569be0b5a830d46d09d1b5b36eb406cc2d421fb25b5"
+      },
+      {
+        "name": "cross-phase-security-consistency.criterion.md",
+        "sha256": "c29fb17611333b097a5708211d6e5bf3a3c5c12e7f911186f565296cdde6c6f5"
+      },
+      {
+        "name": "data-protection.criterion.md",
+        "sha256": "6cfd43f6f48b5dedfe309dac4d59d4985d66bbfccabb1729ad64c160a9cf389e"
+      },
+      {
+        "name": "dependency-configuration.criterion.md",
+        "sha256": "76c33a999e701f0ec5bf3b4de574326063567c8af83cc82abd79bce1c0e37cd6"
+      },
+      {
+        "name": "error-logging.criterion.md",
+        "sha256": "189c612820014c5ca253c1b58e05fd4449ff24ec9df665f06adebe5c3c110464"
+      },
+      {
+        "name": "input-validation-injection.criterion.md",
+        "sha256": "6047bd91681fb4d1d3527d0fa2c7338415679e6332dece97387d0605f5df8395"
+      },
+      {
+        "name": "secret-credentials.criterion.md",
+        "sha256": "7314548f088ac5b5c0846e6c925c8091da75eb5d198ebc1d336f1b4554be8f1d"
+      },
+      {
+        "name": "security-test-coverage.criterion.md",
+        "sha256": "d5b5367dd5729c6ee8d0bd89e8bf757020192e55d79c79f4406fe65cf8fae48c"
+      }
+    ]
+  },
+  "input_packet": {
+    "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/7364b0e89b657dc48d61d40dd80ce03ce4d1a87eadb9e14d43be3a00c674cdc9.json",
+    "sha256": "784af00af0bbe88925ef5fb90a937b32411b4d013d4dacfe397495d2f551a209",
+    "run_id": "SDD-MC-20261217-001",
+    "scope": "ARCHITECTURE"
+  },
+  "input_packet_verification": {
+    "method": "evidence_tools.packet_errors",
+    "errors": [],
+    "current_pointer": "reports/assurance-inputs/current-ARCHITECTURE.json",
+    "files_indexed": 244,
+    "packet_sha256_matches_request": true,
+    "predecessor": {
+      "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/3ab17650f33aa0a97c5cbc7e802a749502a4a3439785e0c339c26bdf2e4139d4.json",
+      "sha256": "237838856e9aed466a6434fe290bb8b926597e53787b9c7e731b537643cbe4da",
+      "run_id": "SDD-MC-20261217-001",
+      "scope": "ARCHITECTURE"
+    },
+    "changed_vs_predecessor": [
+      "app/.dockerignore",
+      "app/accounts/services.py",
+      "app/accounts/validators.py",
+      "app/cart/services.py",
+      "app/catalog/services.py",
+      "app/core/text.py",
+      "app/operations/seed_loader.py",
+      "app/orders/services.py",
+      "app/payments/services.py",
+      "app/web/middleware.py",
+      "app/web/views/auth.py",
+      "docs/architecture/component-design.md",
+      "docs/architecture/data-flow.md",
+      "docs/architecture/error-handling.md",
+      "docs/architecture/implementation-task-list.md",
+      "docs/architecture/interface-contract.md",
+      "docs/architecture/non-functional-design.md",
+      "docs/architecture/sequence-diagrams.md",
+      "docs/architecture/test-strategy.md",
+      "reports/architecture/architecture-gate.json",
+      "reports/architecture/cross-artifact-consistency.json",
+      "reports/architecture/design-manifest.json",
+      "reports/architecture/producer-result.json",
+      "reports/architecture/validation-result.json"
+    ],
+    "added_vs_predecessor": [
+      "app/tests/dast/dast_fixture.json",
+      "app/tests/dast/dast_loader.py",
+      "app/tests/dast/prepare_dast.py",
+      "app/tests/dast/seed_verifier.py",
+      "app/tests/dast/token_relay.py",
+      "app/tests/integration/test_it_gap_tokens_session.py",
+      "reports/architecture/gate-evidence/0f5b05b529b50f43d96fe562f7ec450e60f34b6ecbf8ddbfc41a73e057bcd2c6.json",
+      "reports/architecture/gate-evidence/31e5e903981ebad456a3d6039e7984040faad3d8e18e378d0fb12c6f4cea4596.json",
+      "reports/architecture/gate-evidence/5b676d3ecea48fcb686d33d7fc572f73361069c4b8d7ea6eca6ce18b09a6a9cc.json",
+      "reports/architecture/gate-evidence/65f191315cc7f6db29660645f4f145dd4b44b9167a4c162758b8c87fa257f500.json",
+      "reports/architecture/gate-evidence/6c3de44bd28c14ba9f768e964127743f033a0d66767d9baa9e29402495377da3.json",
+      "reports/architecture/gate-evidence/ef10b5eef631d3d86db78c95e22434aa20289463322cf2ba2bd4b59b555fadad.json"
+    ],
+    "note": "変更一覧は案内のみ。監査は packet の全正本（要件・設計11本・実装・設定）を対象に実施"
+  },
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "test_foundation": {
+    "mode": "NOT_RUN",
+    "reason": "audit_scope=ARCHITECTURE。pytest 証跡（verify_unchanged 等）は未到達工程のため対象外",
+    "policy": {
+      "path": ".github/test-foundation-policy.json",
+      "sha256": "90618a346886e626bc07434256d034371240309f5fc09dccebe60034afa10daa"
+    },
+    "evidence": null
+  },
+  "mechanical_source": [
+    {
+      "check": "evidence_tools.packet_errors(current-ARCHITECTURE)",
+      "result": "[]（packet は現行全正本と一致）"
+    },
+    {
+      "check": "sha256(input_packet)",
+      "result": "784af00af0bbe88925ef5fb90a937b32411b4d013d4dacfe397495d2f551a209"
+    },
+    {
+      "check": "python tests/integration/static_checks.py NFR-SC-07（cwd=app、読取りのみ）",
+      "result": "exit 0、PASS (0 violations)"
+    },
+    {
+      "check": "python tests/integration/static_checks.py NFR-SC-01（cwd=app、読取りのみ）",
+      "result": "exit 0、PASS (0 violations)"
+    },
+    {
+      "check": "python tests/integration/static_checks.py NFR-SC-06（cwd=app、読取りのみ）",
+      "result": "exit 0、PASS (0 violations)"
+    },
+    {
+      "check": "秘密値パターン走査（docs/architecture/*.md、compose.yaml、.env.example）",
+      "result": "実値0件（data-model.md:46 Mermaid 関係ラベルの誤検知1件）、.env.example の秘密系キーは空値"
+    },
+    {
+      "check": "rg reject_nul|has_nul（app、tests 除く）",
+      "result": "旧方式の一律拒否を確認（HANDOFF-ARC-NUL-01 の根拠）"
+    }
+  ],
+  "dynamic_security": {
+    "status": "NOT_RUN",
+    "diagnosis_executed": false,
+    "verification": null,
+    "policy": {
+      "path": ".github/dynamic-security-policy.json",
+      "sha256": "874892f29e46049bb70a0416076a38f36658db292c74ed0145ad2874222787a9"
+    },
+    "reason": "固定 ZAP 診断は INTEGRATION_TEST 工程で実施。本設計変更で製品挙動が変わるため従前証跡の再利用不可",
+    "diagnosis_count": 0,
+    "reuse_count": 0
+  },
+  "audit_focus": [
+    {
+      "aspect": "NFR-SC-04 DB操作エラー0件",
+      "result": "PASS",
+      "evidence": "DES-008 区分表・共通方針、IF-001/IF-029 Validation、DF-004：NUL 値を DB の問合せ・登録へ渡さない。検索は照会自体を発行せず、ログインは照合行を発行せず、保存項目・形式項目はトランザクション前に 400、初期データは違反扱いで以降の DB 照会に使わない。セッションキーは DB 非照会。"
+    },
+    {
+      "aspect": "監査ログ（NFR-SC-22/LOG-04）",
+      "result": "PASS",
+      "evidence": "EC-032：NUL メールのログインも login_failure（user_id なし）を独立トランザクションで1件。未入力 400 は監査なし（FR-002 手順2）。detail に入力値なし（DF-003）。DES-010 ①で件数+1・未入力組合せで増えないことを検証予定。"
+    },
+    {
+      "aspect": "ユーザー列挙防止",
+      "result": "PASS",
+      "evidence": "応答は利用者なし・パスワード不一致と同一の 401 INVALID_CREDENTIALS と同一文言（SCR-004 も同じ）。NUL メールは登録不能のため照会省略が登録情報を漏らさない。EC-033 の0件短絡は認証・権限・要求者確認の後で、存在確認の差異を生まない。"
+    },
+    {
+      "aspect": "タイミング差（ダミー照合）",
+      "result": "PASS",
+      "evidence": "SEQ-002・DES-009 Security：利用者不存在・NUL 経路ともダミーの PBKDF2 照合を行う。NUL 経路で省略されるのは照合行の1問合せのみで、識別できるのは攻撃者自身が入力した NUL の有無に限られ登録有無ではない。"
+    },
+    {
+      "aspect": "パスワードの NUL（EC-036）",
+      "result": "PASS",
+      "evidence": "DB へ平文を渡さず PBKDF2 ハッシュのみ。要件の条件（NFR-SC-16、FR-001）だけで判定し要件にない拒否条件を加えない。認証強度は低下しない。"
+    },
+    {
+      "aspect": "保存自由文字列・初期データ（EC-035）",
+      "result": "PASS",
+      "evidence": "要件判定の後に項目別文言の 400、データ不変。初期データは文字種違反で全件報告・何も投入せず・監査 failure・値は出力しない。"
+    },
+    {
+      "aspect": "ヘッダー・Cookie・next・パス（EC-037）",
+      "result": "PASS",
+      "evidence": "セッション未ログイン扱い（DB 非照会）、next 破棄（オープンリダイレクトなし、EC-025 と整合）、X-Request-ID 再生成、Bearer 401、csrftoken 403、パス 404、生 NUL ヘッダーは gunicorn 400。いずれも 500 にしない。"
+    },
+    {
+      "aspect": "DataError の隠蔽禁止",
+      "result": "PASS",
+      "evidence": "DES-008 代替案③不採用・共通方針：DataError を入力エラーへ変換せず、発生時はシステムエラーとして記録（障害の隠蔽を防ぐ）。"
+    }
+  ],
+  "criteria_results": [
+    {
+      "criterion": "authentication-authorization",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "EC-032（DES-008「NUL（U+0000）を含む入力の扱い」・SEQ-002・IF-003）：未入力判定（400・監査なし、FR-002 手順2）の後、正規化後メールアドレスが NUL を含む場合は照合行（許可生SQL⑥）を発行せず利用者なしとし、ダミーの PBKDF2 照合・監査 login_failure（user_id なし、独立トランザクション）・401 INVALID_CREDENTIALS（どちらが誤りか区別しない文言）とする。FR-002 手順3〜4・E-002-02、NFR-SC-12 と一致。NUL を含むメールアドレスの利用者は会員登録（EC-034 形式違反）・初期データ（EC-034）・DB 型のいずれでも存在し得ないため、照会省略は結果を変えず登録有無の情報を与えない。EC-036 パスワードは判定せずハッシュ照合のみで認証回避の経路はない。EC-037 セッションキーの NUL は DB 非照会の未ログイン、Bearer は形式不正で 401、csrftoken は 403、パス引数は 404。EC-033 の管理者検索（IF-020/IF-021）は未ログイン 401・購入者 403・ensure_actor の後にのみ 0件短絡し、CMP-004 の許可区分表と判定順 401→403→400 は不変。"
+    },
+    {
+      "criterion": "cross-phase-security-consistency",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "Requirements→確定設計（design_manifest f98cca98…）で NUL 規則は要件の意味を変えない：FR-002（形式判定なし・該当なしは認証失敗＋監査）、FR-011/FR-040/FR-041（検索条件の入力エラーは文字数等に限定→NUL は通常処理の該当0件）、FR-001/FR-030（保存項目は要件判定の後に NFR-SC-04 の型検証として 400）、FR-060（値域違反の文字種）、NFR-SC-04（DB 操作エラー0件）、NFR-SC-22/LOG-04（ログイン失敗1回1件、入力メールアドレスを記録しない）。DES-005 IF-001/IF-003/IF-007/IF-020/IF-021/IF-027/IF-028/IF-029、DES-006 DF-003/DF-004、DES-007 SEQ-001/SEQ-002、DES-009 Security、DES-010 テスト方針、TASK 記述が EC-032〜EC-037 で相互に一致。前回 SR-IMP-NUL-001（ログイン NUL の 400・監査欠落）の原因であった一律拒否は設計で是正済み。現行実装は旧方式（一律 reject_nul）で後続 IMPLEMENTATION の修正対象（HANDOFF-ARC-NUL-01。ARCHITECTURE Scope の判定対象外であり、旧方式は fail-closed のため暫定期間の露出もない）。"
+    },
+    {
+      "criterion": "data-protection",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "監査ログ detail は投入件数のみで入力メールアドレス・パスワードを含めない（DF-003、LOG-04、DES-003 accounts_auditlog）。NUL 経路でも user_id なしで記録しメールアドレスは保存しない。アプリケーションログは結果・項目名のみ（DES-008 エラー処理方針）。SCR-004 はメールアドレスのみ保持しパスワードは保持しない（IF-028）。EC-033 の0件短絡はデータを返さない。web_formsubmission は入力値を保存せず、NUL を含む next は破棄（EC-037）。パスワードは NUL を含んでも平文を DB に渡さず PBKDF2 ハッシュのみ（EC-036）。初期データ違反は値を出力しない（IF-027）。"
+    },
+    {
+      "criterion": "dependency-configuration",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "NUL 規則は新規依存を追加せず、PostgreSQL 16 の文字列型制約（DES-002/DES-003）と gunicorn の生 NUL ヘッダー遮断（既存）を前提として明記。DataError を入力エラーへ変換して隠す方式は不採用（代替案③）。DEBUG 既定 False・production での DEBUG／試験フック／非 Secure Cookie の起動拒否（DES-008 共通方針、DES-009 Maintainability）は不変。DAST のトークン中継は試験側コードで製品の CSRF・CMP-015 を緩めず、製品イメージから除外（DES-002 .dockerignore、DES-010）。"
+    },
+    {
+      "criterion": "error-logging",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "NUL を含む値を DB の問合せ・登録に渡さない区分設計（EC-032〜EC-037、DES-008 共通方針「DBへ渡せない文字」）により NFR-SC-04 の DB 操作エラー0件を満たし、万一の DataError は SystemError（500・SCR-901、内部情報なし NFR-SC-10）として隠さない。NUL ログイン試行も監査 login_failure を1件記録し NFR-SC-22（操作1回1件）を満たす（前回の監査欠落を設計で解消）。X-Request-ID は EC-026 で再生成しログ注入を防ぐ。初期データの NUL 違反は監査 initial_data_load（failure）を記録。"
+    },
+    {
+      "criterion": "input-validation-injection",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "信頼境界はサービスの検証関数（IF-029、DF-004：提示層は生の値を dict で渡す）で画面・API 同一判定。区分表は IF-002/003/007/010/011/013/015/016/017/020/021/023/027 の全入力項目とヘッダー・Cookie・パス・next・トークンを網羅（IF-004/005/006/008/009/012/014/018/019/022/024/025 は入力項目なしまたはパス引数のみ）。EC-034 の既存形式判定は全て NUL を許容しない（整数・正規表現・選択肢・日付・メール形式、初期データのコードは D-02-02/D-03-02/D-04-02/D-06-04/D-07-02 の文字種規則）うえ、IF-027 は NUL 値を以降の一意性・参照・DB 照会に使わないと明記。値の除去・置換をしない（代替案②不採用）ため入力と異なる値で照合・登録しない。SQL は ORM パラメータ化と許可生SQL①〜⑦（値は %s バインド）に限定し、NUL メールでは⑥を実行しない。OS コマンドなし、テンプレート自動エスケープ。"
+    },
+    {
+      "criterion": "secret-credentials",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "DES-009 Security：DJANGO_SECRET_KEY・POSTGRES_PASSWORD 等は環境変数（.env は git 管理外）、.env.example は秘密系キーの値が空、同梱 seed は架空値、本番の管理者定義はリポジトリ外。既存静的検査 static_checks.py NFR-SC-07／NFR-SC-01／NFR-SC-06 を読取りで実行し全て PASS（0 violations）。設計書11本と compose.yaml・.env.example の秘密値パターン走査は実値0件（data-model.md:46 の Mermaid 関係ラベル1件は誤検知）。NUL 規則変更は秘密情報の扱いを変えない。本報告に秘密値は記録していない。"
+    },
+    {
+      "criterion": "security-test-coverage",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE。本 Criterion は UNIT_TEST 以上で評価する（Validator の Scope 判定と一致）。未到達工程の試験コードは要求しない。なお DES-010 は NUL の検証方針①〜⑦（監査件数+1、401/403 の先行、0件形式、500・DataError ログ0件等）を要件由来の期待値で設計済み。"
+    }
+  ],
+  "issues": [],
+  "previous_issue_resolution": [
+    {
+      "issue": "SR-IMP-NUL-001",
+      "severity": "LOW",
+      "status": "DESIGN_RESOLVED_IMPLEMENTATION_PENDING",
+      "verification": "設計（EC-032、EC-036、IF-003、SEQ-002）でログイン NUL を 401＋監査・パスワード非判定と明記し FR-002/NFR-SC-22 と整合。実装修正は HANDOFF-ARC-NUL-01、検証は後続の IMPLEMENTATION Scope。"
+    },
+    {
+      "issue": "SEC-DAST-TRIAGE-OBS-01",
+      "severity": "N/A",
+      "status": "DESIGN_INVARIANT_MAINTAINED",
+      "verification": "NUL→500 を起こさない不変条件（NUL 値を DB に渡さない）は新区分でも維持。再診断は INTEGRATION_TEST。"
+    },
+    {
+      "issue": "QR-IMP-006（Quality, DESIGN_REQUIRED）",
+      "severity": "N/A",
+      "status": "SECURITY_ASSESSED_SAFE",
+      "verification": "設計修正内容を本レビューで安全性の観点から確認し、セキュリティ上の欠陥なし。"
+    }
+  ],
+  "handoffs": [
+    {
+      "id": "HANDOFF-ARC-NUL-01",
+      "to": "IMPLEMENTATION",
+      "blocking_for_this_scope": false,
+      "description": "現行実装は旧方式の一律拒否（core/text.py reject_nul を catalog/services.py:185,322、orders/services.py:296,464,594,656、cart/services.py:192,243,289、payments/services.py:48、accounts/services.py:114,144,150、accounts/validators.py:47,67,82 等で使用）。EC-032〜EC-037 へ修正が必要：ログイン NUL メール→照会なし・ダミー照合・監査 login_failure・401、パスワード（登録・確認・ログイン・初期データ）は NUL で拒否しない、検索条件は認証・権限・ensure_actor・入力判定の後に0件、形式項目は項目別の既存文言、保存項目は項目別の『使用できない文字』文言。web/middleware.py のセッションキー判定は維持。画面・API の同一判定（DF-004）を保つため、Django forms／DRF Serializer の CharField 既定の NUL 拒否バリデーターを経路に挟まないこと。修正後に IMPLEMENTATION Scope の独立 Security Review で SR-IMP-NUL-001 を再検証する。"
+    },
+    {
+      "id": "HANDOFF-ARC-NUL-02",
+      "to": "UNIT_TEST/INTEGRATION_TEST",
+      "blocking_for_this_scope": false,
+      "description": "DES-010 NUL 検証方針①〜⑦を要件由来の期待値で実施（監査件数、401/403 の先行、0件のページング形式、500・DataError ログ0件）。製品挙動が変わるため INTEGRATION_TEST で固定 ZAP の再診断を行い、従前の DAST 証跡を再利用しない。dast-triage-report.json は本レビューで変更していない。"
+    },
+    {
+      "id": "OBS-ARC-GATE-01",
+      "to": "SDLC Orchestrator",
+      "blocking_for_this_scope": false,
+      "description": "reports/architecture/architecture-gate.json は旧 manifest（c9bc3188…）を束縛している。本レビュー等の独立検査後に親が設計 Gate を再発行する前提（セキュリティ影響なし）。"
+    }
+  ],
+  "summary": {
+    "criteria_total": 8,
+    "criteria_pass": 7,
+    "criteria_not_applicable": 1,
+    "criteria_fail": 0,
+    "issues_total": 0,
+    "blocking_issues": 0
+  },
+  "reports": {
+    "json": "reports/security-review/security-review-report.json",
+    "markdown": "reports/security-review/security-review-report.md"
+  },
+  "untouched": [
+    "reports/security-review/dast-triage-report.json",
+    "reports/security-review/dast-triage-report.md"
+  ],
+  "recommended_route": null,
+  "summary_message": "ARCHITECTURE Scope の独立 Security Review は PASS（適用7 Criterion 全 PASS、security-test-coverage は Scope 外 NOT_APPLICABLE、指摘0件）。DES-008 EC-032〜EC-037 の NUL 規則は NFR-SC-04（DB 操作エラー0件）・NFR-SC-22/LOG-04（NUL ログイン試行も監査1件・入力値非記録）・ユーザー列挙防止（同一応答・登録不能値の照会省略）・ダミー照合によるタイミング均等化・認可順序（401→403→要求者確認→0件）を満たし、DataError を隠さない。前回 SR-IMP-NUL-001 は設計で是正、実装修正は IMPLEMENTATION へ引継ぎ（HANDOFF-ARC-NUL-01）。"
+}

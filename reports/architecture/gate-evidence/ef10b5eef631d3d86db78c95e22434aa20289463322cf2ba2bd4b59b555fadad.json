@@ -1,0 +1,57 @@
+{
+  "version": 3,
+  "status": "PASS",
+  "audit_scope": "ARCHITECTURE",
+  "method": "inline-annotation",
+  "source_baseline_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+  "trace_map": {
+    "path": "reports/traceability/trace-map.json",
+    "version": 3
+  },
+  "coverage": {
+    "expected_fr_to_implementation": {
+      "covered": 0,
+      "total": 0,
+      "rate": null,
+      "unreachable": []
+    },
+    "requirement_to_addr": {
+      "covered": 0,
+      "total": 0,
+      "rate": null,
+      "status": "EXCLUDED_BY_PROFILE"
+    },
+    "requirement_to_design": {
+      "covered": 184,
+      "total": 184,
+      "rate": 100.0
+    },
+    "requirement_to_implementation": {
+      "covered": 0,
+      "total": 184,
+      "rate": 0.0
+    },
+    "requirement_to_unit_test": {
+      "covered": 0,
+      "total": 184,
+      "rate": 0.0
+    },
+    "requirement_to_integration_test": {
+      "covered": 0,
+      "total": 184,
+      "rate": 0.0
+    }
+  },
+  "expected_fr": [],
+  "excluded_fr": {},
+  "annotation_stats": {},
+  "issues": [],
+  "workflow_unresolved": [],
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "excluded_checks": {
+    "C02": "EXCLUDED_BY_PROFILE",
+    "C03": "EXCLUDED_BY_PROFILE",
+    "C09": "EXCLUDED_BY_PROFILE"
+  },
+  "design_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94"
+}

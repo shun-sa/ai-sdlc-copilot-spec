@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "DESIGN_REQUIRED",
+    "artifact": "docs/architecture/test-strategy.md",
+    "requirement_reference": "NFR-SC-29",
+    "test_case": "",
+    "stable_error_type": "dast_form_seed_undefined"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "SDD-MC-20261217-001-it-ds01-0",
+  "validation_result": "reports/loop-control/checks/integration-test-validation.json",
+  "repair": "",
+  "impact": "DS-IT-01: ZAP????????????????????????????????????(CMP-015)????POST?seed???????DAST 7????(ERROR)???snapshot???",
+  "recommended_route": "ARCHITECTURE"
+}

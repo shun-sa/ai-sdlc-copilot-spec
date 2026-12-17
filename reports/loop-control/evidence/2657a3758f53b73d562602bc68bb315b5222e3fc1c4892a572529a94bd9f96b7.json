@@ -1,0 +1,4544 @@
+{
+  "status": "SUCCESS",
+  "quality_result": "PASS",
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "phase": "UNIT_TEST",
+  "agent": "unit-test",
+  "execution_round": 7,
+  "tests": {
+    "total": 375,
+    "passed": 375,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "excluded": 3,
+    "unit": "JUnit testcase（parametrize 展開後）。excluded は計画ケース数",
+    "cases": {
+      "planned_total": 223,
+      "execution_target_total": 220,
+      "passed": 220,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "excluded": 3,
+      "excluded_case_ids": [
+        "UT-EX-001",
+        "UT-EX-002",
+        "UT-EX-003"
+      ],
+      "gap_fill_case_ids": [
+        "UT-210",
+        "UT-211",
+        "UT-212",
+        "UT-213",
+        "UT-214",
+        "UT-215",
+        "UT-216",
+        "UT-217",
+        "UT-218",
+        "UT-219",
+        "UT-220"
+      ]
+    },
+    "all_planned_pass_rate": 98.65,
+    "execution_pass_rate": 100.0,
+    "junit_pass_rate": 100.0,
+    "initial_round_1": {
+      "planned_total": 212,
+      "execution_target_total": 209,
+      "excluded_total": 3,
+      "excluded_case_ids": [
+        "UT-EX-001",
+        "UT-EX-002",
+        "UT-EX-003"
+      ],
+      "passed": 201,
+      "all_planned_pass_rate": 94.81,
+      "execution_pass_rate": 96.17,
+      "by_result": {
+        "PASS": 201,
+        "FAIL": 8,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 3
+      },
+      "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+    },
+    "initial_cohort_at_completion": {
+      "planned_total": 212,
+      "execution_target_total": 209,
+      "excluded_total": 3,
+      "passed": 209,
+      "all_planned_pass_rate": 98.58,
+      "execution_pass_rate": 100.0
+    },
+    "comparison_with_initial_round_1": {
+      "initial_round_1": {
+        "planned_total": 212,
+        "execution_target_total": 209,
+        "excluded_total": 3,
+        "passed": 201,
+        "all_planned_pass_rate": 94.81,
+        "execution_pass_rate": 96.17
+      },
+      "completion_round_7": {
+        "planned_total": 223,
+        "execution_target_total": 220,
+        "excluded_total": 3,
+        "passed": 220,
+        "all_planned_pass_rate": 98.65,
+        "execution_pass_rate": 100.0
+      },
+      "initial_cohort_at_completion": {
+        "planned_total": 212,
+        "execution_target_total": 209,
+        "excluded_total": 3,
+        "passed": 209,
+        "all_planned_pass_rate": 98.58,
+        "execution_pass_rate": 100.0
+      },
+      "gap_fill_added": [
+        "UT-210",
+        "UT-211",
+        "UT-212",
+        "UT-213",
+        "UT-214",
+        "UT-215",
+        "UT-216",
+        "UT-217",
+        "UT-218",
+        "UT-219",
+        "UT-220"
+      ],
+      "item_table": {
+        "path": "reports/unit-test/unit-test-items-final-round-7.json",
+        "sha256": "d5b8ff779c4af6e721bd4ea89e54d873007619b9bd9e43a4141f566c19e3b933"
+      },
+      "round_5_item_table": {
+        "path": "reports/unit-test/unit-test-items-final-round-5.json",
+        "sha256": "528fb151a471a4af97deb88e8487dc6ea6e6e536fc3674dd64ba2d80a7354edb"
+      },
+      "round_6_item_table": {
+        "path": "reports/unit-test/unit-test-items-final-round-6.json",
+        "sha256": "e49595ac6b94b9e295783ae614938ada5ef524c3560970bd0b70c11d2110a8b6"
+      }
+    },
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "coverage": {
+    "statements": 98.22,
+    "branches": 94.33,
+    "functions": 97.74,
+    "lines": 98.22,
+    "raw": {
+      "statements": {
+        "covered": 3853,
+        "total": 3923
+      },
+      "branches": {
+        "covered": 798,
+        "total": 846
+      },
+      "functions": {
+        "covered": 346,
+        "total": 354
+      },
+      "lines": {
+        "covered": 3853,
+        "total": 3923
+      }
+    },
+    "thresholds": {
+      "statements": 80,
+      "branches": 80,
+      "functions": 80,
+      "lines": 80
+    },
+    "policy_result": "PASS",
+    "summary": {
+      "path": "reports/unit-test/coverage-summary.json",
+      "sha256": "686518a7f714d1dae931c6d594a12fd02669135d601aef6ac8bd9f1d76772d62"
+    },
+    "raw_report": {
+      "path": "reports/unit-test/coverage.json",
+      "sha256": "d0f64e4e5ad57a180ea9d7c961104b9df5382f25c5ec9bb6bbc759b9ec96aa5c"
+    },
+    "measurement": "coverage.py 7.10.7 branch=True で共通Runnerの同一実行（round 7）を計測（experiment_recorder run-unit）"
+  },
+  "junit": {
+    "path": "reports/unit-test/junit.xml",
+    "sha256": "bf57433c1fbbb5b02c016ed35e8e3e5392382e6dd359e96fc4a8a059f87a9f14",
+    "pytest_junit": {
+      "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-7/pytest-junit.xml",
+      "sha256": "1b0f6b0d72f0c1999ab247c49c6749e518f655240ba80f4190ae42de4ff22804"
+    },
+    "trace_execution": {
+      "path": "reports/unit-test/trace-execution.json",
+      "sha256": "56a12afb22455fe918018a807c1623d0cb19e538fe117a017bdddd1bf0f297c2"
+    }
+  },
+  "validator": {
+    "command": [
+      ".venv/Scripts/python.exe",
+      ".github/skills/unit-test/scripts/validate_unit_test.py",
+      "--repo-root",
+      "."
+    ],
+    "exit_code": 0,
+    "result": "PASS",
+    "result_path": {
+      "path": "reports/unit-test/validation-result.json",
+      "sha256": "7c0461693698c404ac932ad64267705eef2413e5c9c2e356ab67cfa59b7c33b8"
+    },
+    "error_count": 0
+  },
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "test_foundation": {
+    "verification_type": "EXECUTED",
+    "result_source": "EXECUTED",
+    "pytest_executed": true,
+    "execution_round": 7,
+    "formal_rounds": [
+      {
+        "round": 1,
+        "result_source": "EXECUTED",
+        "execution": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-1/execution.json",
+          "sha256": "863982a164ae089652b7f930ca27f88a15c3a0af1394cfbe9300071ae653c378"
+        },
+        "pytest_junit": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-1/pytest-junit.xml",
+          "sha256": "c7f49e786e43c885220e5733a5dc8a477f17fe21d01e75cafb274ae53e7d4536"
+        }
+      },
+      {
+        "round": 2,
+        "result_source": "EXECUTED",
+        "execution": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-2/execution.json",
+          "sha256": "f80a9ccdba6d13d82db763ed3402dfea00510ac25026bc849c3b4cc59d27ff05"
+        },
+        "pytest_junit": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-2/pytest-junit.xml",
+          "sha256": "a2ae7297e7584d0deb7d8252203d42f90f98ad686d8384af9d8f8843f2c87f44"
+        },
+        "reason": "Validator・trace_check 用の PyYAML を Runner の試験用 Python 環境へ導入（環境識別の変更）"
+      },
+      {
+        "round": 3,
+        "result_source": "EXECUTED",
+        "execution": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-3/execution.json",
+          "sha256": "61ff1f55b0473f493a66bf83760daa466a0d24d2798420aa9f01472e3d6fc781"
+        },
+        "pytest_junit": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-3/pytest-junit.xml",
+          "sha256": "5e1efda09ab8c46a5e21faf796391563ed47c7ac7e09fd7368a7c69e52ce553c"
+        },
+        "reason": "Implementation cycle 1（UT-DEF-001・UT-DEF-002 修正）後の正式再実行＋GAP_FILL UT-210（SR-IMPL-001）"
+      },
+      {
+        "round": 4,
+        "result_source": "EXECUTED",
+        "execution": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-4/execution.json",
+          "sha256": "6198ec52184b541fc91db079f17cf5292edc8632ff83560e22c8d7f5bec7dd98"
+        },
+        "pytest_junit": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-4/pytest-junit.xml",
+          "sha256": "598f2503cf2b7b14bc110c6afbfd35c7f99eab92246fad91c3f0fbe81e907875"
+        },
+        "reason": "Implementation cycle 1（UT-DEF-003 修正：core/text.py int_to_digits・api/renderers.py BoundedIntJSONEncoder）後の正式再実行＋FR-022 の GAP_FILL UT-211・UT-212（SR-IMPL-10）"
+      },
+      {
+        "round": 5,
+        "result_source": "EXECUTED",
+        "execution": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-5/execution.json",
+          "sha256": "9ed9b51c419f4abe7a9b7a77b1760898de05eafeaa77b5e5ea74bf32352576c9"
+        },
+        "pytest_junit": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-5/pytest-junit.xml",
+          "sha256": "7d77b725284aae3f65009fa951641ab84d141dbff28b5229d41b1b20f0983b34"
+        },
+        "reason": "UNIT_TEST 独立Assurance の TEST_ERROR 修正（cycle=1）：GAP_FILL UT-213〜UT-220、文字化け・criteria・UT-034 の修正、NFR-SC-16／19 注釈、PYTEST_ADDOPTS=--junit-prefix=app"
+      },
+      {
+        "round": 6,
+        "result_source": "EXECUTED",
+        "execution": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-6/execution.json",
+          "sha256": "328e868a6852871a05de7f6d447848f12d8184859f744149835061c3fe25cc46"
+        },
+        "pytest_junit": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-6/pytest-junit.xml",
+          "sha256": "ff4954463885e187266740cd3e8d5486a374147b93e44e2727e0843b96a46c00"
+        },
+        "reason": "実行基盤 adapter の NFR-OM-06 注釈を DES-010 のみに修正（要件確認表の NFR-OM-06『未確認』の解消）後の正式再実行（C07 不合格が判明）"
+      },
+      {
+        "round": 7,
+        "result_source": "EXECUTED",
+        "execution": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-7/execution.json",
+          "sha256": "965d36e6a15c914cf13979a7d19c3dadbd025f962dfbc0c02e18b131269d9436"
+        },
+        "pytest_junit": {
+          "path": "reports/unit-test/executions/SDD-MC-20261217-001/round-7/pytest-junit.xml",
+          "sha256": "1b0f6b0d72f0c1999ab247c49c6749e518f655240ba80f4190ae42de4ff22804"
+        },
+        "reason": "adapter のファイル先頭の注釈だけ『NFR-OM-06, DES-010』に戻し（関数は DES-010 のみ）C07 を解消した後の正式再実行。完了時の正式実行"
+      }
+    ],
+    "pytest_addopts": {
+      "value": "--junit-prefix=app",
+      "source": "reports/unit-test/scoped-command-spec.json#environment",
+      "reason": "SR-UT-01：JUnit の classname をリポジトリ起点（app.tests.unit.*）にして trace_check の照合（app.tests.unit.*）と一致させる。共通Runner・Policy は変更しない"
+    },
+    "scoped_execution": {
+      "path": "reports/unit-test/scoped-execution.json",
+      "sha256": "ca424b70b2f0e6eb5f37cf5929b55c4a8099973a47ee1ab41effe20a5fbb1162"
+    },
+    "scoped_command_spec": {
+      "path": "reports/unit-test/scoped-command-spec.json",
+      "sha256": "960becdb1842f592fd08b29940f6e77bc8e9d3b8f951028681b40980173cb3ec"
+    },
+    "plan": {
+      "path": "reports/unit-test/unit-test-plan.json",
+      "sha256": "0d4994516636ac6da3834b1d484c10f1c80ec718cd84c4009718bee454f30ffd"
+    },
+    "execution_scope_lock": {
+      "path": "reports/unit-test/execution-scope-lock.json",
+      "sha256": "0101d7b30177e1e32ccfcf731adcce5d89a91cf1bdc920cbe8a3e424b04c7235"
+    },
+    "execution_scope_additions": [
+      {
+        "path": "reports/unit-test/execution-scope-additions/UT-210.json",
+        "sha256": "b33e3612b3a3f2fe80eb9461ee20dc1ff2c1387189480b99bca69435cd85dfc5"
+      },
+      {
+        "path": "reports/unit-test/execution-scope-additions/UT-211.json",
+        "sha256": "d1bb0e43d19ce3e11598ce8dd800b58b4663b3c7b2e486cea01d8a820fd3b930"
+      },
+      {
+        "path": "reports/unit-test/execution-scope-additions/UT-212.json",
+        "sha256": "93f3ef57f6f5d8db741bf8b2071bd5c2f116e181188007e4af77fa0fca7f540f"
+      },
+      {
+        "path": "reports/unit-test/execution-scope-additions/UT-213.json",
+        "sha256": "9bfbe3370385ac188f256f64960f7d36518898869b4303f14ee0615ece51c9f2"
+      },
+      {
+        "path": "reports/unit-test/execution-scope-additions/UT-214.json",
+        "sha256": "3c508f209b9a4cf6b8827dd81a21df5ba55e9aaed2d194a2282abfcd36bfb3f1"
+      },
+      {
+        "path": "reports/unit-test/execution-scope-additions/UT-215.json",
+        "sha256": "6d00b51237b8b388eb2d87c2482008c079d12a128acc8eafe73c6b0e5792ebda"
+      },
+      {
+        "path": "reports/unit-test/execution-scope-additions/UT-216.json",
+        "sha256": "ee6d6ba7a6aada874f0e0951cdd5210e04d4a8aa342f0cd3d967b507febfe843"
+      },
+      {
+        "path": "reports/unit-test/execution-scope-additions/UT-217.json",
+        "sha256": "0ff68af6ac3f7cbc718480f528b5604f89852e4490458ccd65eb2e5d67981db7"
+      },
+      {
+        "path": "reports/unit-test/execution-scope-additions/UT-218.json",
+        "sha256": "35b2c77adae9c644eb2d1f37b8d17498646c96a943c5018b6fa3a3087975de94"
+      },
+      {
+        "path": "reports/unit-test/execution-scope-additions/UT-219.json",
+        "sha256": "ad1982f867943352219bd4d51632b32f018b85812d02600832056a5599d932db"
+      },
+      {
+        "path": "reports/unit-test/execution-scope-additions/UT-220.json",
+        "sha256": "80034c6d7717531e8a1c3cf599ece8060b9d2ccd95c4a551e568c9177c7f826e"
+      }
+    ],
+    "runtime_inputs_sha256": "8e7cdad2a0182da0c53f4742efade9d0c3a0a1bcb85715d8c76f4b16fce2764a",
+    "environment_sha256": "f19993bd3bbd147f1fa7f1cf61b69d55131aa41f3ff944b7d4da5d67c5cb5c20",
+    "inputs_stable_during_execution": true,
+    "preparation_and_preflight": "PASS",
+    "preflight_evidence": {
+      "path": ".test-private/artifacts/unit-configuration-73baa8986b934fb6ab2777d6b149af36-preflight.json",
+      "sha256": "6882b08e76a95d85f7be5f3cbb06130914a3105668c25a84eb26e5d5e98df353"
+    },
+    "configuration": {
+      "path": ".test-private/artifacts/unit-configuration-73baa8986b934fb6ab2777d6b149af36.json",
+      "sha256": "1e21c896a1760f9325313225e4902f99f5f8f949a0f84320bbce1b11296d2926"
+    },
+    "runtime_config": {
+      "path": ".test-private/runtime.json",
+      "sha256": "dd8cec2f6bd0b2c7a2c3b6f65748343b28e26f9bf73c240d15dbe7c504bc53fd",
+      "visibility": "PRIVATE（DB 接続情報を含むため内容は公開しない）"
+    },
+    "adapter_sources": [
+      {
+        "path": "app/tests/unit/adapter/unit_runtime.py",
+        "sha256": "e533904ec22c792b11284e767330d46746bf16fce9e6f78ee5546056d8a567c5"
+      },
+      {
+        "path": "app/tests/unit/adapter/coverage_summary.py",
+        "sha256": "3a71a0f9b259c4baca992149be7cc6819dda8de126d8d638e70809acb20f00fd"
+      }
+    ],
+    "unit_test_db": "test_minicommerce_unit（pytest-django が作成・破棄。利用中DB・結合試験用DBと共有しない）"
+  },
+  "mechanical_source": {
+    "path": "reports/unit-test/mechanical-evidence.json",
+    "sha256": "bbd8fb474f25e02a1878799ec96e3d49dd277be969ad7f2c7ca52ae93abb1b3b"
+  },
+  "analysis_source": {
+    "path": "reports/unit-test/unit-test-analysis.json",
+    "sha256": "1e5b363c6f1bbc4bcf9b942e552ebd696924a18a3c4510846510b69c0e7e92b6"
+  },
+  "evidence": {
+    "path": "reports/unit-test/unit-test-evidence.json",
+    "sha256": "fa0dff0bec764d2c14827fd3239d342adf08c60e140de71b084bde1fc15b2b4c"
+  },
+  "error_report": {
+    "path": "reports/unit-test/error-report.json",
+    "sha256": "605b29605040070e830a233dfeb7744d1cec3d343dd9805f5cea22f7409d1ec4"
+  },
+  "classified_error_counts": {
+    "source": {
+      "path": "reports/unit-test/error-report.json",
+      "sha256": "605b29605040070e830a233dfeb7744d1cec3d343dd9805f5cea22f7409d1ec4"
+    },
+    "counts": {
+      "total_errors": 9,
+      "errors_by_origin": {
+        "AI_GENERATED:INITIAL": 8,
+        "AI_GENERATED:GAP_FILL": 1
+      },
+      "errors_by_cause": {
+        "IMPLEMENTATION_ERROR": 9
+      },
+      "unresolved": 0,
+      "unique_defects": 3
+    }
+  },
+  "item_tables": {
+    "initial_round_1": {
+      "path": "reports/unit-test/unit-test-items-initial-round-1.json",
+      "sha256": "28265b71f6746c6ea9afdf7369c8936884ce7894fd0f0d7aa63055bcdc36f563"
+    },
+    "completion_round_2": {
+      "path": "reports/unit-test/unit-test-items-final-round-2.json",
+      "sha256": "4a6c877ac526e92e373d0e287083cfa912381808b3e063955d29ac34e35b385f"
+    },
+    "completion_round_3": {
+      "path": "reports/unit-test/unit-test-items-final-round-3.json",
+      "sha256": "59883fc02a7caa3294a83636286fb20718329ae1296c073004cf56cfc976a2ae"
+    },
+    "completion_round_4": {
+      "path": "reports/unit-test/unit-test-items-final-round-4.json",
+      "sha256": "6ded9c153726cb6d3eea1bba6ee3973a754d382111f4ac61661d769d1844390a"
+    },
+    "completion_round_5": {
+      "path": "reports/unit-test/unit-test-items-final-round-5.json",
+      "sha256": "528fb151a471a4af97deb88e8487dc6ea6e6e536fc3674dd64ba2d80a7354edb"
+    },
+    "completion_round_6": {
+      "path": "reports/unit-test/unit-test-items-final-round-6.json",
+      "sha256": "e49595ac6b94b9e295783ae614938ada5ef524c3560970bd0b70c11d2110a8b6"
+    },
+    "completion_round_7": {
+      "path": "reports/unit-test/unit-test-items-final-round-7.json",
+      "sha256": "d5b8ff779c4af6e721bd4ea89e54d873007619b9bd9e43a4141f566c19e3b933"
+    }
+  },
+  "experiment_measurement": {
+    "command_spec": {
+      "path": "reports/experiments/SDD-MC-20261217-001/unit-command.json",
+      "sha256": "2d8f4360f600130b908f6fb2b8a2eaa090586bb55b8849d2e5c0c0534715d8ed"
+    },
+    "event_ids": [
+      "unit-test-run-1",
+      "unit-test-run-2",
+      "unit-test-run-3",
+      "unit-test-run-4",
+      "unit-test-run-5",
+      "unit-test-run-6",
+      "unit-test-run-7"
+    ],
+    "note": "experiment_recorder.py run-unit で実コマンドを実行し、生の coverage.py JSON と JUnit を保存。工程の開始・終了は親が記録"
+  },
+  "input_packet": null,
+  "input_packet_note": "Assurance 用 packet は親が Validator 後に evidence_tools.py packet --scope UNIT_TEST で生成する",
+  "gap_fill": [
+    {
+      "case_id": "UT-210",
+      "added_before_round": 3,
+      "requirement_id": "FR-021",
+      "source": "SR-IMPL-001（Security Review、LOW）",
+      "reason": "INITIAL 計画は4301桁以上の入力値（UT-023・UT-071・UT-161・UT-191・UT-193・UT-194）を扱ったが、入力は変換上限内（4300桁）で既存数量との加算結果が4301桁になる境界（合算数量の桁あふれ）を欠いていた。FR-021 手順7・E-021-05 と IF-010 の Error Contract から期待値を導出し、既存ケースは変更せず追加する。",
+      "existing_cases_changed": false,
+      "result": "PASS"
+    },
+    {
+      "case_id": "UT-211",
+      "added_before_round": 4,
+      "requirement_id": "FR-022",
+      "source": "Traceability 助言 SR-IMPL-10（SDLC Orchestrator 経由）",
+      "reason": "INITIAL 計画の FR-022 ケース（UT-086・UT-087・UT-157・UT-196）は数量の境界を10／11と在庫ちょうど／超過で検証したが、整数変換上限（4300桁）に達する大きな値の変更後の数量を応答の context へ返す境界を欠いていた。UT-DEF-003（応答 JSON の大きな整数の出力）の根拠に FR-022 も挙がるため、FR-022 手順5・E-022-05 と IF-011 の Error Contract から期待値を導出し、既存ケースは変更せず追加する。",
+      "existing_cases_changed": false,
+      "result": "PASS"
+    },
+    {
+      "case_id": "UT-212",
+      "added_before_round": 4,
+      "requirement_id": "FR-022",
+      "source": "Traceability 助言 SR-IMPL-10（SDLC Orchestrator 経由）",
+      "reason": "INITIAL 計画は画面からの4301桁の数量を FR-021（SCR-002、UT-193）だけで検証し、FR-022（SCR-005 の数量変更）の同じ境界を欠いていた。FR-022 手順5・E-022-05 と SCR-005-OP01 の文言から期待値を導出し、既存ケースは変更せず追加する。",
+      "existing_cases_changed": false,
+      "result": "PASS"
+    },
+    {
+      "case_id": "UT-213",
+      "added_before_round": 5,
+      "requirement_id": "FR-030",
+      "source": "reports/quality-review/quality-review-report.md QR-UT-001（MEDIUM、TEST_ERROR、UNRESOLVED-e2efda893cc4e20b）",
+      "reason": "INITIAL 計画の FR-030 ケース（UT-096〜UT-108・UT-158・UT-199・UT-200）は E-030-04/05/07/08/09/10 と判定順を検証したが、手順6・E-030-06（数量が10を超える明細）と SCR-006-OP01 の数量上限超過の文言を欠き、製品の該当分岐（orders/services.py の数量上限判定、web/views/orders.py の文言組立て）が未実行だった。数量11以上のカート明細は DB の検査制約（cart_cartitem_quantity_check）が作成を拒むため、試験トランザクション内でだけ制約を外して前提状態を準備する（試験終了時のロールバックで復元、使い捨て試験用DBのみ）。期待値は 6.15.4 手順5〜9・6.15.7 E-030-06・6.15.6 異常終了・IF-015 Error Contract・SCR-006-OP01 から導出し、既存ケースは変更せず追加する。",
+      "existing_cases_changed": false,
+      "result": "PASS"
+    },
+    {
+      "case_id": "UT-214",
+      "added_before_round": 5,
+      "requirement_id": "FR-030",
+      "source": "reports/quality-review/quality-review-report.md QR-UT-001（MEDIUM、TEST_ERROR、UNRESOLVED-e2efda893cc4e20b）",
+      "reason": "INITIAL 計画の FR-030 ケース（UT-096〜UT-108・UT-158・UT-199・UT-200）は E-030-04/05/07/08/09/10 と判定順を検証したが、手順6・E-030-06（数量が10を超える明細）と SCR-006-OP01 の数量上限超過の文言を欠き、製品の該当分岐（orders/services.py の数量上限判定、web/views/orders.py の文言組立て）が未実行だった。数量11以上のカート明細は DB の検査制約（cart_cartitem_quantity_check）が作成を拒むため、試験トランザクション内でだけ制約を外して前提状態を準備する（試験終了時のロールバックで復元、使い捨て試験用DBのみ）。期待値は 6.15.4 手順5〜9・6.15.7 E-030-06・6.15.6 異常終了・IF-015 Error Contract・SCR-006-OP01 から導出し、既存ケースは変更せず追加する。",
+      "existing_cases_changed": false,
+      "result": "PASS"
+    },
+    {
+      "case_id": "UT-215",
+      "added_before_round": 5,
+      "requirement_id": "FR-030",
+      "source": "reports/quality-review/quality-review-report.md QR-UT-001（MEDIUM、TEST_ERROR、UNRESOLVED-e2efda893cc4e20b）",
+      "reason": "INITIAL 計画の FR-030 ケース（UT-096〜UT-108・UT-158・UT-199・UT-200）は E-030-04/05/07/08/09/10 と判定順を検証したが、手順6・E-030-06（数量が10を超える明細）と SCR-006-OP01 の数量上限超過の文言を欠き、製品の該当分岐（orders/services.py の数量上限判定、web/views/orders.py の文言組立て）が未実行だった。数量11以上のカート明細は DB の検査制約（cart_cartitem_quantity_check）が作成を拒むため、試験トランザクション内でだけ制約を外して前提状態を準備する（試験終了時のロールバックで復元、使い捨て試験用DBのみ）。期待値は 6.15.4 手順5〜9・6.15.7 E-030-06・6.15.6 異常終了・IF-015 Error Contract・SCR-006-OP01 から導出し、既存ケースは変更せず追加する。",
+      "existing_cases_changed": false,
+      "result": "PASS"
+    },
+    {
+      "case_id": "UT-216",
+      "added_before_round": 5,
+      "requirement_id": "FR-030, SCR-006",
+      "source": "reports/quality-review/quality-review-report.md QR-UT-001（MEDIUM、TEST_ERROR、UNRESOLVED-e2efda893cc4e20b）",
+      "reason": "INITIAL 計画の FR-030 ケース（UT-096〜UT-108・UT-158・UT-199・UT-200）は E-030-04/05/07/08/09/10 と判定順を検証したが、手順6・E-030-06（数量が10を超える明細）と SCR-006-OP01 の数量上限超過の文言を欠き、製品の該当分岐（orders/services.py の数量上限判定、web/views/orders.py の文言組立て）が未実行だった。数量11以上のカート明細は DB の検査制約（cart_cartitem_quantity_check）が作成を拒むため、試験トランザクション内でだけ制約を外して前提状態を準備する（試験終了時のロールバックで復元、使い捨て試験用DBのみ）。期待値は 6.15.4 手順5〜9・6.15.7 E-030-06・6.15.6 異常終了・IF-015 Error Contract・SCR-006-OP01 から導出し、既存ケースは変更せず追加する。",
+      "existing_cases_changed": false,
+      "result": "PASS"
+    },
+    {
+      "case_id": "UT-217",
+      "added_before_round": 5,
+      "requirement_id": "FR-022",
+      "source": "reports/quality-review/quality-review-report.md QR-UT-002（LOW）",
+      "reason": "INITIAL 計画は要件が明記する例・定数のうち、回帰時に検知できないものを欠いていた（現行実装の判定は助言）。期待値は要件の例・定数から導出し、既存ケースは変更せず追加する。FR-022：試験は増やす方向（3→4）のみで、手順6の減らす方向の例と手順7の同数変更を欠いていた。",
+      "existing_cases_changed": false,
+      "result": "PASS"
+    },
+    {
+      "case_id": "UT-218",
+      "added_before_round": 5,
+      "requirement_id": "FR-034",
+      "source": "reports/quality-review/quality-review-report.md QR-UT-002（LOW）",
+      "reason": "INITIAL 計画は要件が明記する例・定数のうち、回帰時に検知できないものを欠いていた（現行実装の判定は助言）。期待値は要件の例・定数から導出し、既存ケースは変更せず追加する。FR-034：キャンセル試験はいずれも1明細の注文で、複数明細の在庫戻し（手順6の例）を欠いていた。",
+      "existing_cases_changed": false,
+      "result": "PASS"
+    },
+    {
+      "case_id": "UT-219",
+      "added_before_round": 5,
+      "requirement_id": "FR-045",
+      "source": "reports/quality-review/quality-review-report.md QR-UT-002（LOW）",
+      "reason": "INITIAL 計画は要件が明記する例・定数のうち、回帰時に検知できないものを欠いていた（現行実装の判定は助言）。期待値は要件の例・定数から導出し、既存ケースは変更せず追加する。FR-045：管理者キャンセルの試験は1明細の注文のみで、複数明細の在庫戻し（手順6の例）を欠いていた。",
+      "existing_cases_changed": false,
+      "result": "PASS"
+    },
+    {
+      "case_id": "UT-220",
+      "added_before_round": 5,
+      "requirement_id": "FR-031",
+      "source": "reports/quality-review/quality-review-report.md QR-UT-002（LOW）",
+      "reason": "INITIAL 計画は要件が明記する例・定数のうち、回帰時に検知できないものを欠いていた（現行実装の判定は助言）。期待値は要件の例・定数から導出し、既存ケースは変更せず追加する。E-031-07：既存試験は待機上限を 0.2／5 秒に上書きして挙動を確かめており、要件値10秒が製品設定に設定されていることをどの試験も確認していなかった。",
+      "existing_cases_changed": false,
+      "result": "PASS"
+    }
+  ],
+  "defects": [
+    {
+      "id": "UT-DEF-001",
+      "classification": "IMPLEMENTATION_ERROR",
+      "severity": "HIGH",
+      "requirement_ids": [
+        "FR-022",
+        "FR-023"
+      ],
+      "related_design_ids": [
+        "CMP-001",
+        "CMP-004",
+        "IF-028",
+        "SEQ-005"
+      ],
+      "related_adr": null,
+      "locations": [
+        "app/web/decorators.py:53",
+        "app/web/views/shop.py:206",
+        "app/web/views/shop.py:233"
+      ],
+      "fix_locations": null,
+      "failing_cases": [
+        "UT-196",
+        "UT-197"
+      ],
+      "failing_tests": [
+        "tests/unit/test_unit_web_shop.py::test_cart_quantity_change_screen",
+        "tests/unit/test_unit_web_shop.py::test_cart_item_delete_screen"
+      ],
+      "expected": "SCR-005 の数量変更（POST /cart/items/<id>/quantity）は成功時「数量を変更しました。」でカートへ戻り、入力・業務エラーはカートに理由を表示する（FR-022）。削除（POST /cart/items/<id>/delete）は「カートから削除しました。」でカートへ戻り、削除済み明細は SCR-901（対象なし 404）（FR-023）。",
+      "actual": "（round 1・2）screen デコレーターの reverse('web:cart', kwargs={'cart_item_id': ...}) が NoReverseMatch となり全要求が 500。（round 3・4）修正後は期待どおり（UT-196・UT-197 PASS）。",
+      "cause": "screen デコレーターが POST 操作の元画面 URL を、ビューの URL 引数をそのまま渡して逆引きしていた。",
+      "recommended_route": "IMPLEMENTATION",
+      "action": "Implementation cycle 1 で web/decorators.py の origin_path を修正（元画面の URL パターンが受け取る引数だけで逆引き）。round 3 で検出試験・関連試験の再発なしを確認し、round 4 で検出試験・関連試験・全実施対象がすべて PASS。",
+      "known_issue": null,
+      "source_finding": null,
+      "loop_issue_id": "UNRESOLVED-4daab1ef63ab8259",
+      "regression_test": [
+        "tests/unit/test_unit_web_shop.py::test_cart_quantity_change_screen",
+        "tests/unit/test_unit_web_shop.py::test_cart_item_delete_screen"
+      ],
+      "rerun_result": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "rerun_detail": {
+        "target_test": {
+          "cases": [
+            "UT-196",
+            "UT-197"
+          ],
+          "detected_by": [
+            "UT-196",
+            "UT-197"
+          ],
+          "result": "PASS",
+          "execution_round": 7,
+          "results": {
+            "UT-196": "PASS",
+            "UT-197": "PASS"
+          }
+        },
+        "related_tests": {
+          "modules": [
+            "app.tests.unit.test_unit_web_shop",
+            "app.tests.unit.test_unit_web_auth",
+            "app.tests.unit.test_unit_web_admin",
+            "app.tests.unit.test_unit_cart"
+          ],
+          "junit_testcases": 78,
+          "failed_or_error": 0,
+          "result": "PASS",
+          "execution_round": 7
+        },
+        "full_suite": {
+          "execution_round": 7,
+          "event_id": "unit-test-run-7",
+          "execution_targets": 220,
+          "passed": 220,
+          "failed_case_ids": [],
+          "junit_testcases": 375,
+          "junit_failed_or_error": 0,
+          "result": "PASS",
+          "note": "全実施対象（220件、JUnit 375件）の正式再実行で FAIL・ERROR・SKIPPED・NOT_RUN は0件。UT-DEF-001〜003 の再発・回帰なし。round 5・6（unit-test-run-5・6）も同じ結果"
+        }
+      },
+      "status": "RESOLVED",
+      "resolved": true,
+      "resolved_in_round": 4,
+      "fix_confirmed_in_round": 3,
+      "repair_cycle": 1
+    },
+    {
+      "id": "UT-DEF-002",
+      "classification": "IMPLEMENTATION_ERROR",
+      "severity": "MEDIUM",
+      "requirement_ids": [
+        "FR-012",
+        "FR-021",
+        "FR-022",
+        "FR-011",
+        "FR-032",
+        "FR-033",
+        "FR-040",
+        "FR-041"
+      ],
+      "related_design_ids": [
+        "CMP-001",
+        "CMP-013",
+        "IF-001",
+        "IF-018",
+        "IF-028",
+        "EC-014"
+      ],
+      "related_adr": null,
+      "locations": [
+        "app/core/text.py:42",
+        "app/core/pagination.py:30",
+        "app/web/views/shop.py:145",
+        "app/api/views.py:36"
+      ],
+      "fix_locations": null,
+      "failing_cases": [
+        "UT-023",
+        "UT-071",
+        "UT-161",
+        "UT-191",
+        "UT-193",
+        "UT-194"
+      ],
+      "failing_tests": [
+        "tests/unit/test_unit_core_infra.py::test_identifier_with_more_than_4300_digits_is_not_found_instead_of_error",
+        "tests/unit/test_unit_catalog.py::test_search_page_with_more_than_4300_digits_returns_empty_page",
+        "tests/unit/test_unit_api.py::test_order_id_with_more_than_4300_digits_is_not_found",
+        "tests/unit/test_unit_web_shop.py::test_product_detail_with_more_than_4300_digit_id_is_not_found",
+        "tests/unit/test_unit_web_shop.py::test_add_to_cart_with_huge_quantity_is_limit_error_not_system_error",
+        "tests/unit/test_unit_web_shop.py::test_add_to_cart_with_huge_sku_id_is_not_found_not_system_error"
+      ],
+      "expected": "CMN-18：識別子に該当データがない・解釈できない値は対象なし（404）。CMN-35：総ページ数を超えるページ番号は0件の一覧。FR-021 手順4・7：整数の在庫単位IDに該当がなければ E-021-04、合算数量が10を超えれば E-021-05。",
+      "actual": "（round 1・2）4301桁以上の数字列で int() の変換上限による ValueError → 500。（round 3・4）修正後は期待どおり（UT-023・UT-071・UT-161・UT-191・UT-193・UT-194 PASS）。",
+      "cause": "桁数の上限を判定せずに int() で変換していた。",
+      "recommended_route": "IMPLEMENTATION",
+      "action": "Implementation cycle 1 で core/text.py digits_to_int／OVERSIZED_INT を追加し、pagination.py・web/views/shop.py form_int・api/views.py _parse_int から使用。round 3 で検出試験・関連試験の再発なしを確認し、round 4 で検出試験・関連試験・全実施対象がすべて PASS。FR-022 の画面入力の同じ境界を GAP_FILL UT-212 で追加検証（PASS）。",
+      "known_issue": "QR-IMP-003（app/web/views/shop.py:141-146 の既知 LOW。単体試験で同一原因の発生箇所を追加検出）",
+      "source_finding": null,
+      "loop_issue_id": "UNRESOLVED-88831486af74fb03",
+      "regression_test": [
+        "tests/unit/test_unit_core_infra.py::test_identifier_with_more_than_4300_digits_is_not_found_instead_of_error",
+        "tests/unit/test_unit_catalog.py::test_search_page_with_more_than_4300_digits_returns_empty_page",
+        "tests/unit/test_unit_api.py::test_order_id_with_more_than_4300_digits_is_not_found",
+        "tests/unit/test_unit_web_shop.py::test_product_detail_with_more_than_4300_digit_id_is_not_found",
+        "tests/unit/test_unit_web_shop.py::test_add_to_cart_with_huge_quantity_is_limit_error_not_system_error",
+        "tests/unit/test_unit_web_shop.py::test_add_to_cart_with_huge_sku_id_is_not_found_not_system_error",
+        "tests/unit/test_unit_web_shop.py::test_cart_quantity_change_to_huge_quantity_is_limit_error_not_system_error"
+      ],
+      "rerun_result": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "rerun_detail": {
+        "target_test": {
+          "cases": [
+            "UT-023",
+            "UT-071",
+            "UT-161",
+            "UT-191",
+            "UT-193",
+            "UT-194",
+            "UT-212"
+          ],
+          "detected_by": [
+            "UT-023",
+            "UT-071",
+            "UT-161",
+            "UT-191",
+            "UT-193",
+            "UT-194"
+          ],
+          "result": "PASS",
+          "execution_round": 7,
+          "results": {
+            "UT-023": "PASS",
+            "UT-071": "PASS",
+            "UT-161": "PASS",
+            "UT-191": "PASS",
+            "UT-193": "PASS",
+            "UT-194": "PASS",
+            "UT-212": "PASS"
+          }
+        },
+        "related_tests": {
+          "modules": [
+            "app.tests.unit.test_unit_core_infra",
+            "app.tests.unit.test_unit_catalog",
+            "app.tests.unit.test_unit_api",
+            "app.tests.unit.test_unit_web_shop",
+            "app.tests.unit.test_unit_web_admin",
+            "app.tests.unit.test_unit_orders",
+            "app.tests.unit.test_unit_cart"
+          ],
+          "junit_testcases": 206,
+          "failed_or_error": 0,
+          "result": "PASS",
+          "execution_round": 7
+        },
+        "full_suite": {
+          "execution_round": 7,
+          "event_id": "unit-test-run-7",
+          "execution_targets": 220,
+          "passed": 220,
+          "failed_case_ids": [],
+          "junit_testcases": 375,
+          "junit_failed_or_error": 0,
+          "result": "PASS",
+          "note": "全実施対象（220件、JUnit 375件）の正式再実行で FAIL・ERROR・SKIPPED・NOT_RUN は0件。UT-DEF-001〜003 の再発・回帰なし。round 5・6（unit-test-run-5・6）も同じ結果"
+        }
+      },
+      "status": "RESOLVED",
+      "resolved": true,
+      "resolved_in_round": 4,
+      "fix_confirmed_in_round": 3,
+      "repair_cycle": 1
+    },
+    {
+      "id": "UT-DEF-003",
+      "classification": "IMPLEMENTATION_ERROR",
+      "severity": "LOW",
+      "requirement_ids": [
+        "FR-021",
+        "FR-022"
+      ],
+      "related_design_ids": [
+        "CMP-002",
+        "CMP-013",
+        "IF-001",
+        "IF-010",
+        "IF-011"
+      ],
+      "related_adr": null,
+      "locations": [
+        "app/cart/services.py:210",
+        "app/cart/services.py:152",
+        "app/api/renderers.py:7"
+      ],
+      "fix_locations": [
+        "app/core/text.py:58（int_to_digits）",
+        "app/api/renderers.py:34（BoundedIntJSONEncoder）",
+        "app/api/renderers.py:60（Utf8JSONRenderer.encoder_class）"
+      ],
+      "failing_cases": [
+        "UT-210"
+      ],
+      "failing_tests": [
+        "tests/unit/test_unit_api.py::test_add_with_4300_digit_quantity_whose_combined_quantity_has_4301_digits_is_limit_error"
+      ],
+      "expected": "FR-021 手順7・E-021-05／IF-010：同一在庫単位が既にカートにある（1個）状態で数量 10^4300−1（4300桁）を追加すると、合算数量 10^4300 が10を超えるため 409 QUANTITY_LIMIT_EXCEEDED、context={sku_id, limit: 10, current_quantity: 1, requested_quantity: 合算数量}。カートは変更しない。FR-022 E-022-05／IF-011 の変更後の数量（4300桁）も同じ context で正確に返す（SR-IMPL-10、GAP_FILL UT-211）。",
+      "actual": "（round 3）業務エラー QUANTITY_LIMIT_EXCEEDED は発生するが、応答 JSON の生成で requested_quantity（4301桁の整数）の文字列化が Python の整数変換上限（4300桁）を超えて ValueError（json.encoder）となり 500 INTERNAL_ERROR。（round 4）修正後は期待どおり 409・context の合算数量 10^4300 を正確に出力（UT-210 PASS）。UT-211 も PASS。",
+      "cause": "入力の数量は変換上限内（4300桁）だが、既存数量との加算結果（合算数量）が4301桁になり、エラー応答の context へそのまま設定されて JSON 化できない。4301桁以上の入力だけを扱った UT-DEF-002 の修正の対象外の境界。",
+      "recommended_route": "IMPLEMENTATION",
+      "action": "Implementation cycle 1 で core/text.py int_to_digits（上限の2倍の桁数までの有界な変換）と api/renderers.py BoundedIntJSONEncoder（変換上限超の整数だけを正確な数字列で出力）を追加。round 4 で検出試験 UT-210・FR-022 の GAP_FILL UT-211・関連試験・全実施対象がすべて PASS。要件・設計の期待値は変更していない。",
+      "known_issue": null,
+      "source_finding": "SR-IMPL-001（reports/security-review/security-review-report.md、LOW）",
+      "loop_issue_id": "UNRESOLVED-8f384ff537d4ccc5",
+      "regression_test": [
+        "tests/unit/test_unit_api.py::test_add_with_4300_digit_quantity_whose_combined_quantity_has_4301_digits_is_limit_error",
+        "tests/unit/test_unit_api.py::test_change_to_4300_digit_quantity_is_limit_error_with_requested_quantity"
+      ],
+      "rerun_result": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "rerun_detail": {
+        "target_test": {
+          "cases": [
+            "UT-210",
+            "UT-211"
+          ],
+          "detected_by": [
+            "UT-210"
+          ],
+          "result": "PASS",
+          "execution_round": 7,
+          "results": {
+            "UT-210": "PASS",
+            "UT-211": "PASS"
+          }
+        },
+        "related_tests": {
+          "modules": [
+            "app.tests.unit.test_unit_api",
+            "app.tests.unit.test_unit_cart",
+            "app.tests.unit.test_unit_core_infra",
+            "app.tests.unit.test_unit_web_shop"
+          ],
+          "junit_testcases": 115,
+          "failed_or_error": 0,
+          "result": "PASS",
+          "execution_round": 7
+        },
+        "full_suite": {
+          "execution_round": 7,
+          "event_id": "unit-test-run-7",
+          "execution_targets": 220,
+          "passed": 220,
+          "failed_case_ids": [],
+          "junit_testcases": 375,
+          "junit_failed_or_error": 0,
+          "result": "PASS",
+          "note": "全実施対象（220件、JUnit 375件）の正式再実行で FAIL・ERROR・SKIPPED・NOT_RUN は0件。UT-DEF-001〜003 の再発・回帰なし。round 5・6（unit-test-run-5・6）も同じ結果"
+        }
+      },
+      "status": "RESOLVED",
+      "resolved": true,
+      "resolved_in_round": 4,
+      "fix_confirmed_in_round": 4,
+      "repair_cycle": 1
+    },
+    {
+      "id": "UT-TE-001",
+      "classification": "TEST_ERROR",
+      "severity": "MEDIUM",
+      "requirement_ids": [
+        "FR-030"
+      ],
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015",
+        "SEQ-007",
+        "CMP-001",
+        "CMP-002",
+        "IF-028",
+        "DES-010"
+      ],
+      "related_adr": null,
+      "locations": [
+        "app/tests/unit（FR-030 手順6・E-030-06／SCR-006-OP01 の試験なし）",
+        "app/orders/services.py:367-368（未実行分岐）",
+        "app/web/views/orders.py:57-59（未実行分岐）"
+      ],
+      "fix_locations": null,
+      "failing_cases": [],
+      "failing_tests": [],
+      "expected": "FR-030 手順6・E-030-06：数量が10を超える明細があれば追加順で最初の該当明細（在庫単位ID・上限10・現在の数量・要求後の数量＝現在の数量）を通知し、在庫・カートを変更せず注文を作成しない。判定は手順5の後・手順7以降の前。IF-015：409 QUANTITY_LIMIT_EXCEEDED。SCR-006-OP01：数量上限超過の文言を表示し入力値を保持。",
+      "actual": "単体試験の計画・試験コードに該当ケースがなく、製品の該当分岐が未実行（round 4 coverage の missing_lines orders/services.py [368]・web/views/orders.py [58,59]）。round 5・6 で GAP_FILL UT-213〜UT-216 を追加し PASS、該当行は実行済み（round 6 coverage の missing_lines に含まれない）。",
+      "cause": "FR-030 の例外ケースの設計で、通常操作では DB の検査制約（数量1〜10）により到達しない防御的判定 E-030-06 を除外していた（要件は判定・通知・判定順を明記しており単体試験の対象）。",
+      "recommended_route": "UNIT_TEST",
+      "action": "GAP_FILL UT-213（サービス：追加順で最初の該当明細・数量10は非該当・状態不変）、UT-214（判定順 5→6→7→9）、UT-215（API 409・context）、UT-216（SCR-006 の文言・入力保持）を追加。数量11以上の明細は試験トランザクション内でだけ検査制約を外して準備（_helpers.allow_cart_quantity_over_limit、ロールバックで復元を確認）。製品不具合は検出せず。",
+      "known_issue": null,
+      "source_finding": "reports/quality-review/quality-review-report.md QR-UT-001（MISSING_BEHAVIOR_COVERAGE）",
+      "loop_issue_id": "UNRESOLVED-e2efda893cc4e20b",
+      "regression_test": [
+        "tests/unit/test_unit_orders.py::test_place_order_rejects_quantity_over_ten_notifying_first_line_in_added_order",
+        "tests/unit/test_unit_orders.py::test_place_order_quantity_limit_is_judged_after_unpublished_and_before_coupon_and_stock",
+        "tests/unit/test_unit_api.py::test_order_with_line_over_quantity_limit_is_409_quantity_limit_exceeded",
+        "tests/unit/test_unit_web_shop.py::test_checkout_quantity_limit_message_keeps_inputs"
+      ],
+      "rerun_result": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "rerun_detail": {
+        "target_test": {
+          "cases": [
+            "UT-213",
+            "UT-214",
+            "UT-215",
+            "UT-216"
+          ],
+          "result": "PASS",
+          "execution_round": 7,
+          "results": {
+            "UT-213": "PASS",
+            "UT-214": "PASS",
+            "UT-215": "PASS",
+            "UT-216": "PASS"
+          }
+        },
+        "related_tests": {
+          "modules": [
+            "app.tests.unit.test_unit_orders",
+            "app.tests.unit.test_unit_api",
+            "app.tests.unit.test_unit_web_shop",
+            "app.tests.unit.test_unit_cart"
+          ],
+          "junit_testcases": 125,
+          "failed_or_error": 0,
+          "result": "PASS",
+          "execution_round": 7
+        },
+        "full_suite": {
+          "execution_round": 7,
+          "event_id": "unit-test-run-7",
+          "execution_targets": 220,
+          "passed": 220,
+          "failed_case_ids": [],
+          "junit_testcases": 375,
+          "junit_failed_or_error": 0,
+          "result": "PASS",
+          "note": "全実施対象（220件、JUnit 375件）の正式再実行で FAIL・ERROR・SKIPPED・NOT_RUN は0件。UT-DEF-001〜003 の再発・回帰なし。round 5・6（unit-test-run-5・6）も同じ結果"
+        }
+      },
+      "status": "RESOLVED",
+      "resolved": true,
+      "resolved_in_round": 7,
+      "fix_confirmed_in_round": null,
+      "repair_cycle": 1
+    },
+    {
+      "id": "UT-TE-002",
+      "classification": "TEST_ERROR",
+      "severity": "LOW",
+      "requirement_ids": [
+        "FR-022",
+        "FR-034",
+        "FR-045",
+        "FR-031"
+      ],
+      "related_design_ids": [
+        "CMP-006",
+        "IF-011",
+        "CMP-008",
+        "IF-019",
+        "IF-025",
+        "CMP-009",
+        "IF-026"
+      ],
+      "related_adr": null,
+      "locations": [
+        "app/tests/unit/test_unit_cart.py",
+        "app/tests/unit/test_unit_orders.py",
+        "app/tests/unit/test_unit_payments.py"
+      ],
+      "fix_locations": null,
+      "failing_cases": [],
+      "failing_tests": [],
+      "expected": "FR-022 手順6の例（8個→6個・在庫5は在庫不足、5個は成功）と手順7（同数変更も正常終了）、FR-034/FR-045 手順6の複数明細の在庫戻しの例、E-031-07 の待機上限10秒が製品設定にあること。",
+      "actual": "既存試験は増やす方向の変更・1明細のキャンセル・短縮した待機上限だけを検証していた。round 5・6 で GAP_FILL UT-217〜UT-220 を追加し PASS。",
+      "cause": "要件の例・定数を回帰検知できる形で固定する試験を欠いていた。",
+      "recommended_route": "UNIT_TEST",
+      "action": "GAP_FILL UT-217（FR-022）、UT-218（FR-034）、UT-219（FR-045）、UT-220（E-031-07・IF-026）を追加。製品不具合は検出せず。",
+      "known_issue": null,
+      "source_finding": "reports/quality-review/quality-review-report.md QR-UT-002（MISSING_BEHAVIOR_COVERAGE）",
+      "loop_issue_id": "UNRESOLVED-e2efda893cc4e20b",
+      "regression_test": [
+        "tests/unit/test_unit_cart.py::test_change_quantity_decrease_still_over_stock_and_same_quantity",
+        "tests/unit/test_unit_orders.py::test_buyer_cancel_returns_stock_of_every_order_line",
+        "tests/unit/test_unit_orders.py::test_admin_cancel_returns_stock_of_every_order_line",
+        "tests/unit/test_unit_payments.py::test_payment_wait_limit_is_ten_seconds_in_every_environment"
+      ],
+      "rerun_result": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "rerun_detail": {
+        "target_test": {
+          "cases": [
+            "UT-217",
+            "UT-218",
+            "UT-219",
+            "UT-220"
+          ],
+          "result": "PASS",
+          "execution_round": 7,
+          "results": {
+            "UT-217": "PASS",
+            "UT-218": "PASS",
+            "UT-219": "PASS",
+            "UT-220": "PASS"
+          }
+        },
+        "related_tests": {
+          "modules": [
+            "app.tests.unit.test_unit_cart",
+            "app.tests.unit.test_unit_orders",
+            "app.tests.unit.test_unit_payments",
+            "app.tests.unit.test_unit_web_shop"
+          ],
+          "junit_testcases": 129,
+          "failed_or_error": 0,
+          "result": "PASS",
+          "execution_round": 7
+        },
+        "full_suite": {
+          "execution_round": 7,
+          "event_id": "unit-test-run-7",
+          "execution_targets": 220,
+          "passed": 220,
+          "failed_case_ids": [],
+          "junit_testcases": 375,
+          "junit_failed_or_error": 0,
+          "result": "PASS",
+          "note": "全実施対象（220件、JUnit 375件）の正式再実行で FAIL・ERROR・SKIPPED・NOT_RUN は0件。UT-DEF-001〜003 の再発・回帰なし。round 5・6（unit-test-run-5・6）も同じ結果"
+        }
+      },
+      "status": "RESOLVED",
+      "resolved": true,
+      "resolved_in_round": 7,
+      "fix_confirmed_in_round": null,
+      "repair_cycle": 1
+    },
+    {
+      "id": "UT-TE-003",
+      "classification": "TEST_ERROR",
+      "severity": "LOW",
+      "requirement_ids": [
+        "FR-001",
+        "FR-002",
+        "NFR-SC-03",
+        "NFR-OM-17",
+        "NFR-PF-16"
+      ],
+      "related_design_ids": [
+        "CMP-004",
+        "DES-010",
+        "CMP-013",
+        "DES-009",
+        "IF-001"
+      ],
+      "related_adr": null,
+      "locations": [
+        "reports/unit-test/unit-test-plan.json（UT-012〜UT-015・UT-186 の文字化け、criteria の一律付与）",
+        "app/tests/unit/test_unit_access_state.py・test_unit_web_auth.py・_helpers.py（docstring の文字化け）",
+        "app/tests/unit/test_unit_core_infra.py::test_gunicorn_worker_counts_come_from_environment（既定値 (2,4)）"
+      ],
+      "fix_locations": null,
+      "failing_cases": [],
+      "failing_tests": [],
+      "expected": "計画・項目表・docstring から要件由来の期待結果を読めること。criteria が各試験の実際の観点と一致すること。期待値は要件・設計に根拠を持つこと。",
+      "actual": "(1) 文字化けを要件5.1・CMN-02/03・FR-002 の記述で復元（初回 round 1 の項目表は凍結のまま）。(2) 52ケースの criteria を実際の観点へ付け直し（変更前後は plan.revision_history）。(3) UT-034 は既定値の assert を削除し、環境変数の反映・不正値の不採用（未設定時と同値）・IF-001 の worker timeout 30秒を検証。round 5・6 で PASS。",
+      "cause": "計画生成時の文字コード変換の誤り、criteria の機械的付与、実装値を期待値にした試験。",
+      "recommended_route": "UNIT_TEST",
+      "action": "計画・試験コードの記述修正と UT-034 の期待値の根拠付け（plan.revision_history に変更前後と理由を記録）。",
+      "known_issue": null,
+      "source_finding": "reports/quality-review/quality-review-report.md QR-UT-003（UNIT_TEST_QUALITY_ISSUE）",
+      "loop_issue_id": "UNRESOLVED-e2efda893cc4e20b",
+      "regression_test": [
+        "tests/unit/test_unit_access_state.py::test_permission_table_operations_for_everyone",
+        "tests/unit/test_unit_access_state.py::test_permission_table_operations_for_logged_in_users",
+        "tests/unit/test_unit_access_state.py::test_permission_table_buyer_operations",
+        "tests/unit/test_unit_access_state.py::test_permission_table_admin_operations",
+        "tests/unit/test_unit_web_auth.py::test_deleted_user_session_is_logged_out_on_screen",
+        "tests/unit/test_unit_core_infra.py::test_gunicorn_worker_counts_come_from_environment"
+      ],
+      "rerun_result": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "rerun_detail": {
+        "target_test": {
+          "cases": [
+            "UT-012",
+            "UT-013",
+            "UT-014",
+            "UT-015",
+            "UT-186",
+            "UT-034"
+          ],
+          "result": "PASS",
+          "execution_round": 7,
+          "results": {
+            "UT-012": "PASS",
+            "UT-013": "PASS",
+            "UT-014": "PASS",
+            "UT-015": "PASS",
+            "UT-186": "PASS",
+            "UT-034": "PASS"
+          }
+        },
+        "related_tests": {
+          "modules": [
+            "app.tests.unit.test_unit_access_state",
+            "app.tests.unit.test_unit_web_auth",
+            "app.tests.unit.test_unit_core_infra",
+            "app.tests.unit.test_unit_accounts"
+          ],
+          "junit_testcases": 144,
+          "failed_or_error": 0,
+          "result": "PASS",
+          "execution_round": 7
+        },
+        "full_suite": {
+          "execution_round": 7,
+          "event_id": "unit-test-run-7",
+          "execution_targets": 220,
+          "passed": 220,
+          "failed_case_ids": [],
+          "junit_testcases": 375,
+          "junit_failed_or_error": 0,
+          "result": "PASS",
+          "note": "全実施対象（220件、JUnit 375件）の正式再実行で FAIL・ERROR・SKIPPED・NOT_RUN は0件。UT-DEF-001〜003 の再発・回帰なし。round 5・6（unit-test-run-5・6）も同じ結果"
+        }
+      },
+      "status": "RESOLVED",
+      "resolved": true,
+      "resolved_in_round": 7,
+      "fix_confirmed_in_round": null,
+      "repair_cycle": 1
+    },
+    {
+      "id": "UT-TE-004",
+      "classification": "TEST_ERROR",
+      "severity": "LOW",
+      "requirement_ids": [
+        "NFR-SC-16",
+        "NFR-SC-19",
+        "FR-001",
+        "FR-002"
+      ],
+      "related_design_ids": [
+        "CMP-003",
+        "IF-002",
+        "IF-028"
+      ],
+      "related_adr": null,
+      "locations": [
+        "app/tests/unit/test_unit_accounts.py::test_password_rules_boundaries",
+        "app/tests/unit/test_unit_accounts.py::test_web_login_regenerates_session_and_sets_last_activity"
+      ],
+      "fix_locations": null,
+      "failing_cases": [],
+      "failing_tests": [],
+      "expected": "NFR-SC-16 の検証方法（7文字・65文字・英字のみ・数字のみ・メールアドレスと同一・英大文字にしたメールアドレス）、NFR-SC-19 の検証方法（ログイン前の値での要求が未ログインとして扱われる）を検証する試験が要件IDを直接注釈すること。",
+      "actual": "UT-045 に NFR-SC-16 を直接注釈し検証値『メールアドレスと同一』を追加、UT-060 に NFR-SC-19 を直接注釈しログイン前のセッションキーが存在しないことを追加。round 5・6 で PASS、C10 の NFR-SC-16・NFR-SC-19 の警告は解消。",
+      "cause": "試験が要件の検証方法と同じ値を確かめていたが、注釈が FR だけだった。",
+      "recommended_route": "UNIT_TEST",
+      "action": "注釈と plan.requirement_id（FR-001, NFR-SC-16／FR-002, NFR-SC-19）を更新。execution_scope の basis は不変。",
+      "known_issue": null,
+      "source_finding": "reports/traceability/semantic-review.md SR-UT-02（LOW）",
+      "loop_issue_id": "UNRESOLVED-e2efda893cc4e20b",
+      "regression_test": [
+        "tests/unit/test_unit_accounts.py::test_password_rules_boundaries",
+        "tests/unit/test_unit_accounts.py::test_web_login_regenerates_session_and_sets_last_activity"
+      ],
+      "rerun_result": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "rerun_detail": {
+        "target_test": {
+          "cases": [
+            "UT-045",
+            "UT-060"
+          ],
+          "result": "PASS",
+          "execution_round": 7,
+          "results": {
+            "UT-045": "PASS",
+            "UT-060": "PASS"
+          }
+        },
+        "related_tests": {
+          "modules": [
+            "app.tests.unit.test_unit_accounts"
+          ],
+          "junit_testcases": 30,
+          "failed_or_error": 0,
+          "result": "PASS",
+          "execution_round": 7
+        },
+        "full_suite": {
+          "execution_round": 7,
+          "event_id": "unit-test-run-7",
+          "execution_targets": 220,
+          "passed": 220,
+          "failed_case_ids": [],
+          "junit_testcases": 375,
+          "junit_failed_or_error": 0,
+          "result": "PASS",
+          "note": "全実施対象（220件、JUnit 375件）の正式再実行で FAIL・ERROR・SKIPPED・NOT_RUN は0件。UT-DEF-001〜003 の再発・回帰なし。round 5・6（unit-test-run-5・6）も同じ結果"
+        }
+      },
+      "status": "RESOLVED",
+      "resolved": true,
+      "resolved_in_round": 7,
+      "fix_confirmed_in_round": null,
+      "repair_cycle": 1
+    },
+    {
+      "id": "UT-TE-005",
+      "classification": "TEST_ERROR",
+      "severity": "MEDIUM",
+      "requirement_ids": [
+        "NFR-OM-06"
+      ],
+      "related_design_ids": [
+        "DES-010"
+      ],
+      "related_adr": null,
+      "locations": [
+        "reports/unit-test/junit.xml（classname tests.unit.*）",
+        "app/tests/unit/adapter/unit_runtime.py・coverage_summary.py（# trace: NFR-OM-06）"
+      ],
+      "fix_locations": null,
+      "failing_cases": [],
+      "failing_tests": [],
+      "expected": "trace_check の要件確認表で、単体試験のある要件が実 JUnit・実行版と対応づき『充足』になること。",
+      "actual": "(1) JUnit の classname が pytest の起点（app/）基準の tests.unit.* で、trace_check の app.tests.unit.* と一致せず64要件が『未確認』。実行仕様 environment に PYTEST_ADDOPTS=--junit-prefix=app を設定し（共通Runner・Policy は不変、test_foundation が PYTEST_ADDOPTS を入力識別に含める）、classname を app.tests.unit.* にした。(2) round 5 後、NFR-OM-06 だけが未確認（実行基盤の関数への注釈が JUnit に現れず未実行扱い）。実行基盤は要件を assert しないため注釈をDES-010 のみに改め round 6 を実行（67要件すべて充足）。ただし C07（試験ディレクトリのファイルの要件注釈）が不合格になったため、ファイル先頭の注釈だけ『NFR-OM-06, DES-010』に戻し（関数は DES-010 のみ）round 7 を実行。round 7 はC07 合格・要件確認表は試験のある67要件すべて『充足』。",
+      "cause": "JUnit 生成の起点とトレース検査の起点の不一致、および実行基盤の関数への要件注釈。",
+      "recommended_route": "UNIT_TEST",
+      "action": "scoped-command-spec.json の environment に PYTEST_ADDOPTS を追加、adapter の関数の注釈を DES-010 のみに修正（ファイル先頭は NFR-OM-06, DES-010）。JUnit 生成直後に --record-test-run unit_test を再記録（round 5・6・7）。",
+      "known_issue": null,
+      "source_finding": "reports/traceability/semantic-review.md SR-UT-01（MEDIUM、Traceability）＋ round 5 後の自己確認",
+      "loop_issue_id": "UNRESOLVED-e2efda893cc4e20b",
+      "regression_test": [
+        "tests/unit/test_unit_orders.py::test_place_order_rejects_quantity_over_ten_notifying_first_line_in_added_order",
+        "tests/unit/test_unit_orders.py::test_place_order_quantity_limit_is_judged_after_unpublished_and_before_coupon_and_stock",
+        "tests/unit/test_unit_api.py::test_order_with_line_over_quantity_limit_is_409_quantity_limit_exceeded",
+        "tests/unit/test_unit_web_shop.py::test_checkout_quantity_limit_message_keeps_inputs",
+        "tests/unit/test_unit_cart.py::test_change_quantity_decrease_still_over_stock_and_same_quantity",
+        "tests/unit/test_unit_orders.py::test_buyer_cancel_returns_stock_of_every_order_line",
+        "tests/unit/test_unit_orders.py::test_admin_cancel_returns_stock_of_every_order_line",
+        "tests/unit/test_unit_payments.py::test_payment_wait_limit_is_ten_seconds_in_every_environment",
+        "tests/unit/test_unit_accounts.py::test_password_rules_boundaries",
+        "tests/unit/test_unit_accounts.py::test_web_login_regenerates_session_and_sets_last_activity"
+      ],
+      "rerun_result": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "rerun_detail": {
+        "target_test": {
+          "cases": [
+            "UT-213",
+            "UT-214",
+            "UT-215",
+            "UT-216",
+            "UT-217",
+            "UT-218",
+            "UT-219",
+            "UT-220",
+            "UT-045",
+            "UT-060"
+          ],
+          "result": "PASS",
+          "execution_round": 7,
+          "results": {
+            "UT-213": "PASS",
+            "UT-214": "PASS",
+            "UT-215": "PASS",
+            "UT-216": "PASS",
+            "UT-217": "PASS",
+            "UT-218": "PASS",
+            "UT-219": "PASS",
+            "UT-220": "PASS",
+            "UT-045": "PASS",
+            "UT-060": "PASS"
+          }
+        },
+        "related_tests": {
+          "modules": [
+            "app.tests.unit.test_unit_access_state",
+            "app.tests.unit.test_unit_accounts",
+            "app.tests.unit.test_unit_api",
+            "app.tests.unit.test_unit_cart",
+            "app.tests.unit.test_unit_catalog",
+            "app.tests.unit.test_unit_core_infra",
+            "app.tests.unit.test_unit_orders",
+            "app.tests.unit.test_unit_payments",
+            "app.tests.unit.test_unit_presentation",
+            "app.tests.unit.test_unit_pricing",
+            "app.tests.unit.test_unit_seed_loader",
+            "app.tests.unit.test_unit_web_admin",
+            "app.tests.unit.test_unit_web_auth",
+            "app.tests.unit.test_unit_web_shop"
+          ],
+          "junit_testcases": 375,
+          "failed_or_error": 0,
+          "result": "PASS",
+          "execution_round": 7
+        },
+        "full_suite": {
+          "execution_round": 7,
+          "event_id": "unit-test-run-7",
+          "execution_targets": 220,
+          "passed": 220,
+          "failed_case_ids": [],
+          "junit_testcases": 375,
+          "junit_failed_or_error": 0,
+          "result": "PASS",
+          "note": "全実施対象（220件、JUnit 375件）の正式再実行で FAIL・ERROR・SKIPPED・NOT_RUN は0件。UT-DEF-001〜003 の再発・回帰なし。round 5・6（unit-test-run-5・6）も同じ結果"
+        }
+      },
+      "status": "RESOLVED",
+      "resolved": true,
+      "resolved_in_round": 7,
+      "fix_confirmed_in_round": null,
+      "repair_cycle": 1
+    }
+  ],
+  "requirement_coverage_summary": {
+    "functional_requirements": "expected-fr.txt の26FR全件に単体試験あり（全FRの全試験が PASS）",
+    "requirements_with_failed_tests": [],
+    "gap_fill_requirements": {
+      "UT-210": "FR-021",
+      "UT-211": "FR-022",
+      "UT-212": "FR-022",
+      "UT-213": "FR-030",
+      "UT-214": "FR-030",
+      "UT-215": "FR-030",
+      "UT-216": "FR-030",
+      "UT-217": "FR-022",
+      "UT-218": "FR-034",
+      "UT-219": "FR-045",
+      "UT-220": "FR-031"
+    },
+    "nfr_functional_aspects": [
+      "NFR-EN-04",
+      "NFR-LG-02",
+      "NFR-LG-09",
+      "NFR-OM-01",
+      "NFR-OM-04",
+      "NFR-OM-06",
+      "NFR-OM-13",
+      "NFR-OM-17",
+      "NFR-OM-18",
+      "NFR-PF-07",
+      "NFR-PF-16",
+      "NFR-SC-01",
+      "NFR-SC-03",
+      "NFR-SC-05",
+      "NFR-SC-06",
+      "NFR-SC-08",
+      "NFR-SC-09",
+      "NFR-SC-10",
+      "NFR-SC-12",
+      "NFR-SC-15",
+      "NFR-SC-16",
+      "NFR-SC-18",
+      "NFR-SC-19",
+      "NFR-SC-22",
+      "NFR-SC-23",
+      "NFR-SC-24",
+      "NFR-US-10"
+    ],
+    "excluded_aspects": [
+      "NFR-PF-07（LOAD）",
+      "NFR-PF-08（PERFORMANCE）",
+      "NFR-OM-01（OPERATIONS_MEASUREMENT）"
+    ]
+  },
+  "database_tests": {
+    "strategy": "CONTAINER",
+    "production_database_used": false,
+    "shared_database_used": false
+  },
+  "artifacts": {
+    "tests": "app/tests/unit/（test_unit_*.py 14ファイル、conftest.py、_helpers.py、adapter/、coverage.ini）",
+    "added_test": "app/tests/unit/test_unit_api.py::test_add_with_4300_digit_quantity_whose_combined_quantity_has_4301_digits_is_limit_error（UT-210）",
+    "added_tests_round_4": [
+      "app/tests/unit/test_unit_api.py::test_change_to_4300_digit_quantity_is_limit_error_with_requested_quantity（UT-211）",
+      "app/tests/unit/test_unit_web_shop.py::test_cart_quantity_change_to_huge_quantity_is_limit_error_not_system_error（UT-212）"
+    ],
+    "plan": "reports/unit-test/unit-test-plan.json",
+    "spec": "reports/unit-test/scoped-command-spec.json",
+    "analysis": "reports/unit-test/unit-test-analysis.json",
+    "evidence": "reports/unit-test/unit-test-evidence.json",
+    "validation": "reports/unit-test/validation-result.json",
+    "added_tests_round_5": [
+      "app/tests/unit/test_unit_orders.py::test_place_order_rejects_quantity_over_ten_notifying_first_line_in_added_order（UT-213）",
+      "app/tests/unit/test_unit_orders.py::test_place_order_quantity_limit_is_judged_after_unpublished_and_before_coupon_and_stock（UT-214）",
+      "app/tests/unit/test_unit_api.py::test_order_with_line_over_quantity_limit_is_409_quantity_limit_exceeded（UT-215）",
+      "app/tests/unit/test_unit_web_shop.py::test_checkout_quantity_limit_message_keeps_inputs（UT-216）",
+      "app/tests/unit/test_unit_cart.py::test_change_quantity_decrease_still_over_stock_and_same_quantity（UT-217）",
+      "app/tests/unit/test_unit_orders.py::test_buyer_cancel_returns_stock_of_every_order_line（UT-218）",
+      "app/tests/unit/test_unit_orders.py::test_admin_cancel_returns_stock_of_every_order_line（UT-219）",
+      "app/tests/unit/test_unit_payments.py::test_payment_wait_limit_is_ten_seconds_in_every_environment（UT-220）"
+    ],
+    "modified_tests_round_5": [
+      "app/tests/unit/test_unit_core_infra.py::test_gunicorn_worker_counts_come_from_environment（UT-034：既定値の assert を削除し環境変数の反映・不正値の不採用・worker timeout 30秒）",
+      "app/tests/unit/test_unit_accounts.py::test_password_rules_boundaries（UT-045：NFR-SC-16 注釈、メールアドレスと同一を追加）",
+      "app/tests/unit/test_unit_accounts.py::test_web_login_regenerates_session_and_sets_last_activity（UT-060：NFR-SC-19 注釈、ログイン前のセッションキーの無効化を追加）",
+      "docstring の文字化け復元：test_unit_access_state.py（UT-012〜UT-015）、test_unit_web_auth.py（UT-186）、_helpers.py",
+      "_helpers.py：allow_cart_quantity_over_limit を追加",
+      "adapter/unit_runtime.py・adapter/coverage_summary.py：関数の # trace を DES-010 のみに（round 6）、ファイル先頭は『NFR-OM-06, DES-010』を維持（round 7。C07 のため）"
+    ],
+    "gap_fill_preparation": [
+      ".test-private/add_gap_round4.py",
+      ".test-private/add_gap_round5.py",
+      ".test-private/prepare_round6.py",
+      ".test-private/prepare_round7.py"
+    ],
+    "item_table_round_5": "reports/unit-test/unit-test-items-final-round-5.json",
+    "item_table_round_6": "reports/unit-test/unit-test-items-final-round-6.json",
+    "item_table_round_7": "reports/unit-test/unit-test-items-final-round-7.json"
+  },
+  "errors": [],
+  "process_notes": [
+    "UNIT_TEST 独立Assurance の指摘（QR-UT-001 MEDIUM・QR-UT-002/003 LOW・SR-UT-01 MEDIUM・SR-UT-02 LOW）を TEST_ERROR （UNRESOLVED-e2efda893cc4e20b、修正ループ cycle=1）として修正。製品コード・設計・要件は変更していない",
+    "期待値は要件（FR-030 6.15.4 手順5〜9・E-030-06・6.15.6・IF-015・SCR-006-OP01、FR-022 手順6・7・E-022-06、FR-034/FR-045 手順6の例、E-031-07・IF-026）から導出。失敗試験の削除・skip・期待値の弱化はない。新規ケースで製品不具合は検出せず",
+    "数量11以上のカート明細は DB の検査制約（cart_cartitem_quantity_check）が作成を拒むため、試験トランザクション内でだけ制約を外して準備（試験終了時のロールバックで復元することを事前確認。使い捨て試験用DBのみ）",
+    "既存ケースの execution_scope・試験ノード・ケースIDは不変。記述・criteria・要件ID・UT-034 の期待値の変更は plan.revision_history に変更前後と理由を記録。初回 round 1〜4 の項目表・実行証跡は上書きしていない",
+    "GAP_FILL UT-213〜UT-220 は round 5 の実行前に execution-scope-additions へ範囲判断を固定",
+    "SR-UT-01：scoped-command-spec.json の environment に PYTEST_ADDOPTS=--junit-prefix=app を設定（共通Runner・Policy は不変）。JUnit の classname は app.tests.unit.*",
+    "round 5 後に要件確認表を書き出さずに再生成した結果、NFR-OM-06 だけが『未確認』（実行基盤 adapter 関数への注釈）だったため、注釈を DES-010 のみに修正して round 6 を実行（67要件すべて充足）。round 6 後の trace_check で C07（adapter ファイルの要件注釈なし）が不合格になったため、ファイル先頭だけ『NFR-OM-06, DES-010』に戻して round 7 を実行（C07 合格、67要件すべて充足）",
+    "trace_check --record-test-run unit_test を round 5・6・7 の JUnit 生成直後にそれぞれ実行（終了コード0）",
+    "trace_check --scope UNIT_TEST --no-write（.venv Python）は C05〜C07・C12 の指摘なし。不合格は C01（Assurance packet の再生成）と C11（派生表の再生成）で、いずれも親の工程。C10 は試験注釈のない NFR の警告（結合試験側の割当て、SR-UT-03）",
+    "試験コードは ruff check（製品と同じ設定）で指摘0件。追加・変更試験は正式実行前に単体で動作確認（PASS）",
+    "loop 台帳（reports/loop-control）は更新していない（親の責務）。SR-UT-04（任意、画面IDの注釈追加）は未対応"
+  ],
+  "completion": "EXPERIMENT_EXECUTION_TARGETS 内で完了（実施対象220件すべて PASS、除外3件は EXCLUDED・実行なし）。全NFR達成を意味しない",
+  "test_summary": {
+    "total": 375,
+    "passed": 375,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "requirement_coverage": [
+    {
+      "requirement": "FR-001",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-003",
+        "IF-002",
+        "CMP-002",
+        "IF-003",
+        "IF-004",
+        "IF-005",
+        "CMP-001",
+        "IF-028",
+        "SEQ-001"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_operations_for_everyone",
+          "case_id": "UT-012",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_register_normalizes_and_creates_buyer_without_login",
+          "case_id": "UT-042",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_same_password_users_have_different_stored_values",
+          "case_id": "UT-043",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_register_reports_every_invalid_field_at_once",
+          "case_id": "UT-044",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_password_rules_boundaries",
+          "case_id": "UT-045",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_email_rules_boundaries",
+          "case_id": "UT-046",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_name_and_confirmation_boundaries",
+          "case_id": "UT-047",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_register_confirmation_mismatch_and_types",
+          "case_id": "UT-048",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_register_duplicate_email_including_admin_is_business_error",
+          "case_id": "UT-049",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_register_system_failure_propagates_without_partial_data",
+          "case_id": "UT-050",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_concurrent_registration_unique_violation_maps_to_business_error",
+          "case_id": "UT-062",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_register_login_me_logout_flow",
+          "case_id": "UT-150",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_register_screen_success_goes_to_login_without_auto_login",
+          "case_id": "UT-168",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_register_screen_errors_keep_inputs_except_passwords",
+          "case_id": "UT-169",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_auth_screens_reject_other_methods",
+          "case_id": "UT-185",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-002",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-003",
+        "CMP-012",
+        "IF-003",
+        "IF-028",
+        "CMP-002",
+        "IF-002",
+        "IF-004",
+        "IF-005",
+        "CMP-001",
+        "SEQ-002"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_operations_for_everyone",
+          "case_id": "UT-012",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_api_login_issues_new_token_keeps_existing_and_audits",
+          "case_id": "UT-051",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_login_failure_is_indistinguishable_and_audited",
+          "case_id": "UT-052",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_login_missing_fields_are_input_errors_without_audit",
+          "case_id": "UT-053",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_token_validity_boundary_and_format",
+          "case_id": "UT-057",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_generated_tokens_are_unpredictable_256bit_values",
+          "case_id": "UT-058",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_web_login_regenerates_session_and_sets_last_activity",
+          "case_id": "UT-060",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_register_login_me_logout_flow",
+          "case_id": "UT-150",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_login_failure_and_input_error_bodies",
+          "case_id": "UT-151",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_login_screen_redirects_by_role_and_honors_safe_next",
+          "case_id": "UT-170",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_return_path_accepts_only_same_site_screens",
+          "case_id": "UT-171",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_login_screen_errors",
+          "case_id": "UT-172",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_auth_screens_reject_other_methods",
+          "case_id": "UT-185",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_deleted_user_session_is_logged_out_on_screen",
+          "case_id": "UT-186",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-003",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-003",
+        "CMP-012",
+        "IF-004",
+        "IF-005",
+        "IF-028",
+        "CMP-002",
+        "IF-002",
+        "IF-003",
+        "CMP-001",
+        "SEQ-003",
+        "EC-029"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_operations_for_logged_in_users",
+          "case_id": "UT-013",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_api_logout_revokes_only_requesting_token",
+          "case_id": "UT-054",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_deleted_or_anonymous_actor_is_authentication_error",
+          "case_id": "UT-055",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_web_logout_audits_then_ends_session",
+          "case_id": "UT-061",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_register_login_me_logout_flow",
+          "case_id": "UT-150",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_logout_screen",
+          "case_id": "UT-173",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_lost_session_row_is_treated_as_logged_out",
+          "case_id": "UT-184",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-004",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-003",
+        "IF-004",
+        "IF-005",
+        "CMP-002",
+        "IF-002",
+        "IF-003",
+        "IF-028"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_operations_for_logged_in_users",
+          "case_id": "UT-013",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_deleted_or_anonymous_actor_is_authentication_error",
+          "case_id": "UT-055",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_get_me_returns_own_profile",
+          "case_id": "UT-056",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_register_login_me_logout_flow",
+          "case_id": "UT-150",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_deleted_user_token_is_authentication_error",
+          "case_id": "UT-162",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_screen_access_control",
+          "case_id": "UT-174",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-010",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-005",
+        "IF-006",
+        "CMP-002",
+        "IF-007",
+        "IF-008",
+        "CMP-001",
+        "IF-028",
+        "SEQ-004"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_operations_for_everyone",
+          "case_id": "UT-012",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_categories_depth_first_by_display_order_name_and_registration",
+          "case_id": "UT-063",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_categories_empty_list",
+          "case_id": "UT-064",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_catalog_endpoints",
+          "case_id": "UT-156",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_product_list_shows_categories_prices_and_stock",
+          "case_id": "UT-187",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-011",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "IF-001",
+        "EC-014",
+        "CMP-013",
+        "IF-029",
+        "CMP-005",
+        "IF-007",
+        "CMP-002",
+        "IF-006",
+        "IF-008",
+        "CMP-001",
+        "IF-028",
+        "SEQ-004"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_operations_for_everyone",
+          "case_id": "UT-012",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_page_number_must_be_integer_of_one_or_more",
+          "case_id": "UT-020",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_total_pages_and_slice_bounds",
+          "case_id": "UT-021",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_text_normalization_strips_halfwidth_fullwidth_tab_newline",
+          "case_id": "UT-024",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_read_snapshot_is_repeatable_read_and_read_only",
+          "case_id": "UT-041",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_search_default_is_published_products_with_skus_newest_first",
+          "case_id": "UT-065",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_search_sort_orders",
+          "case_id": "UT-066",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_search_ties_follow_registration_order",
+          "case_id": "UT-067",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_search_category_includes_descendants_and_keyword_is_case_insensitive",
+          "case_id": "UT-068",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_search_keyword_boundary_and_all_invalid_fields",
+          "case_id": "UT-069",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_search_pages_of_twenty_and_beyond_last_page_is_empty",
+          "case_id": "UT-070",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_search_page_with_more_than_4300_digits_returns_empty_page",
+          "case_id": "UT-071",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_catalog_endpoints",
+          "case_id": "UT-156",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_output_is_escaped",
+          "case_id": "UT-183",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_product_list_shows_categories_prices_and_stock",
+          "case_id": "UT-187",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_product_list_search_errors_and_empty_result",
+          "case_id": "UT-188",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_product_list_pager_keeps_conditions",
+          "case_id": "UT-189",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-012",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-013",
+        "CMP-005",
+        "IF-008",
+        "CMP-002",
+        "IF-006",
+        "IF-007",
+        "CMP-001",
+        "IF-028",
+        "SEQ-004"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_operations_for_everyone",
+          "case_id": "UT-012",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_identifier_interpretation",
+          "case_id": "UT-022",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_identifier_with_more_than_4300_digits_is_not_found_instead_of_error",
+          "case_id": "UT-023",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_product_detail_with_skus_in_code_point_order",
+          "case_id": "UT-072",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_product_detail_not_found_cases_are_indistinguishable",
+          "case_id": "UT-073",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_catalog_endpoints",
+          "case_id": "UT-156",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_product_detail_and_not_found",
+          "case_id": "UT-190",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_product_detail_with_more_than_4300_digit_id_is_not_found",
+          "case_id": "UT-191",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-020",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-006",
+        "IF-009",
+        "IF-010",
+        "CMP-002",
+        "IF-011",
+        "IF-012",
+        "IF-013",
+        "IF-014",
+        "IF-028",
+        "CMP-001",
+        "SEQ-005"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_buyer_operations",
+          "case_id": "UT-014",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_get_cart_creates_empty_active_cart_once",
+          "case_id": "UT-078",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_get_cart_lists_items_in_added_order_with_current_price",
+          "case_id": "UT-079",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_cart_operations_require_existing_actor",
+          "case_id": "UT-085",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_cart_shows_inapplicable_coupon_without_removing_it",
+          "case_id": "UT-093",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_concurrent_cart_creation_falls_back_to_existing_cart",
+          "case_id": "UT-094",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_cart_endpoints",
+          "case_id": "UT-157",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_screen_access_control",
+          "case_id": "UT-174",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_idle_timeout_thirty_minutes_boundary",
+          "case_id": "UT-175",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_session_without_last_activity_is_disconnected",
+          "case_id": "UT-176",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_cart_screen_amounts_and_empty_message",
+          "case_id": "UT-195",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-021",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-006",
+        "IF-010",
+        "CMP-002",
+        "IF-001",
+        "IF-009",
+        "IF-011",
+        "IF-012",
+        "IF-013",
+        "IF-014",
+        "CMP-015",
+        "IF-028",
+        "CMP-001",
+        "SEQ-005"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_buyer_operations",
+          "case_id": "UT-014",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_add_item_creates_line_and_merges_same_sku",
+          "case_id": "UT-080",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_add_item_quantity_limit_ten_per_sku",
+          "case_id": "UT-081",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_add_item_stock_boundary",
+          "case_id": "UT-082",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_add_item_input_errors_list_all_fields",
+          "case_id": "UT-083",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_add_item_unknown_or_unpublished_sku_is_not_found",
+          "case_id": "UT-084",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_cart_operations_require_existing_actor",
+          "case_id": "UT-085",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_add_item_for_unpublished_check_uses_product_state",
+          "case_id": "UT-095",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_unparseable_body_is_validation_error_on_body",
+          "case_id": "UT-154",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_system_error_hides_internal_details",
+          "case_id": "UT-155",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_cart_endpoints",
+          "case_id": "UT-157",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_duplicate_submission_is_applied_once",
+          "case_id": "UT-177",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_invalid_or_foreign_submission_token_is_rejected",
+          "case_id": "UT-178",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_guard_wait_timeout_and_vanished_token",
+          "case_id": "UT-179",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_add_to_cart_messages",
+          "case_id": "UT-192",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_add_to_cart_with_huge_quantity_is_limit_error_not_system_error",
+          "case_id": "UT-193",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_add_to_cart_with_huge_sku_id_is_not_found_not_system_error",
+          "case_id": "UT-194",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_add_with_4300_digit_quantity_whose_combined_quantity_has_4301_digits_is_limit_error",
+          "case_id": "UT-210",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-022",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-006",
+        "IF-011",
+        "CMP-002",
+        "IF-009",
+        "IF-010",
+        "IF-012",
+        "IF-013",
+        "IF-014",
+        "CMP-001",
+        "IF-028",
+        "SEQ-005",
+        "IF-001"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_buyer_operations",
+          "case_id": "UT-014",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_change_quantity_boundaries",
+          "case_id": "UT-086",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_change_quantity_input_and_target_errors",
+          "case_id": "UT-087",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_cart_endpoints",
+          "case_id": "UT-157",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_cart_quantity_change_screen",
+          "case_id": "UT-196",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_change_to_4300_digit_quantity_is_limit_error_with_requested_quantity",
+          "case_id": "UT-211",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_cart_quantity_change_to_huge_quantity_is_limit_error_not_system_error",
+          "case_id": "UT-212",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_change_quantity_decrease_still_over_stock_and_same_quantity",
+          "case_id": "UT-217",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-023",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-006",
+        "IF-012",
+        "CMP-002",
+        "IF-009",
+        "IF-010",
+        "IF-011",
+        "IF-013",
+        "IF-014",
+        "CMP-001",
+        "IF-028",
+        "SEQ-005"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_buyer_operations",
+          "case_id": "UT-014",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_remove_item_keeps_coupon_and_second_delete_is_not_found",
+          "case_id": "UT-088",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_cart_endpoints",
+          "case_id": "UT-157",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_cart_item_delete_screen",
+          "case_id": "UT-197",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-024",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-006",
+        "IF-013",
+        "CMP-002",
+        "IF-009",
+        "IF-010",
+        "IF-011",
+        "IF-012",
+        "IF-014",
+        "CMP-001",
+        "IF-028",
+        "SEQ-006"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_buyer_operations",
+          "case_id": "UT-014",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_apply_coupon_normalizes_code_and_discounts",
+          "case_id": "UT-089",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_apply_coupon_judgement_order",
+          "case_id": "UT-090",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_apply_coupon_error_contexts",
+          "case_id": "UT-091",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_cart_endpoints",
+          "case_id": "UT-157",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_coupon_screen_messages",
+          "case_id": "UT-198",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-025",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-006",
+        "IF-014",
+        "CMP-002",
+        "IF-009",
+        "IF-010",
+        "IF-011",
+        "IF-012",
+        "IF-013",
+        "CMP-001",
+        "IF-028",
+        "SEQ-006"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_buyer_operations",
+          "case_id": "UT-014",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_remove_coupon_is_idempotent",
+          "case_id": "UT-092",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_cart_endpoints",
+          "case_id": "UT-157",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_coupon_screen_messages",
+          "case_id": "UT-198",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-026",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-007",
+        "CMP-006",
+        "IF-009",
+        "IF-013",
+        "CMP-001",
+        "IF-028",
+        "SEQ-005"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_pricing.py",
+          "test": "test_calculation_examples_1_to_6",
+          "case_id": "UT-001",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_pricing.py",
+          "test": "test_calculation_example_7_empty_cart_with_coupon",
+          "case_id": "UT-002",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_pricing.py",
+          "test": "test_empty_cart_without_coupon_is_all_zero_and_no_applicability",
+          "case_id": "UT-003",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_pricing.py",
+          "test": "test_shipping_fee_boundary_on_discounted_subtotal",
+          "case_id": "UT-004",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_pricing.py",
+          "test": "test_shipping_is_judged_after_discount",
+          "case_id": "UT-005",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_pricing.py",
+          "test": "test_period_boundaries_are_inclusive_and_second_based",
+          "case_id": "UT-006",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_pricing.py",
+          "test": "test_minimum_amount_boundary",
+          "case_id": "UT-007",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_pricing.py",
+          "test": "test_period_is_judged_before_minimum_amount",
+          "case_id": "UT-008",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_pricing.py",
+          "test": "test_percent_discount_truncates_and_fixed_is_capped",
+          "case_id": "UT-009",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_pricing.py",
+          "test": "test_amount_invariants_hold_for_generated_carts",
+          "case_id": "UT-010",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_pricing.py",
+          "test": "test_price_including_tax_truncates",
+          "case_id": "UT-011",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_get_cart_creates_empty_active_cart_once",
+          "case_id": "UT-078",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_get_cart_lists_items_in_added_order_with_current_price",
+          "case_id": "UT-079",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_apply_coupon_normalizes_code_and_discounts",
+          "case_id": "UT-089",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_cart.py",
+          "test": "test_cart_shows_inapplicable_coupon_without_removing_it",
+          "case_id": "UT-093",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_cart_screen_amounts_and_empty_message",
+          "case_id": "UT-195",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-030",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-008",
+        "IF-015",
+        "CMP-002",
+        "IF-016",
+        "IF-017",
+        "IF-018",
+        "IF-019",
+        "CMP-001",
+        "IF-028",
+        "SEQ-007"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_buyer_operations",
+          "case_id": "UT-014",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_initial_transition_and_labels",
+          "case_id": "UT-019",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_place_order_creates_order_items_address_history_and_reserves_stock",
+          "case_id": "UT-096",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_order_numbers_are_unique_and_increasing",
+          "case_id": "UT-097",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_shipping_validation_reports_every_field",
+          "case_id": "UT-098",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_shipping_field_boundaries",
+          "case_id": "UT-099",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_place_order_empty_cart_does_not_create_cart",
+          "case_id": "UT-101",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_place_order_rejects_unpublished_products_listing_all_in_added_order",
+          "case_id": "UT-102",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_place_order_coupon_period_boundaries_seconds",
+          "case_id": "UT-103",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_place_order_minimum_amount_rechecked",
+          "case_id": "UT-104",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_place_order_out_of_stock_lists_all_shortages_and_reserves_nothing",
+          "case_id": "UT-105",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_sequential_orders_never_drive_stock_negative",
+          "case_id": "UT-106",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_failure_after_stock_reservation_rolls_back_everything",
+          "case_id": "UT-107",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_place_order_requires_existing_actor",
+          "case_id": "UT-108",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_order_endpoints",
+          "case_id": "UT-158",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_checkout_flow",
+          "case_id": "UT-199",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_checkout_business_error_messages",
+          "case_id": "UT-200",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_place_order_rejects_quantity_over_ten_notifying_first_line_in_added_order",
+          "case_id": "UT-213",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_place_order_quantity_limit_is_judged_after_unpublished_and_before_coupon_and_stock",
+          "case_id": "UT-214",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_order_with_line_over_quantity_limit_is_409_quantity_limit_exceeded",
+          "case_id": "UT-215",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_checkout_quantity_limit_message_keeps_inputs",
+          "case_id": "UT-216",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-031",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-008",
+        "CMP-009",
+        "IF-016",
+        "CMP-010",
+        "IF-026",
+        "CMP-002",
+        "IF-015",
+        "IF-017",
+        "IF-018",
+        "IF-019",
+        "CMP-001",
+        "IF-028",
+        "SEQ-008"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_buyer_operations",
+          "case_id": "UT-014",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_order_state_transition_table",
+          "case_id": "UT-018",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_approved_payment_marks_paid_and_records_once",
+          "case_id": "UT-122",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_declined_payment_keeps_created_and_records_decline",
+          "case_id": "UT-123",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_integration_errors_record_error_and_keep_created",
+          "case_id": "UT-124",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_response_after_timeout_is_discarded",
+          "case_id": "UT-125",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_delayed_response_within_limit_is_accepted",
+          "case_id": "UT-126",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_validation_target_and_state_errors_send_no_request",
+          "case_id": "UT-127",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_payment_request_contains_no_personal_information",
+          "case_id": "UT-128",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_response_format_validation",
+          "case_id": "UT-129",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_mock_gateway_approves_and_declines",
+          "case_id": "UT-130",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_gateway_is_resolved_from_settings_and_must_implement_interface",
+          "case_id": "UT-131",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_instruction_defaults_to_approve",
+          "case_id": "UT-132",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_order_endpoints",
+          "case_id": "UT-158",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_payment_error_statuses",
+          "case_id": "UT-159",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_payment_screen",
+          "case_id": "UT-201",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_payment_post_after_status_change_redirects_to_detail",
+          "case_id": "UT-202",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_payment_wait_limit_is_ten_seconds_in_every_environment",
+          "case_id": "UT-220",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-032",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "IF-001",
+        "EC-014",
+        "CMP-008",
+        "IF-017",
+        "CMP-002",
+        "IF-015",
+        "IF-016",
+        "IF-018",
+        "IF-019",
+        "CMP-001",
+        "IF-028",
+        "SEQ-009",
+        "SEQ-010"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_buyer_operations",
+          "case_id": "UT-014",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_page_number_must_be_integer_of_one_or_more",
+          "case_id": "UT-020",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_total_pages_and_slice_bounds",
+          "case_id": "UT-021",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_order_history_is_own_orders_newest_first_with_paging",
+          "case_id": "UT-109",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_order_endpoints",
+          "case_id": "UT-158",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_order_history_detail_and_cancel",
+          "case_id": "UT-203",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-033",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-008",
+        "IF-018",
+        "CMP-002",
+        "IF-015",
+        "IF-016",
+        "IF-017",
+        "IF-019",
+        "CMP-001",
+        "IF-001",
+        "IF-028",
+        "SEQ-009",
+        "SEQ-010"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_buyer_operations",
+          "case_id": "UT-014",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_buyer_detail_hides_other_buyers_and_payment_records",
+          "case_id": "UT-110",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_order_endpoints",
+          "case_id": "UT-158",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_order_id_with_more_than_4300_digits_is_not_found",
+          "case_id": "UT-161",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_presentation.py",
+          "test": "test_amount_datetime_and_unset_formats",
+          "case_id": "UT-164",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_presentation.py",
+          "test": "test_display_names_and_postal_code",
+          "case_id": "UT-165",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_presentation.py",
+          "test": "test_form_helper_filters",
+          "case_id": "UT-166",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_presentation.py",
+          "test": "test_json_representation_rules",
+          "case_id": "UT-167",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_order_history_detail_and_cancel",
+          "case_id": "UT-203",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-034",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-008",
+        "IF-019",
+        "CMP-002",
+        "IF-015",
+        "IF-016",
+        "IF-017",
+        "IF-018",
+        "CMP-001",
+        "IF-028",
+        "SEQ-009",
+        "SEQ-010"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_buyer_operations",
+          "case_id": "UT-014",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_order_state_transition_table",
+          "case_id": "UT-018",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_buyer_cancel_returns_stock_once_and_records_history",
+          "case_id": "UT-111",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_buyer_cannot_cancel_shipped_or_delivered",
+          "case_id": "UT-112",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_buyer_cannot_cancel_other_buyers_order",
+          "case_id": "UT-113",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_order_endpoints",
+          "case_id": "UT-158",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_order_history_detail_and_cancel",
+          "case_id": "UT-203",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_buyer_cancel_returns_stock_of_every_order_line",
+          "case_id": "UT-218",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-040",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "IF-001",
+        "EC-014",
+        "CMP-005",
+        "IF-020",
+        "CMP-002",
+        "IF-021",
+        "IF-022",
+        "IF-023",
+        "IF-024",
+        "IF-025",
+        "CMP-001",
+        "IF-028",
+        "SEQ-011"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_admin_operations",
+          "case_id": "UT-015",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_page_number_must_be_integer_of_one_or_more",
+          "case_id": "UT-020",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_total_pages_and_slice_bounds",
+          "case_id": "UT-021",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_admin_sku_list_includes_unpublished_and_zero_stock_in_sku_order",
+          "case_id": "UT-074",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_admin_sku_filters_are_combined_with_and",
+          "case_id": "UT-075",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_admin_sku_list_reports_all_invalid_conditions",
+          "case_id": "UT-076",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_admin_queries_require_existing_actor_and_suppliers_are_code_ordered",
+          "case_id": "UT-077",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_admin_endpoints",
+          "case_id": "UT-160",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_admin.py",
+          "test": "test_sku_list_screen",
+          "case_id": "UT-204",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_admin.py",
+          "test": "test_admin_screens_reject_buyers_and_visitors",
+          "case_id": "UT-209",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-041",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "IF-001",
+        "EC-014",
+        "CMP-008",
+        "IF-021",
+        "CMP-002",
+        "IF-020",
+        "IF-022",
+        "IF-023",
+        "IF-024",
+        "IF-025",
+        "CMP-001",
+        "IF-028",
+        "SEQ-012"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_admin_operations",
+          "case_id": "UT-015",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_page_number_must_be_integer_of_one_or_more",
+          "case_id": "UT-020",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_total_pages_and_slice_bounds",
+          "case_id": "UT-021",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_admin_order_search_conditions",
+          "case_id": "UT-120",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_admin_order_search_input_errors",
+          "case_id": "UT-121",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_admin_endpoints",
+          "case_id": "UT-160",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_admin.py",
+          "test": "test_order_list_screen_and_restored_query",
+          "case_id": "UT-205",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_admin.py",
+          "test": "test_admin_screens_reject_buyers_and_visitors",
+          "case_id": "UT-209",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-042",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-008",
+        "IF-022",
+        "CMP-002",
+        "IF-020",
+        "IF-021",
+        "IF-023",
+        "IF-024",
+        "IF-025",
+        "CMP-001",
+        "IF-028",
+        "SEQ-012"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_admin_operations",
+          "case_id": "UT-015",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_admin_detail_includes_buyer_payments_and_operations",
+          "case_id": "UT-119",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_admin_endpoints",
+          "case_id": "UT-160",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_presentation.py",
+          "test": "test_display_names_and_postal_code",
+          "case_id": "UT-165",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_admin.py",
+          "test": "test_order_detail_screen_shows_buyer_and_payments",
+          "case_id": "UT-206",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-043",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-008",
+        "IF-023",
+        "IF-024",
+        "CMP-002",
+        "IF-020",
+        "IF-021",
+        "IF-022",
+        "IF-025",
+        "CMP-001",
+        "IF-028",
+        "SEQ-012"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_admin_operations",
+          "case_id": "UT-015",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_order_state_transition_table",
+          "case_id": "UT-018",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_ship_then_deliver",
+          "case_id": "UT-115",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_ship_without_tracking_number_and_state_errors",
+          "case_id": "UT-116",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_tracking_number_rules",
+          "case_id": "UT-117",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_admin_endpoints",
+          "case_id": "UT-160",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_admin.py",
+          "test": "test_ship_and_deliver_screens",
+          "case_id": "UT-207",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-044",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-008",
+        "IF-023",
+        "IF-024",
+        "CMP-002",
+        "IF-020",
+        "IF-021",
+        "IF-022",
+        "IF-025",
+        "CMP-001",
+        "IF-028",
+        "SEQ-012"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_admin_operations",
+          "case_id": "UT-015",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_order_state_transition_table",
+          "case_id": "UT-018",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_ship_then_deliver",
+          "case_id": "UT-115",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_deliver_requires_shipped",
+          "case_id": "UT-118",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_admin_endpoints",
+          "case_id": "UT-160",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_admin.py",
+          "test": "test_ship_and_deliver_screens",
+          "case_id": "UT-207",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-045",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "CMP-008",
+        "IF-025",
+        "CMP-002",
+        "IF-020",
+        "IF-021",
+        "IF-022",
+        "IF-023",
+        "IF-024",
+        "CMP-001",
+        "IF-028",
+        "SEQ-010"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_admin_operations",
+          "case_id": "UT-015",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_order_state_transition_table",
+          "case_id": "UT-018",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_admin_cancel_returns_stock_even_if_product_unpublished",
+          "case_id": "UT-114",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_admin_endpoints",
+          "case_id": "UT-160",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_admin.py",
+          "test": "test_admin_cancel_screen",
+          "case_id": "UT-208",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_admin_cancel_returns_stock_of_every_order_line",
+          "case_id": "UT-219",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-060",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-013",
+        "IF-029",
+        "CMP-011",
+        "IF-027"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_reset_registry_matches_all_business_tables_and_fixed_order",
+          "case_id": "UT-039",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_reset_registry_rejects_duplicate_order",
+          "case_id": "UT-040",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_read_snapshot_is_repeatable_read_and_read_only",
+          "case_id": "UT-041",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_load_registers_all_rows_with_defaults_and_audit",
+          "case_id": "UT-133",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_bundled_initial_data_loads",
+          "case_id": "UT-134",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_value_domain_violations_are_all_reported_and_nothing_loaded",
+          "case_id": "UT-135",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_uniqueness_reports_second_occurrence_and_existing_keys",
+          "case_id": "UT-136",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_reference_depth_and_cycle_violations",
+          "case_id": "UT-137",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_additional_load_can_reference_existing_rows",
+          "case_id": "UT-138",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_reset_deletes_all_business_data_but_keeps_audit_log",
+          "case_id": "UT-139",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_rerun_without_reset_is_duplicate_and_adds_nothing",
+          "case_id": "UT-140",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_unparseable_files_are_input_errors",
+          "case_id": "UT-141",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_missing_file_is_reported",
+          "case_id": "UT-142",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_command_reports_violations_without_values_and_audits_failure",
+          "case_id": "UT-143",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_command_success_prints_counts_only",
+          "case_id": "UT-144",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_command_argument_errors_exit_2_and_audit_failure",
+          "case_id": "UT-145",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_command_missing_file_exit_1",
+          "case_id": "UT-146",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_command_system_error_rolls_back_and_audits",
+          "case_id": "UT-147",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_integrity_error_during_insert_is_duplicate_business_error",
+          "case_id": "UT-148",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_reset_refuses_when_registry_differs",
+          "case_id": "UT-149",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-EN-04",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-013",
+        "CMP-011",
+        "IF-027",
+        "CMP-002",
+        "IF-001",
+        "IF-006",
+        "IF-007",
+        "IF-008"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_clock_override_is_jst_and_truncated_to_seconds",
+          "case_id": "UT-036",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_load_registers_all_rows_with_defaults_and_audit",
+          "case_id": "UT-133",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_unparseable_files_are_input_errors",
+          "case_id": "UT-141",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_common_contract_headers_and_undefined_paths",
+          "case_id": "UT-153",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_catalog_endpoints",
+          "case_id": "UT-156",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_presentation.py",
+          "test": "test_json_representation_rules",
+          "case_id": "UT-167",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-LG-02",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-007",
+        "CMP-005",
+        "IF-007",
+        "IF-008",
+        "CMP-001",
+        "IF-028",
+        "SEQ-004"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_pricing.py",
+          "test": "test_price_including_tax_truncates",
+          "case_id": "UT-011",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_search_default_is_published_products_with_skus_newest_first",
+          "case_id": "UT-065",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_catalog.py",
+          "test": "test_product_detail_with_skus_in_code_point_order",
+          "case_id": "UT-072",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_presentation.py",
+          "test": "test_price_pair_shows_tax_included_first",
+          "case_id": "UT-163",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_shop.py",
+          "test": "test_product_list_shows_categories_prices_and_stock",
+          "case_id": "UT-187",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-LG-09",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_shipping_field_boundaries",
+          "case_id": "UT-099",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_prefecture_codes_follow_jis_x_0401",
+          "case_id": "UT-100",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-01",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-013"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_access_log_is_json_with_required_fields_and_allowlist",
+          "case_id": "UT-026",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_error_log_records_location_but_not_exception_message",
+          "case_id": "UT-027",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_foreign_records_and_exc_info_are_reduced_to_allowlisted_fields",
+          "case_id": "UT-028",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_job_and_integration_logs_use_their_allowlists",
+          "case_id": "UT-029",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-04",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_reset_deletes_all_business_data_but_keeps_audit_log",
+          "case_id": "UT-139",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-06",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-013",
+        "CMP-008",
+        "IF-015",
+        "CMP-009",
+        "CMP-010",
+        "IF-016",
+        "IF-026"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_verification_and_test_environments_allow_hooks_but_settings_test_rejects_production",
+          "case_id": "UT-032",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_clock_override_is_jst_and_truncated_to_seconds",
+          "case_id": "UT-036",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_test_states_cannot_be_set_in_production",
+          "case_id": "UT-037",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_test_hooks_validate_modes_and_fail_points",
+          "case_id": "UT-038",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_failure_after_stock_reservation_rolls_back_everything",
+          "case_id": "UT-107",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_integration_errors_record_error_and_keep_created",
+          "case_id": "UT-124",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_response_after_timeout_is_discarded",
+          "case_id": "UT-125",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-13",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_value_domain_violations_are_all_reported_and_nothing_loaded",
+          "case_id": "UT-135",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_rerun_without_reset_is_duplicate_and_adds_nothing",
+          "case_id": "UT-140",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_command_reports_violations_without_values_and_audits_failure",
+          "case_id": "UT-143",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-17",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-013",
+        "DES-009",
+        "IF-001"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_environment_defaults_are_safe_when_unset",
+          "case_id": "UT-030",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_forbidden_production_combinations_refuse_to_start",
+          "case_id": "UT-031",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_verification_and_test_environments_allow_hooks_but_settings_test_rejects_production",
+          "case_id": "UT-032",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_production_settings_enable_transport_security",
+          "case_id": "UT-033",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_gunicorn_worker_counts_come_from_environment",
+          "case_id": "UT-034",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_product_settings_module_is_safe_by_default",
+          "case_id": "UT-035",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-18",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-013",
+        "CMP-002",
+        "IF-001"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_request_id_accepts_only_safe_values_otherwise_generates_uuid4",
+          "case_id": "UT-025",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_access_log_is_json_with_required_fields_and_allowlist",
+          "case_id": "UT-026",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_common_contract_headers_and_undefined_paths",
+          "case_id": "UT-153",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-PF-07",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-008",
+        "IF-015"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_place_order_out_of_stock_lists_all_shortages_and_reserves_nothing",
+          "case_id": "UT-105",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_sequential_orders_never_drive_stock_negative",
+          "case_id": "UT-106",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-PF-16",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-013",
+        "DES-009",
+        "IF-001"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_gunicorn_worker_counts_come_from_environment",
+          "case_id": "UT-034",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-01",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-003",
+        "IF-002",
+        "CMP-011",
+        "IF-027"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_register_normalizes_and_creates_buyer_without_login",
+          "case_id": "UT-042",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_same_password_users_have_different_stored_values",
+          "case_id": "UT-043",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_load_registers_all_rows_with_defaults_and_audit",
+          "case_id": "UT-133",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-03",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004",
+        "IF-001",
+        "IF-028"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_operations_for_everyone",
+          "case_id": "UT-012",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_operations_for_logged_in_users",
+          "case_id": "UT-013",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_permission_table_admin_operations",
+          "case_id": "UT-015",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_unknown_operation_and_unknown_role_are_denied",
+          "case_id": "UT-016",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_authentication_and_role_checks",
+          "case_id": "UT-152",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_screen_access_control",
+          "case_id": "UT-174",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-05",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-015",
+        "IF-028",
+        "CMP-001"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_invalid_or_foreign_submission_token_is_rejected",
+          "case_id": "UT-178",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_csrf_is_enforced_for_screen_posts",
+          "case_id": "UT-182",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_output_is_escaped",
+          "case_id": "UT-183",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-06",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-013",
+        "CMP-011",
+        "IF-027"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_access_log_is_json_with_required_fields_and_allowlist",
+          "case_id": "UT-026",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_error_log_records_location_but_not_exception_message",
+          "case_id": "UT-027",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_foreign_records_and_exc_info_are_reduced_to_allowlisted_fields",
+          "case_id": "UT-028",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_core_infra.py",
+          "test": "test_job_and_integration_logs_use_their_allowlists",
+          "case_id": "UT-029",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_command_reports_violations_without_values_and_audits_failure",
+          "case_id": "UT-143",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_command_success_prints_counts_only",
+          "case_id": "UT-144",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-08",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-003",
+        "CMP-012",
+        "IF-003",
+        "IF-004",
+        "CMP-002",
+        "IF-002",
+        "IF-005",
+        "CMP-004",
+        "IF-001"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_api_login_issues_new_token_keeps_existing_and_audits",
+          "case_id": "UT-051",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_api_logout_revokes_only_requesting_token",
+          "case_id": "UT-054",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_token_validity_boundary_and_format",
+          "case_id": "UT-057",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_generated_tokens_are_unpredictable_256bit_values",
+          "case_id": "UT-058",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_register_login_me_logout_flow",
+          "case_id": "UT-150",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_authentication_and_role_checks",
+          "case_id": "UT-152",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-09",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-001",
+        "IF-028",
+        "EC-029"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_idle_timeout_thirty_minutes_boundary",
+          "case_id": "UT-175",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_session_without_last_activity_is_disconnected",
+          "case_id": "UT-176",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_lost_session_row_is_treated_as_logged_out",
+          "case_id": "UT-184",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-10",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-002",
+        "IF-001",
+        "IF-010",
+        "CMP-001",
+        "IF-028"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_common_contract_headers_and_undefined_paths",
+          "case_id": "UT-153",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_unparseable_body_is_validation_error_on_body",
+          "case_id": "UT-154",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_api.py",
+          "test": "test_system_error_hides_internal_details",
+          "case_id": "UT-155",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_error_pages_do_not_expose_internals",
+          "case_id": "UT-181",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-12",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-004"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_access_state.py",
+          "test": "test_actor_authentication_state",
+          "case_id": "UT-017",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-15",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-011",
+        "IF-027"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_seed_loader.py",
+          "test": "test_bundled_initial_data_loads",
+          "case_id": "UT-134",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-16",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-003",
+        "IF-002"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_password_rules_boundaries",
+          "case_id": "UT-045",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-18",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-003",
+        "CMP-012",
+        "IF-003"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_api_login_issues_new_token_keeps_existing_and_audits",
+          "case_id": "UT-051",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-19",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-003",
+        "IF-028"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_web_login_regenerates_session_and_sets_last_activity",
+          "case_id": "UT-060",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-22",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-003",
+        "CMP-012",
+        "IF-003",
+        "IF-004",
+        "IF-028"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_api_login_issues_new_token_keeps_existing_and_audits",
+          "case_id": "UT-051",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_login_failure_is_indistinguishable_and_audited",
+          "case_id": "UT-052",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_api_logout_revokes_only_requesting_token",
+          "case_id": "UT-054",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_audit_log_is_append_only",
+          "case_id": "UT-059",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_web_logout_audits_then_ends_session",
+          "case_id": "UT-061",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-23",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-012",
+        "CMP-008",
+        "IF-023",
+        "IF-024"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_accounts.py",
+          "test": "test_audit_log_is_append_only",
+          "case_id": "UT-059",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_ship_then_deliver",
+          "case_id": "UT-115",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-24",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-008",
+        "IF-018",
+        "IF-022",
+        "CMP-009",
+        "IF-026",
+        "CMP-001",
+        "IF-028",
+        "SEQ-012"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_buyer_detail_hides_other_buyers_and_payment_records",
+          "case_id": "UT-110",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_orders.py",
+          "test": "test_admin_detail_includes_buyer_payments_and_operations",
+          "case_id": "UT-119",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_payments.py",
+          "test": "test_payment_request_contains_no_personal_information",
+          "case_id": "UT-128",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_admin.py",
+          "test": "test_order_detail_screen_shows_buyer_and_payments",
+          "case_id": "UT-206",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-US-10",
+      "related_adrs": [],
+      "related_design_ids": [
+        "CMP-015",
+        "IF-028"
+      ],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_duplicate_submission_is_applied_once",
+          "case_id": "UT-177",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_invalid_or_foreign_submission_token_is_rejected",
+          "case_id": "UT-178",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_guard_wait_timeout_and_vanished_token",
+          "case_id": "UT-179",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_unit_web_auth.py",
+          "test": "test_guard_records_result_and_expires_old_tokens",
+          "case_id": "UT-180",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-PF-07（LOAD）",
+      "related_adrs": [],
+      "related_design_ids": [
+        "DES-009",
+        "DES-010",
+        "CMP-008"
+      ],
+      "tests": [],
+      "reason": "UT-EX-001：負荷・耐久の実測（10並列×10回）。今回の比較実験ではケース設計まで。機能観点（在庫が0未満にならない・在庫不足の通知）は UT の FUNCTIONAL ケースと結合試験で実施する。結果は EXCLUDED（実行なし）。"
+    },
+    {
+      "requirement": "NFR-PF-08（PERFORMANCE）",
+      "related_adrs": [],
+      "related_design_ids": [
+        "DES-009",
+        "DES-010",
+        "CMP-005"
+      ],
+      "tests": [],
+      "reason": "UT-EX-002：大規模データを前提とする性能実測。今回の比較実験ではケース設計まで（ページサイズ20／50件の機能規則は FR-011・FR-040 等の FUNCTIONAL ケースで実施）。結果は EXCLUDED（実行なし）。"
+    },
+    {
+      "requirement": "NFR-OM-01（OPERATIONS_MEASUREMENT）",
+      "related_adrs": [],
+      "related_design_ids": [
+        "DES-009",
+        "DES-010",
+        "CMP-013"
+      ],
+      "tests": [],
+      "reason": "UT-EX-003：運用環境でのログ全行の運用実測。今回の比較実験ではケース設計まで（JSONログの必須項目・許可リストの機能規則は FUNCTIONAL ケースで実施）。結果は EXCLUDED（実行なし）。"
+    }
+  ],
+  "validation": {
+    "all_tests_passed": "PASS",
+    "coverage": "PASS",
+    "criteria": "PASS",
+    "requirement_traceability": "PASS",
+    "regression": "PASS",
+    "unresolved_errors": "PASS",
+    "validator": "PASS"
+  },
+  "summary": "UNIT_TEST 独立Assurance の TEST_ERROR 修正（cycle=1、UNRESOLVED-e2efda893cc4e20b）。GAP_FILL UT-213〜UT-216（FR-030 手順6・E-030-06：サービス・判定順・API 409・SCR-006 の文言）と UT-217〜UT-220（FR-022 減少・同数、FR-034／FR-045 複数明細の在庫戻し、E-031-07 の10秒）を追加。計画・docstring の文字化け復元、criteria の付け直し、UT-034 の期待値を設計根拠（DES-009・IF-001）へ変更、NFR-SC-16／19 を直接注釈。JUnit の classname を PYTEST_ADDOPTS=--junit-prefix=app でリポジトリ起点にし、実行基盤の関数の要件注釈を除いて正式 round 7 を実行。実施対象 220/220 PASS（100.0%）、全計画 98.65%（除外3）、JUnit 375/375。分岐網羅率 94.33%。新規ケースで製品不具合は検出せず、要件確認表は試験のある67要件すべて充足。",
+  "traceability_check": {
+    "record_test_run": {
+      "command": [
+        ".venv/Scripts/python.exe",
+        ".github/skills/traceability-audit/scripts/trace_check.py",
+        "--record-test-run",
+        "unit_test"
+      ],
+      "exit_code": 0,
+      "trace_execution": {
+        "path": "reports/unit-test/trace-execution.json",
+        "sha256": "56a12afb22455fe918018a807c1623d0cb19e538fe117a017bdddd1bf0f297c2"
+      },
+      "recorded_after_round": 7
+    },
+    "scope_check": {
+      "command": [
+        ".venv/Scripts/python.exe",
+        ".github/skills/traceability-audit/scripts/trace_check.py",
+        "--scope",
+        "UNIT_TEST",
+        "--no-write"
+      ],
+      "exit_code": 1,
+      "failures": "C01（Assurance packet 再生成が必要）・C11（派生表の再生成が必要）のみ。いずれも親の工程",
+      "warnings": "C10（試験注釈のない NFR。結合試験側の割当て）"
+    },
+    "requirements_check_table": {
+      "method": ".test-private/trace_check_table_summary.py（trace_check の生成処理で要件確認表をメモリ上に再生成し集計。書き出さない）",
+      "requirements_with_tests": 67,
+      "verdict_satisfied": 67,
+      "verdict_unconfirmed_with_tests": 0,
+      "before": "round 4：試験のある64要件すべて『未実行あり／未確認』（SR-UT-01）",
+      "round_5": "試験のある67要件のうち66『充足』、NFR-OM-06 のみ『未確認』（実行基盤 adapter の注釈）",
+      "round_6": "試験のある67要件すべて『充足』（ただし C07 不合格：adapter ファイルの要件注釈なし）",
+      "round_7": "試験のある67要件すべて『充足』、C05〜C07・C12 の指摘なし",
+      "junit_classname_prefix": "app.tests.unit."
+    }
+  },
+  "repair_loop": {
+    "loop_issue_id": "UNRESOLVED-e2efda893cc4e20b",
+    "classification": "TEST_ERROR",
+    "repair_cycle": 1,
+    "max_cycles": 3,
+    "status": "RESOLVED_IN_CYCLE_1",
+    "defects": [
+      "UT-TE-001",
+      "UT-TE-002",
+      "UT-TE-003",
+      "UT-TE-004",
+      "UT-TE-005"
+    ],
+    "implementation_errors_detected": [],
+    "note": "台帳の更新・工程遷移は親が行う"
+  }
+}

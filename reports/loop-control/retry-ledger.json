@@ -1,0 +1,639 @@
+{
+  "version": 1,
+  "issues": {
+    "UNRESOLVED-84e01f1362404bbb": {
+      "issue_id": "UNRESOLVED-84e01f1362404bbb",
+      "signature": {
+        "origin_phase": "REQUIREMENTS",
+        "classification": "REQUIREMENT_ERROR",
+        "artifact": "docs/requirements/use-cases/UC-002.md",
+        "requirement_reference": "FR-004",
+        "test_case": "",
+        "stable_error_type": "requirements_quality_inconsistency"
+      },
+      "impact": "QR-REQ-001: UC-002 ALT-01/AC-UC-002-003とUI-06/FR-004(ASM-REQ-10)の管理者氏名表示が不整合。設計・結合試験の解釈が不定",
+      "recommended_route": "REQUIREMENTS",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-req-qr-0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: requirements-quality",
+            "Unresolved blocking Quality Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/5f9461c3673cbfba2f6ea362b8f34fa1eee5333ba2b280df970181c4191854d0.json",
+            "sha256": "5f9461c3673cbfba2f6ea362b8f34fa1eee5333ba2b280df970181c4191854d0"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-req-qr-2",
+          "repair": "cycle1: UC-002 ALT-01/AC-UC-002-003をUI-06/FR-004へ整合、DR-006関連FR追記、NFR-SC-05/14明記。cycle2: producer-result.json UTF-8修正、NFR14章NOQ-08/09登録。再Quality Review PASS",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/requirements-quality.json",
+            "path": "reports/loop-control/evidence/66bad8a4b46cf58cce61035bbb0df1dab99b9a4f6e0a9c31185b47cbcf52ed5a.json",
+            "sha256": "66bad8a4b46cf58cce61035bbb0df1dab99b9a4f6e0a9c31185b47cbcf52ed5a"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-b8b24d1a52daba35": {
+      "issue_id": "UNRESOLVED-b8b24d1a52daba35",
+      "signature": {
+        "origin_phase": "ARCHITECTURE",
+        "classification": "DESIGN_REQUIRED",
+        "artifact": "docs/architecture/test-strategy.md",
+        "requirement_reference": "FR-060",
+        "test_case": "",
+        "stable_error_type": "design_quality_findings"
+      },
+      "impact": "QR-ARC-001 ???????????(NFR-US-01/02/05/06/07/09, NFR-LG-08)?QR-ARC-002 FR-060????????????????Gate???",
+      "recommended_route": "ARCHITECTURE",
+      "cycle": 1,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-arch-qr-0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: architecture-quality",
+            "Applicable criterion is not PASS: cross-phase-consistency",
+            "Unresolved blocking Quality Review Issue(s): 2"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/architecture-quality.json",
+            "path": "reports/loop-control/evidence/4e3a060f55aca96b8810f4b88d57035e6140d6bf67c21432ecb49490c43f40b6.json",
+            "sha256": "4e3a060f55aca96b8810f4b88d57035e6140d6bf67c21432ecb49490c43f40b6"
+          }
+        },
+        {
+          "action": "FAILURE",
+          "cycle": 1,
+          "run_id": "SDD-MC-20261217-001-arch-qr-1",
+          "repair": "cycle1: Playwright??????????REPEATABLE READ??--reset DELETE??Task??/SEQ/DF/?????????Quality: QR-ARC-001?006?????QR-ARC-007(MEDIUM: --reset??????????400?????????????)?QR-ARC-008(LOW: TASK-006?????web_formsubmission????????????)",
+          "errors": [
+            "Applicable criterion is not PASS: architecture-quality",
+            "Applicable criterion is not PASS: cross-phase-consistency",
+            "Unresolved blocking Quality Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/architecture-quality.json",
+            "path": "reports/loop-control/evidence/0dd524537298ce62d2c7e67c0dcb337da281d25b514e7fe5cf1847f289db00d1.json",
+            "sha256": "0dd524537298ce62d2c7e67c0dcb337da281d25b514e7fe5cf1847f289db00d1"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 1,
+          "run_id": "SDD-MC-20261217-001-arch-qr-2",
+          "repair": "cycle2: LoginStateSessionMiddleware??????actor?????lock_actor?EC-029?031?DES-010?????TASK-006??/10 Wave????????????Quality PASS(LOW QR-ARC-009 advisory)",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/architecture-quality.json",
+            "path": "reports/loop-control/evidence/f6f164d4c7e9bc96f88acd93b94a6331d3e4952728a01b9fd3558b06a98eb926.json",
+            "sha256": "f6f164d4c7e9bc96f88acd93b94a6331d3e4952728a01b9fd3558b06a98eb926"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-2341a3680f04d697": {
+      "issue_id": "UNRESOLVED-2341a3680f04d697",
+      "signature": {
+        "origin_phase": "ARCHITECTURE",
+        "classification": "DESIGN_REQUIRED",
+        "artifact": "docs/architecture/test-strategy.md",
+        "requirement_reference": "",
+        "test_case": "",
+        "stable_error_type": "invalid_requirement_reference"
+      },
+      "impact": "C01: test-strategy.md:47 AC-UC-001/AC-UC-013 ???ID???Gate???",
+      "recommended_route": "ARCHITECTURE",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-arch-tr-0",
+          "repair": "",
+          "errors": [
+            "[C01] docs/architecture/test-strategy.md:47: AC-UC-001 はどの成果物にも定義されていません。（差し戻し先: ARCHITECTURE）",
+            "[C01] docs/architecture/test-strategy.md:47: AC-UC-013 はどの成果物にも定義されていません。（差し戻し先: ARCHITECTURE）"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/architecture-traceability.json",
+            "path": "reports/loop-control/evidence/c20c011856b0a34f6c39f97ff52dfbb816be4db49bbf7ec21ea63df86c1b17d6.json",
+            "sha256": "c20c011856b0a34f6c39f97ff52dfbb816be4db49bbf7ec21ea63df86c1b17d6"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-arch-tr-1",
+          "repair": "test-strategy.md????????ID?????????????trace_check ARCHITECTURE PASS",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/architecture-traceability.json",
+            "path": "reports/loop-control/evidence/a2d720684dbce1558413e63f0679e304cdaf13b26c97bdbfaa7cfac60928bd8d.json",
+            "sha256": "a2d720684dbce1558413e63f0679e304cdaf13b26c97bdbfaa7cfac60928bd8d"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-ee1cacbc3512c0f1": {
+      "issue_id": "UNRESOLVED-ee1cacbc3512c0f1",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/core/pagination.py",
+        "requirement_reference": "FR-011",
+        "test_case": "",
+        "stable_error_type": "pagination_offset_overflow"
+      },
+      "impact": "QR-IMP-001: ?????????page?OFFSET?bigint???500?FR-011/032/040/041?CMN-35?IF-001?EC-014??",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-impl-qr-0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: cross-phase-consistency",
+            "Applicable criterion is not PASS: implementation-quality",
+            "Unresolved blocking Quality Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/implementation-quality.json",
+            "path": "reports/loop-control/evidence/05b8ca6749e7a8dc10e16247c900993b1e1194a1ac25c3cd6f53214470a52be0.json",
+            "sha256": "05b8ca6749e7a8dc10e16247c900993b1e1194a1ac25c3cd6f53214470a52be0"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-impl-qr-1",
+          "repair": "cycle1: bounds()?OFFSET/LIMIT??????????4????????Quality PASS",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/implementation-quality.json",
+            "path": "reports/loop-control/evidence/da3510ce6aed134fbe3991108eb24e323e650ca9f9568b2c5ab69b153f25e7c4.json",
+            "sha256": "da3510ce6aed134fbe3991108eb24e323e650ca9f9568b2c5ab69b153f25e7c4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-4daab1ef63ab8259": {
+      "issue_id": "UNRESOLVED-4daab1ef63ab8259",
+      "signature": {
+        "origin_phase": "UNIT_TEST",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/web/decorators.py",
+        "requirement_reference": "FR-022",
+        "test_case": "UT-196",
+        "stable_error_type": "cart_screen_origin_reverse_500"
+      },
+      "impact": "UT-DEF-001 HIGH: ?????????????(FR-022/FR-023)???500",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-unit-def001-0",
+          "repair": "",
+          "errors": [
+            "UT-196: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "UT-197: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "UT-DEF-001: Regression rerun 'full_suite' is not PASS.",
+            "UT-DEF-001: Regression rerun 'related_tests' is not PASS.",
+            "UT-DEF-001: Regression rerun 'target_test' is not PASS.",
+            "UT-DEF-001: defect is unresolved."
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/unit-test-validation.json",
+            "path": "reports/loop-control/evidence/9f1ef753220229efaaea3db306a6b89685291ce08993cd769100e7c25af00850.json",
+            "sha256": "9f1ef753220229efaaea3db306a6b89685291ce08993cd769100e7c25af00850"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-unit-def001-r4",
+          "repair": "web/decorators.py origin_path???UNIT_TEST round 4 ?PASS?Validator PASS",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/unit-test-validation.json",
+            "path": "reports/loop-control/evidence/bd942902ef0fc774d1a226836d220cf519f906ae8b6ae484f800a31d1429ff76.json",
+            "sha256": "bd942902ef0fc774d1a226836d220cf519f906ae8b6ae484f800a31d1429ff76"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-88831486af74fb03": {
+      "issue_id": "UNRESOLVED-88831486af74fb03",
+      "signature": {
+        "origin_phase": "UNIT_TEST",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/core/text.py",
+        "requirement_reference": "FR-011",
+        "test_case": "UT-023",
+        "stable_error_type": "int_conversion_digit_limit_500"
+      },
+      "impact": "UT-DEF-002 MEDIUM: 4301????????500(???/page/??)",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-unit-def002-0",
+          "repair": "",
+          "errors": [
+            "Failed tests: 8, allowed: 0.",
+            "Test pass rate is 97.80%, required >= 100.00%.",
+            "UT-023: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "UT-071: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "UT-161: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "UT-191: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "UT-193: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "UT-194: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "UT-DEF-002: Regression rerun 'full_suite' is not PASS.",
+            "UT-DEF-002: Regression rerun 'related_tests' is not PASS.",
+            "UT-DEF-002: Regression rerun 'target_test' is not PASS.",
+            "UT-DEF-002: defect is unresolved."
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/unit-test-validation.json",
+            "path": "reports/loop-control/evidence/9f1ef753220229efaaea3db306a6b89685291ce08993cd769100e7c25af00850.json",
+            "sha256": "9f1ef753220229efaaea3db306a6b89685291ce08993cd769100e7c25af00850"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-unit-def002-r4",
+          "repair": "core/text.py digits_to_int?????????UNIT_TEST round 4 ?PASS?Validator PASS",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/unit-test-validation.json",
+            "path": "reports/loop-control/evidence/bd942902ef0fc774d1a226836d220cf519f906ae8b6ae484f800a31d1429ff76.json",
+            "sha256": "bd942902ef0fc774d1a226836d220cf519f906ae8b6ae484f800a31d1429ff76"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-8f384ff537d4ccc5": {
+      "issue_id": "UNRESOLVED-8f384ff537d4ccc5",
+      "signature": {
+        "origin_phase": "UNIT_TEST",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/cart/services.py",
+        "requirement_reference": "FR-021",
+        "test_case": "UT-210",
+        "stable_error_type": "combined_quantity_render_500"
+      },
+      "impact": "UT-DEF-003 LOW(SR-IMPL-001): 4300?????????4301??????ValueError?500???409 QUANTITY_LIMIT_EXCEEDED",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-unit-def003-0",
+          "repair": "",
+          "errors": [
+            "Failed tests: 1, allowed: 0.",
+            "Test pass rate is 99.73%, required >= 100.00%.",
+            "UT-210: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "UT-DEF-001: Regression rerun 'full_suite' is not PASS.",
+            "UT-DEF-002: Regression rerun 'full_suite' is not PASS.",
+            "UT-DEF-003: Regression rerun 'full_suite' is not PASS.",
+            "UT-DEF-003: Regression rerun 'target_test' is not PASS.",
+            "UT-DEF-003: defect is unresolved."
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/unit-test-validation.json",
+            "path": "reports/loop-control/evidence/1e35f7d33d4d59eefdfb63a6a47b8dddc18ce783ee981e668da909a031f7fbef.json",
+            "sha256": "1e35f7d33d4d59eefdfb63a6a47b8dddc18ce783ee981e668da909a031f7fbef"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-unit-def003-r4",
+          "repair": "core/text.py int_to_digits?api/renderers.py BoundedIntJSONEncoder?UNIT_TEST round 4 ?PASS?Validator PASS",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/unit-test-validation.json",
+            "path": "reports/loop-control/evidence/bd942902ef0fc774d1a226836d220cf519f906ae8b6ae484f800a31d1429ff76.json",
+            "sha256": "bd942902ef0fc774d1a226836d220cf519f906ae8b6ae484f800a31d1429ff76"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-e2efda893cc4e20b": {
+      "issue_id": "UNRESOLVED-e2efda893cc4e20b",
+      "signature": {
+        "origin_phase": "UNIT_TEST",
+        "classification": "TEST_ERROR",
+        "artifact": "app/tests/unit",
+        "requirement_reference": "FR-030",
+        "test_case": "",
+        "stable_error_type": "unit_test_coverage_gap"
+      },
+      "impact": "QR-UT-001: FR-030 E-030-06/SCR-006-OP01(??10??????)???????",
+      "recommended_route": "UNIT_TEST",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-unit-qr-0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: unit-test-quality",
+            "Unresolved blocking Quality Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/unit-test-quality.json",
+            "path": "reports/loop-control/evidence/c144f700b63be8faba10be7c5d6e41218f12eddf6477e869347d35283b5feb4e.json",
+            "sha256": "c144f700b63be8faba10be7c5d6e41218f12eddf6477e869347d35283b5feb4e"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-unit-qr-1",
+          "repair": "UT-213?220 GAP_FILL?UT-034/045/060??????????junit-prefix?round 7 220/220 PASS??Quality PASS",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/unit-test-quality.json",
+            "path": "reports/loop-control/evidence/6e49ebd14ec5dab2717930c4af88cf59482f166f061f4e35f0732d247090dc07.json",
+            "sha256": "6e49ebd14ec5dab2717930c4af88cf59482f166f061f4e35f0732d247090dc07"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-bd5d2852dab0b2ce": {
+      "issue_id": "UNRESOLVED-bd5d2852dab0b2ce",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "DESIGN_REQUIRED",
+        "artifact": "docs/architecture/test-strategy.md",
+        "requirement_reference": "NFR-SC-29",
+        "test_case": "",
+        "stable_error_type": "dast_form_seed_undefined"
+      },
+      "impact": "DS-IT-01: ZAP????????????????????????????????????(CMP-015)????POST?seed???????DAST 7????(ERROR)???snapshot???",
+      "recommended_route": "ARCHITECTURE",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-it-ds01-0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: error-handling",
+            "DAST-PREREQ: rerun.full_suite must be PASS.",
+            "DS-IT-01: defect is unresolved.",
+            "DS-IT-01: rerun.full_suite must be PASS.",
+            "DS-IT-01: rerun.related_cases must be PASS.",
+            "DS-IT-01: rerun.target_cases must be PASS.",
+            "Dynamic diagnosis must PASS",
+            "IT-170: error-report contains unresolved error.",
+            "IT-170: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "IT-170: final AUTOMATABLE case result is 'ERROR', expected PASS.",
+            "IT-170: non-PASS result requires classification.",
+            "IT-171: error-report contains unresolved error.",
+            "IT-171: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "IT-171: final AUTOMATABLE case result is 'ERROR', expected PASS.",
+            "IT-171: non-PASS result requires classification.",
+            "IT-172: error-report contains unresolved error.",
+            "IT-172: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "IT-172: final AUTOMATABLE case result is 'ERROR', expected PASS.",
+            "IT-172: non-PASS result requires classification.",
+            "IT-173: error-report contains unresolved error.",
+            "IT-173: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "IT-173: final AUTOMATABLE case result is 'ERROR', expected PASS.",
+            "IT-173: non-PASS result requires classification.",
+            "IT-174: error-report contains unresolved error.",
+            "IT-174: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "IT-174: final AUTOMATABLE case result is 'ERROR', expected PASS.",
+            "IT-174: non-PASS result requires classification.",
+            "IT-175: error-report contains unresolved error.",
+            "IT-175: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "IT-175: final AUTOMATABLE case result is 'ERROR', expected PASS.",
+            "IT-175: non-PASS result requires classification.",
+            "IT-176: error-report contains unresolved error.",
+            "IT-176: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED",
+            "IT-176: final AUTOMATABLE case result is 'ERROR', expected PASS.",
+            "IT-176: non-PASS result requires classification.",
+            "Integration test snapshots: 'completion'",
+            "JUnit error tests 7 > allowed 0.",
+            "JUnit pass rate 94.81% < required 100.00%.",
+            "TD-IT-01: rerun.full_suite must be PASS.",
+            "TD-IT-02: rerun.full_suite must be PASS.",
+            "TD-IT-03: rerun.full_suite must be PASS.",
+            "TD-IT-04: rerun.full_suite must be PASS.",
+            "TD-IT-05: rerun.full_suite must be PASS.",
+            "TD-IT-06: rerun.full_suite must be PASS.",
+            "TD-IT-07: rerun.full_suite must be PASS.",
+            "TD-IT-08: rerun.full_suite must be PASS.",
+            "TD-IT-09: rerun.full_suite must be PASS.",
+            "TD-IT-10: rerun.full_suite must be PASS.",
+            "TD-IT-11: rerun.full_suite must be PASS.",
+            "TD-IT-12: rerun.full_suite must be PASS.",
+            "TD-IT-13: rerun.full_suite must be PASS."
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/integration-test-validation.json",
+            "path": "reports/loop-control/evidence/4ed8512f912dc2caf9108fbfd9f3db2d1c97f6f1f42ee30a7ec2c52d58c4f287.json",
+            "sha256": "4ed8512f912dc2caf9108fbfd9f3db2d1c97f6f1f42ee30a7ec2c52d58c4f287"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-it-ds01-r12",
+          "repair": "DES-010 DAST??????????????(Architecture)?Integration??????DAST??????round 12 Validator PASS",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/integration-test-validation.json",
+            "path": "reports/loop-control/evidence/7fc9a0f1f457841783787c6f4d6daf5db53bc300d27321210b44e9aff907ac3d.json",
+            "sha256": "7fc9a0f1f457841783787c6f4d6daf5db53bc300d27321210b44e9aff907ac3d"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-636f4a99f1d19cd9": {
+      "issue_id": "UNRESOLVED-636f4a99f1d19cd9",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "DESIGN_REQUIRED",
+        "artifact": "docs/architecture/error-handling.md",
+        "requirement_reference": "NFR-SC-04",
+        "test_case": "",
+        "stable_error_type": "nul_input_handling_undefined"
+      },
+      "impact": "QR-IMP-005/006, SR-IMP-NUL-001: NUL?????400?FR-002????(401+??)?FR-001??????FR-011/040/041????(0?)????????????????????",
+      "recommended_route": "ARCHITECTURE",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-impl-nul-0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: architecture-quality",
+            "Applicable criterion is not PASS: cross-phase-consistency",
+            "Applicable criterion is not PASS: implementation-quality",
+            "Unresolved blocking Quality Review Issue(s): 2"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/implementation-quality.json",
+            "path": "reports/loop-control/evidence/7296ee348086dccc0ac4c8e9c91b00aa543b73761039e8f4fdd57b6d97e54a36.json",
+            "sha256": "7296ee348086dccc0ac4c8e9c91b00aa543b73761039e8f4fdd57b6d97e54a36"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-impl-nul-1",
+          "repair": "DES-008 EC-032?037??(Architecture) + ????(Implementation)?IMPLEMENTATION Q/S/T PASS",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/implementation-quality.json",
+            "path": "reports/loop-control/evidence/44ac4e7e32efe09264ef8c0ae6f4f157d836c15eadc8a1ae0913d766ccbe01b8.json",
+            "sha256": "44ac4e7e32efe09264ef8c0ae6f4f157d836c15eadc8a1ae0913d766ccbe01b8"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-e372a65f8381b264": {
+      "issue_id": "UNRESOLVED-e372a65f8381b264",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "DESIGN_REQUIRED",
+        "artifact": "docs/architecture/test-strategy.md",
+        "requirement_reference": "NFR-SC-29",
+        "test_case": "IT-176",
+        "stable_error_type": "dast_fixture_state_interference"
+      },
+      "impact": "QR-IT-001: DAST?checkout?????????????????????????????HIGH SQLi(recipient_name, round7/9)???????????",
+      "recommended_route": "ARCHITECTURE",
+      "cycle": 1,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-it-qr-0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: architecture-quality",
+            "Applicable criterion is not PASS: integration-test-quality",
+            "Unresolved blocking Quality Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/integration-test-quality.json",
+            "path": "reports/loop-control/evidence/1b071c7dd4c3e08fc0ab51d121e9c5a4e4c2811b4acb12e6a1c639bacc6a7dff.json",
+            "sha256": "1b071c7dd4c3e08fc0ab51d121e9c5a4e4c2811b4acb12e6a1c639bacc6a7dff"
+          }
+        },
+        {
+          "action": "FAILURE",
+          "cycle": 1,
+          "run_id": "SDD-MC-20261217-001-it-qr-1",
+          "repair": "cycle1: DES-010 ???job???????????????(state_restorer)?????Quality: QR-ARC-011(???????????????PK??)?QR-ARC-012(?????????????Runner???????????)?FAIL",
+          "errors": [
+            "Applicable criterion is not PASS: architecture-quality",
+            "Unresolved blocking Quality Review Issue(s): 2"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/architecture-quality.json",
+            "path": "reports/loop-control/evidence/9d32f59df7265c16f7f66584dac917d062038f7f2d4003a6a7f2118f635f419a.json",
+            "sha256": "9d32f59df7265c16f7f66584dac917d062038f7f2d4003a6a7f2118f635f419a"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 1,
+          "run_id": "SDD-MC-20261217-001-it-qr-2",
+          "repair": "cycle2: DES-010 ????????????????????Integration?????????round13?????(SQLi 0?)?HIGH Path Traversal?Security triage?FALSE_POSITIVE?round14???PASS?INTEGRATION_TEST Q/S/T PASS",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/integration-test-quality.json",
+            "path": "reports/loop-control/evidence/5be410c6c94109774928508b37a94598b59211bf6a23f17e074e4a5ededf01dd.json",
+            "sha256": "5be410c6c94109774928508b37a94598b59211bf6a23f17e074e4a5ededf01dd"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-9576300a217315ed": {
+      "issue_id": "UNRESOLVED-9576300a217315ed",
+      "signature": {
+        "origin_phase": "FULL",
+        "classification": "ENVIRONMENT_ERROR",
+        "artifact": "reports/integration-test/dynamic-security/verification.json",
+        "requirement_reference": "NFR-SC-29",
+        "test_case": "",
+        "stable_error_type": "dast_deployment_fingerprint_nondeterministic"
+      },
+      "impact": "TR-FULL-001/002: mc-dast-restorer????????????????inspect_deployment????????????C01????C11???TR-FULL-003: ??round 8?????????",
+      "recommended_route": "INTEGRATION_TEST",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-full-tr-0",
+          "repair": "",
+          "errors": [
+            "[C01] docs/requirements/test-execution-scope.json: Dynamic source/adapter/configuration/deployed input changed（差し戻し先: INTEGRATION_TEST）",
+            "[C11] reports/traceability/traceability-report.json: 正本から再生成した内容と一致しません。（差し戻し先: TRACEABILITY_REGENERATE）",
+            "[C11] reports/traceability/traceability-report.md: 正本から再生成した内容と一致しません。（差し戻し先: TRACEABILITY_REGENERATE）"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/full-traceability.json",
+            "path": "reports/loop-control/evidence/df711e58b301325b6454e17f5c8c8bd979d2a6c3be697972b4b858b90c92b7c8.json",
+            "sha256": "df711e58b301325b6454e17f5c8c8bd979d2a6c3be697972b4b858b90c92b7c8"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "SDD-MC-20261217-001-full-tr-1",
+          "repair": "Integration: mc-dast-restorer??????1????????(30/25/25???)?round16??????triage?round18 PASS?Unit round 9??????????????FULL trace_check --no-write 4?PASS",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/full-traceability.json",
+            "path": "reports/loop-control/evidence/cae67b6d20d1b9c2029ee629050aee08a3999d1ca4a52e6428f7659ef8c590fd.json",
+            "sha256": "cae67b6d20d1b9c2029ee629050aee08a3999d1ca4a52e6428f7659ef8c590fd"
+          }
+        }
+      ]
+    }
+  }
+}

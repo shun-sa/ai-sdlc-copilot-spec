@@ -1,0 +1,43 @@
+{
+  "run_id": "SDD-MC-20261217-001",
+  "raw_sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+  "false_positives": [
+    {
+      "finding_id": "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd",
+      "decision": "FALSE_POSITIVE",
+      "reason": "ZAP Path Traversal（plugin 6, alertRef 6-5 = URL末尾名を値とする check 5, confidence Low）。round 16 raw 391ab0b8…（入力hash cc25ff35…、再現前後で再計算し不変、配備コード＝リポジトリ）の現行DAST環境で、元ペイロード sku=skus（ZAP message 124 と同一 request line）を2回再送し、ZAP記録応答と同一hash の200・0件を再現。固定ZAPイメージ（--network none）内で確認した比較用定数 thishouldnotexistandhopefullyitwillnot（38文字）は FR-040 の SKU 32文字上限超過で 400 VALIDATION_ERROR(field=sku) となり、この200/400差が警告の発生条件であることを再現した。同定数の32文字接頭辞・無関係英数字32文字・前後空白付き32文字は元ペイロードと同一hash の200・0件、33文字は同じ400で、差異の原因は長さ検証と確定。/etc/passwd・相対走査・Windows/UNCパス・WEB-INF・file://・/proc/self/environ・/etc/hosts・アプリ内ファイル・多重符号化・NUL付加等24変種は32文字以下が全て同一hash の200・0件、33文字超は400で、ファイル内容マーカーは皆無。陽性対照（管理者確認、全72件、既存SKU完全一致・小文字化・前後空白付きで1件、前方一致、不一致接尾辞0件、../付き既存SKU 0件、元フィルタ sku無し36件、トークン無し・不正トークン401、マーカー検出器自己試験、ログアウト後401）は全て成立。静的にも IF-020 AdminSkusView→list_skus_admin は ORM の sku__istartswith 照会のみでファイルアクセス経路がない。よって誤検知。round 13 判定・Integration調査記録・SQLi非再現は根拠にしていない。",
+      "original_severity": "HIGH",
+      "name": "Path Traversal",
+      "job": "ADMIN-API",
+      "method": "GET",
+      "path": "/api/admin/skus",
+      "parameter": "sku",
+      "plugin_id": "6",
+      "alert_ref": "6-5",
+      "confidence": "Low",
+      "raw_finding_sha256": "23ca6efa67f226a1752d4fbf4dba4f06aa69fdef54b82e664541b3d71bd9c176",
+      "original_request_reference": {
+        "path": ".dast-private/evidence/d401bdc7bcf54db19d6255abcc885a72-private-findings-ADMIN-API.json",
+        "sha256": "daa39dc0fb686b01ad26f9e9e101ea9db7090ef9aacc79f838d28d0ef698e870",
+        "zap_message_id": "124"
+      },
+      "requirement_reference": [
+        "FR-040"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "IF-020",
+        "DES-008",
+        "EC-033"
+      ],
+      "reproduction_evidence": {
+        "path": "reports/security-review/dast-triage-reproduction-62375946-r16.json",
+        "sha256": "78c89e7725aeae2ad2714fa2144d72acd3d952493285b8768dda2650e65fdac3"
+      },
+      "security_validation": {
+        "path": "reports/security-review/dast-triage-validation-result.json",
+        "sha256": "66bf0082c1cc11bed1fccca1309d33fc585f1c4f9508724cf4a127deb29e14ee"
+      }
+    }
+  ]
+}

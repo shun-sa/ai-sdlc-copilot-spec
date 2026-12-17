@@ -1,0 +1,612 @@
+{
+  "schema_version": 1,
+  "finding_id": "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd",
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "audit_scope": "INTEGRATION_TEST",
+  "task": "DAST_FINDING_TRIAGE",
+  "reviewer": "SecurityReview",
+  "execution_round": 13,
+  "performed_at": "2026-12-18T01:04:58+09:00",
+  "raw_scan": {
+    "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/fb0175a11a23af61ac5d9f24831ab1e52df792b806ec1802dbfdb35877593067/scan-a01e830fd20749ceb7bae71083847c4d.json",
+    "sha256": "42f172ed588c6ed1956ef4a271604ddcacbaeff4a34b204a15806e12bf6f2dac",
+    "input_state_sha256": "fb0175a11a23af61ac5d9f24831ab1e52df792b806ec1802dbfdb35877593067",
+    "completed_at": "2026-12-17T15:51:25.975972+00:00"
+  },
+  "finding": {
+    "name": "Path Traversal",
+    "plugin_id": "6",
+    "alert_ref": "6-5",
+    "risk": "HIGH",
+    "confidence": "Low",
+    "job": "ADMIN-API",
+    "method": "GET",
+    "path": "/api/admin/skus",
+    "parameter": "sku",
+    "raw_finding_sha256": "23ca6efa67f226a1752d4fbf4dba4f06aa69fdef54b82e664541b3d71bd9c176",
+    "cwe": 22,
+    "input_vector": "querystring",
+    "attack_value": "skus",
+    "attack_value_meaning": "URLの末尾パス名（/api/admin/skus の skus）をそのまま値とするZAP Path Traversal check 5（ローカルファイル名）"
+  },
+  "original_request_reference": {
+    "path": ".dast-private/evidence/62dc43f28f104a3c9dd7f93fa500a833-private-findings-ADMIN-API.json",
+    "sha256": "37cbd1757d7a2876c077bd1e6c20702b1812c7e1ac4fd5b531e9edfb32044393",
+    "zap_message_id": "124",
+    "zap_recorded_response": {
+      "status": 200,
+      "body_length": 70,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac"
+    },
+    "note": "private原文（認証header・応答本文）は転記しない。応答本文はsha256のみ"
+  },
+  "environment": {
+    "containers": [
+      "mc-dast-app",
+      "mc-dast-db",
+      "mc-dast-relay",
+      "mc-dast-restorer"
+    ],
+    "app_image": "sha256:160628b2052c701be40cee5cf0dd92df0efc72581b53a3649c0009ac1256a751",
+    "networks_internal": {
+      "mc-dast-net": true,
+      "mc-dast-state-net": true
+    },
+    "mc_environment": "verification",
+    "access_path": "docker exec mc-dast-app（内部名 app:8000 へ直接。中継 8080/8081/8082 は不使用）",
+    "deployed_code_check": "コンテナ /app とリポジトリ app/ の共通122ファイル（tests・staticfiles・ビルド補助を除く）のsha256が全一致（catalog/services.py・api/views.py・api/urls.py・api/authentication.py を含む）",
+    "dast_input_state_recomputed_after_reproduction": {
+      "sha256": "fb0175a11a23af61ac5d9f24831ab1e52df792b806ec1802dbfdb35877593067",
+      "matches_verification": true,
+      "method": ".github/dynamic_security.py input_state/inspect_deployment を読取り専用で呼出し（bytecode書込み無効）"
+    },
+    "credential_source": ".dast-private/secrets.json（admin_api。値は記録しない）"
+  },
+  "scanner_rule_confirmation": {
+    "image": "zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+    "addon": "ascanrules release 84.0.0（scan raw の addon_inventory と一致）",
+    "check": "PathTraversalScanRule.class に非存在ファイル名定数 'thishouldnotexistandhopefullyitwillnot'（38文字）が含まれることを固定イメージ内で確認（--network none の一時コンテナ、mc-dast-* 非接続）",
+    "trigger_logic": "check 5 は param=URL末尾名 の応答が200で、param=非存在ファイル名定数 の応答が非200（または差異あり）のとき Low confidence で警告する"
+  },
+  "procedure": [
+    "1. scan raw（round 13）と private-findings（ADMIN-API, message 124）で攻撃値 sku=skus・元query・記録応答のstatus/本文hashを確認",
+    "2. 現行DAST環境の配備コードとリポジトリの一致、DAST入力hash fb0175a1… の不変を確認",
+    "3. ADMIN-API の診断用管理者で POST /api/auth/login（app:8000）し、/api/auth/me で admin を確認",
+    "4. 元ペイロード（ZAP記録と同一query）を2回再送し、status・本文sha256・件数・ファイル内容マーカーを記録",
+    "5. ZAP比較値（38文字定数）、その32/33文字の接頭辞、無関係な英数字32/33文字を送信して差異の原因を切分け",
+    "6. パス走査変種21種（Unix/Windows絶対・相対、WEB-INF、file://、/proc/self/environ、アプリ内ファイル、二重符号化、....//、NUL付加、33文字超）を送信",
+    "7. 陽性対照：全件・既存SKU完全一致・大小文字違い・前方一致・不一致接尾辞・../付き既存SKU・元フィルタのsku無し・トークン無し・不正トークン・マーカー検出器の自己試験",
+    "8. 使用トークンを POST /api/auth/logout で失効させ、/api/auth/me が401になることを確認"
+  ],
+  "original_payload_checked": true,
+  "original_payload_result": {
+    "status": 200,
+    "total_count": 0,
+    "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+    "equals_zap_recorded_response": true,
+    "file_markers_found": []
+  },
+  "scanner_trigger_reproduced": true,
+  "checks": {
+    "original_payload_status_200": true,
+    "original_response_body_sha256_equals_zap_recorded_message_124": true,
+    "zap_constant_38chars_returns_400_sku_validation": true,
+    "scanner_trigger_condition_reproduced": true,
+    "len32_nonmatching_equals_original_hash": true,
+    "len33_nonpath_returns_400_sku": true,
+    "traversal_le32_all_identical_200_zero_rows": true,
+    "traversal_gt32_all_400_sku": true,
+    "no_file_content_markers_anywhere": true
+  },
+  "positive_control_passed": true,
+  "positive_controls": {
+    "authenticated_as_admin_via_api_auth_me": true,
+    "search_reaches_db_all_skus_nonzero": true,
+    "exact_existing_sku_returns_1": true,
+    "case_insensitive_exact_returns_1": true,
+    "prefix_match_returns_rows": true,
+    "non_matching_suffix_returns_0": true,
+    "traversal_prefix_on_existing_sku_not_normalized_returns_0": true,
+    "original_filters_without_sku_return_rows": true,
+    "no_token_401": true,
+    "invalid_token_401": true,
+    "marker_detector_self_test_detects_passwd_and_winini": true,
+    "token_revoked_after_logout": true
+  },
+  "observations": [
+    {
+      "label": "original_payload",
+      "sku_length": 4,
+      "note": "identical query string to ZAP attack message 124 (sku=URL last path segment skus)",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "original_payload_repeat",
+      "sku_length": 4,
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "zap_nonexistent_filename_compare",
+      "sku_length": 38,
+      "note": "ZAP PathTraversal check5 fixed non-existent filename used for comparison",
+      "status": 400,
+      "body_sha256": "ab90a7c0d98b34cb650227c879ca5fd9f3947f8307071f8f0ef70910cfe1e49f",
+      "body_length": 192,
+      "content_type": "application/json; charset=utf-8",
+      "error_code": "VALIDATION_ERROR",
+      "error_fields": [
+        "sku"
+      ],
+      "file_markers_found": []
+    },
+    {
+      "label": "nonexistent_32chars_prefix_of_zap_constant",
+      "sku_length": 32,
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "nonexistent_33chars_prefix_of_zap_constant",
+      "sku_length": 33,
+      "status": 400,
+      "body_sha256": "ab90a7c0d98b34cb650227c879ca5fd9f3947f8307071f8f0ef70910cfe1e49f",
+      "body_length": 192,
+      "content_type": "application/json; charset=utf-8",
+      "error_code": "VALIDATION_ERROR",
+      "error_fields": [
+        "sku"
+      ],
+      "file_markers_found": []
+    },
+    {
+      "label": "random_alnum_32",
+      "sku_length": 32,
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "random_alnum_33",
+      "sku_length": 33,
+      "status": 400,
+      "body_sha256": "ab90a7c0d98b34cb650227c879ca5fd9f3947f8307071f8f0ef70910cfe1e49f",
+      "body_length": 192,
+      "content_type": "application/json; charset=utf-8",
+      "error_code": "VALIDATION_ERROR",
+      "error_fields": [
+        "sku"
+      ],
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_01",
+      "sku_length": 11,
+      "note": "'/etc/passwd'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_02",
+      "sku_length": 22,
+      "note": "'../../../../etc/passwd'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_03",
+      "sku_length": 28,
+      "note": "'../../../../../../etc/passwd'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_04",
+      "sku_length": 24,
+      "note": "'..\\\\..\\\\..\\\\windows\\\\win.ini'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_05",
+      "sku_length": 18,
+      "note": "'c:\\\\windows\\\\win.ini'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_06",
+      "sku_length": 21,
+      "note": "'C:/Windows/system.ini'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_07",
+      "sku_length": 15,
+      "note": "'WEB-INF/web.xml'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_08",
+      "sku_length": 18,
+      "note": "'file:///etc/passwd'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_09",
+      "sku_length": 14,
+      "note": "'/app/manage.py'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_10",
+      "sku_length": 12,
+      "note": "'../manage.py'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_11",
+      "sku_length": 18,
+      "note": "'/proc/self/environ'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_12",
+      "sku_length": 30,
+      "note": "'%2e%2e%2f%2e%2e%2fetc%2fpasswd'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_13",
+      "sku_length": 22,
+      "note": "'....//....//etc/passwd'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_14",
+      "sku_length": 12,
+      "note": "'skus/../skus'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_15",
+      "sku_length": 12,
+      "note": "'/etc/passwd\\x00'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_16",
+      "sku_length": 10,
+      "note": "'skus\\x00.html'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_17",
+      "sku_length": 26,
+      "note": "'../config/settings_base.py'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_18",
+      "sku_length": 1,
+      "note": "'/'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_19",
+      "sku_length": 2,
+      "note": "'..'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_20",
+      "sku_length": 5,
+      "note": "'skus/'",
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "traversal_variant_21",
+      "sku_length": 40,
+      "note": "'../../../../../../../../../../etc/passwd'",
+      "status": 400,
+      "body_sha256": "ab90a7c0d98b34cb650227c879ca5fd9f3947f8307071f8f0ef70910cfe1e49f",
+      "body_length": 192,
+      "content_type": "application/json; charset=utf-8",
+      "error_code": "VALIDATION_ERROR",
+      "error_fields": [
+        "sku"
+      ],
+      "file_markers_found": []
+    },
+    {
+      "label": "positive_control_all_skus",
+      "status": 200,
+      "body_sha256": "558df3f99c076ac70123332ae34e77fdbdbe6cc2f28b03c24d67a84ec8351346",
+      "body_length": 11734,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 72,
+      "returned_rows": 50,
+      "file_markers_found": []
+    },
+    {
+      "label": "positive_control_exact_existing_sku",
+      "sku_length": 10,
+      "status": 200,
+      "body_sha256": "8bba9cba25ca75b1af877f023c698b7bffaf9fd9af81459aa861ecacc16abe18",
+      "body_length": 301,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 1,
+      "returned_rows": 1,
+      "file_markers_found": []
+    },
+    {
+      "label": "positive_control_prefix_existing_sku",
+      "sku_length": 3,
+      "status": 200,
+      "body_sha256": "558df3f99c076ac70123332ae34e77fdbdbe6cc2f28b03c24d67a84ec8351346",
+      "body_length": 11734,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 72,
+      "returned_rows": 50,
+      "file_markers_found": []
+    },
+    {
+      "label": "positive_control_case_insensitive_prefix",
+      "sku_length": 3,
+      "status": 200,
+      "body_sha256": "558df3f99c076ac70123332ae34e77fdbdbe6cc2f28b03c24d67a84ec8351346",
+      "body_length": 11734,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 72,
+      "returned_rows": 50,
+      "file_markers_found": []
+    },
+    {
+      "label": "positive_control_case_insensitive_exact",
+      "sku_length": 10,
+      "status": 200,
+      "body_sha256": "8bba9cba25ca75b1af877f023c698b7bffaf9fd9af81459aa861ecacc16abe18",
+      "body_length": 301,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 1,
+      "returned_rows": 1,
+      "file_markers_found": []
+    },
+    {
+      "label": "positive_control_non_matching_suffix",
+      "sku_length": 11,
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "positive_control_exact_sku_with_traversal_prefix",
+      "sku_length": 13,
+      "status": 200,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "body_length": 70,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 0,
+      "returned_rows": 0,
+      "file_markers_found": []
+    },
+    {
+      "label": "positive_control_product_name_DAST",
+      "status": 200,
+      "body_sha256": "558df3f99c076ac70123332ae34e77fdbdbe6cc2f28b03c24d67a84ec8351346",
+      "body_length": 11734,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 72,
+      "returned_rows": 50,
+      "file_markers_found": []
+    },
+    {
+      "label": "positive_control_original_filters_without_sku",
+      "status": 200,
+      "body_sha256": "ecd81abebf7a790951bef8d0d66c4462b02e45f818438501a55f3bb5fabf54df",
+      "body_length": 8477,
+      "content_type": "application/json; charset=utf-8",
+      "total_count": 36,
+      "returned_rows": 36,
+      "file_markers_found": []
+    },
+    {
+      "label": "positive_control_no_token",
+      "status": 401,
+      "body_sha256": "e287c67fca9784caf052991106fab40ab9d255df895c89a3fe9d25507f8c89c1",
+      "body_length": 203,
+      "content_type": "application/json; charset=utf-8",
+      "error_code": "AUTHENTICATION_REQUIRED",
+      "error_fields": [],
+      "file_markers_found": []
+    },
+    {
+      "label": "positive_control_invalid_token",
+      "status": 401,
+      "body_sha256": "e287c67fca9784caf052991106fab40ab9d255df895c89a3fe9d25507f8c89c1",
+      "body_length": 203,
+      "content_type": "application/json; charset=utf-8",
+      "error_code": "AUTHENTICATION_REQUIRED",
+      "error_fields": [],
+      "file_markers_found": []
+    }
+  ],
+  "marker_detector_self_test": {
+    "markers_found_in_synthetic_sample": [
+      "root:x:0:0",
+      "root:",
+      "[fonts]",
+      "for 16-bit app support"
+    ]
+  },
+  "auth_session": {
+    "login_status": 200,
+    "me_role": "admin",
+    "logout_status": 204,
+    "token_after_logout_me_status": 401
+  },
+  "static_confirmation": {
+    "files": {
+      "app/api/views.py": "cb9ee5d836b972cda7d6faf04556b40c81cede6f09e32cb1e07b13352b4ccbc8",
+      "app/catalog/services.py": "76217f67390354e0b394f98f91c260e3a49f72ace94a9da5df2bf595cc5446d6"
+    },
+    "summary": "AdminSkusView（IF-020）は query_of で sku を取得し catalog.list_skus_admin へ渡すだけ。list_skus_admin は前後空白除去後32文字超を400（REASON_SKU）、NUL含みは照会せず0件（EC-033）、それ以外は ORM の sku__istartswith（パラメータ化）で照会する。open・Path・FileResponse 等のファイルアクセス経路はない"
+  },
+  "requirement_basis": {
+    "FR-040": "docs/requirements/functional_requirements.md:1960（SKU は前後空白除去後0〜32文字、前方一致・大小文字不区別）",
+    "IF-020": "docs/architecture/interface-contract.md:251"
+  },
+  "not_used_as_basis": [
+    "SQLi系指摘の非再現（DS-IT-03 / round 7・9）は本判定の根拠にしていない",
+    "過去round（8/10）の判定結果は根拠にせず、現行環境で独立に再現した"
+  ],
+  "conclusion": "FALSE_POSITIVE",
+  "conclusion_reason": "ZAPの警告は、元ペイロード sku=skus（200・0件）と比較用定数38文字（FR-040のSKU 32文字上限超過による400 VALIDATION_ERROR field=sku）の応答差で発生したもので、32文字の非該当値は元ペイロードと同一hash、33文字は同一の400となり差異の原因は長さ検証と確定した。走査変種はファイル内容を一切返さず、陽性対照は全て成立した。",
+  "privacy": {
+    "personal_data": false,
+    "auth_headers": false,
+    "response_bodies": false,
+    "secret_values": false,
+    "existing_sku_values_recorded": false
+  }
+}

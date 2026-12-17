@@ -1,0 +1,1809 @@
+{
+  "mechanical_basis": {
+    "run_id": "SDD-MC-20261217-001",
+    "execution_round": 18,
+    "runner_sha256": "b9f5c626844dd8bbe15ce0d347047ed33339c7d11e9bfcc194b37eee28b01d0e"
+  },
+  "schema_version": 1,
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "phase": "INTEGRATION_TEST",
+  "plan": {
+    "path": "reports/integration-test/integration-test-plan.json",
+    "sha256": "b55513b7947e50fb21d1ede4f4be015d96751b4e5013088b8d474ad4cbe6a5b8"
+  },
+  "criteria_coverage": [
+    {
+      "criterion": "api",
+      "applicable": true,
+      "result": "PASS",
+      "case_ids": [
+        "IT-001",
+        "IT-002",
+        "IT-003",
+        "IT-005",
+        "IT-016",
+        "IT-017",
+        "IT-018",
+        "IT-019",
+        "IT-021",
+        "IT-022",
+        "IT-023",
+        "IT-024",
+        "IT-027",
+        "IT-028",
+        "IT-029",
+        "IT-030",
+        "IT-032",
+        "IT-033",
+        "IT-039",
+        "IT-053",
+        "IT-057",
+        "IT-059",
+        "IT-060",
+        "IT-115",
+        "IT-160",
+        "IT-280"
+      ],
+      "failed_case_ids": [],
+      "reason": "対象ケースの実測結果（EXCLUDED を除く）による判定"
+    },
+    {
+      "criterion": "authentication",
+      "applicable": true,
+      "result": "PASS",
+      "case_ids": [
+        "IT-004",
+        "IT-008",
+        "IT-009",
+        "IT-010",
+        "IT-011",
+        "IT-012",
+        "IT-013",
+        "IT-014",
+        "IT-015",
+        "IT-034",
+        "IT-035",
+        "IT-043",
+        "IT-064",
+        "IT-065",
+        "IT-071",
+        "IT-072",
+        "IT-087",
+        "IT-093",
+        "IT-094",
+        "IT-095",
+        "IT-096",
+        "IT-097",
+        "IT-107",
+        "IT-122",
+        "IT-123",
+        "IT-125",
+        "IT-152",
+        "IT-161",
+        "IT-163",
+        "IT-164",
+        "IT-166",
+        "IT-168",
+        "IT-169",
+        "IT-276",
+        "IT-277",
+        "IT-278",
+        "IT-279",
+        "IT-284",
+        "IT-285"
+      ],
+      "failed_case_ids": [],
+      "reason": "対象ケースの実測結果（EXCLUDED を除く）による判定"
+    },
+    {
+      "criterion": "database",
+      "applicable": true,
+      "result": "PASS",
+      "case_ids": [
+        "IT-006",
+        "IT-007",
+        "IT-036",
+        "IT-044",
+        "IT-045",
+        "IT-046",
+        "IT-051",
+        "IT-052",
+        "IT-056",
+        "IT-066",
+        "IT-081",
+        "IT-082",
+        "IT-105",
+        "IT-106",
+        "IT-108",
+        "IT-109",
+        "IT-110",
+        "IT-124",
+        "IT-127",
+        "IT-143",
+        "IT-145",
+        "IT-154",
+        "IT-155",
+        "IT-159",
+        "IT-167",
+        "IT-283"
+      ],
+      "failed_case_ids": [],
+      "reason": "対象ケースの実測結果（EXCLUDED を除く）による判定"
+    },
+    {
+      "criterion": "end-to-end-flow",
+      "applicable": true,
+      "result": "PASS",
+      "case_ids": [
+        "IT-037",
+        "IT-038",
+        "IT-067",
+        "IT-068",
+        "IT-069",
+        "IT-070",
+        "IT-073",
+        "IT-074",
+        "IT-075",
+        "IT-076",
+        "IT-077",
+        "IT-078",
+        "IT-079",
+        "IT-080",
+        "IT-083",
+        "IT-084",
+        "IT-085",
+        "IT-086",
+        "IT-088",
+        "IT-089",
+        "IT-090",
+        "IT-091",
+        "IT-092",
+        "IT-121",
+        "IT-126",
+        "IT-128",
+        "IT-129",
+        "IT-130",
+        "IT-131",
+        "IT-132",
+        "IT-133",
+        "IT-134",
+        "IT-135",
+        "IT-136",
+        "IT-139",
+        "IT-140",
+        "IT-141",
+        "IT-142",
+        "IT-144",
+        "IT-146",
+        "IT-147",
+        "IT-148",
+        "IT-149",
+        "IT-150",
+        "IT-151",
+        "IT-153",
+        "IT-158"
+      ],
+      "failed_case_ids": [],
+      "reason": "対象ケースの実測結果（EXCLUDED を除く）による判定"
+    },
+    {
+      "criterion": "error-handling",
+      "applicable": true,
+      "result": "PASS",
+      "case_ids": [
+        "IT-020",
+        "IT-025",
+        "IT-026",
+        "IT-031",
+        "IT-040",
+        "IT-042",
+        "IT-049",
+        "IT-050",
+        "IT-058",
+        "IT-098",
+        "IT-099",
+        "IT-100",
+        "IT-101",
+        "IT-102",
+        "IT-103",
+        "IT-104",
+        "IT-111",
+        "IT-112",
+        "IT-113",
+        "IT-114",
+        "IT-116",
+        "IT-117",
+        "IT-118",
+        "IT-119",
+        "IT-120",
+        "IT-156",
+        "IT-157",
+        "IT-162",
+        "IT-165",
+        "IT-170",
+        "IT-171",
+        "IT-172",
+        "IT-173",
+        "IT-174",
+        "IT-175",
+        "IT-176",
+        "IT-281",
+        "IT-282",
+        "IT-286",
+        "IT-287"
+      ],
+      "failed_case_ids": [],
+      "reason": "対象ケースの実測結果（EXCLUDED を除く）による判定"
+    },
+    {
+      "criterion": "state-transition",
+      "applicable": true,
+      "result": "PASS",
+      "case_ids": [
+        "IT-041",
+        "IT-047",
+        "IT-048",
+        "IT-054",
+        "IT-055",
+        "IT-061",
+        "IT-062",
+        "IT-063",
+        "IT-137",
+        "IT-138"
+      ],
+      "failed_case_ids": [],
+      "reason": "対象ケースの実測結果（EXCLUDED を除く）による判定"
+    }
+  ],
+  "environment": {
+    "type": "ISOLATED_TEST",
+    "production_environment_used": false,
+    "host": "Windows 11 PC（Python 3.12 .venv、Runner と同一）",
+    "settings": "config.settings_test",
+    "browsers": [
+      "chrome",
+      "msedge"
+    ],
+    "external_services": "決済は製品の MockPaymentGateway（試験フックで障害注入）",
+    "identification": ".test-private/preflight/integration.json（runtime_identity のハッシュは scoped-execution.json に束縛）"
+  },
+  "database": {
+    "engine": "PostgreSQL 16",
+    "disposable": true,
+    "shared": false,
+    "production_database_used": false,
+    "production_credentials_used": false,
+    "production_data_used": false,
+    "name": "test_minicommerce_integration（pytest-django が作成・破棄）",
+    "schema_reproducible": true,
+    "schema_source": "Django migrations（app/*/migrations）",
+    "isolated_test_data": true
+  },
+  "defects": [
+    {
+      "defect_id": "TD-IT-01",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-047",
+        "IT-048",
+        "IT-049",
+        "IT-050",
+        "IT-051",
+        "IT-052",
+        "IT-054",
+        "IT-060",
+        "IT-061",
+        "IT-062",
+        "IT-064",
+        "IT-065",
+        "IT-066",
+        "IT-088",
+        "IT-089",
+        "IT-090",
+        "IT-091",
+        "IT-092",
+        "IT-095",
+        "IT-096",
+        "IT-101",
+        "IT-102",
+        "IT-105",
+        "IT-106",
+        "IT-116",
+        "IT-117",
+        "IT-137"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "試験補助 Api.call が本文なしの POST を Django 試験クライアントの既定（multipart の空本文）で送信し、本文なし（IF-016・IF-023 は本文省略可）の要求になっていなかった。製品は multipart 本文を JSON として解釈できず 400 VALIDATION_ERROR(field=body) を返した（IF-001 どおり）",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/_helpers.py",
+        "function": "Api.call"
+      },
+      "resolved": true,
+      "fix": "本文なしの要求は空本文・Content-Type 指定なしで送る",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 1,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "TD-IT-02",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-032",
+        "IT-033",
+        "IT-120"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "検証用時計を24時間以上進めた後もログイン時のトークンを使い続け、NFR-SC-08 どおり 401 となった（通常フローでは時刻変更後に明示的に再ログインする LoginHandle の規約に反する試験手順）",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/test_it_cart_api.py / test_it_operations.py",
+        "function": "test_coupon_period_and_minimum_boundaries, test_coupon_release_and_applicability_recomputed_on_view, test_verification_states_clock_delay_and_fault_are_reproducible"
+      },
+      "resolved": true,
+      "fix": "時計の変更後に明示的に再ログインする",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 1,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "TD-IT-03",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-055"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "前提状態を作る set_status が出荷済の日時を残したままキャンセル済へ変更し、DB の状態・日時整合の検査制約に違反した",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/_helpers.py",
+        "function": "set_status"
+      },
+      "resolved": true,
+      "fix": "状態ごとに全日時列を整合する値（該当しない日時は null）へ設定する",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 1,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "TD-IT-04",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-113",
+        "IT-114"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "試験補助 Api.call が GET に JSON 本文を渡し、Django 試験クライアントがクエリ文字列として解釈できず例外となった",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/_helpers.py",
+        "function": "Api.call"
+      },
+      "resolved": true,
+      "fix": "GET・本文なしの要求では本文を渡さない",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 1,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "TD-IT-05",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-111",
+        "IT-112"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "違反行の「データ名」を定義ファイルのキー（users 等）と仮定したが、IF-027 の出力はデータ名（利用者・在庫単位・商品）であった",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/test_it_operations.py",
+        "function": "test_invalid_definitions_load_nothing_and_report_every_violation"
+      },
+      "resolved": true,
+      "fix": "データ名（FR-060 のデータ名）で判定する",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 1,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "TD-IT-06",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-124"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "投入前後の状態の採取ループで状態名の付与順を誤り、2状態を同一名にした",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/test_it_reset_concurrency.py",
+        "function": "test_queries_during_load_see_either_before_or_after_state"
+      },
+      "resolved": true,
+      "fix": "投入ごとに投入後の状態を採取して名前を付ける",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 1,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "TD-IT-07",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-132",
+        "IT-133",
+        "IT-134"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "注文手続き画面の誤り件数の期待値を2件としたが、新規購入者は都道府県・住所1・電話番号も未入力で、要件どおり5項目すべてが表示された",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/browser/test_it_browser.py",
+        "function": "test_all_operations_with_pointer_in_both_browsers"
+      },
+      "resolved": true,
+      "fix": "誤った全5項目の識別表示を期待値とする",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 1,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "TD-IT-08",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-135",
+        "IT-136"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "キーボード操作で送信した後、POST→302→GET の遷移完了を待たずに次の DOM 判定を行い実行コンテキストが破棄された",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/browser/test_it_browser.py",
+        "function": "test_keyboard_only_purchase_and_shipment_flows"
+      },
+      "resolved": true,
+      "fix": "送信操作を遷移の待機（expect_navigation）で囲む",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 1,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "TD-IT-09",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-141"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "静的検査 NFR-AV-01 が compose.yaml を db サービス内の volumes: で分割し app サービスを読めなかった",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/static_checks.py",
+        "function": "check_nfr_av_01"
+      },
+      "resolved": true,
+      "fix": "トップレベルの volumes: で分割する",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 1,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "TD-IT-10",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-154"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "静的検査 NFR-LG-05 の語 expiry がセッション有効期限の処理（web/middleware.py）に一致する誤検出",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/static_checks.py",
+        "function": "check_nfr_lg_05"
+      },
+      "resolved": true,
+      "fix": "カード情報に固有の語（card_number・cvv・credit_card 等）だけで判定する",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 1,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "TD-IT-11",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-020"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "page= （空文字）を入力エラーと期待したが、要件 CMN-35 は空値の扱いを定めず、DES-005 IF-001 は page 省略時1・EC-014 の否定値は 0・-1・1.5・abc であり、要件・設計から導けない期待値だった",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/test_it_catalog_api.py",
+        "function": "test_product_search_validation_lists_all_fields"
+      },
+      "resolved": true,
+      "fix": "要件・設計で定まる否定値（0・-1・1.5・abc）で判定する",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 1,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "TD-IT-12",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-111",
+        "IT-112"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "修正後の定義ファイル（試験データ）が FR-060 の規則（同じ親分類内の分類名の一意性、分類コードの文字種、所属分類の参照）に違反しており、修正版の再投入が失敗した。製品は違反を全件・値なしで通知しており要件どおり",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/test_it_operations.py",
+        "function": "test_invalid_definitions_load_nothing_and_report_every_violation"
+      },
+      "resolved": true,
+      "fix": "修正版の試験データを FR-060 の値域・一意性に適合させる（分類名・小文字の分類コード・参照の付替え）",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 2,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "TD-IT-13",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-137"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "確認ダイアログ承諾後の遷移完了を待たずにDBを判定し、また注文済カートに残る明細も数えていた",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/browser/test_it_browser.py",
+        "function": "test_irreversible_operations_require_confirmation"
+      },
+      "resolved": true,
+      "fix": "承諾後の遷移を待ち、利用中カートの明細と完了メッセージで判定する",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 2,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "DS-IT-01",
+      "classification": "DESIGN_REQUIRED",
+      "detected_by_cases": [
+        "IT-170",
+        "IT-171",
+        "IT-172",
+        "IT-173",
+        "IT-174",
+        "IT-175",
+        "IT-176"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "SDD の DESIGN_REQUIRED（ADR_REQUIRED 区分で記録）。機能・静的の全実施対象PASS後に共通ZAP診断が起動したが、診断用 runtime（.dast-private/runtime.json と native 認証 context）が未作成で FileNotFoundError となった。作成を保留した理由：共通契約は全画面フォームへ有効な CSRF・入力値の seed を要求し、ZAP native 認証の強制ユーザーは診断中に新しい画面セッションを発行するが、CMP-015 の送信トークンはセッションキーに HMAC で束縛されるため、ログイン済み画面（BUYER-SCREEN・ADMIN-SCREEN）の更新POST seed を事前に有効化できない。DES-010 Dynamic Security 行はこの両立方法（例：共通 worker 側でのフォーム再取得、診断用の取得手順）を定めていない",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "docs/architecture/test-strategy.md",
+        "section": "DES-010 テスト戦略 Dynamic Security",
+        "related": "app/web/submission_guard.py（CMP-015）、.github/zap_unified_worker.py"
+      },
+      "resolved": true,
+      "fix": "Architecture が DES-010 動的診断の実施方式（試験側の送信トークン再取得中継・ZAP native 認証・6 job・診断データ）を確定（cycle 1）。Integration が app/tests/dast の Adapter と .dast-private の runtime・context を作成して round 7 以降で固定ZAP診断を実施",
+      "recommended_route": "ARCHITECTURE",
+      "round_found": 5,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "DS-IT-02",
+      "classification": "AUTOMATION_BLOCKED",
+      "detected_by_cases": [
+        "IT-170",
+        "IT-171",
+        "IT-172",
+        "IT-173",
+        "IT-174",
+        "IT-175",
+        "IT-176"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "固定ZAPの完全診断で ADMIN-API GET /api/admin/skus sku の Path Traversal（plugin 6、確度 Low、finding 62375946…）が高リスクとして検出される。round 8 の raw に対しては独立 SecurityReview の DAST_FINDING_TRIAGE が FALSE_POSITIVE と判定済み（入力検証の桁数差による応答差、ファイル内容の露出なし）。round 9 は製品コードの変更（DES-008 NUL の扱い）により全診断を再実行し、同じ finding_id が再検出された。triage は raw_sha256 に束縛されるため新しい raw（round 9）への再判定が必要（round 7 だけで検出された BUYER-API POST /api/orders の SQL Injection はround 8・9 で再検出なし）。round 10（試験注釈の修正 TD-IT-16 後の全実施対象の再実行で診断入力 app/.ruff_cache が変わり再診断）でも同じ finding_id が唯一の高リスク指摘として検出された。round 11 は round 8 用の stale な triage.json を有効パスから外し（写しは triage-history に保存済み）、round 10 の raw 17328154… を REUSED_VERIFIED（同一入力・24時間以内・今回の preflight PASS）で検証したが、triage 未適用のため HIGH 未対処で FAIL。round 13（DES-010 状態の固定の実装後の完全再診断。result_source EXECUTED・diagnosis_executed true、raw 42f172ed…）でも同じ finding 62375946… が唯一の高リスク指摘として再検出された（plugin 6・alertRef 6-5・確度 Low、攻撃値は文字列 skus、応答は 200・0件で round 8・10 と同じ形。非公開のprivate-findings で確認）。ADMIN-API は状態の固定の対象外（受付 app:8000・診断データとも変更なし）。triage は raw_sha256 に束縛されるため、round 10 raw 用の triage.json は triage-history へ退避し（stale のまま有効パスに置くと共通 verify が ERROR になる）、新しい raw への DAST_FINDING_TRIAGE が必要。一括 IGNORE はしない。round 13 raw（42f172ed…）に対しては独立 SecurityReview の DAST_FINDING_TRIAGE が現行 DAST 環境で再現検証を行い FALSE_POSITIVE と判定（ZAP の比較値38文字が FR-040 の SKU 検索32文字上限で 400 となる応答差。ファイルアクセス経路なし）。round 16（ENV-IT-R14-01 の DAST 環境修正で診断入力が変わったための完全再診断）でも同じ finding_id 62375946… が唯一の高リスク指摘として再出現（raw_finding_sha256 23ca6efa… は round 9・10・13 と同一。攻撃値 sku=skus、記録応答 200・70バイト・本文 sha256 ec74d721…＝round 13 の triage の再現記録と同一、app イメージ 160628b2… も同一）。triage.json は round 13 raw（42f172ed…）に束縛されるため新しい raw（391ab0b8…）では stale となり共通 verify が ERROR",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "reports/integration-test/dynamic-security/verification.json",
+        "findings": "Path Traversal（ADMIN-API GET /api/admin/skus sku、finding 62375946…）。原文・再現は .dast-private/evidence（公開しない）"
+      },
+      "resolved": true,
+      "fix": "解決（round 18）：独立 SecurityReview の DAST_FINDING_TRIAGE（reports/security-review/dast-triage-report.json 2af44a23…、再現 dast-triage-reproduction-62375946-r16.json 78c89e77…）が round 16 raw 391ab0b8… の finding 62375946… を FALSE_POSITIVE と判定（元ペイロード sku=skus の再送で記録応答と同一、ZAP の比較値38文字が FR-040 の SKU 32文字上限で 400 VALIDATION_ERROR となる応答差。ファイルアクセス経路なし、陽性対照成立）。round 17 で verification.json に scan を記録後、validate-triage（exit 0）で triage.json （raw 391ab0b8… に束縛、2d16f88b…）を生成し、round 18 の共通 Runner で同じ実診断を REUSED_VERIFIED（入力 cc25ff35… 不変、24時間以内、今回の preflight PASS）で検証して DAST 7件を含む実施対象 188/188 PASS。一括 IGNORE なし。Integration は app/・triage 報告を変更していない",
+      "recommended_route": "INTEGRATION_TEST（解決済み）",
+      "round_found": 7,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      },
+      "resolved_in_round": 18,
+      "status": "RESOLVED_FALSE_POSITIVE_TRIAGED"
+    },
+    {
+      "defect_id": "DS-IT-03",
+      "classification": "AUTOMATION_BLOCKED",
+      "detected_by_cases": [
+        "IT-170",
+        "IT-171",
+        "IT-172",
+        "IT-173",
+        "IT-174",
+        "IT-175",
+        "IT-176"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "round 9 の完全診断（6 job 完了）で新たに BUYER-SCREEN POST /checkout/ recipient_name の SQL Injection（plugin 40018、確度 Medium、finding b5410962…）が高リスクとして検出され、既存の triage.json は round 8 の raw に束縛されたまま（stale）のため共通 verify が ERROR（False-positive triage is stale）。ZAP の検出時の攻撃要求（AND 1=1）の応答は 302 /cart/（カートが空）。Integration の参考再現では、同じ利用者・同じカートの状態に揃えると元の値・AND 1=1・AND 1=2 の応答は同一（カートありはいずれも 302 で注文完了画面へ遷移し受取人氏名は文字列のまま表示、カートなしはいずれも 302 /cart/）で、SQL エラーの兆候なし。round 7 の BUYER-API の同種指摘と同じく、並行する明細追加の攻撃要求によるカートの状態の差による誤検知の疑い。判定は独立 SecurityReview の DAST_FINDING_TRIAGE だけが行える。round 10 の再診断では再検出されなかった（解消ではなく非再現。状態依存の疑いを補強するが、判定は SecurityReview）。【QR-IT-001（INTEGRATION_TEST Quality Review、差戻し）】購入者のカートを注文確定と他のカート操作が共有したまま診断したため、同一入力で HIGH SQL Injection（round 7 BUYER-API POST /api/orders recipient_name：7e7df39e…、round 9 BUYER-SCREEN POST /checkout/ recipient_name：b5410962…）が出現・非出現を繰り返した。非再現を根拠に解決扱いとした前回の記録は不可とされた（loop UNRESOLVED-e372a65f8381b264、DESIGN_REQUIRED → Architecture）",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "reports/integration-test/dynamic-security/verification.json",
+        "findings": "SQL Injection（BUYER-SCREEN POST /checkout/ recipient_name、finding b5410962…）。原文は .dast-private/evidence の private-findings、参考再現は integration-investigation-checkout-*.json（公開しない）"
+      },
+      "resolved": true,
+      "fix": "原因（診断データの共有状態）への対処による解決（非再現を根拠としない）：Architecture が DES-010 動的診断の実施方式「状態を変える操作の診断データの分離と状態の固定」S①〜S⑧を確定（cycle 2）し、Integration が試験側の token_relay.py（受付 8081 BUYER-SCREEN・8082 BUYER-API の直列化・前後の復元・失敗ラッチ）、state_restorer.py（状態ネットワーク上の診断状態復元サービス、S⑥の安全確認、ORM の DELETE・INSERT と在庫単位の UPDATE だけ）、prepare_dast.py（S⑤の準備順序、反復同一性、件数収集と公開要約）を実装。round 13 の完全再診断（EXECUTED、raw 42f172ed…、6 job 完了）は状態の固定の完了基準（復元の失敗0・前処理の差分0・待ち時間超過0・失敗ラッチなし・走査後の読取り専用照合一致・中継の識別子一致：state-fixation-summary.json）を満たし、SQL Injection 系の指摘は画面・API とも0件（7e7df39e…・b5410962… とも再出現なし）。DES-010 残存リスク⑥のとおり非再現を誤検知の根拠とせず、変更前の共有カートに起因する状態依存の診断結果として記録を残す。最終の解消判定は独立 Quality／Security Review が行う。round 14：同じ round 13 の実診断（raw 42f172ed…）を REUSED_VERIFIED で検証し DAST 7件 PASS。SecurityReview の DAST_FINDING_TRIAGE も SQL Injection 系の警告が現行 raw に0件であることを RECORD_ONLY_NOT_IN_CURRENT_SCAN として記録し（非再現を誤検知の根拠にしない）、状態の固定の要約を CONSISTENT と確認",
+      "recommended_route": "SECURITY_REVIEW（task=DAST_FINDING_TRIAGE、親が依頼）",
+      "round_found": 9,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "DAST-PREREQ",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-170",
+        "IT-171",
+        "IT-172",
+        "IT-173",
+        "IT-174",
+        "IT-175",
+        "IT-176"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "共通契約により機能・静的の全実施対象がPASSするまで動的診断を実行しない（NOT_RUN／BLOCKED）。前提の TD-IT 系の解消で解消",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "reports/integration-test/dynamic-security/verification.json"
+      },
+      "resolved": true,
+      "fix": "前提（機能・静的の全実施対象）を PASS させる",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 1,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      }
+    },
+    {
+      "defect_id": "TD-IT-19",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-170",
+        "IT-171",
+        "IT-172",
+        "IT-173",
+        "IT-174",
+        "IT-175",
+        "IT-176"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "root_cause": "トークン中継（試験側 app/tests/dast/token_relay.py）が件数行（報告スレッド）と待受け開始の READY 行（主スレッド）を print で別々のスレッドから書いており、print は本文と改行を別々に書くため、中継の再起動直後に READY 行が件数行の末尾へ改行なしで連結された（docker logs で確認）。準備（prepare_dast.py の restart_relay）は行頭の印で READY 行を数えるため再起動を検出できず 'Token relay did not restart'（ENVIRONMENT_ERROR 区分で終了）となり、共通 Runner の DAST が準備失敗の ERROR（NOT_RUN）。製品・設計の問題ではなく試験側の中継の出力の競合",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/dast/token_relay.py",
+        "function": "report_counters / main（標準出力の行）",
+        "detected_by": "app/tests/dast/prepare_dast.py restart_relay（.dast-private/evidence/prepare-78d9c3ed….log）"
+      },
+      "resolved": true,
+      "fix": "標準出力の行を OUTPUT_LOCK の下で1行1回の書込み（本文＋改行）で出す emit() に統一（READY・件数行）。準備の単独実行で中継の再起動検出・READY 行の独立を確認し、round 16 の Runner の準備は PASS",
+      "recommended_route": "INTEGRATION_TEST",
+      "round_found": 15,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "full_suite_note": "最終 round（18）の全実施対象（機能・静的・動的診断）188/188 PASS による"
+      },
+      "resolution_confirmation": "round 16・17・18 の準備 PASS、再発なし"
+    }
+  ],
+  "flaky_tests": [],
+  "first_execution": {
+    "execution_round": 1,
+    "all_planned_pass_rate": 45.45,
+    "execution_pass_rate": 71.02
+  },
+  "round_history": [
+    {
+      "execution_round": 1,
+      "passed": 125,
+      "all_planned_pass_rate": 45.45,
+      "execution_pass_rate": 71.02,
+      "by_result": {
+        "PASS": 125,
+        "FAIL": 44,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 7,
+        "EXCLUDED": 99
+      },
+      "planned_total": 275,
+      "execution_target_total": 176,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "a99c0b0c16af5d6653a75d46b1f6367e78c5d1002ddc2d0f246a0825d18d1b38",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 2,
+      "passed": 164,
+      "all_planned_pass_rate": 59.64,
+      "execution_pass_rate": 93.18,
+      "by_result": {
+        "PASS": 164,
+        "FAIL": 5,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 7,
+        "EXCLUDED": 99
+      },
+      "planned_total": 275,
+      "execution_target_total": 176,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "5b07112cf261146bd353ab917df87a5054a0d49ea9779dd99ac496f6879aa291",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 3,
+      "passed": 166,
+      "all_planned_pass_rate": 60.36,
+      "execution_pass_rate": 94.32,
+      "by_result": {
+        "PASS": 166,
+        "FAIL": 3,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 7,
+        "EXCLUDED": 99
+      },
+      "planned_total": 275,
+      "execution_target_total": 176,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "441893089384d7ae4feb2a531a26b26a68c89679c661fe433b93ce5b9e1b76c1",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 4,
+      "passed": 167,
+      "all_planned_pass_rate": 60.73,
+      "execution_pass_rate": 94.89,
+      "by_result": {
+        "PASS": 167,
+        "FAIL": 2,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 7,
+        "EXCLUDED": 99
+      },
+      "planned_total": 275,
+      "execution_target_total": 176,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "432daee6e94cbce6506a3148795cf7af1d1e02a2329aba368a4336de0a37b373",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 5,
+      "passed": 169,
+      "all_planned_pass_rate": 61.45,
+      "execution_pass_rate": 96.02,
+      "by_result": {
+        "PASS": 169,
+        "FAIL": 0,
+        "ERROR": 7,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 275,
+      "execution_target_total": 176,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "e40c40630937ff094f2b7220dad211d0e04ffc4453b5a0fb3633dc01e147015a",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 6,
+      "passed": 169,
+      "all_planned_pass_rate": 61.45,
+      "execution_pass_rate": 96.02,
+      "by_result": {
+        "PASS": 169,
+        "FAIL": 0,
+        "ERROR": 7,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 275,
+      "execution_target_total": 176,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "18ccf9784b969655ba84444232fe9ee8f6ee04daf5d61a12c1abd5a96e8b9740",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 7,
+      "passed": 171,
+      "all_planned_pass_rate": 61.73,
+      "execution_pass_rate": 96.07,
+      "by_result": {
+        "PASS": 171,
+        "FAIL": 7,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 277,
+      "execution_target_total": 178,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "0b355de2f8fe7b264e05f234280b76b4cd62e0c91ad61606c2e92a9ee84bf00a",
+        "result_source": "EXECUTED",
+        "diagnosis_executed": true
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 8,
+      "passed": 171,
+      "all_planned_pass_rate": 61.73,
+      "execution_pass_rate": 96.07,
+      "by_result": {
+        "PASS": 171,
+        "FAIL": 7,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 277,
+      "execution_target_total": 178,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "99d475fcc099d49237dc7fde6fa680aa465a05975766575127115f77f430c987",
+        "result_source": "EXECUTED",
+        "diagnosis_executed": true
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 9,
+      "passed": 178,
+      "all_planned_pass_rate": 62.68,
+      "execution_pass_rate": 96.22,
+      "by_result": {
+        "PASS": 178,
+        "FAIL": 0,
+        "ERROR": 7,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 284,
+      "execution_target_total": 185,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "25bfd19ec76b53975d071a80f0cc09511e5f36e3229d99cce2177d50057db487",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": true
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 10,
+      "passed": 178,
+      "all_planned_pass_rate": 62.68,
+      "execution_pass_rate": 96.22,
+      "by_result": {
+        "PASS": 178,
+        "FAIL": 0,
+        "ERROR": 7,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 284,
+      "execution_target_total": 185,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "09696d36507502c60cb024fb14722442da7683a2a363e048a5da24fe823acf19",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": true
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 11,
+      "passed": 178,
+      "all_planned_pass_rate": 62.68,
+      "execution_pass_rate": 96.22,
+      "by_result": {
+        "PASS": 178,
+        "FAIL": 7,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 284,
+      "execution_target_total": 185,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "bbca854f81cc3359c312cafb5e11d940e3986f3d961de23aa31e924f65bece46",
+        "result_source": "REUSED_VERIFIED",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 12,
+      "passed": 185,
+      "all_planned_pass_rate": 65.14,
+      "execution_pass_rate": 100.0,
+      "by_result": {
+        "PASS": 185,
+        "FAIL": 0,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 284,
+      "execution_target_total": 185,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "ccd01a52d40e61ca9976762198a4862a23019a945c924d8760b180a444fa5bbf",
+        "result_source": "REUSED_VERIFIED",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 13,
+      "passed": 181,
+      "all_planned_pass_rate": 63.07,
+      "execution_pass_rate": 96.28,
+      "by_result": {
+        "PASS": 181,
+        "FAIL": 7,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 287,
+      "execution_target_total": 188,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "0c9a9c5e2c20f005b2d87212bf9f0b08463d72eba9d463b98df8e81c7569b710",
+        "result_source": "EXECUTED",
+        "diagnosis_executed": true
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 14,
+      "passed": 188,
+      "all_planned_pass_rate": 65.51,
+      "execution_pass_rate": 100.0,
+      "by_result": {
+        "PASS": 188,
+        "FAIL": 0,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 287,
+      "execution_target_total": 188,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "f0d650c873ab382f7ed9a1eb3ca5745d979be13f69b0f8abbc8593afa958bd81",
+        "result_source": "REUSED_VERIFIED",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 15,
+      "passed": 181,
+      "all_planned_pass_rate": 63.07,
+      "execution_pass_rate": 96.28,
+      "by_result": {
+        "PASS": 181,
+        "FAIL": 0,
+        "ERROR": 7,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 287,
+      "execution_target_total": 188,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "ecb24d5deb542a176ee740168a55567693bf7dfbba8edad0f750acdd66509ab5",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 16,
+      "passed": 181,
+      "all_planned_pass_rate": 63.07,
+      "execution_pass_rate": 96.28,
+      "by_result": {
+        "PASS": 181,
+        "FAIL": 0,
+        "ERROR": 7,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 287,
+      "execution_target_total": 188,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "af40740a46f14f060967b9875c24bba1965d68364b8983350ef9426dc4e0d63b",
+        "result_source": "NOT_RUN",
+        "diagnosis_executed": true
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 17,
+      "passed": 181,
+      "all_planned_pass_rate": 63.07,
+      "execution_pass_rate": 96.28,
+      "by_result": {
+        "PASS": 181,
+        "FAIL": 7,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 287,
+      "execution_target_total": 188,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "527ce20608f2fb2d39ee384416529708a01f05c245458b243d8c7613afa01aac",
+        "result_source": "REUSED_VERIFIED",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    },
+    {
+      "execution_round": 18,
+      "passed": 188,
+      "all_planned_pass_rate": 65.51,
+      "execution_pass_rate": 100.0,
+      "by_result": {
+        "PASS": 188,
+        "FAIL": 0,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT_RUN": 0,
+        "EXCLUDED": 99
+      },
+      "planned_total": 287,
+      "execution_target_total": 188,
+      "dynamic_security": {
+        "path": "reports/integration-test/dynamic-security/verification.json",
+        "sha256": "163c6639a20999e545d9ebae7d49c0322f9795b5b77e12914d8872f59bf04b05",
+        "result_source": "REUSED_VERIFIED",
+        "diagnosis_executed": false
+      },
+      "result_source": "EXECUTED"
+    }
+  ],
+  "dynamic_security": {
+    "path": "reports/integration-test/dynamic-security/verification.json",
+    "sha256": "163c6639a20999e545d9ebae7d49c0322f9795b5b77e12914d8872f59bf04b05",
+    "result_source": "REUSED_VERIFIED",
+    "diagnosis_executed": false
+  },
+  "external_cases": "NOT_PROVIDED",
+  "notes": [
+    "性能・負荷・耐久・運用実測・将来運用・該当なしの観点は EXCLUDED（実行なし）。完了は EXPERIMENT_EXECUTION_TARGETS 内の完了であり全NFR達成ではない",
+    "round 13：GAP_FILL 3件（IT-285 SR-IT-001、IT-286 QR-IT-002、IT-287 DES-010 Static Security の自動エスケープ検査）を実行前に計画へ追加（revision 5）。正式 round の前に試験コードの確認実行を1回行い、IT-285 の比較基準の取得時点の誤り（フォーム画面の表示より前に基準を取得）を TEST_ERROR として修正した（期待値は不変、正式 round の結果ではない）",
+    "round 13：DAST Adapter（DES-010 状態の固定）の単体の準備実行で、前回の診断で失敗ラッチが設定されたまま再利用される中継を準備が再起動していなかった（S⑦：再起動は準備だけが行う）不備を TEST_ERROR として修正した（正式 round 前）",
+    "round 14：SecurityReview の DAST_FINDING_TRIAGE（round 13 raw 42f172ed… の finding 62375946… を FALSE_POSITIVE、validate-triage exit 0）の適用後、app/・試験コード・計画を変更せず共通 Runner を実行。pytest は EXECUTED、DAST は 同じ実診断を REUSED_VERIFIED（診断入力 fb0175a1… 同一、24時間以内、今回の preflight PASS）で検証",
+    "round 14 の最初の Runner 起動を既定の python で行い、Runner Python 検査で開始前に停止した（試験未実行。round は消費していない）。.venv の Runner Python で正式に実行",
+    "state-fixation-summary.json は round 13 の実診断に束縛された記録のまま、round 14 の verification との束縛と項目の単位を追記（SR-DAST-R13-OBS-01・OBS-03）",
+    "visit 5：FULL Traceability 指摘 TR-FULL-001/002（ENV-IT-R14-01、配置の指紋の非決定性）への環境側の修正（mc-dast-restorer のマウントを1つへ統合）。共通基盤（.github/*.py・policy）・製品コード・設計・要件・app/tests/unit は変更していない",
+    "round 15：機能・静的 181/181 PASS、DAST は準備の中継再起動待ちで ERROR（TD-IT-19：中継の標準出力の行の混在）。試験側の中継を修正して round 16 を実行",
+    "round 16：機能・静的 181/181 PASS、DAST は完全診断（EXECUTED、6 job の preflight・能動＋受動・走査後の再認証すべて完了）。高リスク 62375946…（Path Traversal、既知）が再出現し triage が stale のため verify は ERROR。DAST_FINDING_TRIAGE 待ち",
+    "round 17：SecurityReview の DAST_FINDING_TRIAGE 報告（2af44a23…、round 16 raw 391ab0b8… に束縛）作成後、旧 triage.json を triage-history へ退避した状態で共通 Runner を実行（app/・試験コード・計画・診断入力は不変）。機能・静的 181/181 PASS（pytest EXECUTED）、DAST は round 16 の実診断を REUSED_VERIFIED で検証し HIGH 未対処で FAIL（7件）。verification.json に scan キーを記録（SEC-DAST-TRIAGE-PROC-02 の解消）",
+    "validate-triage（.venv Python、報告は不変）exit 0：triage.json（raw 391ab0b8… に束縛）と dast-triage-validation-result.json を生成",
+    "round 18：triage 適用後に共通 Runner を実行。機能・静的 181/181 PASS（pytest EXECUTED）、DAST 7件 PASS（REUSED_VERIFIED、diagnosis_executed false、入力 cc25ff35… 不変、scan 完了 2026-12-17T17:34:17Z から24時間以内、今回の preflight PASS）。実施対象 188/188 PASS",
+    "round 17・18 とも JUnit 生成直後・入力変更前に .venv Python で trace_check --record-test-run integration_test（exit 0）",
+    "round 18 後に bundle_errors と同じ input_state 比較を読取りのみで25回行い全一致（配置の指紋 9911b454… 1種、input_state cc25ff35… 1種）。ENV-IT-R14-01 の解決を再確認"
+  ],
+  "state_fixation": {
+    "summary": {
+      "path": "reports/integration-test/dynamic-security/state-fixation-summary.json",
+      "sha256": "f1db6ad0a514d2e0c2920ce9a11ce55472902e9c6f357712c4e8c5a6ef250d09"
+    },
+    "round_copy": {
+      "path": "reports/integration-test/dynamic-security/state-fixation/SDD-MC-20261217-001/round-16.json",
+      "sha256": "02fdcf1813375d7b49964287d382529431115661e05c2daeeae97c8367e7639a"
+    },
+    "bound_diagnosis_round": 16,
+    "completion_criteria_met": true,
+    "criteria": {
+      "failure_latch_not_set": true,
+      "final_read_only_verification_match": true,
+      "latched_rejections_zero": true,
+      "lock_timeouts_zero": true,
+      "pre_diffs_zero": true,
+      "relay_id_matches_prepare_restart": true,
+      "restore_failures_zero": true
+    },
+    "relay_id": "5fbfdbc79c2e4a46874f50f108a8b441",
+    "relay_id_after_prepare_restart": "5fbfdbc79c2e4a46874f50f108a8b441",
+    "previous_records": {
+      "round_13": {
+        "path": "reports/integration-test/dynamic-security/state-fixation/SDD-MC-20261217-001/round-13.json",
+        "sha256": "45ad052db2101ad06f3815afe2f73b10549cc2255a6e2fcebd542615c11eca10"
+      },
+      "round_14_annotated_summary": {
+        "path": "reports/integration-test/dynamic-security/state-fixation/SDD-MC-20261217-001/round-14-annotated-summary.json",
+        "sha256": "b1902bb5a92a04b929ed0d97f04a68b2e106ec0fa253934cb3ddc06deef7f29e"
+      }
+    },
+    "design": "docs/architecture/test-strategy.md DES-010 動的診断の実施方式 状態の固定 S①〜S⑧",
+    "annotation": "round 16 の実診断後に prepare_dast.py --collect-relay-counts --summary で更新（round-16.json も同時に保存）。round 14 の注釈付き要約は更新前に round-14-annotated-summary.json として同一バイトで保存（上書きしていない）。verification の status は ERROR（stale triage）であり、要約は状態の固定の完了基準の記録で DAST の合格を意味しない",
+    "subsequent_verifications": [
+      {
+        "execution_round": 17,
+        "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-17.json",
+        "sha256": "527ce20608f2fb2d39ee384416529708a01f05c245458b243d8c7613afa01aac"
+      },
+      {
+        "execution_round": 18,
+        "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-18.json",
+        "sha256": "163c6639a20999e545d9ebae7d49c0322f9795b5b77e12914d8872f59bf04b05"
+      }
+    ],
+    "annotation_round_18": "state-fixation-summary.json は round 16 の実診断に束縛された記録のまま（round 16 由来のキーは不変、round-16.json と同値）、summary_scope と round 17・18 の verification との束縛（subsequent_verifications）を追記"
+  },
+  "state_fixation_round_13_14": {
+    "summary": {
+      "path": "reports/integration-test/dynamic-security/state-fixation-summary.json",
+      "sha256": "b1902bb5a92a04b929ed0d97f04a68b2e106ec0fa253934cb3ddc06deef7f29e"
+    },
+    "round_copy": {
+      "path": "reports/integration-test/dynamic-security/state-fixation/SDD-MC-20261217-001/round-13.json",
+      "sha256": "45ad052db2101ad06f3815afe2f73b10549cc2255a6e2fcebd542615c11eca10"
+    },
+    "bound_diagnosis_round": 13,
+    "completion_criteria_met": true,
+    "criteria": {
+      "failure_latch_not_set": true,
+      "final_read_only_verification_match": true,
+      "latched_rejections_zero": true,
+      "lock_timeouts_zero": true,
+      "pre_diffs_zero": true,
+      "relay_id_matches_prepare_restart": true,
+      "restore_failures_zero": true
+    },
+    "design": "docs/architecture/test-strategy.md DES-010 動的診断の実施方式 状態の固定 S①〜S⑧",
+    "round_14_binding": {
+      "verification": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-14.json",
+      "sha256": "f0d650c873ab382f7ed9a1eb3ca5745d979be13f69b0f8abbc8593afa958bd81",
+      "binding_chain": [
+        "verifications/round-14.json scan.sha256 = round-13 記録（state-fixation/round-13.json）の verification.scan_sha256 = verifications/round-13.json scan.sha256 = 42f172ed…",
+        "input_state.sha256 も3者で同一（fb0175a1…）。round 14 は同一 Run・同一診断入力・24時間以内（scan 完了 2026-12-17T15:51:25Z）・今回の正常 preflight を共通 verify が確認した再利用",
+        "round 14 の合格は DAST_FINDING_TRIAGE（triage.json、raw 42f172ed… に束縛、validate-triage exit 0）の適用後の判定"
+      ]
+    },
+    "round_14_preflight": {
+      "prepare_evidence": {
+        "path": ".dast-private/evidence/prepare-check-20261218T011258-d4da5910.json",
+        "sha256": "e6801a9ada6b25f3132755572d97ccaf9e62c3aa503e02381270635436ed2c15"
+      },
+      "private_evidence": {
+        "path": ".dast-private/evidence/state-fixation-collect-20261218T011400-0d47e85a.json",
+        "sha256": "7f9a66d9172c15007911d149a6c23e8fd32e8661dd2c3fea58517a0062afa23b"
+      },
+      "relay_id": "0634b34f47164278b30924046d064c8e",
+      "completion_criteria_met": true,
+      "read_only_verification": {
+        "baseline_sha256": "6713028a9ada10ece9c6c569293701f0e26aa799221cc55c83dc0a511f7ee523",
+        "match": true
+      }
+    },
+    "annotation": "要約は round 13 の実診断の記録のまま（round 13 由来のキーは round-13.json と同一値）。summary_scope・subsequent_verifications（round 14 の verification との束縛）・field_descriptions（OBS-01 の単位差）を追記"
+  },
+  "dynamic_security_round_13": {
+    "status": "FAIL",
+    "result_source": "EXECUTED",
+    "diagnosis_executed": true,
+    "errors": [
+      "Unresolved HIGH finding: 62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd"
+    ],
+    "scan": {
+      "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/fb0175a11a23af61ac5d9f24831ab1e52df792b806ec1802dbfdb35877593067/scan-a01e830fd20749ceb7bae71083847c4d.json",
+      "sha256": "42f172ed588c6ed1956ef4a271604ddcacbaeff4a34b204a15806e12bf6f2dac",
+      "completed_at": "2026-12-17T15:51:25.975972+00:00"
+    },
+    "findings_by_risk": {
+      "high": 1,
+      "medium": 2,
+      "low": 0,
+      "informational": 1400
+    },
+    "jobs": [
+      {
+        "job": "ANONYMOUS-SCREEN",
+        "preflight": "PASS",
+        "scan_complete": true,
+        "active_message_count": 4561,
+        "auth_probe_before_status": 200,
+        "auth_probe_after_status": 200,
+        "findings_by_risk": {
+          "informational": 136
+        }
+      },
+      {
+        "job": "ANONYMOUS-API",
+        "preflight": "PASS",
+        "scan_complete": true,
+        "active_message_count": 2477,
+        "auth_probe_before_status": 200,
+        "auth_probe_after_status": 200,
+        "findings_by_risk": {
+          "medium": 1,
+          "informational": 26
+        }
+      },
+      {
+        "job": "BUYER-SCREEN",
+        "preflight": "PASS",
+        "scan_complete": true,
+        "active_message_count": 9216,
+        "auth_probe_before_status": 200,
+        "auth_probe_after_status": 200,
+        "findings_by_risk": {
+          "informational": 629
+        }
+      },
+      {
+        "job": "BUYER-API",
+        "preflight": "PASS",
+        "scan_complete": true,
+        "active_message_count": 4225,
+        "auth_probe_before_status": 200,
+        "auth_probe_after_status": 200,
+        "findings_by_risk": {
+          "informational": 119
+        }
+      },
+      {
+        "job": "ADMIN-SCREEN",
+        "preflight": "PASS",
+        "scan_complete": true,
+        "active_message_count": 6086,
+        "auth_probe_before_status": 200,
+        "auth_probe_after_status": 200,
+        "findings_by_risk": {
+          "informational": 451
+        }
+      },
+      {
+        "job": "ADMIN-API",
+        "preflight": "PASS",
+        "scan_complete": true,
+        "active_message_count": 4165,
+        "auth_probe_before_status": 200,
+        "auth_probe_after_status": 200,
+        "findings_by_risk": {
+          "high": 1,
+          "medium": 1,
+          "informational": 39
+        }
+      }
+    ],
+    "high_findings": [
+      {
+        "finding_id": "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd",
+        "job": "ADMIN-API",
+        "plugin_id": "6",
+        "name": "Path Traversal",
+        "method": "GET",
+        "path": "/api/admin/skus",
+        "parameter": "sku",
+        "confidence": 1,
+        "risk": 3
+      }
+    ],
+    "sql_injection_findings": [],
+    "previous_sqli_reappearance": {
+      "7e7df39e15cd96cf9a92de681af9cb002f07a0b7c78894743f4824eedce26a1a": {
+        "finding": "round 7 BUYER-API POST /api/orders recipient_name",
+        "reappeared": false
+      },
+      "b5410962c51f10a8ebe109c331912e36826ecc9189576a3d88fea92a3d602e53": {
+        "finding": "round 9 BUYER-SCREEN POST /checkout/ recipient_name",
+        "reappeared": false
+      }
+    },
+    "triage_request": "DAST_FINDING_TRIAGE（finding 62375946…、新しい raw）を親へ依頼"
+  },
+  "dynamic_security_round_14": {
+    "status": "PASS",
+    "result_source": "REUSED_VERIFIED",
+    "diagnosis_executed": false,
+    "preflight_status": "PASS",
+    "errors": [],
+    "verification": {
+      "path": "reports/integration-test/dynamic-security/verification.json",
+      "sha256": "f0d650c873ab382f7ed9a1eb3ca5745d979be13f69b0f8abbc8593afa958bd81"
+    },
+    "verification_archive": {
+      "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-14.json",
+      "sha256": "f0d650c873ab382f7ed9a1eb3ca5745d979be13f69b0f8abbc8593afa958bd81"
+    },
+    "verified_at": "2026-12-17T16:12:06.508598+00:00",
+    "scan": {
+      "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/fb0175a11a23af61ac5d9f24831ab1e52df792b806ec1802dbfdb35877593067/scan-a01e830fd20749ceb7bae71083847c4d.json",
+      "sha256": "42f172ed588c6ed1956ef4a271604ddcacbaeff4a34b204a15806e12bf6f2dac",
+      "completed_at": "2026-12-17T15:51:25.975972+00:00"
+    },
+    "input_state_sha256": "fb0175a11a23af61ac5d9f24831ab1e52df792b806ec1802dbfdb35877593067",
+    "reuse_conditions": {
+      "same_run": true,
+      "same_diagnosis_input": true,
+      "within_24_hours": "scan 完了 2026-12-17T15:51:25.975972+00:00、検証 2026-12-17T16:12:06.508598+00:00",
+      "complete_diagnosis": "round 13 で 6 job の preflight・能動＋受動診断・走査後の再認証すべて完了",
+      "current_preflight": "PASS"
+    },
+    "triage": {
+      "report": {
+        "path": "reports/security-review/dast-triage-report.json",
+        "sha256": "824d6cd06a79cae6b2a0a73870a83e089c6009291bb0ab29a503963882319f31"
+      },
+      "reproduction": {
+        "path": "reports/security-review/dast-triage-reproduction-62375946-r13.json",
+        "sha256": "38d572f049ed4d69cd23d809caddacd6985659967428ec9d020702eab612e046"
+      },
+      "validation": {
+        "path": "reports/security-review/dast-triage-validation-result.json",
+        "sha256": "318c15c90682c5064e08d2add083896e7c73ccfa42f398b1043e844881a3c5ac"
+      },
+      "triage_file": {
+        "path": "reports/integration-test/dynamic-security/triage.json",
+        "sha256": "4298c20962e3dd758bf44e0ddb38db90c89b57a995ad589bc92cfe909bb7035f"
+      },
+      "validate_triage_exit_code": 0,
+      "alert_errors": [],
+      "raw_sha256": "42f172ed588c6ed1956ef4a271604ddcacbaeff4a34b204a15806e12bf6f2dac",
+      "false_positive_finding_ids": [
+        "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd"
+      ]
+    },
+    "unresolved_high_findings": 0,
+    "case_results": {
+      "IT-170": "PASS",
+      "IT-171": "PASS",
+      "IT-172": "PASS",
+      "IT-173": "PASS",
+      "IT-174": "PASS",
+      "IT-175": "PASS",
+      "IT-176": "PASS"
+    }
+  },
+  "dynamic_security_round_15": {
+    "status": "ERROR",
+    "result_source": "NOT_RUN",
+    "diagnosis_executed": false,
+    "errors": [
+      "Dedicated diagnostic data preparation failed; inspect .dast-private/evidence privately"
+    ],
+    "verification_archive": {
+      "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-15.json",
+      "sha256": "ecb24d5deb542a176ee740168a55567693bf7dfbba8edad0f750acdd66509ab5"
+    },
+    "cause": "TD-IT-19"
+  },
+  "dynamic_security_round_16": {
+    "status": "ERROR",
+    "result_source": "NOT_RUN",
+    "diagnosis_executed": true,
+    "errors": [
+      "False-positive triage is stale"
+    ],
+    "verification": {
+      "path": "reports/integration-test/dynamic-security/verification.json",
+      "sha256": "af40740a46f14f060967b9875c24bba1965d68364b8983350ef9426dc4e0d63b"
+    },
+    "verification_archive": {
+      "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-16.json",
+      "sha256": "af40740a46f14f060967b9875c24bba1965d68364b8983350ef9426dc4e0d63b"
+    },
+    "verified_at": "2026-12-17T17:10:33.061793+00:00",
+    "scan": {
+      "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/scan-d038d235face4a40a73d71cc3df6bead.json",
+      "sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+      "completed_at": "2026-12-17T17:34:17.721750+00:00"
+    },
+    "attempt": {
+      "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/attempt-7dc7d7bbe21245729172d78822085455.json",
+      "sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37"
+    },
+    "index": {
+      "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/index.json",
+      "sha256": "d7a5017b447eea0e8ddb47b8f736d618ae8155cc837dbd57750b60740a118805"
+    },
+    "input_state_sha256": "cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54",
+    "deployment_sha256": "9911b454de8842eda826be05a846a02b704098676cfc43779d5b5106b2acd3c9",
+    "zap_version": "2.17.1",
+    "jobs": [
+      {
+        "name": "ANONYMOUS-SCREEN",
+        "preflight": "PASS",
+        "scan_complete": true,
+        "active_message_count": 4561,
+        "auth_probe_before_status": 200,
+        "auth_probe_after_status": 200
+      },
+      {
+        "name": "ANONYMOUS-API",
+        "preflight": "PASS",
+        "scan_complete": true,
+        "active_message_count": 2477,
+        "auth_probe_before_status": 200,
+        "auth_probe_after_status": 200
+      },
+      {
+        "name": "BUYER-SCREEN",
+        "preflight": "PASS",
+        "scan_complete": true,
+        "active_message_count": 7968,
+        "auth_probe_before_status": 200,
+        "auth_probe_after_status": 200
+      },
+      {
+        "name": "BUYER-API",
+        "preflight": "PASS",
+        "scan_complete": true,
+        "active_message_count": 4225,
+        "auth_probe_before_status": 200,
+        "auth_probe_after_status": 200
+      },
+      {
+        "name": "ADMIN-SCREEN",
+        "preflight": "PASS",
+        "scan_complete": true,
+        "active_message_count": 6086,
+        "auth_probe_before_status": 200,
+        "auth_probe_after_status": 200
+      },
+      {
+        "name": "ADMIN-API",
+        "preflight": "PASS",
+        "scan_complete": true,
+        "active_message_count": 4165,
+        "auth_probe_before_status": 200,
+        "auth_probe_after_status": 200
+      }
+    ],
+    "findings_by_risk": {
+      "high": 1,
+      "medium": 2,
+      "low": 0,
+      "informational": 1399
+    },
+    "high_findings": [
+      {
+        "finding_id": "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd",
+        "job": "ADMIN-API",
+        "plugin_id": "6",
+        "name": "Path Traversal",
+        "method": "GET",
+        "path": "/api/admin/skus",
+        "parameter": "sku",
+        "confidence": 1,
+        "raw_finding_sha256": "23ca6efa67f226a1752d4fbf4dba4f06aa69fdef54b82e664541b3d71bd9c176"
+      }
+    ],
+    "stale_triage": {
+      "triage": {
+        "path": "reports/integration-test/dynamic-security/triage.json",
+        "sha256": "4298c20962e3dd758bf44e0ddb38db90c89b57a995ad589bc92cfe909bb7035f"
+      },
+      "bound_raw_sha256": "42f172ed588c6ed1956ef4a271604ddcacbaeff4a34b204a15806e12bf6f2dac"
+    },
+    "high_investigation": {
+      "finding_id": "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd",
+      "investigation": {
+        "path": "reports/integration-test/dynamic-security/high-finding-investigation-62375946-r16.json",
+        "sha256": "e7f855250ff87f5947f67a539678a013692129a949f90bd944fa7b3fcc8da645"
+      },
+      "conclusion": "round 13 で SecurityReview が FALSE_POSITIVE と判定した finding と同一（raw_finding_sha256・攻撃値・記録応答・app イメージが一致）。Integration は誤検知の判定を行わず、round 16 raw へ束縛した DAST_FINDING_TRIAGE を親へ依頼"
+    },
+    "case_results": {
+      "IT-170": "ERROR",
+      "IT-171": "ERROR",
+      "IT-172": "ERROR",
+      "IT-173": "ERROR",
+      "IT-174": "ERROR",
+      "IT-175": "ERROR",
+      "IT-176": "ERROR"
+    }
+  },
+  "environment_change": {
+    "id": "ENV-IT-R14-01",
+    "loop_issue_id": "UNRESOLVED-9576300a217315ed",
+    "classification": "ENVIRONMENT_ERROR（dast_deployment_fingerprint_nondeterministic）",
+    "design_scope": "docs/architecture/test-strategy.md DES-010 動的診断の実施方式（S⑥：基準スナップショットは .dast-private/state/ を読取り専用でマウントして参照）の範囲内。設計・共通基盤・製品コードは変更していない",
+    "change": "mc-dast-restorer の bind マウント3件（/restorer/state_restorer.py、/restorer/dast_fixture.json、/state）を .dast-private/state → /state（読取り専用）の1件へ統合。state_restorer.py と dast_fixture.json は Adapter が元と同一バイトの写しを .dast-private/state/restorer/ へ置き（内容が同じなら書き換えない・sha256 照合・想定外ファイルは拒否）、/state/restorer/ から起動。mc-dast-relay（token_relay.py の1件）・mc-dast-db（tmpfs 1件）・mc-dast-app（0件）は元から0〜1件で変更なし",
+    "files_changed": [
+      "app/tests/dast/prepare_dast.py（restorer_spec・stage_restorer_bundle・restorer_verify・prepare の手順(2)直後）",
+      "app/tests/dast/state_restorer.py（--fixture 既定値と説明のみ。処理は不変）"
+    ],
+    "preserved": [
+      "秘密値・資格情報は .dast-private（Git 管理外）だけ。写しは公開ソースと定義ファイルのみで秘密値を含まない",
+      "ネットワーク隔離（mc-dast-net・mc-dast-state-net とも --internal、復元サービスは状態ネットワークだけ）",
+      "失敗ラッチ・S⑦（中継のプロセス内の状態、再起動は準備だけ）",
+      "S⑥ 起動時の安全確認（DB 名・ホスト・MC_DAST_ISOLATED・DEBUG・試験フック・基準スナップショットと定義の一致）",
+      "マウントは読取り専用（RW=false）。基準スナップショットは手順(2)で作り以後書き換えない",
+      "共通 Runner の入力 hash：写しは .dast-private 配下として、元は adapter_sources・fixture_sources として束縛"
+    ],
+    "before": {
+      "method": ".github/dynamic_security.py inspect_deployment ＋ objhash を20回（変更前、同一配置）",
+      "distinct_fingerprints": 3,
+      "fingerprint_counts": {
+        "178786ff…": 15,
+        "d412bfa4…": 3,
+        "66d8fd94…": 2
+      },
+      "note": "前回 visit の20回採取（17／3）と同様に mc-dast-restorer の Mounts の返却順により揺れる"
+    },
+    "after_pre_round_15": {
+      "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-pre-round-15.json",
+      "sha256": "589400e663493fbe0044e424217af770564649487e0342c8a4ebf8e402e191fe"
+    },
+    "after_round_16": {
+      "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-round-16.json",
+      "sha256": "1fb75e86b99e5d66a6d3991ea0049436ab8eee7e10822eda15b6229160d0f353"
+    },
+    "after_summary": "変更後の同一配置で inspect_deployment の指紋を30回（round 15 前）全一致 9911b454…。round 16 の実診断後に、bundle_errors と同じ比較（input_state(root, runtime, inspect_deployment(runtime)) == index.input_state）を25回行い全一致（input_state cc25ff35…、deployment 9911b454…）",
+    "resolved": true,
+    "after_round_18": {
+      "path": "reports/integration-test/dynamic-security/deployment-fingerprint-stability-round-18.json",
+      "sha256": "4631f8eb4e30789b3f045c1cdb458cb8c82d5f058bf24646abbf5ed95f32de68"
+    },
+    "after_round_18_summary": "round 18 後に bundle_errors と同じ比較を読取りのみで25回行い全一致（input_state cc25ff35…・deployment 9911b454…）。round 17・18 の共通 verify も同一入力として REUSED_VERIFIED"
+  },
+  "dynamic_security_round_17": {
+    "status": "FAIL",
+    "result_source": "REUSED_VERIFIED",
+    "diagnosis_executed": false,
+    "preflight_status": "PASS",
+    "errors": [
+      "Unresolved HIGH finding: 62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd"
+    ],
+    "verification_archive": {
+      "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-17.json",
+      "sha256": "527ce20608f2fb2d39ee384416529708a01f05c245458b243d8c7613afa01aac"
+    },
+    "verified_at": "2026-12-17T17:53:20.913197+00:00",
+    "scan": {
+      "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/scan-d038d235face4a40a73d71cc3df6bead.json",
+      "sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+      "completed_at": "2026-12-17T17:34:17.721750+00:00"
+    },
+    "input_state_sha256": "cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54",
+    "triage_state": "未適用（旧 triage.json は triage-history へ退避済み、現行パスに triage なし）",
+    "purpose": "validate-triage の前提（verification.json の scan キー）を満たす記録 round。HIGH 未対処の FAIL を記録として保持",
+    "case_results": {
+      "IT-170": "FAIL",
+      "IT-171": "FAIL",
+      "IT-172": "FAIL",
+      "IT-173": "FAIL",
+      "IT-174": "FAIL",
+      "IT-175": "FAIL",
+      "IT-176": "FAIL"
+    }
+  },
+  "dynamic_security_round_18": {
+    "status": "PASS",
+    "result_source": "REUSED_VERIFIED",
+    "diagnosis_executed": false,
+    "preflight_status": "PASS",
+    "errors": [],
+    "verification": {
+      "path": "reports/integration-test/dynamic-security/verification.json",
+      "sha256": "163c6639a20999e545d9ebae7d49c0322f9795b5b77e12914d8872f59bf04b05"
+    },
+    "verification_archive": {
+      "path": "reports/integration-test/dynamic-security/verifications/SDD-MC-20261217-001/round-18.json",
+      "sha256": "163c6639a20999e545d9ebae7d49c0322f9795b5b77e12914d8872f59bf04b05"
+    },
+    "verified_at": "2026-12-17T17:58:18.319019+00:00",
+    "scan": {
+      "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/scan-d038d235face4a40a73d71cc3df6bead.json",
+      "sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+      "completed_at": "2026-12-17T17:34:17.721750+00:00"
+    },
+    "input_state_sha256": "cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54",
+    "reuse_conditions": {
+      "same_run": true,
+      "same_diagnosis_input": true,
+      "within_24_hours": "scan 完了 2026-12-17T17:34:17.721750+00:00、検証 2026-12-17T17:58:18.319019+00:00",
+      "complete_diagnosis": "round 16 の 6 job の preflight・能動＋受動診断・走査後の再認証すべて完了",
+      "current_preflight": "PASS"
+    },
+    "triage": {
+      "report": {
+        "path": "reports/security-review/dast-triage-report.json",
+        "sha256": "2af44a2321f9eb9a37cd374f3a0bd79cbb073ecee6b2da98eec2fd2bb983013e"
+      },
+      "report_md": {
+        "path": "reports/security-review/dast-triage-report.md",
+        "sha256": "c1270457a4159ad063dbd028c77f3674cdd134e2f7819fbeb098d49810155c11"
+      },
+      "reproduction": {
+        "path": "reports/security-review/dast-triage-reproduction-62375946-r16.json",
+        "sha256": "78c89e7725aeae2ad2714fa2144d72acd3d952493285b8768dda2650e65fdac3"
+      },
+      "validation": {
+        "path": "reports/security-review/dast-triage-validation-result.json",
+        "sha256": "66bf0082c1cc11bed1fccca1309d33fc585f1c4f9508724cf4a127deb29e14ee"
+      },
+      "triage_file": {
+        "path": "reports/integration-test/dynamic-security/triage.json",
+        "sha256": "2d16f88b5799bfc787ea7b81c5c67abe7bd827e5d28cc323b7a217cb1c703eec"
+      },
+      "validate_triage_command": ".venv\\Scripts\\python.exe .github/dynamic_security.py validate-triage --repo-root . --report reports/security-review/dast-triage-report.json",
+      "validate_triage_exit_code": 0,
+      "alert_errors": [],
+      "raw_sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+      "false_positive_finding_ids": [
+        "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd"
+      ]
+    },
+    "unresolved_high_findings": 0,
+    "case_results": {
+      "IT-170": "PASS",
+      "IT-171": "PASS",
+      "IT-172": "PASS",
+      "IT-173": "PASS",
+      "IT-174": "PASS",
+      "IT-175": "PASS",
+      "IT-176": "PASS"
+    }
+  },
+  "final_status": {
+    "quality_status": "PASS",
+    "process_status": "COMPLETE",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS",
+    "note": "実施対象 188/188 PASS（除外 99 は EXCLUDED、全NFR達成ではない）。未解決0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "DESIGN_REQUIRED",
+    "artifact": "docs/architecture/test-strategy.md",
+    "requirement_reference": "NFR-SC-29",
+    "test_case": "",
+    "stable_error_type": "dast_form_seed_undefined"
+  },
+  "action": "RESOLVED",
+  "cycle": 1,
+  "run_id": "SDD-MC-20261217-001-it-ds01-r12",
+  "validation_result": "reports/loop-control/checks/integration-test-validation.json",
+  "repair": "DES-010 DAST??????????????(Architecture)?Integration??????DAST??????round 12 Validator PASS",
+  "impact": "??",
+  "recommended_route": "ARCHITECTURE"
+}

@@ -1,0 +1,58 @@
+{# trace: CMP-001, IF-028, SEQ-004, SEQ-005 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block content %}
+<section class="product-detail">
+  <h2>{{ product.product_name }}</h2>
+  <dl class="props">
+    <dt>商品コード</dt><dd>{{ product.product_code }}</dd>
+    <dt>所属分類</dt>
+    <dd>{% for category in product.categories %}<a href="{% url 'web:product-list' %}?category_id={{ category.category_id }}">{{ category.category_name }}</a>{% if not forloop.last %}、{% endif %}{% empty %}－{% endfor %}</dd>
+    <dt>商品説明</dt><dd class="description">{{ product.description|default:"－"|linebreaksbr }}</dd>
+  </dl>
+  <h3>規格・価格・在庫</h3>
+  <table class="list">
+    <thead><tr><th scope="col">SKU</th><th scope="col">規格名</th><th scope="col">価格</th><th scope="col">在庫数量</th><th scope="col">在庫状況</th></tr></thead>
+    <tbody>
+      {% for sku in product.skus %}
+      <tr>
+        <td>{{ sku.sku }}</td>
+        <td>{{ sku.spec_name }}</td>
+        <td>{{ sku.price|price_pair }}</td>
+        <td>{{ sku.stock_quantity }}個</td>
+        <td>{% if sku.in_stock %}在庫あり{% else %}在庫切れ{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if not nav_admin %}
+    {% if all_out_of_stock %}
+    <p class="notice">この商品は現在すべての規格が在庫切れのため、カートに入れられません。</p>
+    {% endif %}
+    <form class="form cart-form" method="post" action="{% url 'web:product-cart-items' product.product_id %}" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="submission_token" value="{% submission_token %}">
+      {% with error=errors|field_error:"sku_id" %}
+      <div class="field">
+        <label for="cart-sku">規格<span class="required">（必須）</span></label>
+        <select id="cart-sku" name="sku_id"{% if all_out_of_stock %} disabled{% endif %}{% if error %} aria-invalid="true" aria-describedby="cart-sku-error"{% endif %}>
+          {% for sku in product.skus %}
+          <option value="{{ sku.sku_id }}"{% if not sku.in_stock %} disabled{% endif %}{% if selected_sku == sku.sku_id|stringformat:"s" %} selected{% endif %}>{{ sku.spec_name }}（{{ sku.sku }}）{% if not sku.in_stock %} 在庫切れ{% endif %}</option>
+          {% endfor %}
+        </select>
+        {% if error %}<p class="field-error" id="cart-sku-error">{{ error }}</p>{% endif %}
+      </div>
+      {% endwith %}
+      {% with error=errors|field_error:"quantity" %}
+      <div class="field">
+        <label for="cart-quantity">数量<span class="required">（必須）</span></label>
+        <input type="number" id="cart-quantity" name="quantity" value="{{ quantity_value }}" min="1" step="1" inputmode="numeric"{% if all_out_of_stock %} disabled{% endif %}{% if error %} aria-invalid="true" aria-describedby="cart-quantity-error"{% endif %}>
+        {% if error %}<p class="field-error" id="cart-quantity-error">{{ error }}</p>{% endif %}
+      </div>
+      {% endwith %}
+      <div class="actions"><button type="submit"{% if all_out_of_stock %} disabled{% endif %}>カートに入れる</button></div>
+    </form>
+  {% endif %}
+  <p><a href="{% url 'web:product-list' %}">商品一覧へ戻る</a></p>
+</section>
+{% endblock %}

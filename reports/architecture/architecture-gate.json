@@ -1,0 +1,263 @@
+{
+  "status": "PASS",
+  "phase": "ARCHITECTURE",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "design_manifest_sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce",
+  "snapshots": [
+    {
+      "path": ".github/project-context/project-ai-steering.md",
+      "sha256": "f052bab195ba375d80e11882c1bf660f549c941663a41713bee01aa1fe23263a"
+    },
+    {
+      "path": ".github/skills/architecture/policy/spec-design-policy.json",
+      "sha256": "6b1e99f5cd375e915cd852b2f9b7871dc53920828f52f6cfafd06b9efbb91c28"
+    },
+    {
+      "path": ".github/skills/architecture/templates/component-design.template.md",
+      "sha256": "798c7ea85c09eb6510e687409398e3023ed7cf83516cad16e6973df74e1c165e"
+    },
+    {
+      "path": ".github/skills/architecture/templates/data-flow.template.md",
+      "sha256": "9be3d2fc475d3c09ed98630c24fb9de6dac86e4b096bf0c5e4b2113458597e77"
+    },
+    {
+      "path": ".github/skills/architecture/templates/data-model.template.md",
+      "sha256": "8b1ec9f728257814cc6f7652ee408f20a0f54c5383799bfd974a0c90774a997e"
+    },
+    {
+      "path": ".github/skills/architecture/templates/error-handling.template.md",
+      "sha256": "e655494c97944f92aea39f4218c6b234a06fe3e6a5137ef321354cd21f7b52e2"
+    },
+    {
+      "path": ".github/skills/architecture/templates/implementation-task-list.template.md",
+      "sha256": "b409984280a58c82b687cf18b093f9800299073a9dad30b77deb6b4ef6aa026c"
+    },
+    {
+      "path": ".github/skills/architecture/templates/interface-contract.template.md",
+      "sha256": "8cdc2837d80c5365afa541820e4849c66e818cfa35670d167029723d08c7c253"
+    },
+    {
+      "path": ".github/skills/architecture/templates/non-functional-design.template.md",
+      "sha256": "d241790d5a92ea4a1f3b6a2a9cb50fd8e8107d13b174cd428efc13cd511d7792"
+    },
+    {
+      "path": ".github/skills/architecture/templates/sequence-diagrams.template.md",
+      "sha256": "ffde431c4ab278761a35dc21ab8a503ddbf3984ad99b799d7dc21a81bfaa3060"
+    },
+    {
+      "path": ".github/skills/architecture/templates/system-architecture.template.md",
+      "sha256": "7161e12a8b405525a1796ef201d99706aa87a60bc56b66fc93f5e4bd311830ea"
+    },
+    {
+      "path": ".github/skills/architecture/templates/technology-stack.template.md",
+      "sha256": "da9cd7a50b83c209c84cdd7a0ba6c4196c457b2ebf7dfc6d067b4da1c1a86ddb"
+    },
+    {
+      "path": ".github/skills/architecture/templates/test-strategy.template.md",
+      "sha256": "f963379538dff9475b5bb0328dc97a15d54238c0694ec8927f8e5f752c054e01"
+    },
+    {
+      "path": ".github/workflow-profile.json",
+      "sha256": "793a8b60bee585c915989ca1f89ad6221a7238f412b14d5a04de3fe410e84c6d"
+    },
+    {
+      "path": "docs/architecture/component-design.md",
+      "sha256": "d10a0de593ceab443044e2ab49a4ddf231bf1d59f01724774619c69fa4aa03e7"
+    },
+    {
+      "path": "docs/architecture/data-flow.md",
+      "sha256": "5379a71deca070c26936a2ba7e390a71c980afb278eee8c2398a1aa6eca2316f"
+    },
+    {
+      "path": "docs/architecture/data-model.md",
+      "sha256": "b3a0e85946797ea58c40afadf1db1ee19ee69fc668389360d9f8786043eab669"
+    },
+    {
+      "path": "docs/architecture/error-handling.md",
+      "sha256": "8c5a4e404c5a36095dff6e4552c293d1b1850bddfa304482365c79ae0a400365"
+    },
+    {
+      "path": "docs/architecture/implementation-task-list.md",
+      "sha256": "db60aa1ea8c237f20036913e9faead8d63dfedf34381db0b3d94390e9d5d0ee6"
+    },
+    {
+      "path": "docs/architecture/interface-contract.md",
+      "sha256": "da0f820b034ec5a9a3fa32f73dc70237770c1d3735c7c5d47d7806b52ca9d9ff"
+    },
+    {
+      "path": "docs/architecture/non-functional-design.md",
+      "sha256": "1c33dec188ff3869f49d1d8a05f4146c90101b8823ba08ff0ec218d37e87dbb5"
+    },
+    {
+      "path": "docs/architecture/sequence-diagrams.md",
+      "sha256": "5472b0faefb4dbb3a9e6d0271b502116d908eda2de2d1c499fe286ef82fcc6bf"
+    },
+    {
+      "path": "docs/architecture/system-architecture.md",
+      "sha256": "d4a1fc592c2ecd5dc0ad58896ec431b1005f1fe8e48c434d93b28b95fb033e52"
+    },
+    {
+      "path": "docs/architecture/technology-stack.md",
+      "sha256": "57b8ce3ef5e2031a92287997e0fdae7ff22eeef936da1b555726321f0cb0081e"
+    },
+    {
+      "path": "docs/architecture/test-strategy.md",
+      "sha256": "77aad9fce5ef1f5a1e660b02be56f9c5acdf71be287a960e8db7401f7b42e9e6"
+    },
+    {
+      "path": "docs/requirements/business_requirements.md",
+      "sha256": "b760fbac108a7547429d2f4f1b2f92187f0e47da7a9530187eb243cba54da9f6"
+    },
+    {
+      "path": "docs/requirements/data_requirements.md",
+      "sha256": "0f363728a8ee1251a952ad68b4173b68725993702a655a68a0c92d0736a30db2"
+    },
+    {
+      "path": "docs/requirements/expected-fr.txt",
+      "sha256": "eb41aa56dce65e085c75b5629d6b522f236f54ee62561e5d61d1b75b4a72311c"
+    },
+    {
+      "path": "docs/requirements/external_interface_requirements.md",
+      "sha256": "94df203a372d201d5025efaca4e6d57e5a9f373d7a845250f7e7de99c0441420"
+    },
+    {
+      "path": "docs/requirements/functional_requirements.md",
+      "sha256": "7163484e372edd1fc302446a7fadd0f03c0685e5094c037b608116c8c280afdc"
+    },
+    {
+      "path": "docs/requirements/glossary.md",
+      "sha256": "47d8cfb620d5ef32a39d566b7f3392c6e1166474dd04b54a661935c76f08233e"
+    },
+    {
+      "path": "docs/requirements/non_functional_requirements.md",
+      "sha256": "21d4b57111229047c21ab9197e25d34082680b1c18d589bc855ca7c4dece73cf"
+    },
+    {
+      "path": "docs/requirements/requirements.md",
+      "sha256": "5ba7207e8fd0f524d2e4a98d47bcefb215b6ab04741139e1e2d2d921cd1963ab"
+    },
+    {
+      "path": "docs/requirements/requirements_quality_checklist.md",
+      "sha256": "2b8762c0ede9596608ba71114d3e82f688067b1cfba0adc390a203c6807b063c"
+    },
+    {
+      "path": "docs/requirements/ui_report_requirements.md",
+      "sha256": "2acca86cff905dfabd9f2a65dd3f69516145ba1e9af62a9fb9bbe73bca1e0d67"
+    },
+    {
+      "path": "docs/requirements/use-case-user-story-index.md",
+      "sha256": "83826869a0c81b97bcf055d0232f06b602d5ec1cc168f3ac8bf6147ed2b066df"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-001.md",
+      "sha256": "0adef1f20f64c58a87e740660ea4c9bc27890a7a73ebbc9ced0159bdae1054d8"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-002.md",
+      "sha256": "39d432353f34f4cecc7878f4356455b7154313507662a7cb0b9d8147fa324c80"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-003.md",
+      "sha256": "8704be517ed3f734f945eea26871daa6212ad6a740196039d168d592c2612d5c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-004.md",
+      "sha256": "f25ae3093e36c67bfe8cac2089b0163586631230c0b9cc4b04cdbac84d0fd515"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-005.md",
+      "sha256": "8679785a0de2227711fdd6f7540571c275798b9d5fc084fc011685f48452505d"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-006.md",
+      "sha256": "7ded1af442217c0d7318bec7cd0570e79c3f5e63cd364b80aa98aff45f3e4e0c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-007.md",
+      "sha256": "7daf8308db3ee4cea5d213808f400842fb88ba58e4c8597ebde531f0e12d639f"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-008.md",
+      "sha256": "21891266cad4f5029711bebe7ba018e5dcc166d27edcd84a5e0e8119801e3c62"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-009.md",
+      "sha256": "abc4d66eb4ae937f00ea934e2cc075bbb2d01ac155042d309e5a194568d73e94"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-010.md",
+      "sha256": "5cad47fbc8cfd2c3f6d6f0d830dec4e45804856e83d1ca528b1a28c3923e591a"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-011.md",
+      "sha256": "373284d8dd2a6c530eb83efd9e2e52ebff6a804f5c898e1db1154c4636db652a"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-012.md",
+      "sha256": "390d2da1018cc2ad48b21d518b1ed137b92517e505fc4520f312919b37c6b4e2"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-013.md",
+      "sha256": "35a028363e1d43f07bce2690e8741e7d3b0f2b13c305dabcf8a65328a813e616"
+    },
+    {
+      "path": "reports/architecture/cross-artifact-consistency.json",
+      "sha256": "6de2683e86e4f81bfeaba29e924013d9f80c6722b35aeeae2c91d33852f244ce"
+    },
+    {
+      "path": "reports/architecture/design-manifest.json",
+      "sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce"
+    },
+    {
+      "path": "reports/architecture/validation-result.json",
+      "sha256": "6de2683e86e4f81bfeaba29e924013d9f80c6722b35aeeae2c91d33852f244ce"
+    }
+  ],
+  "assurance": [
+    {
+      "kind": "quality-review",
+      "validation": "reports/architecture/gate-evidence/b48c3eeccfbbee6c4e9d47b9b886e6d72f09a4e9ea194a555c656cd262798724.json",
+      "report": "reports/architecture/gate-evidence/3b503f9d084e345c1a240b79614e7127f70fa4cc7c7ef0d66fbdbc7180929250.json",
+      "snapshots": [
+        {
+          "path": "reports/architecture/gate-evidence/3b503f9d084e345c1a240b79614e7127f70fa4cc7c7ef0d66fbdbc7180929250.json",
+          "sha256": "3b503f9d084e345c1a240b79614e7127f70fa4cc7c7ef0d66fbdbc7180929250"
+        },
+        {
+          "path": "reports/architecture/gate-evidence/b48c3eeccfbbee6c4e9d47b9b886e6d72f09a4e9ea194a555c656cd262798724.json",
+          "sha256": "b48c3eeccfbbee6c4e9d47b9b886e6d72f09a4e9ea194a555c656cd262798724"
+        }
+      ]
+    },
+    {
+      "kind": "security-review",
+      "validation": "reports/architecture/gate-evidence/08672f9af2ccf5d879c49cd46cc885bb5eb4312f59693e8a74d2937fdd7174a8.json",
+      "report": "reports/architecture/gate-evidence/a8d0ce8a0e31905028a4dda559431557d4beb9a2132f823cab87b3b4a48ba01d.json",
+      "snapshots": [
+        {
+          "path": "reports/architecture/gate-evidence/08672f9af2ccf5d879c49cd46cc885bb5eb4312f59693e8a74d2937fdd7174a8.json",
+          "sha256": "08672f9af2ccf5d879c49cd46cc885bb5eb4312f59693e8a74d2937fdd7174a8"
+        },
+        {
+          "path": "reports/architecture/gate-evidence/a8d0ce8a0e31905028a4dda559431557d4beb9a2132f823cab87b3b4a48ba01d.json",
+          "sha256": "a8d0ce8a0e31905028a4dda559431557d4beb9a2132f823cab87b3b4a48ba01d"
+        }
+      ]
+    },
+    {
+      "kind": "traceability",
+      "validation": "reports/architecture/gate-evidence/a08965e9a9b43243b7e7539894f2a190ea0531d4257391a237e7b23a1bdd6a8f.json",
+      "report": "reports/architecture/gate-evidence/f975be8d76c725146c0843b09b031694c949a1c086bee04713cb18be1f067dd7.json",
+      "snapshots": [
+        {
+          "path": "reports/architecture/gate-evidence/a08965e9a9b43243b7e7539894f2a190ea0531d4257391a237e7b23a1bdd6a8f.json",
+          "sha256": "a08965e9a9b43243b7e7539894f2a190ea0531d4257391a237e7b23a1bdd6a8f"
+        },
+        {
+          "path": "reports/architecture/gate-evidence/f975be8d76c725146c0843b09b031694c949a1c086bee04713cb18be1f067dd7.json",
+          "sha256": "f975be8d76c725146c0843b09b031694c949a1c086bee04713cb18be1f067dd7"
+        }
+      ]
+    }
+  ]
+}

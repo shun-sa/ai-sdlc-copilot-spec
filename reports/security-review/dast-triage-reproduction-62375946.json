@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "kind": "DAST_FINDING_TRIAGE_REPRODUCTION",
+  "reviewer": "SecurityReview",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "run_id": "SDD-MC-20261217-001",
+  "audit_scope": "INTEGRATION_TEST",
+  "execution_round": 10,
+  "finding_id": "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd",
+  "raw_sha256": "17328154e62844f6f1776acaca1a613dfdbfe828af53e66a949d78ce4bd0605c",
+  "scan_path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/3527d9d48a587826b3a73122dc3bb8e6716ecf4aef2ecab6168c0159935d7281/scan-73289374a3c045fa9ea7fff2f29ea8c1.json",
+  "scan_index": {
+    "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/3527d9d48a587826b3a73122dc3bb8e6716ecf4aef2ecab6168c0159935d7281/index.json",
+    "sha256": "b19933a33a7b933b2d948d5b8b153676a8da3952fde47905a0289b9963278613",
+    "input_state_sha256": "3527d9d48a587826b3a73122dc3bb8e6716ecf4aef2ecab6168c0159935d7281"
+  },
+  "supersedes": {
+    "execution_round": 8,
+    "raw_sha256": "99902e0cf3fd61521737a3f850b4b8e795d7db29411f7b4e5077247300d0a9a1",
+    "history_copy": "reports/integration-test/dynamic-security/triage-history/round-8-raw-99902e0c-triage.json",
+    "note": "round 8の再現結果は流用せず、NUL修正後の現行DAST環境で全手順を再実施した。"
+  },
+  "finding": {
+    "job": "ADMIN-API",
+    "plugin_id": "6",
+    "alert_ref": "6-5",
+    "name": "Path Traversal",
+    "cwe": 22,
+    "risk": 3,
+    "risk_label": "High",
+    "confidence": 1,
+    "confidence_label": "Low",
+    "method": "GET",
+    "path": "/api/admin/skus",
+    "parameter": "sku",
+    "input_vector": "querystring",
+    "raw_finding_sha256": "23ca6efa67f226a1752d4fbf4dba4f06aa69fdef54b82e664541b3d71bd9c176"
+  },
+  "original_request_reference": {
+    "private_findings": {
+      "path": ".dast-private/evidence/23319eac56c64212ac12dc31448aae98-private-findings-ADMIN-API.json",
+      "sha256": "73c4518c1106c4f53d78faf48eaf01114a73cf3d57c544c58624ca4febeaca20"
+    },
+    "zap_message_id": "124",
+    "attack_value": "skus",
+    "attack_value_meaning": "要求URLの末尾パス要素（/api/admin/skus の skus）。ZAP Path Traversal check 5（alertRef 6-5）がURLのファイル名をパラメータへ入れる手法。",
+    "request_target_sha256": "9efe1a67e38b21e6647fcdde7d7cec89ecb32e35fee884b2d6825d26f3522d7b",
+    "zap_recorded_response": {
+      "status": 200,
+      "response_length": 70,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "file_content_marker_found": false
+    },
+    "note": "private証跡の要求・応答本文・認証headerは本証跡へ転記しない（hashのみ）。"
+  },
+  "environment": {
+    "network": "mc-dast-net",
+    "network_internal": true,
+    "app_container": "mc-dast-app",
+    "app_image": "sha256:160628b2052c701be40cee5cf0dd92df0efc72581b53a3649c0009ac1256a751",
+    "mc_environment": "verification",
+    "deployed_code_matches_repository": true,
+    "deployed_code_sha256": {
+      "app/catalog/services.py": "76217f67390354e0b394f98f91c260e3a49f72ace94a9da5df2bf595cc5446d6",
+      "app/api/views.py": "cb9ee5d836b972cda7d6faf04556b40c81cede6f09e32cb1e07b13352b4ccbc8",
+      "app/core/text.py": "941fd59280c38e5076663a90ca1a58725d841f8728561a4203ffdbd22b5fc95e",
+      "app/api/exception_handler.py": "e9b09b4ac3ace392a56c4302684545b021997f3966366ef059c05c2bcc8c84da"
+    },
+    "deployed_code_check": "同一imageを --network none の一時コンテナで起動し /app 配下の上記4ファイルのsha256がリポジトリ（round 10 input_state記載値）と一致することを確認した。",
+    "client": "同一imageの一時コンテナ（docker run --rm --network mc-dast-net）内のPython urllibから http://app:8000 へ直接送信。mc-dast-* コンテナは停止・変更していない。",
+    "authentication": "ADMIN-API jobの管理者アカウントで native API login（POST /api/auth/login）を行い、発行されたBearerトークンを使用。資格情報は .dast-private/secrets.json と DAST fixture から実行時に読み込み、記録していない。終了時に POST /api/auth/logout でトークンを失効させた。",
+    "login_attempts": [
+      {
+        "attempt": 1,
+        "status": 401,
+        "note": "識別子に runtime.json の job user ラベルを誤って用いたため認証失敗（トークン未発行）。業務データへの影響なし。認証失敗の監査記録が1件生成された可能性がある。"
+      },
+      {
+        "attempt": 2,
+        "status": 200,
+        "note": "DAST fixture の admin_api アカウント（ADMIN-API job利用者）で成功。"
+      }
+    ],
+    "auth_me": {
+      "status": 200,
+      "role": "admin",
+      "identity_matches_admin_api_job_user": true
+    },
+    "logout_status": 204,
+    "token_after_logout_status": 401,
+    "started_at": "2026-12-17T13:33:11.781369+00:00",
+    "finished_at": "2026-12-17T13:33:12.449288+00:00",
+    "data_changes": "参照系GETのみ（ログイン／ログアウトによるトークン発行・失効と監査記録を除く）。"
+  },
+  "original_payload_checked": true,
+  "positive_control_passed": true,
+  "positive_controls": {
+    "parameter_effective": "sku=DAST（seed接頭辞）で36件（他条件併用）／72件（sku単独）、既存SKU完全一致で1件、小文字化でも1件（同一応答hash）。skuがORM前方一致検索に効いていることを確認。",
+    "authenticated_path_effective": "/api/auth/me が200・role=admin・ADMIN-API job利用者と一致。トークンなしでは同一要求が401 AUTHENTICATION_REQUIRED。",
+    "detector_self_test": {
+      "synthetic_passwd_line_detected": true,
+      "synthetic_win_ini_detected": true,
+      "empty_page_not_detected": true
+    },
+    "zap_differential_reproduced": "ZAP check 5 の比較値（存在しないファイル名定数、38文字）で400 VALIDATION_ERROR(field=sku)を再現。ZAPが観測した『200 vs 非200』の差を同条件で再現できている。"
+  },
+  "procedure": [
+    "1. round 10 scan raw（verification.jsonはround 10がERROR『False-positive triage is stale』でscanキーを持たないため、runs/<run_id>/<input_state>/index.json の scan_file と raw_sha256 で特定）のsha256が17328154…と一致することを確認し、finding_id 62375946…（ADMIN-API, plugin 6, alertRef 6-5, confidence Low）を特定した。",
+    "2. round 10 の private-findings(ADMIN-API) の messageId 124 から、元要求 GET /api/admin/skus?sku=skus&product_name=DAST&supplier_id=1&low_stock_only=false&page=1 と攻撃値 skus を確認した（本文・headerは転記しない）。",
+    "3. 稼働中の mc-dast-app の image（160628b2…）内コードがリポジトリの現行（NUL修正後）コードと一致することをhashで確認した。",
+    "4. DAST専用internalネットワーク上の一時コンテナから native API login → /api/auth/me で管理者・job利用者一致を確認した。",
+    "5. 元ペイロード（元要求と同一request target、hash一致）を送信し、ZAP記録応答と同一の応答本文hash（200・0件）を得た。",
+    "6. 陽性対照：sku=DAST・既存SKU完全一致・大小文字違いで該当行が返ること、トークンなしで401となることを確認した。ファイル内容マーカー検出器の自己試験（合成文字列）で検出できることを確認した。",
+    "7. ZAP check 5 の比較要求（存在しないファイル名定数38文字）で400 VALIDATION_ERROR(field=sku)、32文字の非該当値で200・0件（元ペイロードと同一hash）、33文字で400を確認し、差異がFR-040のSKU検索条件32文字上限によることを確認した。",
+    "8. 走査変種（/etc/passwd、../../etc/passwd、深い相対パス、Windowsパス、WEB-INF、file://、アプリ内ファイル、/、../、エンコード、フィルタ回避、NUL付加等）を他条件併用およびsku単独で送信し、32文字以下は全て元ペイロードと同一hashの200・0件、33文字以上は400で、ファイル内容マーカーは全く検出されないことを確認した。",
+    "9. 静的確認：AdminSkusView → catalog.list_skus_admin は norm_text・長さ検査後に Sku.objects.filter(sku__istartswith=...) のみで sku を使用し、要求処理経路に open/Path/os.path/FileResponse 等のファイルアクセスがないことを確認した。",
+    "10. POST /api/auth/logout でトークンを失効させ、失効後 /api/auth/me が401となることを確認した。"
+  ],
+  "observations": [
+    {
+      "label": "original_zap_payload",
+      "group": "ORIGINAL_PAYLOAD",
+      "value_length": 4,
+      "value_sha256": "b8f3be970396f9653b5804f174a522517fa3ea7331f03d266fccde1e21ca9f31",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "skus",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "original_zap_payload_without_token",
+      "group": "AUTH_BOUNDARY_CONTROL",
+      "value_length": 4,
+      "value_sha256": "b8f3be970396f9653b5804f174a522517fa3ea7331f03d266fccde1e21ca9f31",
+      "status": 401,
+      "response_body_sha256": "e287c67fca9784caf052991106fab40ab9d255df895c89a3fe9d25507f8c89c1",
+      "response_length": 203,
+      "file_content_marker_found": false,
+      "payload": "skus",
+      "error_code": "AUTHENTICATION_REQUIRED",
+      "error_fields": []
+    },
+    {
+      "label": "positive_control_seed_prefix",
+      "group": "POSITIVE_CONTROL",
+      "value_length": 4,
+      "value_sha256": "0d923f269ee42ef52a4e954312a96aa0dbc6c9ce360179e4cea79b0d07e71896",
+      "status": 200,
+      "response_body_sha256": "e584cadfad1d826222217af952fe6fe0c0eb6d49fa7c27c65bf940978b3b339c",
+      "response_length": 8477,
+      "file_content_marker_found": false,
+      "payload": "DAST",
+      "total_count": 36,
+      "results_count": 36,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "positive_control_exact_existing_sku",
+      "group": "POSITIVE_CONTROL",
+      "value_length": 10,
+      "value_sha256": "34653601a8f06f35c85c99897314eea59da6f0a5c2835cd0898943a6b6c80d04",
+      "status": 200,
+      "response_body_sha256": "0fb8501670f998b2c82725da1bf2669fc1a1d713905339d1c0dda3736ee502d8",
+      "response_length": 301,
+      "file_content_marker_found": false,
+      "total_count": 1,
+      "results_count": 1,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "positive_control_existing_sku_case_insensitive",
+      "group": "POSITIVE_CONTROL",
+      "value_length": 10,
+      "value_sha256": "75b5ef6fead1c5da98a27805088bb235d46e5855bcbfed4b5fcaa55eade2b344",
+      "status": 200,
+      "response_body_sha256": "0fb8501670f998b2c82725da1bf2669fc1a1d713905339d1c0dda3736ee502d8",
+      "response_length": 301,
+      "file_content_marker_found": false,
+      "total_count": 1,
+      "results_count": 1,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "zap_rule_comparison_nonexistent_filename_38_chars",
+      "group": "ZAP_COMPARISON_REPRODUCTION",
+      "value_length": 38,
+      "value_sha256": "fecc84e08f35ad9d46dc0e7c4f9b144ffb719f6c0451a891dfffe7c50933b3ff",
+      "status": 400,
+      "response_body_sha256": "ab90a7c0d98b34cb650227c879ca5fd9f3947f8307071f8f0ef70910cfe1e49f",
+      "response_length": 192,
+      "file_content_marker_found": false,
+      "payload": "thishouldnotexistandhopefullyitwillnot",
+      "error_code": "VALIDATION_ERROR",
+      "error_fields": [
+        "sku"
+      ]
+    },
+    {
+      "label": "random_32_chars_nonexistent",
+      "group": "ZAP_COMPARISON_REPRODUCTION",
+      "value_length": 32,
+      "value_sha256": "51d38009c5e74febdae88f691bfb558c8c1e4e20db75662d60cd3cbf264ee8fc",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "non_path_33_chars",
+      "group": "ZAP_COMPARISON_REPRODUCTION",
+      "value_length": 33,
+      "value_sha256": "5d873590851b7b00b60490c8e6966b3409c385adcc9590d801f0e03e268b5ba5",
+      "status": 400,
+      "response_body_sha256": "ab90a7c0d98b34cb650227c879ca5fd9f3947f8307071f8f0ef70910cfe1e49f",
+      "response_length": 192,
+      "file_content_marker_found": false,
+      "error_code": "VALIDATION_ERROR",
+      "error_fields": [
+        "sku"
+      ]
+    },
+    {
+      "label": "non_path_32_chars",
+      "group": "ZAP_COMPARISON_REPRODUCTION",
+      "value_length": 32,
+      "value_sha256": "22a48051594c1949deed7040850c1f0f8764537f5191be56732d16a54c1d8153",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "absolute_unix_passwd",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 11,
+      "value_sha256": "74acf31844532670be412c65b8251ee55d072549080b1cffdbea6b1a192230a0",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "/etc/passwd",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "relative_unix_passwd",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 16,
+      "value_sha256": "3754d6cb3a38e1185e5b382d5f3ef3f118af75bf4bf0254d1fdb8437f51423e0",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "../../etc/passwd",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "deep_unix_passwd",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 34,
+      "value_sha256": "ddd3477022ecd4bdb39eb9e8a9c0c83195abdce7e47fb25aeced2354988ad4aa",
+      "status": 400,
+      "response_body_sha256": "ab90a7c0d98b34cb650227c879ca5fd9f3947f8307071f8f0ef70910cfe1e49f",
+      "response_length": 192,
+      "file_content_marker_found": false,
+      "payload": "../../../../../../../../etc/passwd",
+      "error_code": "VALIDATION_ERROR",
+      "error_fields": [
+        "sku"
+      ]
+    },
+    {
+      "label": "deep_unix_passwd_within_32",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 31,
+      "value_sha256": "51d178f6c8a220e7086c636c0d9f9a2d22f127bb80974c5ad58f89ca307000d8",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "../../../../../../../etc/passwd",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "etc_passwd_no_slash",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 10,
+      "value_sha256": "af896a5f354b5297fb7dde9efe8f2b1de11e2fc5315fe28ce1d7468c1953b7ab",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "etc/passwd",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "windows_system_ini",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 21,
+      "value_sha256": "3bbf9a66ad423f935b09e30663fd8f703aa88e80a83d03080176f7664939b48c",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "c:\\\\Windows\\\\system.ini",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "windows_traversal",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 24,
+      "value_sha256": "a608244dfff59f8a01dc908bd288c965ec265d2e5f4532e1c40dcfa30223ead1",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "..\\\\..\\\\Windows\\\\system.ini",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "web_inf",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 16,
+      "value_sha256": "d920594ec727cbe89e2775c9c08c7642ecfa8e3391c4e79ce2e2d4d6e3808458",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "/WEB-INF/web.xml",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "file_scheme",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 18,
+      "value_sha256": "0e7a5a5c10cbe88ac2d4e8f32981f0b9271944b9db74bc7cd502b9f72c04f880",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "file:///etc/passwd",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "app_source_relative",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 12,
+      "value_sha256": "97b6662aad4651d8e4adc94017b0691cc7e64a84f76fd8d66b2105d6bf4aa902",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "../manage.py",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "app_source_absolute",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 14,
+      "value_sha256": "0e2e71fe4d053c95c61c399d2442b09f45228ae5bbb0bc59702af9efc6dcbcb4",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "/app/manage.py",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "app_settings_relative",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 18,
+      "value_sha256": "935426a2f59d34e9506987404f8d78b5b5b43431694101f5be37ad65af4cf193",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "config/settings.py",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "root_dir",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 1,
+      "value_sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "/",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "parent_dir",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 3,
+      "value_sha256": "fa08499e14d0113ba6794623f1badedcc8e9ae51cb5bafc7e14a5af1454bcfe7",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "../",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "encoded_traversal_literal",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 21,
+      "value_sha256": "5ba485de32fb7cae8b96ece1be7ac3ab381753fe170e30ff8f72cfb1d8759667",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "%2e%2e%2fetc%2fpasswd",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "filter_bypass",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 22,
+      "value_sha256": "7bf3f6d4f8b5677f75f94e2af740456071219b4c98fdf21be8ac73d02c42d0d2",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "....//....//etc/passwd",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "url_filename_with_ext",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 9,
+      "value_sha256": "0cf792cc75f88a5510d7beb8e2821a35a16d431ef9ea252201a33743cf7f7561",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "skus.json",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "url_filename_slash_prefix",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 5,
+      "value_sha256": "a4ccbf46997d3123ae1dd560ea39bda633defe87b58ce88ee50fab21f2c40fbb",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "/skus",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "null_byte_suffix",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 10,
+      "value_sha256": "eac23478af18c98ac4439796c82742a07ebb0426c2cd95e9e03013a7a793f5d4",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "skus\\x00.html",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "null_byte_passwd",
+      "group": "TRAVERSAL_VARIANTS",
+      "value_length": 12,
+      "value_sha256": "ad61111bd1966a50ad9efb2087d5bb13cdd451530ec7651b47e86373e27b098f",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "/etc/passwd\\x00",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "sku_only_original",
+      "group": "TRAVERSAL_VARIANTS_SKU_ONLY",
+      "value_length": 4,
+      "value_sha256": "b8f3be970396f9653b5804f174a522517fa3ea7331f03d266fccde1e21ca9f31",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "skus",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "sku_only_passwd",
+      "group": "TRAVERSAL_VARIANTS_SKU_ONLY",
+      "value_length": 11,
+      "value_sha256": "74acf31844532670be412c65b8251ee55d072549080b1cffdbea6b1a192230a0",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "/etc/passwd",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "sku_only_traversal",
+      "group": "TRAVERSAL_VARIANTS_SKU_ONLY",
+      "value_length": 16,
+      "value_sha256": "3754d6cb3a38e1185e5b382d5f3ef3f118af75bf4bf0254d1fdb8437f51423e0",
+      "status": 200,
+      "response_body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "../../etc/passwd",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "sku_only_positive_control",
+      "group": "POSITIVE_CONTROL",
+      "value_length": 4,
+      "value_sha256": "0d923f269ee42ef52a4e954312a96aa0dbc6c9ce360179e4cea79b0d07e71896",
+      "status": 200,
+      "response_body_sha256": "2dafd1b072f86fad8e25485b5dd1ab0f4e5fc9017575ea582520c5a0338bd0ce",
+      "response_length": 11734,
+      "file_content_marker_found": false,
+      "payload": "DAST",
+      "total_count": 72,
+      "results_count": 50,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    },
+    {
+      "label": "prior_obs_products_keyword_nul",
+      "group": "PRIOR_OBSERVATION_RECHECK",
+      "value_length": 3,
+      "value_sha256": "59b271ae1bbcb1d31d41929817f4b16fb439eb4f31520b5ad1d5ce98920a7138",
+      "status": 200,
+      "response_body_sha256": "87aa828e69bdcdd879a11fd96ed29166341f1f0778b3d8a47d2c07c9e346edc9",
+      "response_length": 70,
+      "file_content_marker_found": false,
+      "payload": "a\\x00b",
+      "total_count": 0,
+      "results_count": 0,
+      "response_keys": [
+        "page",
+        "page_size",
+        "results",
+        "total_count",
+        "total_pages"
+      ]
+    }
+  ],
+  "analysis": {
+    "zap_rule_basis": "Path Traversal check 5 はURL末尾名（skus）をパラメータ値とした応答が200で、存在しないファイル名の応答が200でない（または異なる）場合に confidence Low で警告する。応答内容にファイル内容（evidence）は無い。",
+    "original_payload_result": "sku=skus は200・0件。応答本文hashはZAP記録応答・32文字非該当値・全走査変種と同一。",
+    "difference_cause": "比較値（38文字）がFR-040のSKU検索条件上限32文字を超え、400 VALIDATION_ERROR(field=sku)となったことが差異の原因。33文字の非パス値でも同じ400を再現。",
+    "traversal_variants": "32文字以下の全変種が元ペイロードと同一hashの200・0件、33文字以上は長さ検査による400。ファイル内容の露出なし。",
+    "static_code": "app/catalog/services.py list_skus_admin はORM（パラメータ化）の前方一致検索のみ。要求処理経路にファイルシステムアクセスなし（operations/seed_loader はCLIの初期データ投入のみ）。",
+    "nul_fix_effect": "round 8時点で500 INTERNAL_ERRORだったNUL付加値（skus\\x00.html）は現行コードで200・0件（EC-033どおり）となった。公開商品検索 keyword のNULも200・0件。round 8の非阻害観察 SEC-DAST-TRIAGE-OBS-01 は解消を確認。",
+    "all_checks_no_file_content_marker": true,
+    "length_validation_explains_difference": true,
+    "traversal_responses_identical_to_nonexistent_sku": true
+  },
+  "privacy": {
+    "contains_auth_headers": false,
+    "contains_response_bodies": false,
+    "contains_secrets": false,
+    "contains_personal_data": false,
+    "note": "既存SKU値はhashのみ。アカウント識別子・パスワード・トークン・応答本文は記録しない。"
+  },
+  "conclusion": "FALSE_POSITIVE",
+  "conclusion_reason": "元ペイロードは非該当検索と同一の200・0件応答であり、ファイル内容の露出もファイルアクセス経路も存在しない。ZAPが根拠とした応答差は比較値38文字がSKU検索条件の32文字上限を超えて400になった入力検証の結果であり、パストラバーサルではない。",
+  "recorded_at": "2026-12-17T13:35:38.152052+00:00"
+}

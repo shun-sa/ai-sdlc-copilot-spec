@@ -1,0 +1,195 @@
+{
+  "run_id": "SDD-MC-20261217-001",
+  "phase": "UNIT_TEST",
+  "execution_round": 9,
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "errors": [
+    {
+      "error_id": "UT-DEF-001-UT-196",
+      "case_id": "UT-196",
+      "test": "tests/unit/test_unit_web_shop.py::test_cart_quantity_change_screen",
+      "requirement_id": "FR-022, SCR-005",
+      "classification": "IMPLEMENTATION_ERROR",
+      "unique_defect": "UT-DEF-001",
+      "origin": "AI_GENERATED:INITIAL",
+      "first_detected_round": 1,
+      "resolved": true,
+      "resolved_in_round": 4,
+      "status": "RESOLVED",
+      "loop_issue_id": "UNRESOLVED-4daab1ef63ab8259",
+      "recommended_route": "IMPLEMENTATION",
+      "locations": [
+        "app/web/decorators.py:53",
+        "app/web/views/shop.py:206",
+        "app/web/views/shop.py:233"
+      ]
+    },
+    {
+      "error_id": "UT-DEF-001-UT-197",
+      "case_id": "UT-197",
+      "test": "tests/unit/test_unit_web_shop.py::test_cart_item_delete_screen",
+      "requirement_id": "FR-023, SCR-005",
+      "classification": "IMPLEMENTATION_ERROR",
+      "unique_defect": "UT-DEF-001",
+      "origin": "AI_GENERATED:INITIAL",
+      "first_detected_round": 1,
+      "resolved": true,
+      "resolved_in_round": 4,
+      "status": "RESOLVED",
+      "loop_issue_id": "UNRESOLVED-4daab1ef63ab8259",
+      "recommended_route": "IMPLEMENTATION",
+      "locations": [
+        "app/web/decorators.py:53",
+        "app/web/views/shop.py:206",
+        "app/web/views/shop.py:233"
+      ]
+    },
+    {
+      "error_id": "UT-DEF-002-UT-023",
+      "case_id": "UT-023",
+      "test": "tests/unit/test_unit_core_infra.py::test_identifier_with_more_than_4300_digits_is_not_found_instead_of_error",
+      "requirement_id": "FR-012",
+      "classification": "IMPLEMENTATION_ERROR",
+      "unique_defect": "UT-DEF-002",
+      "origin": "AI_GENERATED:INITIAL",
+      "first_detected_round": 1,
+      "resolved": true,
+      "resolved_in_round": 4,
+      "status": "RESOLVED",
+      "loop_issue_id": "UNRESOLVED-88831486af74fb03",
+      "recommended_route": "IMPLEMENTATION",
+      "locations": [
+        "app/core/text.py:42",
+        "app/core/pagination.py:30",
+        "app/web/views/shop.py:145",
+        "app/api/views.py:36"
+      ]
+    },
+    {
+      "error_id": "UT-DEF-002-UT-071",
+      "case_id": "UT-071",
+      "test": "tests/unit/test_unit_catalog.py::test_search_page_with_more_than_4300_digits_returns_empty_page",
+      "requirement_id": "FR-011",
+      "classification": "IMPLEMENTATION_ERROR",
+      "unique_defect": "UT-DEF-002",
+      "origin": "AI_GENERATED:INITIAL",
+      "first_detected_round": 1,
+      "resolved": true,
+      "resolved_in_round": 4,
+      "status": "RESOLVED",
+      "loop_issue_id": "UNRESOLVED-88831486af74fb03",
+      "recommended_route": "IMPLEMENTATION",
+      "locations": [
+        "app/core/text.py:42",
+        "app/core/pagination.py:30",
+        "app/web/views/shop.py:145",
+        "app/api/views.py:36"
+      ]
+    },
+    {
+      "error_id": "UT-DEF-002-UT-161",
+      "case_id": "UT-161",
+      "test": "tests/unit/test_unit_api.py::test_order_id_with_more_than_4300_digits_is_not_found",
+      "requirement_id": "FR-033",
+      "classification": "IMPLEMENTATION_ERROR",
+      "unique_defect": "UT-DEF-002",
+      "origin": "AI_GENERATED:INITIAL",
+      "first_detected_round": 1,
+      "resolved": true,
+      "resolved_in_round": 4,
+      "status": "RESOLVED",
+      "loop_issue_id": "UNRESOLVED-88831486af74fb03",
+      "recommended_route": "IMPLEMENTATION",
+      "locations": [
+        "app/core/text.py:42",
+        "app/core/pagination.py:30",
+        "app/web/views/shop.py:145",
+        "app/api/views.py:36"
+      ]
+    },
+    {
+      "error_id": "UT-DEF-002-UT-191",
+      "case_id": "UT-191",
+      "test": "tests/unit/test_unit_web_shop.py::test_product_detail_with_more_than_4300_digit_id_is_not_found",
+      "requirement_id": "FR-012, SCR-901",
+      "classification": "IMPLEMENTATION_ERROR",
+      "unique_defect": "UT-DEF-002",
+      "origin": "AI_GENERATED:INITIAL",
+      "first_detected_round": 1,
+      "resolved": true,
+      "resolved_in_round": 4,
+      "status": "RESOLVED",
+      "loop_issue_id": "UNRESOLVED-88831486af74fb03",
+      "recommended_route": "IMPLEMENTATION",
+      "locations": [
+        "app/core/text.py:42",
+        "app/core/pagination.py:30",
+        "app/web/views/shop.py:145",
+        "app/api/views.py:36"
+      ]
+    },
+    {
+      "error_id": "UT-DEF-002-UT-193",
+      "case_id": "UT-193",
+      "test": "tests/unit/test_unit_web_shop.py::test_add_to_cart_with_huge_quantity_is_limit_error_not_system_error",
+      "requirement_id": "FR-021, SCR-002",
+      "classification": "IMPLEMENTATION_ERROR",
+      "unique_defect": "UT-DEF-002",
+      "origin": "AI_GENERATED:INITIAL",
+      "first_detected_round": 1,
+      "resolved": true,
+      "resolved_in_round": 4,
+      "status": "RESOLVED",
+      "loop_issue_id": "UNRESOLVED-88831486af74fb03",
+      "recommended_route": "IMPLEMENTATION",
+      "locations": [
+        "app/core/text.py:42",
+        "app/core/pagination.py:30",
+        "app/web/views/shop.py:145",
+        "app/api/views.py:36"
+      ]
+    },
+    {
+      "error_id": "UT-DEF-002-UT-194",
+      "case_id": "UT-194",
+      "test": "tests/unit/test_unit_web_shop.py::test_add_to_cart_with_huge_sku_id_is_not_found_not_system_error",
+      "requirement_id": "FR-021, SCR-901",
+      "classification": "IMPLEMENTATION_ERROR",
+      "unique_defect": "UT-DEF-002",
+      "origin": "AI_GENERATED:INITIAL",
+      "first_detected_round": 1,
+      "resolved": true,
+      "resolved_in_round": 4,
+      "status": "RESOLVED",
+      "loop_issue_id": "UNRESOLVED-88831486af74fb03",
+      "recommended_route": "IMPLEMENTATION",
+      "locations": [
+        "app/core/text.py:42",
+        "app/core/pagination.py:30",
+        "app/web/views/shop.py:145",
+        "app/api/views.py:36"
+      ]
+    },
+    {
+      "error_id": "UT-DEF-003-UT-210",
+      "case_id": "UT-210",
+      "test": "tests/unit/test_unit_api.py::test_add_with_4300_digit_quantity_whose_combined_quantity_has_4301_digits_is_limit_error",
+      "requirement_id": "FR-021",
+      "classification": "IMPLEMENTATION_ERROR",
+      "unique_defect": "UT-DEF-003",
+      "origin": "AI_GENERATED:GAP_FILL",
+      "first_detected_round": 3,
+      "resolved": true,
+      "resolved_in_round": 4,
+      "status": "RESOLVED",
+      "loop_issue_id": "UNRESOLVED-8f384ff537d4ccc5",
+      "recommended_route": "IMPLEMENTATION",
+      "locations": [
+        "app/cart/services.py:210",
+        "app/cart/services.py:152",
+        "app/api/renderers.py:7"
+      ]
+    }
+  ],
+  "round_9_note": "round 9（unit-test-run-9、入力再束縛の正式再実行）で新たな失敗・エラーは0件。既存の分類済み9件（IMPLEMENTATION_ERROR、round 4 までに解決済み）は変更なし"
+}

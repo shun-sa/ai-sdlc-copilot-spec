@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "IMPLEMENTATION",
+    "classification": "DESIGN_REQUIRED",
+    "artifact": "docs/architecture/error-handling.md",
+    "requirement_reference": "NFR-SC-04",
+    "test_case": "",
+    "stable_error_type": "nul_input_handling_undefined"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "SDD-MC-20261217-001-impl-nul-0",
+  "validation_result": "reports/loop-control/checks/implementation-quality.json",
+  "repair": "",
+  "impact": "QR-IMP-005/006, SR-IMP-NUL-001: NUL?????400?FR-002????(401+??)?FR-001??????FR-011/040/041????(0?)????????????????????",
+  "recommended_route": "ARCHITECTURE"
+}

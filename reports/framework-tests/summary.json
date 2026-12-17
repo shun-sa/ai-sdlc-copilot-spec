@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "scope": "FRAMEWORK_REGRESSION; not application test execution",
+  "total_tests": 746,
+  "suites": [
+    {
+      "path": ".github/skills/acceptance-test-execution/scripts/test_acceptance_test_execution.py",
+      "status": "PASS",
+      "tests": 18
+    },
+    {
+      "path": ".github/skills/acceptance-test-execution/scripts/test_prepare_acceptance.py",
+      "status": "PASS",
+      "tests": 46
+    },
+    {
+      "path": ".github/skills/addr/scripts/test_compact_addr.py",
+      "status": "PASS",
+      "tests": 22
+    },
+    {
+      "path": ".github/skills/architecture/scripts/test_design_split.py",
+      "status": "PASS",
+      "tests": 42
+    },
+    {
+      "path": ".github/skills/architecture/scripts/test_independent_addr.py",
+      "status": "PASS",
+      "tests": 22
+    },
+    {
+      "path": ".github/skills/architecture/scripts/test_logical_database_design.py",
+      "status": "PASS",
+      "tests": 14
+    },
+    {
+      "path": ".github/skills/architecture/scripts/test_spec_design.py",
+      "status": "PASS",
+      "tests": 36
+    },
+    {
+      "path": ".github/skills/architecture/scripts/test_spec_workflow.py",
+      "status": "PASS",
+      "tests": 17
+    },
+    {
+      "path": ".github/skills/architecture/scripts/test_validate_adr_structure.py",
+      "status": "PASS",
+      "tests": 38
+    },
+    {
+      "path": ".github/skills/evaluation/scripts/test_evaluation.py",
+      "status": "PASS",
+      "tests": 21
+    },
+    {
+      "path": ".github/skills/evaluation/scripts/test_experiment_git_workflow.py",
+      "status": "PASS",
+      "tests": 6
+    },
+    {
+      "path": ".github/skills/evaluation/scripts/test_experiment_recorder.py",
+      "status": "PASS",
+      "tests": 46
+    },
+    {
+      "path": ".github/skills/failure-triage/scripts/test_loop_control.py",
+      "status": "PASS",
+      "tests": 35
+    },
+    {
+      "path": ".github/skills/failure-triage/scripts/test_validate_failure_triage.py",
+      "status": "PASS",
+      "tests": 43
+    },
+    {
+      "path": ".github/skills/integration-test/scripts/test_common_foundation.py",
+      "status": "PASS",
+      "tests": 29
+    },
+    {
+      "path": ".github/skills/integration-test/scripts/test_dynamic_security.py",
+      "status": "PASS",
+      "tests": 19
+    },
+    {
+      "path": ".github/skills/integration-test/scripts/test_execution_scope.py",
+      "status": "PASS",
+      "tests": 28
+    },
+    {
+      "path": ".github/skills/integration-test/scripts/test_generated_security_targets.py",
+      "status": "PASS",
+      "tests": 6
+    },
+    {
+      "path": ".github/skills/integration-test/scripts/test_integration_test_snapshots.py",
+      "status": "PASS",
+      "tests": 34
+    },
+    {
+      "path": ".github/skills/integration-test/scripts/test_validate_integration_test.py",
+      "status": "PASS",
+      "tests": 12
+    },
+    {
+      "path": ".github/skills/quality-review/scripts/test_validate_quality_review.py",
+      "status": "PASS",
+      "tests": 31
+    },
+    {
+      "path": ".github/skills/requirements/scripts/test_validate_requirements_structure.py",
+      "status": "PASS",
+      "tests": 45
+    },
+    {
+      "path": ".github/skills/security-review/scripts/test_validate_security_review.py",
+      "status": "PASS",
+      "tests": 36
+    },
+    {
+      "path": ".github/skills/traceability-audit/scripts/test_trace_check.py",
+      "status": "PASS",
+      "tests": 56
+    },
+    {
+      "path": ".github/skills/unit-test/scripts/test_validate_unit_test.py",
+      "status": "PASS",
+      "tests": 44
+    }
+  ]
+}

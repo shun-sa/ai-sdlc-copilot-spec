@@ -1,0 +1,18 @@
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.coverage
+coverage.json
+coverage.xml
+staticfiles
+.env
+Dockerfile
+.dockerignore
+# trace: DES-002
+# 試験専用物は製品イメージに含めない（DES-002：DAST 中継・診断準備・診断資格情報定義・試験コード・試験専用依存）。
+# seed/ は製品の load_initial_data が使うため除外しない。
+tests
+tests/**
+pytest.ini
+requirements-test.txt
+.ruff_cache

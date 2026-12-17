@@ -1,0 +1,1387 @@
+{
+  "schema_version": 1,
+  "run_id": "SDD-MC-20261217-001",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "cases": {
+    "IT-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "FR-001 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-15",
+      "reason": "NFR-SC-15 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "FR-001 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-16",
+      "reason": "NFR-SC-16 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "FR-001 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-01",
+      "reason": "NFR-SC-01 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "FR-001 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "FR-002 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "FR-004 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-010": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-12",
+      "reason": "NFR-SC-12 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-011": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-22",
+      "reason": "NFR-SC-22 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-012": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "FR-003 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-013": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-18",
+      "reason": "NFR-SC-18 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-014": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-08",
+      "reason": "NFR-SC-08 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-015": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "FR-004 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-016": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "FR-010 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-017": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "FR-011 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-018": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "FR-011 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-019": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "FR-011 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-020": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "FR-011 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-021": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "FR-012 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-022": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "FR-021 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-023": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "FR-020 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-024": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "FR-022 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-025": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-023",
+      "reason": "FR-023 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-026": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "FR-021 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-027": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "FR-026 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-028": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-023",
+      "reason": "FR-023 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-029": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "FR-024 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-030": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "FR-026 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-031": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "FR-024 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-032": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "FR-024 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-033": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-025",
+      "reason": "FR-025 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-034": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "FR-020 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-035": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-025",
+      "reason": "FR-025 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-036": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "FR-021 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-037": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "FR-030 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-038": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "FR-033 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-039": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "FR-030 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-040": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "FR-030 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-041": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "FR-030 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-042": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "FR-030 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-043": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "FR-030 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-044": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-PF-07",
+      "reason": "NFR-PF-07 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-045": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-06",
+      "reason": "NFR-LG-06 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-046": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "FR-030 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-047": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "FR-031 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-048": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-24",
+      "reason": "NFR-SC-24 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-049": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "FR-031 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-050": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "FR-031 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-051": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "FR-031 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-052": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-045",
+      "reason": "FR-045 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-053": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-032",
+      "reason": "FR-032 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-054": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "FR-033 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-055": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "FR-034 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-056": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "FR-034 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-057": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "FR-040 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-058": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "FR-040 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-059": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "FR-041 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-060": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-042",
+      "reason": "FR-042 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-061": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "FR-043 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-062": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-044",
+      "reason": "FR-044 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-063": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-045",
+      "reason": "FR-045 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-064": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "FR-041 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-065": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-042",
+      "reason": "FR-042 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-066": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "FR-043 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-067": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "FR-001 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-068": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-04",
+      "reason": "NFR-US-04 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-069": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "FR-002 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-070": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "FR-003 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-071": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-09",
+      "reason": "NFR-SC-09 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-072": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-19",
+      "reason": "NFR-SC-19 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-073": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "FR-012 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-074": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "FR-010 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-075": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "FR-011 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-076": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "FR-020 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-077": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "FR-022 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-078": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "FR-024 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-079": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "FR-030 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-080": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-04",
+      "reason": "NFR-US-04 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-081": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-10",
+      "reason": "NFR-US-10 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-082": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-06",
+      "reason": "NFR-LG-06 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-083": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "FR-033 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-084": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "FR-031 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-085": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-032",
+      "reason": "FR-032 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-086": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "FR-034 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-087": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-03",
+      "reason": "NFR-SC-03 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-088": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-042",
+      "reason": "FR-042 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-089": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "FR-040 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-090": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "FR-043 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-091": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-044",
+      "reason": "FR-044 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-092": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-045",
+      "reason": "FR-045 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-093": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-05",
+      "reason": "NFR-SC-05 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-094": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-21",
+      "reason": "NFR-SC-21 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-095": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-03",
+      "reason": "NFR-SC-03 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-096": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-21",
+      "reason": "NFR-SC-21 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-097": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-07",
+      "reason": "NFR-LG-07 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-098": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-04",
+      "reason": "NFR-SC-04 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-099": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-09",
+      "reason": "NFR-LG-09 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-100": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-05",
+      "reason": "NFR-SC-05 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-101": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-06",
+      "reason": "NFR-SC-06 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-102": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "NFR-OM-01 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-103": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "NFR-SC-10 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-104": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-07",
+      "reason": "NFR-LG-07 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-105": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-22",
+      "reason": "NFR-SC-22 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-106": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-23",
+      "reason": "NFR-SC-23 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-107": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-19",
+      "reason": "NFR-SC-19 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-108": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "FR-060 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-109": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-04",
+      "reason": "NFR-OM-04 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-110": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "FR-060 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-111": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-13",
+      "reason": "NFR-OM-13 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-112": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "FR-060 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-113": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "FR-060 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-114": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-15",
+      "reason": "NFR-SC-15 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-115": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-EN-04",
+      "reason": "NFR-EN-04 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-116": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-18",
+      "reason": "NFR-OM-18 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-117": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-11",
+      "reason": "NFR-OM-11 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-118": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "NFR-OM-17 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-119": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "NFR-OM-06 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-120": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "NFR-OM-06 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-121": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-05",
+      "reason": "NFR-OM-05 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-122": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-01",
+      "reason": "NFR-LG-01 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-123": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-24",
+      "reason": "NFR-SC-24 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-124": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "FR-060 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-125": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "FR-060 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-126": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "FR-060 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-127": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "FR-060 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-128": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-01",
+      "reason": "NFR-US-01 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-129": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-02",
+      "reason": "NFR-US-02 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-130": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-06",
+      "reason": "NFR-US-06 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-131": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-02",
+      "reason": "NFR-LG-02 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-132": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-01",
+      "reason": "NFR-US-01 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-133": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-03",
+      "reason": "NFR-US-03 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-134": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-04",
+      "reason": "NFR-US-04 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-135": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-07",
+      "reason": "NFR-US-07 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-136": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-08",
+      "reason": "NFR-US-08 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-137": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-09",
+      "reason": "NFR-US-09 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-138": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-10",
+      "reason": "NFR-US-10 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-139": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-05",
+      "reason": "NFR-US-05 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-140": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-08",
+      "reason": "NFR-LG-08 の検証方法のうち FUNCTIONAL の観点を結合試験で実施する"
+    },
+    "IT-141": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-AV-01",
+      "reason": "NFR-AV-01 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-142": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-01",
+      "reason": "NFR-EN-01 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-143": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-02",
+      "reason": "NFR-EN-02 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-144": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-03",
+      "reason": "NFR-EN-03 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-145": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-04",
+      "reason": "NFR-EN-04 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-146": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-05",
+      "reason": "NFR-EN-05 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-147": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-07",
+      "reason": "NFR-EN-07 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-148": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-08",
+      "reason": "NFR-EN-08 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-149": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-09",
+      "reason": "NFR-EN-09 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-150": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-11",
+      "reason": "NFR-EN-11 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-151": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-12",
+      "reason": "NFR-EN-12 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-152": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-LG-01",
+      "reason": "NFR-LG-01 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-153": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-LG-04",
+      "reason": "NFR-LG-04 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-154": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-LG-05",
+      "reason": "NFR-LG-05 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-155": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-MG-01",
+      "reason": "NFR-MG-01 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-156": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "NFR-OM-06 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-157": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "NFR-OM-17 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-158": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-OM-19",
+      "reason": "NFR-OM-19 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-159": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-PF-16",
+      "reason": "NFR-PF-16 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-160": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-PF-17",
+      "reason": "NFR-PF-17 の検証方法のうち STATIC_QUALITY の観点を結合試験で実施する"
+    },
+    "IT-161": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-01",
+      "reason": "NFR-SC-01 の検証方法のうち STATIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-162": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-06",
+      "reason": "NFR-SC-06 の検証方法のうち STATIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-163": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-07",
+      "reason": "NFR-SC-07 の検証方法のうち STATIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-164": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-08",
+      "reason": "NFR-SC-08 の検証方法のうち STATIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-165": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-11",
+      "reason": "NFR-SC-11 の検証方法のうち STATIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-166": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-15",
+      "reason": "NFR-SC-15 の検証方法のうち STATIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-167": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-23",
+      "reason": "NFR-SC-23 の検証方法のうち STATIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-168": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-25",
+      "reason": "NFR-SC-25 の検証方法のうち STATIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-169": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-26",
+      "reason": "NFR-SC-26 の検証方法のうち STATIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-170": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-LG-07",
+      "reason": "NFR-LG-07 の検証方法のうち DYNAMIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-171": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-04",
+      "reason": "NFR-SC-04 の検証方法のうち DYNAMIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-172": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-05",
+      "reason": "NFR-SC-05 の検証方法のうち DYNAMIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-173": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "NFR-SC-10 の検証方法のうち DYNAMIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-174": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-19",
+      "reason": "NFR-SC-19 の検証方法のうち DYNAMIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-175": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-21",
+      "reason": "NFR-SC-21 の検証方法のうち DYNAMIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-176": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-29",
+      "reason": "NFR-SC-29 の検証方法のうち DYNAMIC_SECURITY の観点を結合試験で実施する"
+    },
+    "IT-177": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-01",
+      "reason": "NFR-AV-01 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-178": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-02",
+      "reason": "NFR-AV-02 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-179": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-02",
+      "reason": "NFR-AV-02 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-180": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-03",
+      "reason": "NFR-AV-03 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-181": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-03",
+      "reason": "NFR-AV-03 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-182": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-04",
+      "reason": "NFR-AV-04 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-183": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-04",
+      "reason": "NFR-AV-04 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-184": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-05",
+      "reason": "NFR-AV-05 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-185": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-05",
+      "reason": "NFR-AV-05 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-186": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-07",
+      "reason": "NFR-AV-07 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-187": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-07",
+      "reason": "NFR-AV-07 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-188": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-08",
+      "reason": "NFR-AV-08 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-189": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-08",
+      "reason": "NFR-AV-08 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-190": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-AV-09",
+      "reason": "NFR-AV-09 の NOT_APPLICABLE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-191": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-AV-10",
+      "reason": "NFR-AV-10 の NOT_APPLICABLE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-192": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-11",
+      "reason": "NFR-AV-11 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-193": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-11",
+      "reason": "NFR-AV-11 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-194": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-12",
+      "reason": "NFR-AV-12 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-195": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-12",
+      "reason": "NFR-AV-12 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-196": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-EN-03",
+      "reason": "NFR-EN-03 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-197": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-EN-04",
+      "reason": "NFR-EN-04 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-198": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-EN-05",
+      "reason": "NFR-EN-05 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-199": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-EN-06",
+      "reason": "NFR-EN-06 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-200": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-EN-06",
+      "reason": "NFR-EN-06 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-201": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-EN-10",
+      "reason": "NFR-EN-10 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-202": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-EN-13",
+      "reason": "NFR-EN-13 の NOT_APPLICABLE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-203": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-LG-03",
+      "reason": "NFR-LG-03 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-204": {
+      "category": "ENDURANCE",
+      "basis_requirement_id": "NFR-LG-06",
+      "reason": "NFR-LG-06 の ENDURANCE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-205": {
+      "category": "LOAD",
+      "basis_requirement_id": "NFR-LG-06",
+      "reason": "NFR-LG-06 の LOAD 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-206": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-LG-10",
+      "reason": "NFR-LG-10 の NOT_APPLICABLE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-207": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-MG-02",
+      "reason": "NFR-MG-02 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-208": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-MG-03",
+      "reason": "NFR-MG-03 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-209": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-MG-04",
+      "reason": "NFR-MG-04 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-210": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-MG-05",
+      "reason": "NFR-MG-05 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-211": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-MG-06",
+      "reason": "NFR-MG-06 の NOT_APPLICABLE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-212": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-MG-07",
+      "reason": "NFR-MG-07 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-213": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-MG-08",
+      "reason": "NFR-MG-08 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-214": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "NFR-OM-01 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-215": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-02",
+      "reason": "NFR-OM-02 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-216": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-02",
+      "reason": "NFR-OM-02 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-217": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-03",
+      "reason": "NFR-OM-03 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-218": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-03",
+      "reason": "NFR-OM-03 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-219": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-04",
+      "reason": "NFR-OM-04 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-220": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-05",
+      "reason": "NFR-OM-05 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-221": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "NFR-OM-06 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-222": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-08",
+      "reason": "NFR-OM-08 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-223": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-08",
+      "reason": "NFR-OM-08 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-224": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-09",
+      "reason": "NFR-OM-09 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-225": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-09",
+      "reason": "NFR-OM-09 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-226": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-10",
+      "reason": "NFR-OM-10 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-227": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-10",
+      "reason": "NFR-OM-10 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-228": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-11",
+      "reason": "NFR-OM-11 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-229": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-13",
+      "reason": "NFR-OM-13 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-230": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-14",
+      "reason": "NFR-OM-14 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-231": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-14",
+      "reason": "NFR-OM-14 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-232": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-15",
+      "reason": "NFR-OM-15 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-233": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-16",
+      "reason": "NFR-OM-16 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-234": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-16",
+      "reason": "NFR-OM-16 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-235": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "NFR-OM-17 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-236": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-18",
+      "reason": "NFR-OM-18 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-237": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-19",
+      "reason": "NFR-OM-19 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-238": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-01",
+      "reason": "NFR-PF-01 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-239": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-01",
+      "reason": "NFR-PF-01 の PERFORMANCE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-240": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-02",
+      "reason": "NFR-PF-02 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-241": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-02",
+      "reason": "NFR-PF-02 の PERFORMANCE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-242": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-03",
+      "reason": "NFR-PF-03 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-243": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-03",
+      "reason": "NFR-PF-03 の PERFORMANCE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-244": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-04",
+      "reason": "NFR-PF-04 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-245": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-04",
+      "reason": "NFR-PF-04 の PERFORMANCE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-246": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-05",
+      "reason": "NFR-PF-05 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-247": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-05",
+      "reason": "NFR-PF-05 の PERFORMANCE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-248": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-06",
+      "reason": "NFR-PF-06 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-249": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-06",
+      "reason": "NFR-PF-06 の PERFORMANCE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-250": {
+      "category": "ENDURANCE",
+      "basis_requirement_id": "NFR-PF-07",
+      "reason": "NFR-PF-07 の ENDURANCE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-251": {
+      "category": "LOAD",
+      "basis_requirement_id": "NFR-PF-07",
+      "reason": "NFR-PF-07 の LOAD 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-252": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-08",
+      "reason": "NFR-PF-08 の PERFORMANCE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-253": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-09",
+      "reason": "NFR-PF-09 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-254": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-09",
+      "reason": "NFR-PF-09 の PERFORMANCE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-255": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-10",
+      "reason": "NFR-PF-10 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-256": {
+      "category": "ENDURANCE",
+      "basis_requirement_id": "NFR-PF-11",
+      "reason": "NFR-PF-11 の ENDURANCE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-257": {
+      "category": "LOAD",
+      "basis_requirement_id": "NFR-PF-11",
+      "reason": "NFR-PF-11 の LOAD 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-258": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-PF-12",
+      "reason": "NFR-PF-12 の NOT_APPLICABLE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-259": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-PF-13",
+      "reason": "NFR-PF-13 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-260": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-13",
+      "reason": "NFR-PF-13 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-261": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-14",
+      "reason": "NFR-PF-14 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-262": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-14",
+      "reason": "NFR-PF-14 の PERFORMANCE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-263": {
+      "category": "ENDURANCE",
+      "basis_requirement_id": "NFR-PF-15",
+      "reason": "NFR-PF-15 の ENDURANCE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-264": {
+      "category": "LOAD",
+      "basis_requirement_id": "NFR-PF-15",
+      "reason": "NFR-PF-15 の LOAD 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-265": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-SC-02",
+      "reason": "NFR-SC-02 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-266": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-SC-02",
+      "reason": "NFR-SC-02 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-267": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-SC-13",
+      "reason": "NFR-SC-13 の NOT_APPLICABLE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-268": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-SC-14",
+      "reason": "NFR-SC-14 の NOT_APPLICABLE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-269": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-SC-17",
+      "reason": "NFR-SC-17 の NOT_APPLICABLE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-270": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-SC-19",
+      "reason": "NFR-SC-19 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-271": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-SC-20",
+      "reason": "NFR-SC-20 の FUTURE_OPERATIONS 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-272": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-SC-20",
+      "reason": "NFR-SC-20 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-273": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-SC-26",
+      "reason": "NFR-SC-26 の OPERATIONS_MEASUREMENT 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-274": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-SC-27",
+      "reason": "NFR-SC-27 の NOT_APPLICABLE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    },
+    "IT-275": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-SC-28",
+      "reason": "NFR-SC-28 の NOT_APPLICABLE 観点は比較実験の実施範囲外（ケース設計・トレースのみ。実行しない）"
+    }
+  }
+}

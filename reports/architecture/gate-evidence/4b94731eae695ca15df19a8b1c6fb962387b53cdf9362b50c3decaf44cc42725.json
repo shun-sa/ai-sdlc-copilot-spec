@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "audit_scope": "ARCHITECTURE",
+  "review_round": "architecture_design_required_QR-IMP-006_repair_cycle_1",
+  "reviewed_at": "2026-12-17T20:58:00+09:00",
+  "reviewer": "Quality Review Agent（独立レビュー。正本・製品コード・試験は修正していない）",
+  "trigger": {
+    "loop": "IMPLEMENTATION → ARCHITECTURE（DESIGN_REQUIRED）",
+    "issue_ids": [
+      "QR-IMP-006",
+      "QR-IMP-005",
+      "SR-IMP-NUL-001",
+      "SEC-DAST-TRIAGE-OBS-01"
+    ],
+    "parent_issue": "UNRESOLVED-636f4a99f1d19cd9",
+    "repair_cycle": 1,
+    "max_repair_cycles": 3,
+    "producer_change_id": "QR-IMP-006-RESPONSE"
+  },
+  "design_manifest": {
+    "path": "reports/architecture/design-manifest.json",
+    "sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+    "previous_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94"
+  },
+  "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+  "design_gate": {
+    "path": "reports/architecture/design-gate.json",
+    "sha256": "dd3323afdadc2de1ad1b391355b079e0c9ac7ef9fcc08fcab6747f3a384a965f",
+    "status": "PASS",
+    "bound_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+    "note": "旧 manifest に束縛。Gate 再作成は親が行う"
+  },
+  "policy": {
+    "path": ".github/skills/quality-review/policy/quality-review-policy.yaml",
+    "sha256": "b300ce00288e38b71a4fa887c5597c14c584c49d52290736e10bcead903891de",
+    "effective_policy": "workflow_profile.effective_policy(kind=quality-review)"
+  },
+  "criteria_directory": ".github/skills/quality-review/criteria",
+  "criteria_loaded": [
+    {
+      "criterion": "architecture-quality",
+      "sha256": "2f873b73c6133ea4676d3482e0e803e158ef8a55a64ce91ac3369ad096279aef"
+    },
+    {
+      "criterion": "cross-phase-consistency",
+      "sha256": "e22ca05ee5d2286ab685b980f83bc050fe8d233607982f6ddd89fe34c66b9d22"
+    },
+    {
+      "criterion": "implementation-quality",
+      "sha256": "a01c522c69ef568cae1a1fc839695708b8444ed6ed2dc025bdcf5d478907d8ab"
+    },
+    {
+      "criterion": "integration-test-quality",
+      "sha256": "390c21b07b34ddb99d0d8d72fc3af3ded760613c1693ef1eef406a7ea88dc00b"
+    },
+    {
+      "criterion": "requirements-quality",
+      "sha256": "992ba6a1e61769f921f065ceeb26fc7e5c5efead474591f6365852496e7338c9"
+    },
+    {
+      "criterion": "unit-test-quality",
+      "sha256": "f216f4afed8c50060543ad80aea5851903681ecb4482ef43caca10e7780030be"
+    }
+  ],
+  "input_packet": {
+    "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/7364b0e89b657dc48d61d40dd80ce03ce4d1a87eadb9e14d43be3a00c674cdc9.json",
+    "sha256": "784af00af0bbe88925ef5fb90a937b32411b4d013d4dacfe397495d2f551a209",
+    "run_id": "SDD-MC-20261217-001",
+    "scope": "ARCHITECTURE"
+  },
+  "input_packet_verification": {
+    "packet_sha256_recomputed": "784af00af0bbe88925ef5fb90a937b32411b4d013d4dacfe397495d2f551a209",
+    "current_pointer": "reports/assurance-inputs/current-ARCHITECTURE.json",
+    "evidence_tools_packet_errors": [],
+    "files_in_packet": 244,
+    "file_hash_mismatches": 0,
+    "predecessor": {
+      "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/3ab17650f33aa0a97c5cbc7e802a749502a4a3439785e0c339c26bdf2e4139d4.json",
+      "sha256": "237838856e9aed466a6434fe290bb8b926597e53787b9c7e731b537643cbe4da",
+      "run_id": "SDD-MC-20261217-001",
+      "scope": "ARCHITECTURE"
+    },
+    "changed_design_files": [
+      "docs/architecture/component-design.md",
+      "docs/architecture/data-flow.md",
+      "docs/architecture/error-handling.md",
+      "docs/architecture/implementation-task-list.md",
+      "docs/architecture/interface-contract.md",
+      "docs/architecture/non-functional-design.md",
+      "docs/architecture/sequence-diagrams.md",
+      "docs/architecture/test-strategy.md"
+    ]
+  },
+  "reviewed_files": [
+    {
+      "path": "docs/architecture/system-architecture.md",
+      "sha256": "d4a1fc592c2ecd5dc0ad58896ec431b1005f1fe8e48c434d93b28b95fb033e52"
+    },
+    {
+      "path": "docs/architecture/technology-stack.md",
+      "sha256": "023dfbb03f25ac1bf14766a7fb82b1438e02c7021925c2eed1df6be9253a347e"
+    },
+    {
+      "path": "docs/architecture/data-model.md",
+      "sha256": "b3a0e85946797ea58c40afadf1db1ee19ee69fc668389360d9f8786043eab669"
+    },
+    {
+      "path": "docs/architecture/component-design.md",
+      "sha256": "d10a0de593ceab443044e2ab49a4ddf231bf1d59f01724774619c69fa4aa03e7"
+    },
+    {
+      "path": "docs/architecture/interface-contract.md",
+      "sha256": "da0f820b034ec5a9a3fa32f73dc70237770c1d3735c7c5d47d7806b52ca9d9ff"
+    },
+    {
+      "path": "docs/architecture/sequence-diagrams.md",
+      "sha256": "5472b0faefb4dbb3a9e6d0271b502116d908eda2de2d1c499fe286ef82fcc6bf"
+    },
+    {
+      "path": "docs/architecture/data-flow.md",
+      "sha256": "5379a71deca070c26936a2ba7e390a71c980afb278eee8c2398a1aa6eca2316f"
+    },
+    {
+      "path": "docs/architecture/error-handling.md",
+      "sha256": "8c5a4e404c5a36095dff6e4552c293d1b1850bddfa304482365c79ae0a400365"
+    },
+    {
+      "path": "docs/architecture/non-functional-design.md",
+      "sha256": "75e67ea91fb3bb275419ae1b3e0b676b59877defafcda3466232298bc79c8eea"
+    },
+    {
+      "path": "docs/architecture/test-strategy.md",
+      "sha256": "b8afd10499bcc846901017b9e075ea66575f2bf6bd04347023fa93b15e7b7e67"
+    },
+    {
+      "path": "docs/architecture/implementation-task-list.md",
+      "sha256": "db60aa1ea8c237f20036913e9faead8d63dfedf34381db0b3d94390e9d5d0ee6"
+    },
+    {
+      "path": "docs/requirements/requirements.md",
+      "sha256": "5ba7207e8fd0f524d2e4a98d47bcefb215b6ab04741139e1e2d2d921cd1963ab"
+    },
+    {
+      "path": "docs/requirements/functional_requirements.md",
+      "sha256": "7163484e372edd1fc302446a7fadd0f03c0685e5094c037b608116c8c280afdc"
+    },
+    {
+      "path": "docs/requirements/ui_report_requirements.md",
+      "sha256": "2acca86cff905dfabd9f2a65dd3f69516145ba1e9af62a9fb9bbe73bca1e0d67"
+    },
+    {
+      "path": "docs/requirements/non_functional_requirements.md",
+      "sha256": "21d4b57111229047c21ab9197e25d34082680b1c18d589bc855ca7c4dece73cf"
+    },
+    {
+      "path": "docs/requirements/data_requirements.md",
+      "sha256": "0f363728a8ee1251a952ad68b4173b68725993702a655a68a0c92d0736a30db2"
+    },
+    {
+      "path": "docs/requirements/external_interface_requirements.md",
+      "sha256": "94df203a372d201d5025efaca4e6d57e5a9f373d7a845250f7e7de99c0441420"
+    },
+    {
+      "path": "docs/requirements/business_requirements.md",
+      "sha256": "b760fbac108a7547429d2f4f1b2f92187f0e47da7a9530187eb243cba54da9f6"
+    },
+    {
+      "path": "docs/requirements/glossary.md",
+      "sha256": "47d8cfb620d5ef32a39d566b7f3392c6e1166474dd04b54a661935c76f08233e"
+    },
+    {
+      "path": "docs/requirements/test-execution-scope.json",
+      "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119"
+    },
+    {
+      "path": ".github/project-context/project-ai-steering.md",
+      "sha256": "f052bab195ba375d80e11882c1bf660f549c941663a41713bee01aa1fe23263a"
+    }
+  ],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "upstream": {
+    "structural_check": {
+      "path": "reports/loop-control/checks/architecture-design-final.json",
+      "sha256": "aa27de2a1a47e7047cb30e86c3636b4dccb7c9349da48e1120a3f3975fc2368e",
+      "status": "PASS",
+      "rerun": false,
+      "note": "validate_design.py は再実行していない。構造 PASS を意味的品質の根拠にしていない"
+    },
+    "producer": {
+      "path": "reports/architecture/producer-result.json",
+      "sha256": "0b6218220d19a2f516e4e8815cbd813dff6fb9e6b8cbe7f0c28edb95e517bf22",
+      "change_id": "QR-IMP-006-RESPONSE",
+      "requirement_error": false,
+      "production_code_changed": false
+    },
+    "architecture_validation": {
+      "path": "reports/architecture/validation-result.json",
+      "sha256": "11878406358c23af9d151724d1d85c40eab219b1a720a9c2b81ea42893368d21",
+      "status": "PASS"
+    }
+  },
+  "test_foundation": {
+    "applicable": false,
+    "mode": "NOT_RUN",
+    "path": null,
+    "sha256": null,
+    "reason": "ARCHITECTURE Scope では pytest 証跡の作成・verify_unchanged の対象がない"
+  },
+  "mechanical_source": {
+    "used": false,
+    "reason": "evidence_tools の mechanical/assemble は Unit／Integration 用。本レビューの機械的確認は packet_errors・全ファイル hash 照合・manifest と11正本／sources の hash 照合だけで、判定は Agent が行った"
+  },
+  "dynamic_security": {
+    "applicable": false,
+    "verification_mode": "NOT_RUN",
+    "diagnosis_executed": false,
+    "diagnosis_count": 0,
+    "reuse_count": 0,
+    "verification": {
+      "path": "reports/integration-test/dynamic-security/verification.json",
+      "sha256": "99d475fcc099d49237dc7fde6fa680aa465a05975766575127115f77f430c987",
+      "observed_state": "status=FAIL、result_source=EXECUTED、diagnosis_executed=true（NUL の 500 を検出した修正前の診断。再診断は Implementation 修正後に Integration で実施）"
+    },
+    "reason": "ARCHITECTURE Scope では DAST を実施しない（未実施を PASS としない）"
+  },
+  "nul_design_review": [
+    {
+      "category": "ログインのメールアドレス",
+      "case": "EC-032",
+      "design": "IF-003、SEQ-002、IF-028（SCR-004）、DES-008 認証失敗行",
+      "requirement_basis": "FR-002 6.2.3（未入力の場合のみ入力エラー、形式の判定は行わない）、6.2.4 手順3→4（該当なし→監査ログ 対象の利用者＝値なし→E-002-02）、6.2.8 該当0件時の振る舞い、6.2.6、CMN-01、CMN-05、CMN-24、SCR-004-OP01（認証失敗文言・メールアドレス保持）",
+      "assessment": "適合。NUL を含む正規化後メールアドレスの利用者は存在し得ないため、照会せず『該当なし』とする結果は要件の手順4と同一。未入力（E-002-01、監査ログなし）が先に判定され、判定順は 6.2.4 と一致。監査ログはメールアドレスを記録しないため DB に NUL を渡さない。QR-IMP-005(A) の期待動作の設計根拠となる"
+    },
+    {
+      "category": "ログインのパスワード",
+      "case": "EC-036",
+      "design": "IF-003、SEQ-002",
+      "requirement_basis": "FR-002 6.2.3（未入力（0文字）の場合のみ入力エラー）、6.2.4 手順5〜6",
+      "assessment": "適合。DB へ渡らない値に条件を加えず通常の照合とする"
+    },
+    {
+      "category": "検索条件（keyword、sku、product_name、buyer_email）",
+      "case": "EC-033",
+      "design": "IF-007、IF-020、IF-021、IF-028、SEQ-004、SEQ-011、SEQ-012、DES-010 ③、TASK-007・TASK-013・TASK-016・TASK-018",
+      "requirement_basis": "FR-011 6.6.3／6.6.4 手順2／E-011-01、FR-040 6.20.4 手順4／E-040-03、FR-041 6.21.4 手順4／E-041-03（入力エラー条件の列挙に NUL は無い）、6.6.8・6.20.8・6.21.8（部分一致・前方一致、項目間『かつ』、該当0件は総件数0・総ページ数0、エラーにしない）、UI-30・SCR-001-V11・SCR-101-V12・SCR-102-V10、CMN-14、CMN-35、NFR-SC-04（入力エラーまたは通常の処理）",
+      "assessment": "適合。DB の文字列は NUL を含み得ないため照合結果は必ず該当なしで、照会を省いた0件は要件の検索結果と同一。他項目の入力エラーは従来どおり 400 で NUL を理由に加えず、認証→権限→要求者確認→入力の順（CMN-14）を維持。QR-IMP-006 ①の矛盾（列挙外の入力エラー化）は解消"
+    },
+    {
+      "category": "形式・値域・選択肢が定められた項目",
+      "case": "EC-034",
+      "design": "IF-002・IF-007・IF-010・IF-011・IF-013・IF-015・IF-016・IF-017・IF-020・IF-021・IF-023・IF-027、DES-010 ④",
+      "requirement_basis": "SCR-002-OP01・SCR-005-OP01（数量）、SCR-005-OP03（クーポンコード）、SCR-008-OP01（模擬決済の結果）、SCR-102-OP01（注文番号・注文日）、SCR-103-OP01（配送伝票番号）の確定文言、E-011-01（分類ID）、FR-001 6.1.3（メールアドレス形式）、CMN-34",
+      "assessment": "適合。NUL 専用の判定を既存判定より先に行わず、要件・画面要件の確定文言を維持（QR-IMP-005(C) の期待動作の設計根拠）。ただし IF-027 の skus.product_code・supplier_code は要件に形式の定めがない参照項目で、EC-034 の『既存の形式判定の違反（値域違反）』の当てはめが曖昧（QR-ARC-010、LOW）"
+    },
+    {
+      "category": "保存される自由文字列（画面・Web API）",
+      "case": "EC-035",
+      "design": "IF-002（name）、IF-015（recipient_name・address1・address2）、IF-028、SEQ-001、SEQ-007、DES-010 ⑤、TASK-006・TASK-010・TASK-017",
+      "requirement_basis": "NFR-SC-04（全外部入力の型・桁数・値域・形式の検証、入力エラーまたは通常の処理で DB 操作エラー0件）、Steering（PostgreSQL 16）、E-001-01・E-030-03（条件を満たさない全項目の項目名と理由）、ERR-01、CMN-16、NFR-US-04、MSG-04、SCR-003-OP01・SCR-006-OP01（理由文言は確定していない）、ui_report_requirements『メッセージ文言の全量 本書では記載しない』、SCR-003-IN04・SCR-006-IN01・IN04・IN05 の項目名",
+      "assessment": "適合。要件の判定（型・未入力・文字数）を先に行い、満たした場合だけ NUL を入力エラーとする（1項目1理由、未入力・文字数超過の理由を優先）。新文言は画面要件の項目名＋理由の形で、要件が確定した文言を置き換えず、内部情報を含まない。要件の列挙条件外の入力エラーだが、DB に保存できない値を NFR-SC-04 の型検証として扱う判断・代替案・理由が DES-008 に記録されており、要件の意味・AC の変更ではない（OBS-QR-ARC-NUL-01）"
+    },
+    {
+      "category": "初期データの自由文字列",
+      "case": "EC-035",
+      "design": "IF-027、SEQ-013、DES-010 ⑥、TASK-009",
+      "requirement_basis": "FR-060 6.26.4 手順5・E-060-04（文字種の違反を含む値域違反、全件記録、値は示さない）、6.26.5、6.26.6",
+      "assessment": "適合。理由『使用できない文字が含まれています。』は既存の文字種（pattern）違反の理由と同一（app/operations/seed_loader.py の既存文言で確認）。NUL を含む値を以降の一意性・参照判定・DB 照会に使わない"
+    },
+    {
+      "category": "パスワード（会員登録・初期データ）",
+      "case": "EC-036",
+      "design": "IF-002、IF-027、SEQ-001、SEQ-013、DES-010 ②",
+      "requirement_basis": "FR-001 6.1.3、NFR-SC-16（文字種の除外なし）、FR-060 利用者②（記載したパスワードでログインできる）、CMN-06",
+      "assessment": "適合。要件にない条件を加えない（QR-IMP-005(B) の期待動作の設計根拠）"
+    },
+    {
+      "category": "ヘッダー・Cookie・パス・戻り先・トークン",
+      "case": "EC-037",
+      "design": "IF-001、IF-028、DES-008 EC-015・EC-025・EC-026",
+      "requirement_basis": "FR-002 6.2.3 戻り先画面、NFR-SC-05、NFR-OM-18、FR-012 等の対象なし",
+      "assessment": "適合。既存の扱いを明文化し 500 にしない"
+    }
+  ],
+  "nul_contract_check": {
+    "error_class": "ログインは認証失敗（401 INVALID_CREDENTIALS＋監査ログ）、検索条件は通常処理（200 の0件）、形式項目・保存項目は 400 VALIDATION_ERROR／画面は項目近傍、初期データは値域違反（終了コード1）。いずれも要件のエラー種別と一致",
+    "field": "該当項目名（IF-001 の details）。保存項目は name・recipient_name・address1・address2",
+    "message": "形式項目は要件・画面要件の確定文言を維持（NUL 専用文言を使わない）。新文言は保存項目の『（項目名）に使用できない文字が含まれています。』と初期データの既存の文字種違反文言だけで、要件が文言を確定していない箇所（SCR-003-OP01・SCR-006-OP01・E-060-04）に限られ、ERR-01・NFR-US-04・MSG-04 に適合",
+    "order": "CMN-14（認証→権限→入力）を維持。管理者照会は ensure_actor の後、項目内は要件の判定（型・未入力・文字数・形式）の後に NUL。ログインは未入力判定の後"
+  },
+  "criteria_results": [
+    {
+      "criterion": "requirements-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "要件・UC・Steering は不変（design-manifest の sources 25件と packet の hash が一致）。NUL の論点について、FR-002 は形式判定をせず該当なしを認証失敗＋監査ログとし、検索系 FR は入力エラー条件を列挙し該当0件を通常処理と定め、画面要件は形式項目の文言を確定し、NFR-SC-04 は全外部入力の型検証と『入力エラーまたは通常の処理』を定めるため、設計が要件を追加解釈せずに振る舞いを導出できた（今回の DES-008 で確認）。NUL の物理制約は QC-015 により要件へ持ち込まない事項で、Architecture の requirement_error=false の判断（要件の文言・入力エラー条件・画面の確定文言は変更不要）に同意する。Material な曖昧さ・矛盾はない"
+    },
+    {
+      "criterion": "architecture-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "QR-IMP-006 への対応として DES-008『NUL（U+0000）を含む入力の扱い』が入力区分8種ごとに対象・扱い・結果・理由文言・判定位置・Case（EC-032〜EC-037）を確定し、理由・代替案（不採用5案）・制約を既存欄に記録した。各区分は要件の結果と一致する（nul_design_review）：ログインは FR-002 どおり認証失敗＋監査ログ、検索条件は列挙された入力エラー条件を変えず該当0件の通常処理、形式項目は画面要件の確定文言を維持、保存項目は要件判定の後に NFR-SC-04 の型検証として入力エラー、初期データは E-060-04 の文字種違反、パスワードは判定しない。IF-001〜IF-029 の Validation、SEQ-001/002/004/007/011/012/013、DF-004、CMP-013（has_nul は判定のみ、文言は各サービス）、DES-009 Security、DES-010 検証方針①〜⑦、DES-011 の TASK-002・006〜011・013〜018 が相互に矛盾なく同じ規則を参照し、判定順（CMN-14：認証→権限→入力、項目内は要件の判定→NUL）も一貫する。DataError を入力エラーへ変換しない方針、NUL 以外の制御文字に判定を追加しない制約は単純で不要な複雑さはない。11正本の hash は manifest と一致し、構造検証（architecture-design-final.json）PASS だけを根拠にはしていない。残る指摘は LOW Advisory のみ（QR-ARC-010：初期データの参照コードの区分の曖昧さ、QR-ARC-009：継続）"
+    },
+    {
+      "criterion": "cross-phase-consistency",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "ARCHITECTURE Scope の範囲（Requirements → 確定設計11正本）で、NUL を含む入力の振る舞いが要件の判定・判定順・通知内容と一致する：FR-002/IF-003/SEQ-002/EC-032、FR-011・FR-040・FR-041/IF-007・IF-020・IF-021/EC-033、画面要件の確定文言/EC-034、E-001-01・E-030-03・NFR-SC-04/IF-002・IF-015/EC-035、E-060-04/IF-027/EC-035、NFR-SC-16/EC-036。CMN-34（画面と API は同一判定・通知）を IF-028・IF-029 で維持。現行の製品コードは旧方式（一律の reject_nul）のままで設計と一致しないが、Implementation は本 Scope の評価対象外であり、Producer の production_code_changes_for_implementation に従い IMPLEMENTATION で修正・再監査される（QR-IMP-005 は IMPLEMENTATION で継続）"
+    },
+    {
+      "criterion": "implementation-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE。製品コードは設計修正前の旧方式（NUL を一律に先行判定し 400）のままで、IMPLEMENTATION で DES-008 EC-032〜EC-037 に従う修正後に評価する（QR-IMP-005 は IMPLEMENTATION Scope で継続）"
+    },
+    {
+      "criterion": "unit-test-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE。Unit Test 成果物は UNIT_TEST Scope で評価する（DES-010 の NUL 検証方針①〜⑦は設計として architecture-quality で評価済み）"
+    },
+    {
+      "criterion": "integration-test-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE。Integration の計画・証跡・DAST 再診断は INTEGRATION_TEST Scope で評価する"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "QR-ARC-010",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "error_classification": "DESIGN_REQUIRED",
+      "advisory": true,
+      "source_artifact": "docs/architecture/error-handling.md（DES-008『NUL（U+0000）を含む入力の扱い』形式・値域・選択肢が定められた項目の行、EC-034）、docs/architecture/interface-contract.md（IF-027 Validation）",
+      "affected_artifacts": [
+        "DES-008 EC-034",
+        "IF-027",
+        "SEQ-013",
+        "DES-010 NUL 検証方針⑥",
+        "TASK-009"
+      ],
+      "requirement_reference": [
+        "FR-060",
+        "NFR-SC-04"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "DES-008",
+        "IF-027",
+        "SEQ-013",
+        "DES-010",
+        "TASK-009"
+      ],
+      "description": "IF-027 は『コード・メールアドレス・利用者区分・割引方式・日時・分類コード配列』の NUL を EC-034（既存の形式判定の違反＝値域違反、E-060-04）とするが、在庫単位の参照項目 product_code・supplier_code は FR-060 6.26.3 で『定義ファイル内（または登録済み）の商品コード／仕入先コードであること』だけが条件で、形式（文字種）の定めがなく、要件どおりの既存判定では参照整合性の違反（E-060-05、参照先の業務キーが存在しない）になる。このため NUL を含む参照コードを値域違反（文字種）と参照違反のどちらとして報告するかが設計から一意に定まらない。どちらでも DB に NUL は渡らず（参照判定はメモリ上の集合照合）、終了コード1・何も投入しない・全件報告の結果は同じで、違いは違反の理由と区分だけのため Blocking ではない",
+      "evidence": [
+        "docs/requirements/functional_requirements.md 6.26.3 在庫単位②③（形式の定めなし）、E-060-04（文字種の違反）、E-060-05（参照先の業務キーが存在しない）",
+        "docs/architecture/interface-contract.md IF-027 Validation『コード・メールアドレス…は既存の形式判定の違反（EC-034）』、Request Schema skus {sku, product_code, supplier_code, …}",
+        "docs/architecture/error-handling.md EC-034『初期データのコード・日時等が NUL を含む → 既存の形式判定の不備…初期データは値域違反』",
+        "app/operations/seed_loader.py は product_code・supplier_code を pattern なしで読み、参照判定はメモリ上の集合（参考：現行実装の確認。実装は本 Scope の評価対象外）",
+        "DES-010 NUL 検証方針⑥は名称・説明・規格名だけを対象とし、参照コードの期待値を定めていない"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": false,
+      "recommended_action": "Blocking ではない。次に Architecture を改訂する機会に、形式の定めがない参照コード（skus.product_code・supplier_code）の NUL を『参照先なし（E-060-05、NUL を含む値で DB を照会しない）』と『文字種の違反（E-060-04）』のどちらで報告するかを IF-027／EC-034 に明記することを推奨"
+    },
+    {
+      "issue_id": "QR-ARC-009",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "error_classification": "DESIGN_REQUIRED",
+      "advisory": true,
+      "source_artifact": "docs/architecture/interface-contract.md（IF-028 の SCR-001・SCR-101、IF-029）と docs/architecture/component-design.md（DES-004 依存ルール）",
+      "affected_artifacts": [
+        "IF-028",
+        "IF-029",
+        "DES-004 依存ルール",
+        "SEQ-004",
+        "SEQ-011",
+        "DES-009 Reliability（照会の一貫性）",
+        "DES-010 照会の一貫性の検証方針",
+        "TASK-016",
+        "TASK-018"
+      ],
+      "requirement_reference": [
+        "FR-060",
+        "FR-010",
+        "FR-011",
+        "FR-040"
+      ],
+      "related_adr": null,
+      "related_design_ids": [
+        "IF-028",
+        "IF-029",
+        "SEQ-004",
+        "SEQ-011",
+        "CMP-001",
+        "CMP-005",
+        "DES-004",
+        "DES-010"
+      ],
+      "description": "（前回からの継続・未解決 Advisory）1つの画面要求が複数の照会関数を呼ぶ画面（SCR-001、SCR-101）では各関数が別々に read_snapshot を開始し、--reset の確定をまたぐと1画面の表示が投入前・投入後の別の状態から組み立てられ得る。各関数単位では FR-060 6.26.9 を満たし影響は表示の一時的な不一致に限られる。今回の変更（NUL の扱い）は照会関数の read_snapshot 境界を変えず、状態は変化していない",
+      "evidence": [
+        "今回の DES-005 の変更は IF-007・IF-020・IF-021 の Validation（EC-033 の0件化）だけで、read_snapshot の境界・IF-028 の画面構成は不変",
+        "producer-result.json change_log QR-IMP-006-RESPONSE の changed_artifacts に照会の一貫性の変更なし"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": false,
+      "recommended_action": "Blocking ではない。次に Architecture を改訂する機会に扱いを明記することを推奨（前回と同じ）"
+    }
+  ],
+  "summary": {
+    "criteria_total": 6,
+    "criteria_pass": 3,
+    "criteria_not_applicable": 3,
+    "criteria_fail": 0,
+    "issues_total": 2,
+    "blocking_issues": 0,
+    "issues_unresolved": 2,
+    "issues_unresolved_advisory": 2,
+    "design_required": 0,
+    "requirement_errors": 0,
+    "implementation_errors": 0
+  },
+  "previous_issue_verification": {
+    "QR-IMP-006": "解消（設計）。DES-008 と IF-001／各 IF の Validation に入力区分ごとの扱いが確定し、検索条件の列挙条件との矛盾（①）と保存項目の未確定（②）、初期データ・ログイン・優先順位の各推奨事項がすべて反映された。実装への反映は IMPLEMENTATION で確認",
+    "QR-IMP-005": "設計が要件どおりの期待動作（EC-032・EC-034・EC-036）を明記した。製品コードの修正は IMPLEMENTATION の対象で、本 Scope では評価しない（issues へは再掲せず、IMPLEMENTATION Scope で未解決として継続）",
+    "QR-ARC-009": "未解決 LOW Advisory として継続（変更範囲外）",
+    "QR-IMP-002・QR-IMP-004": "IMPLEMENTATION Scope の LOW Advisory として継続扱い（本 Scope では再検証しない）",
+    "SR-IMP-NUL-001・SEC-DAST-TRIAGE-OBS-01": "Security Review／Integration の判定に委ねる（本レビューでは設計の意味的整合のみ確認）"
+  },
+  "observations": [
+    {
+      "observation_id": "OBS-QR-ARC-NUL-01",
+      "topic": "保存項目の入力エラー化と要件の列挙条件",
+      "detail": "EC-035 は E-001-01・E-030-03 が列挙する条件（未入力・文字数）の外で入力エラーとするが、DB（Steering の PostgreSQL 16）に保存できない値を NFR-SC-04 の型検証として扱う判断・代替案・理由を DES-008 に記録し、要件の判定と確定文言を先に適用する。受理は実現できず、除去・置換は入力と異なる値の登録になるため、要件の意味・AC の変更ではなく要件の範囲内の具体化と判断した（Issue なし）。人レビューで確認する場合は NFR-SC-04 の型検証の具体例として扱える"
+    },
+    {
+      "observation_id": "OBS-QR-ARC-NUL-02",
+      "topic": "代替案⑤（保存項目を受理）の不採用理由",
+      "detail": "『DB に保存できず実現不能』は、符号化して保存・照会時に復号する方式を取れば技術的には可能だが、全保存項目・検索照合・表示に変換を持ち込む複雑化を避ける判断として妥当（UNNECESSARY_COMPLEXITY・Issue なし）"
+    },
+    {
+      "observation_id": "OBS-QR-ARC-NUL-03",
+      "topic": "現行実装との差（後続工程）",
+      "detail": "製品コードは旧方式（core/text.py の reject_nul・REASON_INVALID_CHAR を各サービスの先頭で適用）のままで、DES-008 EC-032〜EC-036 と一致しない。producer-result.json design_required_repair.production_code_changes_for_implementation に変更箇所が列挙されており、IMPLEMENTATION の修正・独立再監査・Unit/Integration の該当ケース・DAST 再診断で確認する（本 Scope の判定対象外。QR-IMP-005 は継続）"
+    },
+    {
+      "observation_id": "OBS-QR-ARC-NUL-04",
+      "topic": "Gate の束縛",
+      "detail": "reports/architecture/design-gate.json・architecture-gate.json は旧 manifest c9bc3188… に束縛されている。現行 manifest f98cca98… に対する Gate の再作成は親（SDLC Orchestrator）が独立 Assurance 後に行う"
+    }
+  ],
+  "reports": {
+    "json": "reports/quality-review/quality-review-report.json",
+    "markdown": "reports/quality-review/quality-review-report.md"
+  },
+  "recommended_route": "IMPLEMENTATION",
+  "recommended_route_reason": "ARCHITECTURE Scope に Blocking Issue はない。親は独立 Security／Traceability と設計 Gate の再作成の後、production_code_changes_for_implementation と QR-IMP-005 に従う IMPLEMENTATION への再委譲を判断する",
+  "error_classification": null,
+  "return_to_parent": {
+    "DESIGN_REQUIRED": [],
+    "IMPLEMENTATION_ERROR": [],
+    "REQUIREMENT_ERROR": [],
+    "ADVISORY": [
+      "QR-ARC-010",
+      "QR-ARC-009"
+    ],
+    "CARRIED_TO_IMPLEMENTATION": [
+      "QR-IMP-005"
+    ],
+    "RESOLVED_BY_DESIGN": [
+      "QR-IMP-006"
+    ]
+  },
+  "summary_message": "ARCHITECTURE Scope の独立 Quality Review は PASS。DES-008 の『NUL（U+0000）を含む入力の扱い』（EC-032〜EC-037）は、ログインを FR-002 どおり認証失敗＋監査ログ、検索条件を列挙された入力エラー条件を変えない該当0件の通常処理、形式項目を画面要件の確定文言のまま、保存項目を要件判定の後の入力エラー、初期データを E-060-04 の文字種違反、パスワードを判定対象外とし、要件の入力エラー条件・判定順・文言規定と整合する。関連する IF／SEQ／DF／CMP／DES-009／DES-010／DES-011 も矛盾なく同じ規則を参照する。QR-IMP-006 は設計で解消、QR-IMP-005 は IMPLEMENTATION で継続。LOW Advisory は QR-ARC-010（初期データの参照コードの区分）と QR-ARC-009（継続）。完了は EXPERIMENT_EXECUTION_TARGETS 内の判定であり全 NFR の達成を意味しない"
+}

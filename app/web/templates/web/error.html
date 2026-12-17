@@ -1,0 +1,7 @@
+{# trace: CMP-001, IF-028 #}
+{% extends "web/base.html" %}
+{% block heading %}{{ error_heading }}{% endblock %}
+{% block content %}
+<p>{{ error_message }}</p>
+<p><a href="{% if nav_admin %}{% url 'web:admin-orders' %}{% else %}{% url 'web:product-list' %}{% endif %}">トップへ戻る</a></p>
+{% endblock %}

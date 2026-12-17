@@ -1,0 +1,28 @@
+{# trace: CMP-001, IF-028, SEQ-009 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block content %}
+{% include "web/_search_errors.html" %}
+{% if page %}
+  {% if page.results %}
+  <p>全{{ page.total_count }}件（{{ page.start_index }}〜{{ page.end_index }}件目を表示）</p>
+  <table class="list">
+    <thead><tr><th scope="col">注文番号</th><th scope="col">注文日時</th><th scope="col">状態</th><th scope="col">合計（税込）</th><th scope="col">合計点数</th></tr></thead>
+    <tbody>
+      {% for order in page.results %}
+      <tr>
+        <td><a href="{% url 'web:order-detail' order.order_id %}">{{ order.order_number }}</a></td>
+        <td>{{ order.ordered_at|dt }}</td>
+        <td>{{ order.status|status_label }}</td>
+        <td>{{ order.total|yen }}</td>
+        <td>{{ order.total_quantity }}点</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>注文履歴はありません。</p>
+  {% endif %}
+  {% include "web/_pager.html" %}
+{% endif %}
+{% endblock %}

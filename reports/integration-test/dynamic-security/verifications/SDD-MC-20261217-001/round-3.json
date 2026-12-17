@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "SDD-MC-20261217-001",
+  "execution_round": 3,
+  "verified_at": "2026-12-17T08:56:57.421210+00:00",
+  "status": "BLOCKED",
+  "diagnosis_executed": false,
+  "result_source": "NOT_RUN",
+  "case_ids": [
+    "IT-170",
+    "IT-171",
+    "IT-172",
+    "IT-173",
+    "IT-174",
+    "IT-175",
+    "IT-176"
+  ],
+  "errors": [
+    "Functional/static targets must PASS before the full dynamic diagnosis"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "ARCHITECTURE",
+    "classification": "DESIGN_REQUIRED",
+    "artifact": "docs/architecture/test-strategy.md",
+    "requirement_reference": "",
+    "test_case": "",
+    "stable_error_type": "invalid_requirement_reference"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "SDD-MC-20261217-001-arch-tr-0",
+  "validation_result": "reports/loop-control/checks/architecture-traceability.json",
+  "repair": "",
+  "impact": "C01: test-strategy.md:47 AC-UC-001/AC-UC-013 ???ID???Gate???",
+  "recommended_route": "ARCHITECTURE"
+}

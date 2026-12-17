@@ -1,0 +1,16 @@
+{# trace: CMP-001 #}
+{% if pager %}
+<nav class="pager" aria-label="ページ移動">
+  <p class="pager-status">{{ pager.current }} / {{ pager.total_pages }} ページ</p>
+  <ul>
+    {% if pager.first %}<li><a href="{{ pager.first }}">先頭へ</a></li>{% endif %}
+    {% if pager.prev %}<li><a href="{{ pager.prev }}">前へ</a></li>{% endif %}
+    {% for item in pager.numbers %}
+      {% if item.current %}<li><span aria-current="page">{{ item.number }}（表示中）</span></li>
+      {% else %}<li><a href="{{ item.url }}">{{ item.number }}</a></li>{% endif %}
+    {% endfor %}
+    {% if pager.next %}<li><a href="{{ pager.next }}">次へ</a></li>{% endif %}
+    {% if pager.last %}<li><a href="{{ pager.last }}">最終へ</a></li>{% endif %}
+  </ul>
+</nav>
+{% endif %}

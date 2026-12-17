@@ -1,0 +1,648 @@
+{
+  "schema_version": 1,
+  "reviewer": "Quality Review Agent（独立レビュー。正本・製品コード・試験・app/ は変更・生成していない。validate_design.py は再実行していない）",
+  "review_round": "architecture_qr_arc_011_012_013_response_rereview（DESIGN_REQUIRED QR-IT-001 系 修正 cycle 2 後）",
+  "run_id": "SDD-MC-20261217-001",
+  "status": "PASS",
+  "audit_scope": "ARCHITECTURE",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "reviewed_at": "2026-12-17T23:46:26+09:00",
+  "criteria_directory": ".github/skills/quality-review/criteria",
+  "criteria_loaded": [
+    {
+      "path": ".github/skills/quality-review/criteria/requirements-quality.criterion.md",
+      "sha256": "992ba6a1e61769f921f065ceeb26fc7e5c5efead474591f6365852496e7338c9"
+    },
+    {
+      "path": ".github/skills/quality-review/criteria/architecture-quality.criterion.md",
+      "sha256": "2f873b73c6133ea4676d3482e0e803e158ef8a55a64ce91ac3369ad096279aef"
+    },
+    {
+      "path": ".github/skills/quality-review/criteria/implementation-quality.criterion.md",
+      "sha256": "a01c522c69ef568cae1a1fc839695708b8444ed6ed2dc025bdcf5d478907d8ab"
+    },
+    {
+      "path": ".github/skills/quality-review/criteria/unit-test-quality.criterion.md",
+      "sha256": "f216f4afed8c50060543ad80aea5851903681ecb4482ef43caca10e7780030be"
+    },
+    {
+      "path": ".github/skills/quality-review/criteria/integration-test-quality.criterion.md",
+      "sha256": "390c21b07b34ddb99d0d8d72fc3af3ded760613c1693ef1eef406a7ea88dc00b"
+    },
+    {
+      "path": ".github/skills/quality-review/criteria/cross-phase-consistency.criterion.md",
+      "sha256": "e22ca05ee5d2286ab685b980f83bc050fe8d233607982f6ddd89fe34c66b9d22"
+    }
+  ],
+  "policy": {
+    "path": ".github/skills/quality-review/policy/quality-review-policy.yaml",
+    "sha256": "b300ce00288e38b71a4fa887c5597c14c584c49d52290736e10bcead903891de",
+    "effective_policy": "workflow_profile.effective_policy(kind=quality-review)"
+  },
+  "design_manifest": {
+    "path": "reports/architecture/design-manifest.json",
+    "sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce"
+  },
+  "design_manifest_sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce",
+  "design_gate": {
+    "path": "reports/architecture/design-gate.json",
+    "sha256": "fca730027a8f476c8014a2e669ad17bcc30599b9962167ccc0843e7ed39b869f",
+    "status": "PASS",
+    "bound_design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+    "note": "design-gate/architecture-gate は旧 manifest に束縛（現行 688fd756… ではない）。Gate 再作成は親の所掌で、本レビューの入力にしていない"
+  },
+  "structural_validation": {
+    "path": "reports/loop-control/checks/architecture-design-final.json",
+    "sha256": "aa27de2a1a47e7047cb30e86c3636b4dccb7c9349da48e1120a3f3975fc2368e",
+    "status": "PASS",
+    "validation_result": {
+      "path": "reports/architecture/validation-result.json",
+      "sha256": "6de2683e86e4f81bfeaba29e924013d9f80c6722b35aeeae2c91d33852f244ce",
+      "status": "PASS",
+      "design_manifest_sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce"
+    },
+    "note": "構造 Validator の PASS は意味的品質の根拠にしていない。validate_design.py は再実行していない"
+  },
+  "producer": {
+    "path": "reports/architecture/producer-result.json",
+    "sha256": "abc450213c6f17a760afb3d8c7ca141e5eb85e9e9b3dd8b803f41f0a83df6338",
+    "change_id": "QR-ARC-011-012-013-RESPONSE",
+    "repair_cycle": 2,
+    "repair_cycle_max": 3,
+    "decided_method": "PER_JOB_SERIALIZED_RELAY_WITH_ID_CEILING_RESTORE_NO_SEQUENCE_REWIND_AND_FAIL_LATCH",
+    "changed_artifacts": [
+      "DES-010",
+      "DES-009"
+    ],
+    "production_code_changed": false
+  },
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "input_packet": {
+    "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/e2e3732ca176695622a5d2e563fcf159a274a1f2ae4acb19f4bbf4ceeeab07ae.json",
+    "sha256": "c44ddb3148705c2feafe086eddfecf883a26700f7d5cb045dcccab08003ff3c4",
+    "run_id": "SDD-MC-20261217-001",
+    "scope": "ARCHITECTURE"
+  },
+  "input_packet_verification": {
+    "packet_errors": [],
+    "files_in_packet": 252,
+    "files_hash_mismatch": 0,
+    "files_missing": 0,
+    "changed_since_predecessor": [
+      "docs/architecture/non-functional-design.md",
+      "docs/architecture/test-strategy.md",
+      "reports/architecture/cross-artifact-consistency.json",
+      "reports/architecture/design-manifest.json",
+      "reports/architecture/producer-result.json",
+      "reports/architecture/validation-result.json"
+    ],
+    "predecessor": {
+      "path": "reports/assurance-inputs/SDD-MC-20261217-001/ARCHITECTURE/revisions/ff9924bfda15108e839a7303a079bdd86ee108dfe4b356d8a6fb55c3d7d71f34.json",
+      "sha256": "46545eed175b5ae3dacdb88af2728a434c47583c112f89b81201dbfe8f6ef891",
+      "run_id": "SDD-MC-20261217-001",
+      "scope": "ARCHITECTURE"
+    },
+    "current_pointer": "reports/assurance-inputs/current-ARCHITECTURE.json",
+    "sha256_recomputed": "c44ddb3148705c2feafe086eddfecf883a26700f7d5cb045dcccab08003ff3c4",
+    "expected_sha256": "c44ddb3148705c2feafe086eddfecf883a26700f7d5cb045dcccab08003ff3c4",
+    "design_documents_in_packet": 11
+  },
+  "test_foundation": {
+    "applicable": false,
+    "mode": "NOT_RUN",
+    "result_source": "NOT_RUN",
+    "reason": "ARCHITECTURE Scope は設計の意味レビューであり pytest 証跡の実行・検証対象を持たない（未到達工程の試験コードを要求しない）。本レビューで pytest・ZAP を実行していない",
+    "path": null,
+    "sha256": null
+  },
+  "mechanical_source": {
+    "used": false,
+    "path": null,
+    "sha256": null,
+    "note": "機械集計の入力はなし。判断は11設計書・要件・共通DAST契約/Runner/worker・試験側 Adapter・製品モデルの実物を読んで行った"
+  },
+  "dynamic_security": {
+    "applicable": true,
+    "phase_role": "DESIGN_ONLY（DES-010 の実施方式のレビュー。本 Scope で診断は行わない）",
+    "targets": {
+      "path": "reports/requirements/dynamic-security-targets.json",
+      "sha256": "e1c456f83eb9b2aa565f9216b0db56385b1b59ca6a31d61ab5c3cf5f25bd7a78"
+    },
+    "contract": {
+      "path": "docs/ai-sdlc/unified-dynamic-security.md",
+      "sha256": "0fc4fde7189e143f914434e54d6cfd7b8bbc693a16f51148a34b0eca3e38b19d"
+    },
+    "policy": {
+      "path": ".github/dynamic-security-policy.json",
+      "sha256": "874892f29e46049bb70a0416076a38f36658db292c74ed0145ad2874222787a9"
+    },
+    "verification": {
+      "path": "reports/integration-test/dynamic-security/verification.json",
+      "sha256": "ccd01a52d40e61ca9976762198a4862a23019a945c924d8760b180a444fa5bbf"
+    },
+    "verification_mode": "NOT_RUN",
+    "diagnosis_executed": false,
+    "note": "既存 verification は変更前の設計・Adapter 入力に対する証跡で、本方式への変更後は同一入力として再利用できない（DES-010 残存⑥・共通契約）。本 Scope で診断回数・再利用回数は増減しない"
+  },
+  "qr_it_001_resolution": {
+    "status": "DESIGN_RESOLVED_PENDING_INTEGRATION",
+    "baseline_attack_state_identity": "成立：(A) のカート操作・注文確定は受付ごとの直列化（S①）と全要求の前後処理（S②・S③）により、元要求の再送と各攻撃要求がいずれもカートの定義状態・定義値の在庫数量から処理される。採番を戻さないため注文 ID・注文番号・日時・API の新明細 ID は要求ごとに異なるが、残存リスク②として比較の雑音と明記され、画面の遷移先は①で同じ 404 となる。QR-ARC-011 の主キー衝突は解消され、保存処理（受取人氏名等）への到達が成立する",
+    "common_contract_alignment": "整合：job 6区分・job ごと利用者1名、共通 worker・固定設定・ZAP 設定不変（(k)）、製品コード・試験フック不変（(m)）、試験側コードを adapter_sources、起動コンテナを containers へ宣言、未再現を誤検知としない（残存⑥）、入力変更として再利用しない（残存⑥・引継ぎ：完全再診断 EXECUTED）",
+    "enforcement": "成立：S⑦ 失敗ラッチ→共通 worker の走査後 auth_probe（L110）で ERROR→raw_errors→receipt ERROR→dast_cases ERROR。Runner 結果を改変せず不採用が強制される。公開要約は verification の status・scan/input_state sha256 に束縛される補足証跡",
+    "feasibility": "成立：製品モデルに auto_now なし、Order→子行 CASCADE、履歴トリガーは UPDATE のみ、Order は Cart を参照しない、在庫単位 UPDATE の禁止なしを確認し、S⑥ の DB 操作制限（ORM の DELETE・INSERT と在庫単位 UPDATE のみ）で S④ を復元できる。走査時間の目安（BUYER-SCREEN 約0.40秒・BUYER-API 約0.64秒/要求）を残存④に記録し、超過は未完了で PASS にしない",
+    "remaining": "Advisory QR-ARC-014（カート操作差分の記録・(5) の基準化経路の明確化）。最終的な解消は Integration による中継・復元サービス・Adapter の作成、完全再診断（EXECUTED）、state-fixation-summary の作成と、独立 Security／Quality Review の判定による（DS-IT-03・round 7 の SQLi は未確定を維持し、再出現時は DAST_FINDING_TRIAGE）"
+  },
+  "previous_issue_verification": [
+    {
+      "issue_id": "QR-ARC-011",
+      "status": "RESOLVED",
+      "detail": "採番を変更しない方式・(B) 本文の整合・不採用案 (n)。実コード（migration 0002・orders/models.py）で衝突が生じないことを確認"
+    },
+    {
+      "issue_id": "QR-ARC-012",
+      "status": "RESOLVED",
+      "detail": "(a) S⑤ 順序確定、(b) 失敗ラッチ＋共通 worker 走査後 auth_probe による Runner 内 ERROR 化を worker・Runner・scoped runner・execution_scope の実コードで確認。公開要約の束縛と不採用案 (o)"
+    },
+    {
+      "issue_id": "QR-ARC-013",
+      "status": "RESOLVED",
+      "detail": "containers 宣言（S⑥・実施環境の制約）とスナップショットの固定時刻・可変値なし（S⑤(2)）"
+    },
+    {
+      "issue_id": "QR-IT-001",
+      "status": "DESIGN_RESOLVED_PENDING_INTEGRATION",
+      "detail": "設計上の阻害要因（QR-ARC-011/012）は解消。最終解消は Integration の完全再診断 EXECUTED と独立 Review による"
+    },
+    {
+      "issue_id": "QR-ARC-009",
+      "status": "CARRIED_UNRESOLVED_LOW",
+      "detail": "関連設計不変"
+    },
+    {
+      "issue_id": "QR-ARC-010",
+      "status": "CARRIED_UNRESOLVED_LOW",
+      "detail": "DES-008 不変"
+    },
+    {
+      "issue_id": "QR-IT-002",
+      "status": "OUT_OF_SCOPE_NOT_REEVALUATED",
+      "detail": "INTEGRATION_TEST Scope の Advisory。下流 Review で継続"
+    },
+    {
+      "issue_id": "QR-UT-005",
+      "status": "OUT_OF_SCOPE_NOT_REEVALUATED",
+      "detail": "UNIT_TEST Scope の Advisory。下流で継続"
+    },
+    {
+      "issue_id": "QR-UT-006",
+      "status": "OUT_OF_SCOPE_NOT_REEVALUATED",
+      "detail": "UNIT_TEST Scope の Advisory。下流で継続"
+    }
+  ],
+  "criteria_results": [
+    {
+      "criterion": "requirements-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "要件（docs/requirements/**）は本 revision で不変（input_packet の changed 6件に docs/requirements なし、manifest の sources 25件の hash 一致）。今回の設計修正の根拠となる NFR-SC-29（全画面・全APIの動的診断、高以上の未対処0件）、NFR-SC-04（全入力の検証・SQLインジェクション不成立）、NFR-SC-05（全出力値でスクリプト実行0件。今回 Static Security 行へ関連要件として追加）、NFR-SC-21、FR-020〜FR-025・FR-030・FR-031・FR-034・FR-043〜FR-045 を再読し、DES-010/DES-009 の修正（採番を戻さない状態の固定、失敗ラッチ、テンプレートの自動エスケープ無効化の静的検査）が要求の意味・AC・権限を変更・創作していないこと、要件側に DAST の実施方式・物理構成の混入や矛盾がないことを確認。FR-025（クーポン未適用でも解除は正常終了）と状態の固定（毎回クーポンなしの定義状態から処理）も矛盾しない。REQUIREMENT_ERROR なし"
+    },
+    {
+      "criterion": "architecture-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "cycle 2 の修正（DES-010・DES-009。他9文書は hash 不変）を実コードと照合して評価。QR-ARC-011：採番を前処理・後処理のいずれでも変更せず、後処理は当該 job の購入者の定義上限 ID 超の注文（ORM の連鎖削除。履歴トリガーは BEFORE UPDATE のみで DELETE を妨げない：orders/migrations/0002）・カート・明細だけを削除し、定義上限 ID 以下の定義注文と (B) が追加した履歴・決済記録を残すため、以後の ID は既存最大値より大きく主キー衝突は生じない。(B) 本文も『S①〜S③は受けるが戻すのは S④だけ』に改められ S①/S③との矛盾が解消（解消）。QR-ARC-012(a)：S⑤ が投入→定義と固定 ID からの基準スナップショット生成→復元サービス起動・基準化・照合→受付経由の seed・反復同一性→再投入と再生成一致→件数確認後の中継再起動の順に確定し、seed 確認より前にスナップショットが存在する（解消）。QR-ARC-012(b)：S⑦ の失敗ラッチ（以後全受付の全要求に固定 503）→ zap_unified_worker.py L110 の走査後 auth_probe の check_response（L39-40 で期待 status 外は ValueError）→ L154-158 status ERROR → dynamic_security.py raw_errors L355-356『Diagnostic worker did not complete』→ verify L476-477 ValueError → L493-494 receipt ERROR → run_scoped_tests.py L208-209/L223 dast_cases ERROR の連鎖を実コードで確認し、『不採用』が Runner の実行内で強制され Integration が Runner 結果を改変しない契約（execution_scope.py L472-473）とも両立する。公開要約 state-fixation-summary.json は verification の status・scan/input_state の sha256 に束縛される補足証跡で、不採用案 (o) の理由も正確（解消）。QR-ARC-013：復元サービスと中継を runtime containers に宣言（inspect_deployment L286-295 が image/env/mounts/networks を束縛）、スナップショットは fixed_registered_at 由来の固定時刻のみで可変値を持たない（解消）。製品モデル（cart/orders/catalog）に auto_now が無く ORM INSERT で固定時刻を再現でき、Order は Cart を参照せずカートの削除・同一 ID 再作成が可能、在庫単位の UPDATE を禁止するトリガーも無いことを確認し、S⑥ の DB 操作制限内で実現可能。DES-009 Security 行・DES-002 ZAP 行・Mermaid は DES-010 と整合し、新設の静的検査（safe/mark_safe/autoescape off の不在）は現行製品コードで違反0件のため実施可能。複雑さは共通契約（job 6区分・worker/設定・製品/試験フック不変）の制約と不採用案 (f)〜(o) で必要性が説明されている。残る指摘は LOW のみ（新規 QR-ARC-014：S⑧ の記録範囲がカート操作の差分を含まない・(5) の基準化の起動経路が S⑥ の受付制限と未対応付け。継続 QR-ARC-009/010）で、いずれも誤った PASS や実行不能に至らない"
+    },
+    {
+      "criterion": "implementation-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE は IMPLEMENTATION より前の工程。本修正は試験側（Adapter・トークン中継・診断状態復元サービス）の設計で production_code_changed=false。製品コードは実現可能性の確認のため読取りのみ行い、品質は IMPLEMENTATION 以降の Scope で評価する"
+    },
+    {
+      "criterion": "unit-test-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE は UNIT_TEST より前の工程。単体試験の品質は UNIT_TEST 以降の Scope で評価する"
+    },
+    {
+      "criterion": "integration-test-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "audit_scope=ARCHITECTURE は INTEGRATION_TEST より前の工程。中継・復元サービス・Adapter の作成、完全再診断（EXECUTED）、state-fixation-summary の作成、DS-IT-03 の扱いは INTEGRATION_TEST Scope で評価する（QR-IT-001 の Integration 側フォローとして返却）"
+    },
+    {
+      "criterion": "cross-phase-consistency",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "本 Criterion の Applies To は IMPLEMENTATION 以降（Requirements→確定設計→Implementation→Test の比較）。ARCHITECTURE Scope では実装・試験成果物が評価対象外であり、Requirements→確定設計の意味整合は architecture-quality で評価した"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "QR-ARC-011",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "MEDIUM",
+      "source_artifact": "docs/architecture/test-strategy.md（DES-010 状態の固定 S③・S④・(B)）",
+      "affected_artifacts": [
+        "DES-010 S①〜S⑧・(B)・preflight の反復同一性",
+        "DES-003 orders_orderstatushistory",
+        "app/tests/dast/state_restorer.py（Integration で作成予定）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-29",
+        "NFR-SC-04",
+        "NFR-SC-21",
+        "FR-030",
+        "FR-031",
+        "FR-034"
+      ],
+      "related_adr": null,
+      "description": "（解消済み）採番の巻き戻しが (B) の永続履歴と主キー衝突する問題。cycle 2 で採番を前処理・後処理のいずれでも変更しない方式（定義上限 ID 超の行だけを削除）へ改め、(B) の本文を S①〜S③ を受けるが戻すのは S④だけと明記し、不採用案 (n) に採番を戻す案の不採用理由を記録した。",
+      "evidence": [
+        "docs/architecture/test-strategy.md 71行 S③『採番（各表の ID のシーケンスと注文番号のシーケンス）は前処理・後処理のいずれでも変更せず、巻き戻さない』『削除する行は…ID が定義上限 ID を超えるもの…すべての ID が要求前の最大 ID を超えることを確かめ』",
+        "docs/architecture/test-strategy.md 69行 (B)『BUYER-SCREEN・BUYER-API の (B)〜(D) の要求も受付 8081・8082 を通るため S①の直列化と S②・S③の前処理・後処理を受けるが、戻されるのは S④の範囲だけ』",
+        "docs/architecture/test-strategy.md 72行 不採用案 (n)",
+        "app/orders/migrations/0002_order_number_seq_history_no_update.py：トリガーは BEFORE UPDATE のみ（DELETE は対象外）",
+        "app/orders/models.py：OrderItem・ShippingAddress・PaymentRecord・OrderStatusHistory は Order へ CASCADE、Order は Cart を参照しない"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": true
+    },
+    {
+      "issue_id": "QR-ARC-012",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "MEDIUM",
+      "source_artifact": "docs/architecture/test-strategy.md（DES-010 S⑤・S⑦・S⑧・Dynamic Security 行 完了基準）",
+      "affected_artifacts": [
+        "DES-010 S⑤〜S⑧・preflight の正常判定・完了基準",
+        "reports/integration-test/dynamic-security/verification.json・state-fixation-summary.json（Integration で作成）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-29",
+        "NFR-SC-04",
+        "NFR-SC-21"
+      ],
+      "related_adr": null,
+      "description": "（解消済み）(a) 基準スナップショットの作成順序の矛盾、(b) 復元失敗・走査後不一致の不採用を共通 Runner の流れで強制・証跡化する手段の欠落。cycle 2 で S⑤ の手順 (1)〜(6) を確定し、S⑦ に失敗ラッチ（以後全受付の全要求に固定 503。解除は準備の再起動のみ）を設け、共通 worker の走査後 auth_probe による ERROR 化で Runner 内の不採用を強制した。公開要約は verification に束縛された補足証跡とし、不採用案 (o) を記録した。",
+      "evidence": [
+        "docs/architecture/test-strategy.md 71行 S⑤ (1)〜(6)『基準スナップショットは (2) で作り、以後の手順で書き換えない』",
+        "docs/architecture/test-strategy.md 71行 S⑦『失敗ラッチは…全受付（8080・8081・8082）の以後の全要求に…固定の 503』『共通 worker は各 job の走査の完了後に auth_probe を同じ受付へ送り』",
+        ".github/zap_unified_worker.py L31-41 check_response（期待 status 外は ValueError）、L110 走査後 auth_probe、L151-158 例外で status ERROR のまま",
+        ".github/dynamic_security.py L355-356 raw_errors、L475-477 ValueError、L493-494 receipt status ERROR",
+        ".github/run_scoped_tests.py L208-209・L223 dast_cases は receipt の status に従い ERROR",
+        ".github/execution_scope.py L472-473 Integration 証跡は Runner の case_results・execution_summary を保持"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": true
+    },
+    {
+      "issue_id": "QR-ARC-013",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/architecture/test-strategy.md（DES-010 S⑤・S⑥・実施環境の制約）",
+      "affected_artifacts": [
+        "DES-010 S⑤・S⑥",
+        "runtime.json containers・input_state"
+      ],
+      "requirement_reference": [
+        "NFR-SC-29"
+      ],
+      "related_adr": null,
+      "description": "（解消済み）復元サービスの containers 宣言とスナップショットの時刻固定の記載不足。cycle 2 で S⑥・実施環境の制約に containers 宣言を明記し、S⑤(2) でスナップショットを fixed_registered_at 由来の固定時刻と固定 ID だけから生成し投入時刻・乱数・DB 由来の可変値を書かないと明記した。",
+      "evidence": [
+        "docs/architecture/test-strategy.md 71行 S⑥『起動したコンテナを runtime の containers に宣言する』",
+        "docs/architecture/test-strategy.md 75行 実施環境の制約『トークン中継と診断状態復元サービスは、実際に起動したコンテナとして runtime の containers に』",
+        "docs/architecture/test-strategy.md 71行 S⑤(2)『投入・生成の時刻、乱数、DB から読み取った実行ごとに変わる値は書かず』",
+        ".github/dynamic_security.py L286-295 inspect_deployment、L272-279 .dast-private（evidence 以外）の hash 化",
+        "app/cart/models.py・app/orders/models.py・app/catalog/models.py：auto_now/auto_now_add なし（ORM INSERT で固定時刻を再現可能）"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": true
+    },
+    {
+      "issue_id": "QR-ARC-014",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/architecture/test-strategy.md（DES-010 preflight の正常判定・S⑤(5)・S⑥・S⑧）",
+      "affected_artifacts": [
+        "DES-010 preflight の正常判定（購入者 job の更新結果の確認）",
+        "DES-010 S⑤(3)(5) 基準化",
+        "DES-010 S⑥ 受付要求の制限",
+        "DES-010 S⑧ 後処理の記録",
+        "app/tests/dast/state_restorer.py・prepare_dast.py（Integration で作成・更新）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-29",
+        "NFR-SC-04",
+        "FR-021",
+        "FR-022",
+        "FR-023",
+        "FR-024",
+        "FR-025"
+      ],
+      "related_adr": null,
+      "description": "（Advisory）状態の固定の記録・起動経路の記載が preflight の要求と一部対応していない。(a) preflight の正常判定は購入者 job の更新結果を『後処理が削除・復元の直前に記録した差分』で確認し、その内容に注文確定の構造に加え『カート操作は対象の明細・クーポンの変化』を挙げるが、S⑧ と Producer の引継ぎ（state_restorer.py 後処理）は『作られた注文の構造』だけを記録対象とし、カート操作（追加・数量変更・削除・クーポン適用/解除）の差分の記録と、Adapter がその記録を受け取る経路（復元サービスのログ・中継の件数行・応答のいずれか）が定められていない。後処理で定義状態へ戻るため DB からは事後確認できず、記録を設けないとカート操作 seed が 302 のまま業務更新に到達しない場合（入力エラー等で同じ画面へ戻る場合）を preflight で検出できない。(b) S⑤(5) は再投入後に『(3) と同じ基準化と再読込照合』を求めるが、基準化の起動経路は (3) の起動時の処理としてしか読めず、S⑥ は中継からの job 名・前/後だけを受け付け照合はコンテナ内の読取り専用コマンドに限るため、(5) を中継経由の前処理で行うと投入時刻の差が前処理の差分となり S⑦ の失敗ラッチが設定される（(6) の件数確認で準備が失敗する）。復元サービスの再起動で行う旨が明記されていない。いずれも Integration が明示の preflight 要求・S⑥ の制約から実装で補える範囲で、失敗側に倒れ（PASS 化しない）実行不能でもないため Advisory。期待される是正の例：S⑧ の記録対象にカート操作の差分（明細の在庫単位・数量・クーポンの変化の真偽）を加え、記録の出力先と Adapter の取得方法を定める。S⑤(5) の基準化を復元サービスの再起動（起動時の基準化）で行うと明記する。",
+      "evidence": [
+        "docs/architecture/test-strategy.md 65行 preflight の正常判定『状態の固定の後処理が削除・復元の直前に記録した差分：注文確定は…、カート操作は対象の明細・クーポンの変化』",
+        "docs/architecture/test-strategy.md 71行 S⑧『後処理は削除の直前に、作られた注文の構造（件数、明細の在庫単位と数量…）を記録する（preflight の正常判定の更新結果の確認に使う）』",
+        "reports/architecture/producer-result.json design_required_repair.integration_handoff.state_restorer.py『後処理：作成注文の構造を記録→…』（カート操作の差分の記録なし）",
+        "docs/architecture/test-strategy.md 71行 S⑤(3)『診断状態復元サービスを起動し…基準化』、(5)『(3) と同じ基準化と再読込照合を行う』",
+        "docs/architecture/test-strategy.md 71行 S⑥『トークン中継から受け付ける要求は job 名…と前／後の区分だけとし、それ以外は拒否する。読取り専用の照合（S⑧）はコンテナ内のコマンドとしてだけ実行でき』、S②『照合が一致しない場合（前処理の差分）は…S⑦の失敗として扱う』",
+        "app/tests/dast/dast_loader.py L143-156：定義のカート・明細は製品サービス（cart.add_item）で作られ時刻列は投入時刻となる（基準化が必要）"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": false
+    },
+    {
+      "issue_id": "QR-ARC-010",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/architecture/error-handling.md（DES-008 EC-034/EC-037）",
+      "affected_artifacts": [
+        "IT-283",
+        "UT-232"
+      ],
+      "requirement_reference": [
+        "FR-060"
+      ],
+      "related_adr": null,
+      "description": "（継続・Advisory）参照コード skus.product_code・supplier_code の NUL を値域違反と参照違反のどちらで報告するかが設計で一意でない。結果（何も投入しない・全件報告）への影響はない。DES-008 は本 revision で不変。",
+      "evidence": [
+        "前回 Quality Review QR-ARC-010（DES-008 の hash 8c5a4e40… は manifest 688fd756… でも不変）"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": false
+    },
+    {
+      "issue_id": "QR-ARC-009",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/architecture/（read_snapshot の境界）",
+      "affected_artifacts": [
+        "SCR-001",
+        "SCR-101"
+      ],
+      "requirement_reference": [
+        "NFR-OM-04"
+      ],
+      "related_adr": null,
+      "description": "（継続・Advisory）複数の照会関数を呼ぶ画面で各関数が別々に read_snapshot を開始し、--reset 確定をまたぐと1画面が別状態から組み立てられ得る。関連設計は本 revision で不変。",
+      "evidence": [
+        "前回 Quality Review QR-ARC-009（DES-004/DES-006/DES-007 の hash は不変）"
+      ],
+      "recommended_route": "ARCHITECTURE",
+      "resolved": false
+    }
+  ],
+  "observations": [
+    {
+      "id": "OBS-QR-ARC-02",
+      "status": "CARRIED",
+      "detail": "S⑦ の排他待ち上限120秒は ZAP 側の接続タイムアウトより長い可能性があり、ZAP 側で先に打ち切られた要求は比較に使われない。待ち時間の最大値・1秒以上の件数の記録で観測可能（Producer は設計変更なしと判断）。Issue 化しない"
+    },
+    {
+      "id": "OBS-QR-ARC-03",
+      "status": "CARRIED",
+      "detail": "design-gate.json／architecture-gate.json（sha256 fca73002…）は旧 manifest f98cca98… に束縛されたまま。現行 manifest 688fd756… に対する Gate は未作成（親の所掌）"
+    },
+    {
+      "id": "OBS-QR-ARC-04",
+      "status": "UPDATED",
+      "detail": "複雑さ（受付ごとの直列化、別ネットワークの復元サービス、失敗ラッチ、公開要約）は共通契約の job 6区分固定・worker/固定設定不変・製品/試験フック不変の制約下で不採用案 (f)〜(o) により必要性が説明されており、UNNECESSARY_COMPLEXITY とはしない"
+    },
+    {
+      "id": "OBS-QR-ARC-05",
+      "status": "NEW",
+      "detail": "共通 Runner の prepare_command は timeout 300秒（.github/dynamic_security.py L299）。S⑤ の手順は現行の準備（構築・投入・seed 確認・照合・再投入）に復元サービスの起動・基準化2回、反復同一性の seed 2回送信、中継の再起動を加える。設計に所要時間の見積りはないが、超過時は ERROR（PASS にしない）で fail-safe。Integration で準備時間を計測し private 証跡へ残すことを推奨（Issue 化しない）"
+    },
+    {
+      "id": "OBS-QR-ARC-06",
+      "status": "NEW",
+      "detail": "中継の起動ごとの識別子の生成方法は未記載。コンテナの環境変数へ乱数を渡すと inspect_deployment の env_sha256 が準備ごとに変わり REUSED_VERIFIED が成立しない（安全側：毎回 EXECUTED となるだけ）。プロセス内で生成しログへ出す実装を推奨（Issue 化しない）"
+    },
+    {
+      "id": "OBS-QR-ARC-07",
+      "status": "NEW",
+      "detail": "S⑥ の起動時の安全確認は『MC_ENVIRONMENT が production でないこと』で、既存の dast_loader.py guard（verification を要求）より緩い。Security 観点（SR-ARC-DAST-002）の評価は Security Review に委ねる（Quality Issue 化しない）"
+    },
+    {
+      "id": "OBS-QR-ARC-08",
+      "status": "NEW",
+      "detail": "新設の Static Security 検査（製品のテンプレート・コードに safe フィルター・mark_safe・autoescape off が無いこと）は、app 配下の検索で現時点の該当0件（format_html・SafeString も0件）であり実施可能。残存リスク①の補完策（IT-100 の格納型 XSS 機能試験と静的検査）として DES-009 Security の検証方法と一致"
+    }
+  ],
+  "reviewed_files": [
+    {
+      "path": "docs/architecture/test-strategy.md",
+      "sha256": "77aad9fce5ef1f5a1e660b02be56f9c5acdf71be287a960e8db7401f7b42e9e6"
+    },
+    {
+      "path": "docs/architecture/non-functional-design.md",
+      "sha256": "1c33dec188ff3869f49d1d8a05f4146c90101b8823ba08ff0ec218d37e87dbb5"
+    },
+    {
+      "path": "docs/architecture/technology-stack.md",
+      "sha256": "57b8ce3ef5e2031a92287997e0fdae7ff22eeef936da1b555726321f0cb0081e"
+    },
+    {
+      "path": "docs/architecture/system-architecture.md",
+      "sha256": "d4a1fc592c2ecd5dc0ad58896ec431b1005f1fe8e48c434d93b28b95fb033e52"
+    },
+    {
+      "path": "docs/architecture/data-model.md",
+      "sha256": "b3a0e85946797ea58c40afadf1db1ee19ee69fc668389360d9f8786043eab669"
+    },
+    {
+      "path": "docs/architecture/component-design.md",
+      "sha256": "d10a0de593ceab443044e2ab49a4ddf231bf1d59f01724774619c69fa4aa03e7"
+    },
+    {
+      "path": "docs/architecture/interface-contract.md",
+      "sha256": "da0f820b034ec5a9a3fa32f73dc70237770c1d3735c7c5d47d7806b52ca9d9ff"
+    },
+    {
+      "path": "docs/architecture/sequence-diagrams.md",
+      "sha256": "5472b0faefb4dbb3a9e6d0271b502116d908eda2de2d1c499fe286ef82fcc6bf"
+    },
+    {
+      "path": "docs/architecture/data-flow.md",
+      "sha256": "5379a71deca070c26936a2ba7e390a71c980afb278eee8c2398a1aa6eca2316f"
+    },
+    {
+      "path": "docs/architecture/error-handling.md",
+      "sha256": "8c5a4e404c5a36095dff6e4552c293d1b1850bddfa304482365c79ae0a400365"
+    },
+    {
+      "path": "docs/architecture/implementation-task-list.md",
+      "sha256": "db60aa1ea8c237f20036913e9faead8d63dfedf34381db0b3d94390e9d5d0ee6"
+    },
+    {
+      "path": "docs/requirements/requirements.md",
+      "sha256": "5ba7207e8fd0f524d2e4a98d47bcefb215b6ab04741139e1e2d2d921cd1963ab"
+    },
+    {
+      "path": "docs/requirements/non_functional_requirements.md",
+      "sha256": "21d4b57111229047c21ab9197e25d34082680b1c18d589bc855ca7c4dece73cf"
+    },
+    {
+      "path": "docs/requirements/functional_requirements.md",
+      "sha256": "7163484e372edd1fc302446a7fadd0f03c0685e5094c037b608116c8c280afdc"
+    },
+    {
+      "path": "docs/requirements/test-execution-scope.json",
+      "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119"
+    },
+    {
+      "path": "reports/architecture/producer-result.json",
+      "sha256": "abc450213c6f17a760afb3d8c7ca141e5eb85e9e9b3dd8b803f41f0a83df6338"
+    },
+    {
+      "path": "reports/architecture/design-manifest.json",
+      "sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce"
+    },
+    {
+      "path": "reports/architecture/validation-result.json",
+      "sha256": "6de2683e86e4f81bfeaba29e924013d9f80c6722b35aeeae2c91d33852f244ce"
+    },
+    {
+      "path": "reports/architecture/cross-artifact-consistency.json",
+      "sha256": "6de2683e86e4f81bfeaba29e924013d9f80c6722b35aeeae2c91d33852f244ce"
+    },
+    {
+      "path": "reports/loop-control/checks/architecture-design-final.json",
+      "sha256": "aa27de2a1a47e7047cb30e86c3636b4dccb7c9349da48e1120a3f3975fc2368e"
+    },
+    {
+      "path": "docs/ai-sdlc/unified-dynamic-security.md",
+      "sha256": "0fc4fde7189e143f914434e54d6cfd7b8bbc693a16f51148a34b0eca3e38b19d"
+    },
+    {
+      "path": ".github/dynamic-security-policy.json",
+      "sha256": "874892f29e46049bb70a0416076a38f36658db292c74ed0145ad2874222787a9"
+    },
+    {
+      "path": "reports/requirements/dynamic-security-targets.json",
+      "sha256": "e1c456f83eb9b2aa565f9216b0db56385b1b59ca6a31d61ab5c3cf5f25bd7a78"
+    },
+    {
+      "path": ".github/zap_unified_worker.py",
+      "sha256": "179a11b112ea47edace98d6ce35b664d965b0435bd83491dabcc23255f3fc495"
+    },
+    {
+      "path": ".github/dynamic_security.py",
+      "sha256": "c3bcb5acd7fc72334e9b7255ad9a55fa942ba14fd2734bff9701755d4b04daee"
+    },
+    {
+      "path": ".github/run_scoped_tests.py",
+      "sha256": "6b5dfd96d16bfb1fe500359befb1947da82f17b5e318c6b2c33aca4fa850441a"
+    },
+    {
+      "path": ".github/execution_scope.py",
+      "sha256": "4136e8abf0d85ad8fb99b5420329a342ae8f833fda65d72d08e16f3d5540dbbc"
+    },
+    {
+      "path": "app/tests/dast/prepare_dast.py",
+      "sha256": "5f7e1fb612023647bb7d5c7ba9016efc8e86aaf55fff91e35cd3ca0f93335e25"
+    },
+    {
+      "path": "app/tests/dast/dast_loader.py",
+      "sha256": "5e24fdf89b90d123d5880f773d837b338b3cb726f715f7c285e577a620b5ede7"
+    },
+    {
+      "path": "app/tests/dast/dast_fixture.json",
+      "sha256": "4248fbc0ac06a12748ee9a123327277fe17cc7023fe78bb689f4834672997eef"
+    },
+    {
+      "path": "app/tests/dast/token_relay.py",
+      "sha256": "37ce706c72f7c571f0b2db276479e36ba2e13d7afd9114646b6fe359f8a5ff0d"
+    },
+    {
+      "path": "app/tests/dast/seed_verifier.py",
+      "sha256": "c32ef74aa3f7a1c4dcfdc9309eac78c86f64d6def5459f510d96355b1cb9cee9"
+    },
+    {
+      "path": "app/cart/models.py",
+      "sha256": "016d920062a6db4a75f03954eab433ce0c43a4c5163ce85d154302eb0784a341"
+    },
+    {
+      "path": "app/orders/models.py",
+      "sha256": "1e4f6178d7632b87d04e68949f770c2704c3e49d7331eb424c8283a2ffa0ad3b"
+    },
+    {
+      "path": "app/catalog/models.py",
+      "sha256": "c1a5085c0fd2a3a88503e5187c9d99910d40f07c24dec2dd40be904cdd49898f"
+    },
+    {
+      "path": "app/accounts/models.py",
+      "sha256": "a45b36d7c8905853c37915ba9e528ba407c577980cfa943ae92542a36cd6f70e"
+    },
+    {
+      "path": "app/web/models.py",
+      "sha256": "8e31de069f088cdf2cd2c2b3796a0bcbb968d8af496af53590e8550fdf3fca64"
+    },
+    {
+      "path": "app/cart/services.py",
+      "sha256": "14205a812ce4dd8b81dc64780550227ae88202ead25677a91f9fe7eaf77d9bbb"
+    },
+    {
+      "path": "app/orders/migrations/0002_order_number_seq_history_no_update.py",
+      "sha256": "a3c6287ef3d235f0dd54282ffa19a0f17bffbaef8bfc96ec69a3d4cfe80ae515"
+    }
+  ],
+  "previous_report": {
+    "json_sha256_before_overwrite": "056b8b7ae383ce4c9c38c9e72394cb35073c4a6b5052f40b33a5c48cb151510e",
+    "md_sha256_before_overwrite": "0ae529b4decf8266e4c6c96d0879e019bdeae2d8046adb15619fe22e2e21649c",
+    "audit_scope": "ARCHITECTURE",
+    "status": "FAIL"
+  },
+  "error_classification": "NONE（Blocking なし。Advisory のみ）",
+  "reports": {
+    "json": "reports/quality-review/quality-review-report.json",
+    "markdown": "reports/quality-review/quality-review-report.md"
+  },
+  "summary": {
+    "criteria_total": 6,
+    "criteria_pass": 2,
+    "criteria_not_applicable": 4,
+    "criteria_fail": 0,
+    "issues_total": 6,
+    "blocking_issues": 0,
+    "issues_resolved": 3,
+    "issues_unresolved": 3,
+    "issues_unresolved_advisory": 3,
+    "design_required": 0,
+    "requirement_errors": 0,
+    "implementation_errors": 0,
+    "test_errors_blocking": 0
+  },
+  "recommended_route": "NONE",
+  "recommended_route_reason": "Blocking Issue なし。親は Security／Traceability の独立再検査と現行 manifest 688fd756… に対する設計 Gate の再作成を経て Integration（QR-IT-001 のフォロー：中継・復元サービス・Adapter の作成、完全再診断 EXECUTED）へ進められる。Advisory（QR-ARC-014・009・010）は ARCHITECTURE で任意に是正可能で、QR-ARC-014 は Integration が DES-010 の preflight 要求に従って実装で補える",
+  "return_to_parent": {
+    "DESIGN_REQUIRED": [],
+    "REQUIREMENT_ERROR": [],
+    "IMPLEMENTATION_ERROR": [],
+    "TEST_ERROR": [],
+    "INTEGRATION_FOLLOW_UP": [
+      "QR-IT-001（token_relay.py の失敗ラッチ・直列化、state_restorer.py の新設、prepare_dast.py の S⑤ 手順、完全再診断 EXECUTED（REUSED にしない）、state-fixation-summary.json の作成、Static Security の自動エスケープ検査ケース追加、DS-IT-03 と round 7 SQLi を未確定として保持し再出現時は DAST_FINDING_TRIAGE）",
+      "QR-ARC-014（カート操作差分の記録と Adapter の取得経路、(5) の基準化を復元サービスの再起動で行う実装）"
+    ],
+    "ADVISORY": [
+      "QR-ARC-014",
+      "QR-ARC-010",
+      "QR-ARC-009"
+    ],
+    "RESOLVED": [
+      "QR-ARC-011",
+      "QR-ARC-012",
+      "QR-ARC-013"
+    ],
+    "QR_IT_001": "DESIGN_RESOLVED_PENDING_INTEGRATION"
+  },
+  "summary_message": "ARCHITECTURE Scope の独立 Quality Review は PASS（Blocking 0件）。cycle 2 の DES-010/DES-009 修正で、前回の Blocking QR-ARC-011（採番の巻き戻しと (B) 永続履歴の主キー衝突）と QR-ARC-012（スナップショットの順序矛盾、不採用の強制点の欠落）、Advisory QR-ARC-013 はいずれも解消し、失敗ラッチから共通 worker の走査後 auth_probe を経て Runner の ERROR へ至る連鎖と S⑥ の DB 操作制限内での復元の実現可能性を実コードで確認した。QR-IT-001 は設計上解消（最終判定は Integration の完全再診断 EXECUTED と独立 Review）。Advisory は新規 QR-ARC-014（カート操作差分の記録・(5) 基準化経路の明確化）と継続 QR-ARC-009/010。"
+}

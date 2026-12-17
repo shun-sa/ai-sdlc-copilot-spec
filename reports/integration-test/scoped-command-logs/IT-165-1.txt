@@ -1,0 +1,2 @@
+checked 6 pinned product dependencies against OSV
+NFR-SC-11: PASS (0 violations)

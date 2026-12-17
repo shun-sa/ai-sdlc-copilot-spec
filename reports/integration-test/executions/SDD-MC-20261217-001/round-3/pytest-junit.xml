@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="99" time="184.236" timestamp="2026-12-17T17:53:46.221738+09:00" hostname="DESKTOP-T57A7SE"><testcase classname="app.tests.integration.test_it_admin_api" name="test_admin_apis_reject_buyers_and_anonymous_without_changes" time="1.697" /><testcase classname="app.tests.integration.test_it_admin_api" name="test_admin_cancel_restores_stock_and_buyer_sees_result" time="0.896" /><testcase classname="app.tests.integration.test_it_admin_api" name="test_admin_order_detail_includes_buyer_payments_and_actor" time="0.821" /><testcase classname="app.tests.integration.test_it_admin_api" name="test_admin_order_search_conditions_paging_and_validation" time="1.549" /><testcase classname="app.tests.integration.test_it_admin_api" name="test_admin_sku_list_filters_and_order" time="0.370" /><testcase classname="app.tests.integration.test_it_admin_api" name="test_admin_sku_list_paging_validation_access_and_stock_reflection" time="1.046" /><testcase classname="app.tests.integration.test_it_admin_api" name="test_shipment_and_delivery_state_rules" time="0.935" /><testcase classname="app.tests.integration.test_it_auth_api" name="test_login_failures_are_indistinguishable_audited_and_never_lock" time="3.874" /><testcase classname="app.tests.integration.test_it_auth_api" name="test_login_issues_token_and_me_returns_own_profile" time="0.898" /><testcase classname="app.tests.integration.test_it_auth_api" name="test_logout_revokes_only_used_token_and_multiple_logins_are_independent" time="0.622" /><testcase classname="app.tests.integration.test_it_auth_api" name="test_register_api_normalizes_and_creates_buyer_without_login" time="0.886" /><testcase classname="app.tests.integration.test_it_auth_api" name="test_register_duplicate_normalized_email_and_validation_precedes_duplicate" time="0.619" /><testcase classname="app.tests.integration.test_it_auth_api" name="test_register_name_email_boundaries_and_all_fields_reported" time="0.594" /><testcase classname="app.tests.integration.test_it_auth_api" name="test_register_password_rules_and_boundaries" time="0.594" /><testcase classname="app.tests.integration.test_it_auth_api" name="test_register_stores_salted_hash_and_keeps_password_whitespace" time="1.474" /><testcase classname="app.tests.integration.test_it_auth_api" name="test_role_based_permissions_after_login" time="0.743" /><testcase classname="app.tests.integration.test_it_auth_api" name="test_token_expiry_boundary_and_invalid_tokens" time="0.310" /><testcase classname="app.tests.integration.test_it_cart_api" name="test_add_items_merges_quantity_up_to_limit_without_reserving_stock" time="0.369" /><testcase classname="app.tests.integration.test_it_cart_api" name="test_amounts_shipping_boundary_delete_and_current_price" time="0.562" /><testcase classname="app.tests.integration.test_it_cart_api" name="test_cart_operations_require_buyer_and_auth_precedes_validation" time="0.341" /><testcase classname="app.tests.integration.test_it_cart_api" name="test_coupon_discount_examples[percent-10-5550-expected0]" time="0.320" /><testcase classname="app.tests.integration.test_it_cart_api" name="test_coupon_discount_examples[fixed-1000-6000-expected1]" time="0.318" /><testcase classname="app.tests.integration.test_it_cart_api" name="test_coupon_discount_examples[fixed-1000-800-expected2]" time="0.322" /><testcase classname="app.tests.integration.test_it_cart_api" name="test_coupon_discount_examples[percent-15-1999-expected3]" time="0.322" /><testcase classname="app.tests.integration.test_it_cart_api" name="test_coupon_period_and_minimum_boundaries" time="1.925" /><testcase classname="app.tests.integration.test_it_cart_api" name="test_coupon_release_and_applicability_recomputed_on_view" time="1.304" /><testcase classname="app.tests.integration.test_it_cart_api" name="test_coupon_validation_and_judgement_order" time="0.362" /><testcase classname="app.tests.integration.test_it_cart_api" name="test_input_validation_precedes_not_found_and_foreign_items_are_not_found" time="1.086" /><testcase classname="app.tests.integration.test_it_cart_api" name="test_stock_and_limit_judgement_on_add_and_change" time="0.379" /><testcase classname="app.tests.integration.test_it_catalog_api" name="test_categories_depth_first_order_and_empty" time="0.009" /><testcase classname="app.tests.integration.test_it_catalog_api" name="test_product_detail_contents_not_found_and_same_for_all_roles" time="1.277" /><testcase classname="app.tests.integration.test_it_catalog_api" name="test_product_search_category_subtree_keyword_and_escape" time="0.067" /><testcase classname="app.tests.integration.test_it_catalog_api" name="test_product_search_targets_published_with_skus_and_prices" time="0.065" /><testcase classname="app.tests.integration.test_it_catalog_api" name="test_product_search_validation_lists_all_fields" time="0.063" /><testcase classname="app.tests.integration.test_it_catalog_api" name="test_product_sort_orders_ties_and_paging" time="0.097" /><testcase classname="app.tests.integration.test_it_operations" name="test_dates_are_japan_time_and_japanese_values_round_trip" time="0.653" /><testcase classname="app.tests.integration.test_it_operations" name="test_initial_data_load_counts_defaults_login_and_visibility" time="1.515" /><testcase classname="app.tests.integration.test_it_operations" name="test_invalid_definitions_load_nothing_and_report_every_violation" time="0.721"><failure message="assert (1 == 0)">clock = &lt;test_support.ClockController object at 0x000001EBF9E5AB70&gt;
+catalog_data = {'board': &lt;Product: Product object (132)&gt;, 'board_l': &lt;Sku: Sku object (203)&gt;, 'cookware': &lt;Category: Category object (86)&gt;, 'hidden': &lt;Product: Product object (134)&gt;, ...}
+tmp_path = WindowsPath('C:/Users/shuns/AppData/Local/Temp/pytest-of-shuns/pytest-216/test_invalid_definitions_load_0')
+
+    @pytest.mark.django_db
+    def test_invalid_definitions_load_nothing_and_report_every_violation(clock, catalog_data, tmp_path):
+        from accounts.models import AuditLog
+    
+        assert _load(SEED)[0] == 0
+        before = _counts()
+        code, message = _load(SEED)
+        assert code == 1 and "何も投入しませんでした" in message and _counts() == before
+    
+        def broken(document):
+            document["users"][0]["password"] = "short"
+            document["skus"][0]["supplier_code"] = "NO-SUCH"
+            document["skus"][1]["price"] = -1
+            document["products"].append(dict(document["products"][0]))
+    
+        path = _seed_variant(tmp_path, broken)
+        code, message = _load(path, reset=True)
+        lines = message.splitlines()
+        assert code == 1 and lines[-1] == "何も投入しませんでした。"
+        assert any(line.startswith("利用者 1 password ") for line in lines)
+        assert any(line.startswith("在庫単位 1 supplier_code ") for line in lines)
+        assert any(line.startswith("在庫単位 2 price ") for line in lines)
+        assert any(line.startswith("商品 4 code ") for line in lines)
+        assert "short" not in message and "NO-SUCH" not in message
+        assert _counts() == before and catalog_data["mug"].__class__.objects.filter(code="P-1").exists()
+        for content in (b"{not json", b"\xff\xfe\x00broken", json.dumps({"unknown": []}).encode()):
+            bad = tmp_path / "bad.json"
+            bad.write_bytes(content)
+            assert _load(bad, reset=True)[0] == 1 and _counts() == before
+        assert _load(tmp_path / "missing.json", reset=True)[0] == 1 and _counts() == before
+        failures = AuditLog.objects.filter(event_type="initial_data_load", result="failure")
+        assert failures.count() == 6 and all(json.loads(row.detail)["users"] == 0 for row in failures)
+    
+        def renamed(document):
+            for row in document["users"]:
+                row["email"] = "x." + row["email"]
+            for row in document["suppliers"] + document["categories"] + document["products"] + document["coupons"]:
+                row["code"] = row["code"] + "X"
+            for row in document["categories"]:
+                row["name"] += "X"
+                if "parent_code" in row:
+                    row["parent_code"] += "X"
+            for row in document["products"]:
+                row["category_codes"] = [code + "X" for code in row.get("category_codes", [])]
+            for row in document["skus"]:
+                row.update(sku=row["sku"] + "X", product_code=row["product_code"] + "X",
+                           supplier_code=row["supplier_code"] + "X")
+    
+&gt;       assert _load(_seed_variant(tmp_path, renamed))[0] == 0 and _counts()["skus"] == before["skus"] + 3
+E       assert (1 == 0)
+
+tests\integration\test_it_operations.py:170: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_operations" name="test_personal_information_is_disclosed_only_to_owner_and_admin" time="1.297" /><testcase classname="app.tests.integration.test_it_operations" name="test_request_id_traces_payment_logs_and_invalid_ids_are_replaced" time="0.555" /><testcase classname="app.tests.integration.test_it_operations" name="test_reset_load_removes_orders_and_carts_but_keeps_audit_logs" time="1.748" /><testcase classname="app.tests.integration.test_it_operations" name="test_verification_states_clock_delay_and_fault_are_reproducible" time="0.887" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_buyer_cancel_restores_stock_once_and_respects_state" time="1.069" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_order_business_rules_order_and_no_partial_changes" time="0.457" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_order_detail_history_flags_and_access" time="1.996" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_order_history_ordering_paging_and_validation" time="1.405" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_order_requires_buyer_login" time="0.302" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_order_shipping_boundary_and_maximum_address_values" time="0.511" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_order_shipping_validation_lists_all_fields_and_precedes_cart_empty" time="0.337" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_payment_approve_decline_and_request_contents" time="0.351" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_payment_service_timeout_and_invalid_responses_are_integration_errors" time="11.394" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_payment_validation_ownership_status_and_roles" time="1.147" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_place_order_creates_records_reserves_stock_and_fixes_prices" time="0.530" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_system_error_during_order_rolls_back_everything" time="0.451" /><testcase classname="app.tests.integration.test_it_screens" name="test_admin_screens_list_detail_ship_deliver_cancel" time="1.548" /><testcase classname="app.tests.integration.test_it_screens" name="test_cart_screen_add_change_coupon_and_amounts" time="1.351" /><testcase classname="app.tests.integration.test_it_screens" name="test_checkout_screen_validation_completion_and_login_return" time="0.895" /><testcase classname="app.tests.integration.test_it_screens" name="test_cross_site_posts_without_csrf_are_rejected_on_all_forms" time="0.479" /><testcase classname="app.tests.integration.test_it_screens" name="test_login_screen_return_path_failure_and_logout" time="2.593" /><testcase classname="app.tests.integration.test_it_screens" name="test_payment_history_detail_and_cancel_screens" time="0.965" /><testcase classname="app.tests.integration.test_it_screens" name="test_product_screens_paging_price_display_and_admin_view" time="0.414" /><testcase classname="app.tests.integration.test_it_screens" name="test_register_screen_completes_and_shows_all_field_errors" time="0.638" /><testcase classname="app.tests.integration.test_it_screens" name="test_screen_access_control_and_error_screen" time="1.286" /><testcase classname="app.tests.integration.test_it_screens" name="test_session_idle_timeout_cookie_flags_and_rotation" time="0.352" /><testcase classname="app.tests.integration.test_it_security" name="test_api_authorization_matrix_rejects_and_changes_nothing" time="1.026" /><testcase classname="app.tests.integration.test_it_security" name="test_audit_log_and_status_history_records_are_append_only" time="0.726" /><testcase classname="app.tests.integration.test_it_security" name="test_error_responses_expose_no_internal_information" time="0.688" /><testcase classname="app.tests.integration.test_it_security" name="test_injection_strings_in_every_api_input_are_rejected_or_harmless" time="3.219" /><testcase classname="app.tests.integration.test_it_security" name="test_logs_contain_required_items_but_no_personal_or_secret_values" time="0.974" /><testcase classname="app.tests.integration.test_it_security" name="test_pre_login_session_value_is_not_authenticated_after_login" time="0.397" /><testcase classname="app.tests.integration.test_it_security" name="test_screen_authorization_matrix_by_direct_requests" time="1.918" /><testcase classname="app.tests.integration.test_it_security" name="test_script_values_are_rendered_as_text_on_all_screens" time="1.155" /><testcase classname="app.tests.integration.browser.test_it_browser" name="test_accessibility_level_a_checks_on_all_screens[chrome]" time="5.288" /><testcase classname="app.tests.integration.browser.test_it_browser" name="test_all_operations_with_pointer_in_both_browsers[chrome]" time="5.138" /><testcase classname="app.tests.integration.browser.test_it_browser" name="test_all_screens_render_in_both_browsers_without_horizontal_scroll[chrome]" time="3.550" /><testcase classname="app.tests.integration.browser.test_it_browser" name="test_irreversible_operations_require_confirmation[chrome]" time="3.215"><failure message="AssertionError: assert (1 == 0)&#10; +  where 1 = count()&#10; +    where count = &lt;django.db.models.manager.Manager object at 0x000001EBF9D49AC0&gt;.count&#10; +      where &lt;django.db.models.manager.Manager object at 0x000001EBF9D49AC0&gt; = &lt;class 'cart.models.CartItem'&gt;.objects">browser = &lt;Browser type=&lt;BrowserType name=chromium executable_path=C:\Users\shuns\AppData\Local\ms-playwright\chromium-1259\chrome-win64\chrome.exe&gt; version=159.0.8154.58&gt;
+pages = &lt;conftest.Pages object at 0x000001EBFAA6FEC0&gt;
+shop = {'admin': &lt;User: User#126&gt;, 'api': &lt;_helpers.Api object at 0x000001EBFA954C80&gt;, 'buyer': &lt;User: User#125&gt;, 'catalog': ...Sku object (412)&gt;, 'cookware': &lt;Category: Category object (207)&gt;, 'hidden': &lt;Product: Product object (320)&gt;, ...}, ...}
+
+    @pytest.mark.django_db(transaction=True)
+    def test_irreversible_operations_require_confirmation(browser, pages, shop):
+        from cart.models import CartItem
+        from orders.models import Order, OrderStatusHistory
+    
+        catalog = shop["catalog"]
+        buyer_page = pages.new()
+        _login(buyer_page, shop["buyer"].email)
+        posts = []
+        buyer_page.on("request", lambda request: posts.append(request.url) if request.method == "POST" else None)
+    
+        def attempt(page, selector, expected, accept):
+            messages = []
+    
+            def handle(dialog):
+                messages.append((dialog.type, dialog.message))
+                dialog.accept() if accept else dialog.dismiss()
+    
+            page.once("dialog", handle)
+            before = len(posts)
+            page.click(selector)
+            page.wait_for_load_state()
+            assert messages and messages[0][0] == "confirm" and all(part in messages[0][1] for part in expected), messages
+            return len(posts) - before
+    
+        def state():
+            return (list(Order.objects.order_by("id").values_list("status", flat=True)), OrderStatusHistory.objects.count(),
+                    CartItem.objects.count(), stock_of(catalog["mug_blue"]), stock_of(catalog["board_l"]))
+    
+        buyer_page.goto(buyer_page.mc_base + "/cart/")
+        before = state()
+        assert attempt(buyer_page, "button:has-text('削除')", ["Cutting Board", "削除"], False) == 0 and state() == before
+        buyer_page.goto(buyer_page.mc_base + "/checkout/")
+        buyer_page.fill("#postal-code", "1234567")
+        buyer_page.select_option("#prefecture-code", "13")
+        buyer_page.fill("#address1", "架空1")
+        buyer_page.fill("#phone-number", "0312345678")
+        assert attempt(buyer_page, "button:has-text('注文を確定する')", ["注文を確定"], False) == 0 and state() == before
+        assert buyer_page.input_value("#postal-code") == "1234567"
+        oid = shop["order"]["order_id"]
+        number = shop["order"]["order_number"]
+        buyer_page.goto(buyer_page.mc_base + f"/orders/{oid}/")
+        assert attempt(buyer_page, "button:has-text('キャンセルする')", [number, "キャンセル"], False) == 0
+        assert state() == before
+        staff = pages.new()
+        _login(staff, shop["admin"].email)
+        posts_admin = []
+        staff.on("request", lambda request: posts_admin.append(request.url) if request.method == "POST" else None)
+        shop["api"].post(f"/api/orders/{oid}/payment")
+        before = state()
+        staff.goto(staff.mc_base + f"/admin/orders/{oid}/")
+        for button, words in (("出荷登録", [number, "出荷"]), ("キャンセル", [number, "キャンセル"])):
+            messages = []
+            staff.once("dialog", lambda dialog, box=messages: (box.append(dialog.message), dialog.dismiss()))
+            staff.click(f"button:has-text('{button}')")
+            assert messages and all(word in messages[0] for word in words) and posts_admin == []
+        assert state() == before
+        staff.once("dialog", lambda dialog: dialog.accept())
+        with staff.expect_navigation():
+            staff.click("button:has-text('出荷登録')")
+        messages = []
+        staff.once("dialog", lambda dialog: (messages.append(dialog.message), dialog.dismiss()))
+        staff.click("button:has-text('配達完了登録')")
+        assert messages and number in messages[0] and Order.objects.get(pk=oid).status == "shipped"
+        staff.once("dialog", lambda dialog: dialog.accept())
+        with staff.expect_navigation():
+            staff.click("button:has-text('配達完了登録')")
+        assert Order.objects.get(pk=oid).status == "delivered"
+        buyer_page.goto(buyer_page.mc_base + "/cart/")
+        buyer_page.once("dialog", lambda dialog: dialog.accept())
+        with buyer_page.expect_navigation():
+            buyer_page.click("button:has-text('削除')")
+&gt;       assert CartItem.objects.count() == 0 and pages.external == []
+E       AssertionError: assert (1 == 0)
+E        +  where 1 = count()
+E        +    where count = &lt;django.db.models.manager.Manager object at 0x000001EBF9D49AC0&gt;.count
+E        +      where &lt;django.db.models.manager.Manager object at 0x000001EBF9D49AC0&gt; = &lt;class 'cart.models.CartItem'&gt;.objects
+
+tests\integration\browser\test_it_browser.py:419: AssertionError</failure></testcase><testcase classname="app.tests.integration.browser.test_it_browser" name="test_keyboard_only_purchase_and_shipment_flows[chrome]" time="3.118" /><testcase classname="app.tests.integration.browser.test_it_browser" name="test_repeated_operation_until_completion_is_applied_once[chrome]" time="2.601" /><testcase classname="app.tests.integration.browser.test_it_browser" name="test_accessibility_level_a_checks_on_all_screens[msedge]" time="5.184" /><testcase classname="app.tests.integration.browser.test_it_browser" name="test_all_operations_with_pointer_in_both_browsers[msedge]" time="5.296" /><testcase classname="app.tests.integration.browser.test_it_browser" name="test_all_screens_render_in_both_browsers_without_horizontal_scroll[msedge]" time="3.939" /><testcase classname="app.tests.integration.browser.test_it_browser" name="test_irreversible_operations_require_confirmation[msedge]" time="3.118"><failure message="AssertionError: assert (1 == 0)&#10; +  where 1 = count()&#10; +    where count = &lt;django.db.models.manager.Manager object at 0x000001EBF9D49AC0&gt;.count&#10; +      where &lt;django.db.models.manager.Manager object at 0x000001EBF9D49AC0&gt; = &lt;class 'cart.models.CartItem'&gt;.objects">browser = &lt;Browser type=&lt;BrowserType name=chromium executable_path=C:\Users\shuns\AppData\Local\ms-playwright\chromium-1259\chrome-win64\chrome.exe&gt; version=159.0.4402.55&gt;
+pages = &lt;conftest.Pages object at 0x000001EBFAD6A4B0&gt;
+shop = {'admin': &lt;User: User#138&gt;, 'api': &lt;_helpers.Api object at 0x000001EBFA900C20&gt;, 'buyer': &lt;User: User#137&gt;, 'catalog': ...Sku object (454)&gt;, 'cookware': &lt;Category: Category object (237)&gt;, 'hidden': &lt;Product: Product object (356)&gt;, ...}, ...}
+
+    @pytest.mark.django_db(transaction=True)
+    def test_irreversible_operations_require_confirmation(browser, pages, shop):
+        from cart.models import CartItem
+        from orders.models import Order, OrderStatusHistory
+    
+        catalog = shop["catalog"]
+        buyer_page = pages.new()
+        _login(buyer_page, shop["buyer"].email)
+        posts = []
+        buyer_page.on("request", lambda request: posts.append(request.url) if request.method == "POST" else None)
+    
+        def attempt(page, selector, expected, accept):
+            messages = []
+    
+            def handle(dialog):
+                messages.append((dialog.type, dialog.message))
+                dialog.accept() if accept else dialog.dismiss()
+    
+            page.once("dialog", handle)
+            before = len(posts)
+            page.click(selector)
+            page.wait_for_load_state()
+            assert messages and messages[0][0] == "confirm" and all(part in messages[0][1] for part in expected), messages
+            return len(posts) - before
+    
+        def state():
+            return (list(Order.objects.order_by("id").values_list("status", flat=True)), OrderStatusHistory.objects.count(),
+                    CartItem.objects.count(), stock_of(catalog["mug_blue"]), stock_of(catalog["board_l"]))
+    
+        buyer_page.goto(buyer_page.mc_base + "/cart/")
+        before = state()
+        assert attempt(buyer_page, "button:has-text('削除')", ["Cutting Board", "削除"], False) == 0 and state() == before
+        buyer_page.goto(buyer_page.mc_base + "/checkout/")
+        buyer_page.fill("#postal-code", "1234567")
+        buyer_page.select_option("#prefecture-code", "13")
+        buyer_page.fill("#address1", "架空1")
+        buyer_page.fill("#phone-number", "0312345678")
+        assert attempt(buyer_page, "button:has-text('注文を確定する')", ["注文を確定"], False) == 0 and state() == before
+        assert buyer_page.input_value("#postal-code") == "1234567"
+        oid = shop["order"]["order_id"]
+        number = shop["order"]["order_number"]
+        buyer_page.goto(buyer_page.mc_base + f"/orders/{oid}/")
+        assert attempt(buyer_page, "button:has-text('キャンセルする')", [number, "キャンセル"], False) == 0
+        assert state() == before
+        staff = pages.new()
+        _login(staff, shop["admin"].email)
+        posts_admin = []
+        staff.on("request", lambda request: posts_admin.append(request.url) if request.method == "POST" else None)
+        shop["api"].post(f"/api/orders/{oid}/payment")
+        before = state()
+        staff.goto(staff.mc_base + f"/admin/orders/{oid}/")
+        for button, words in (("出荷登録", [number, "出荷"]), ("キャンセル", [number, "キャンセル"])):
+            messages = []
+            staff.once("dialog", lambda dialog, box=messages: (box.append(dialog.message), dialog.dismiss()))
+            staff.click(f"button:has-text('{button}')")
+            assert messages and all(word in messages[0] for word in words) and posts_admin == []
+        assert state() == before
+        staff.once("dialog", lambda dialog: dialog.accept())
+        with staff.expect_navigation():
+            staff.click("button:has-text('出荷登録')")
+        messages = []
+        staff.once("dialog", lambda dialog: (messages.append(dialog.message), dialog.dismiss()))
+        staff.click("button:has-text('配達完了登録')")
+        assert messages and number in messages[0] and Order.objects.get(pk=oid).status == "shipped"
+        staff.once("dialog", lambda dialog: dialog.accept())
+        with staff.expect_navigation():
+            staff.click("button:has-text('配達完了登録')")
+        assert Order.objects.get(pk=oid).status == "delivered"
+        buyer_page.goto(buyer_page.mc_base + "/cart/")
+        buyer_page.once("dialog", lambda dialog: dialog.accept())
+        with buyer_page.expect_navigation():
+            buyer_page.click("button:has-text('削除')")
+&gt;       assert CartItem.objects.count() == 0 and pages.external == []
+E       AssertionError: assert (1 == 0)
+E        +  where 1 = count()
+E        +    where count = &lt;django.db.models.manager.Manager object at 0x000001EBF9D49AC0&gt;.count
+E        +      where &lt;django.db.models.manager.Manager object at 0x000001EBF9D49AC0&gt; = &lt;class 'cart.models.CartItem'&gt;.objects
+
+tests\integration\browser\test_it_browser.py:419: AssertionError</failure></testcase><testcase classname="app.tests.integration.browser.test_it_browser" name="test_keyboard_only_purchase_and_shipment_flows[msedge]" time="3.605" /><testcase classname="app.tests.integration.browser.test_it_browser" name="test_repeated_operation_until_completion_is_applied_once[msedge]" time="3.236" /><testcase classname="app.tests.integration.test_it_admin_api" name="test_concurrent_admin_operations_are_serialized" time="0.993" /><testcase classname="app.tests.integration.test_it_auth_api" name="test_concurrent_registration_of_same_email_creates_one_user" time="0.706" /><testcase classname="app.tests.integration.test_it_cart_api" name="test_concurrent_adds_to_same_cart_never_exceed_limit" time="2.224" /><testcase classname="app.tests.integration.test_it_operations" name="test_cli_exit_codes_messages_and_no_web_entry_point" time="3.783" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_concurrent_cancel_restores_stock_once" time="0.605" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_concurrent_payments_and_payment_vs_cancel_are_serialized" time="1.105" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_double_submission_of_same_cart_creates_single_order" time="0.616" /><testcase classname="app.tests.integration.test_it_orders_api" name="test_parallel_orders_never_oversell_ten_trials" time="7.374" /><testcase classname="app.tests.integration.test_it_reset_concurrency" name="test_parallel_reset_with_logged_in_requests_has_no_bad_request_or_server_error" time="6.785" /><testcase classname="app.tests.integration.test_it_reset_concurrency" name="test_queries_during_load_see_either_before_or_after_state" time="5.068" /><testcase classname="app.tests.integration.test_it_reset_concurrency" name="test_requests_of_deleted_requesters_are_authentication_errors" time="8.252" /><testcase classname="app.tests.integration.test_it_reset_concurrency" name="test_screen_session_lost_by_reset_leads_to_login_not_bad_request" time="5.651" /><testcase classname="app.tests.integration.test_it_screens" name="test_repeated_submission_with_same_token_is_processed_once" time="1.443" /><testcase classname="app.tests.integration.test_it_operations" name="test_all_components_start_from_stopped_and_product_list_is_served" time="13.167" /><testcase classname="app.tests.integration.test_it_operations" name="test_test_states_reproduce_only_outside_production_and_settings_follow_environment" time="3.712" /></testsuite></testsuites>

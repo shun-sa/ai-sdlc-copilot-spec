@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "UNIT_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/core/text.py",
+    "requirement_reference": "FR-011",
+    "test_case": "UT-023",
+    "stable_error_type": "int_conversion_digit_limit_500"
+  },
+  "action": "RESOLVED",
+  "cycle": 1,
+  "run_id": "SDD-MC-20261217-001-unit-def002-r4",
+  "validation_result": "reports/loop-control/checks/unit-test-validation.json",
+  "repair": "core/text.py digits_to_int?????????UNIT_TEST round 4 ?PASS?Validator PASS",
+  "impact": "??",
+  "recommended_route": "IMPLEMENTATION"
+}

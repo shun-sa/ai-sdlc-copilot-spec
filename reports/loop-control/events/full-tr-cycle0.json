@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "FULL",
+    "classification": "ENVIRONMENT_ERROR",
+    "artifact": "reports/integration-test/dynamic-security/verification.json",
+    "requirement_reference": "NFR-SC-29",
+    "test_case": "",
+    "stable_error_type": "dast_deployment_fingerprint_nondeterministic"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "SDD-MC-20261217-001-full-tr-0",
+  "validation_result": "reports/loop-control/checks/full-traceability.json",
+  "repair": "",
+  "impact": "TR-FULL-001/002: mc-dast-restorer????????????????inspect_deployment????????????C01????C11???TR-FULL-003: ??round 8?????????",
+  "recommended_route": "INTEGRATION_TEST"
+}

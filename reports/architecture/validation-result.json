@@ -1,0 +1,593 @@
+{
+  "status": "PASS",
+  "audit_scope": "ARCHITECTURE",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "design_manifest_sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce",
+  "errors": [],
+  "coverage": {
+    "FR-001": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-006",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-002": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-004",
+        "TASK-006",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-003": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-004",
+        "TASK-006",
+        "TASK-015"
+      ]
+    },
+    "FR-004": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-004",
+        "TASK-006",
+        "TASK-015"
+      ]
+    },
+    "FR-010": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-007",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-011": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-002",
+        "TASK-003",
+        "TASK-005",
+        "TASK-007",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-012": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-005",
+        "TASK-007",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-020": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-008",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-021": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-008",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-022": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-008",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-023": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-008",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-024": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-008",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-025": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-008",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-026": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-005",
+        "TASK-008",
+        "TASK-010",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-030": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-010",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-031": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-011",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-032": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-002",
+        "TASK-003",
+        "TASK-010",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-033": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-010",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-034": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-012",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-040": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-002",
+        "TASK-003",
+        "TASK-013",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-041": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-002",
+        "TASK-003",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-042": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-043": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-044": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-045": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-003",
+        "TASK-012",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018"
+      ]
+    },
+    "FR-060": {
+      "design_ids": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010"
+      ],
+      "task_ids": [
+        "TASK-001",
+        "TASK-002",
+        "TASK-003",
+        "TASK-007",
+        "TASK-009",
+        "TASK-013",
+        "TASK-015",
+        "TASK-019"
+      ]
+    }
+  },
+  "scope": "STRUCTURE_AND_LINKS; semantic review remains independent"
+}

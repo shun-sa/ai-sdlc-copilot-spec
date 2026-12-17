@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "SDD-MC-20261217-001",
+  "execution_round": 15,
+  "verified_at": "2026-12-17T17:01:54.275587+00:00",
+  "status": "ERROR",
+  "diagnosis_executed": false,
+  "result_source": "NOT_RUN",
+  "case_ids": [
+    "IT-170",
+    "IT-171",
+    "IT-172",
+    "IT-173",
+    "IT-174",
+    "IT-175",
+    "IT-176"
+  ],
+  "errors": [
+    "Dedicated diagnostic data preparation failed; inspect .dast-private/evidence privately"
+  ]
+}

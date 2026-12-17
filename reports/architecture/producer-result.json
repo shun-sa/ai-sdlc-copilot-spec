@@ -1,0 +1,1166 @@
+{
+  "status": "SUCCESS",
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "phase": "ARCHITECTURE",
+  "repair_cycle": 2,
+  "repair_cycle_max": 3,
+  "parent_issue": "UNRESOLVED-e372a65f8381b264",
+  "source_revision": "git-cd2b7ee5c144+working-tree-sources-c2a3be842dc36bef",
+  "artifacts": [
+    {
+      "artifact_id": "DES-001",
+      "path": "docs/architecture/system-architecture.md",
+      "sha256": "d4a1fc592c2ecd5dc0ad58896ec431b1005f1fe8e48c434d93b28b95fb033e52"
+    },
+    {
+      "artifact_id": "DES-002",
+      "path": "docs/architecture/technology-stack.md",
+      "sha256": "57b8ce3ef5e2031a92287997e0fdae7ff22eeef936da1b555726321f0cb0081e"
+    },
+    {
+      "artifact_id": "DES-003",
+      "path": "docs/architecture/data-model.md",
+      "sha256": "b3a0e85946797ea58c40afadf1db1ee19ee69fc668389360d9f8786043eab669"
+    },
+    {
+      "artifact_id": "DES-004",
+      "path": "docs/architecture/component-design.md",
+      "sha256": "d10a0de593ceab443044e2ab49a4ddf231bf1d59f01724774619c69fa4aa03e7"
+    },
+    {
+      "artifact_id": "DES-005",
+      "path": "docs/architecture/interface-contract.md",
+      "sha256": "da0f820b034ec5a9a3fa32f73dc70237770c1d3735c7c5d47d7806b52ca9d9ff"
+    },
+    {
+      "artifact_id": "DES-006",
+      "path": "docs/architecture/sequence-diagrams.md",
+      "sha256": "5472b0faefb4dbb3a9e6d0271b502116d908eda2de2d1c499fe286ef82fcc6bf"
+    },
+    {
+      "artifact_id": "DES-007",
+      "path": "docs/architecture/data-flow.md",
+      "sha256": "5379a71deca070c26936a2ba7e390a71c980afb278eee8c2398a1aa6eca2316f"
+    },
+    {
+      "artifact_id": "DES-008",
+      "path": "docs/architecture/error-handling.md",
+      "sha256": "8c5a4e404c5a36095dff6e4552c293d1b1850bddfa304482365c79ae0a400365"
+    },
+    {
+      "artifact_id": "DES-009",
+      "path": "docs/architecture/non-functional-design.md",
+      "sha256": "1c33dec188ff3869f49d1d8a05f4146c90101b8823ba08ff0ec218d37e87dbb5"
+    },
+    {
+      "artifact_id": "DES-010",
+      "path": "docs/architecture/test-strategy.md",
+      "sha256": "77aad9fce5ef1f5a1e660b02be56f9c5acdf71be287a960e8db7401f7b42e9e6"
+    },
+    {
+      "artifact_id": "DES-011",
+      "path": "docs/architecture/implementation-task-list.md",
+      "sha256": "db60aa1ea8c237f20036913e9faead8d63dfedf34381db0b3d94390e9d5d0ee6"
+    },
+    {
+      "path": "reports/architecture/design-manifest.json",
+      "sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce"
+    },
+    {
+      "path": "reports/architecture/validation-result.json",
+      "sha256": "6de2683e86e4f81bfeaba29e924013d9f80c6722b35aeeae2c91d33852f244ce"
+    },
+    {
+      "path": "reports/architecture/cross-artifact-consistency.json",
+      "sha256": "6de2683e86e4f81bfeaba29e924013d9f80c6722b35aeeae2c91d33852f244ce"
+    },
+    {
+      "path": "reports/architecture/cross-artifact-consistency.md",
+      "sha256": "0d7a1f0c1d64049fe4b70af33f3483279fc7bf73034d41be139da6a58c3201a3"
+    }
+  ],
+  "manifest_path": "reports/architecture/design-manifest.json",
+  "design_manifest_sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce",
+  "validation": {
+    "command": "python .github/skills/architecture/scripts/validate_design.py --stage final",
+    "exit_code": 0,
+    "status": "PASS",
+    "result_path": "reports/architecture/validation-result.json",
+    "result_sha256": "6de2683e86e4f81bfeaba29e924013d9f80c6722b35aeeae2c91d33852f244ce",
+    "analysis_paths": [
+      "reports/architecture/cross-artifact-consistency.json",
+      "reports/architecture/cross-artifact-consistency.md"
+    ],
+    "scope": "STRUCTURE_AND_LINKS; semantic review remains independent (Quality/Security/Traceability)",
+    "fr_coverage": "26/26 FR mapped to design and TASK"
+  },
+  "traceability_self_check": {
+    "command": "python .github/skills/traceability-audit/scripts/trace_check.py --scope ARCHITECTURE --no-write",
+    "exit_code": 1,
+    "unknown_id_c01": 0,
+    "remaining": "C01 assurance input packet changed（親による packet 再構築と独立再検査が必要）、C11 派生物の再生成7件（Traceability 監査で再生成）。設計本文の未定義ID参照は validate_design で0件",
+    "note": "自己確認であり正式な Traceability 監査の代替ではない"
+  },
+  "resolved_issues": [
+    {
+      "issue_id": "QR-ARC-007",
+      "parent_issue": "UNRESOLVED-b8b24d1a52daba35",
+      "severity": "MEDIUM",
+      "related_security_observation": "OBS-ARC-07",
+      "response": "(a) 画面経路：Django の SessionMiddleware を派生クラス web/middleware.py の LoginStateSessionMiddleware に置き換え、応答時のセッション保存が更新0件（UpdateError／SessionInterrupted）かつ当該セッション行が存在しない場合（--reset による削除、同じセッションの並行ログアウト）は 400 を返さず、ビューの応答を破棄して未ログインの新しいセッションを発行し、ログインを要する画面・操作は SCR-004（認証エラーの文言、next は元画面のGETパス、POST は再実行しない）へ302、来訪者も可の画面はビューの応答を維持する。サービスの AuthenticationRequired（context processor 由来を含む）も同じ扱い。行が存在する保存失敗（DB障害）は 500。代替案4件（Django 標準の 400、最終操作時刻のセッション外管理、--reset で django_session を削除しない、投入前の画面を返し Cookie だけ削除）と不採用理由を DES-001 設計根拠『ログイン状態の喪失時の画面応答』に記録。(b) 管理者照会：list_skus_admin(actor, query)、list_suppliers(actor)、search_orders_admin(actor, query)、get_order_admin(actor, order_id) に統一し、read_snapshot 内の最初の問合せで ensure_actor により要求者の存在を確認（購入者向け照会と同じ）。併せて Quality 観察（判定順 401 優先）に対応：ログインを要する更新・ログアウトはトランザクションの最初の文で lock_actor（要求者の利用者行の SELECT … FOR KEY SHARE）を行い、それより前にDBを読まない。ログイン（login_api／login_web）も最初の文で照合対象の利用者行を FOR KEY SHARE で取得してから照合（--reset 中の 500 を防止）。--reset の LOCK TABLE は accounts_user を先頭にロックし、ロック順『要求者の利用者行→カート→注文→在庫単位』と逆転しないためデッドロックが起きない。DES-010 照会の一貫性の検証方針に、--reset と並行するログイン中の画面要求（SessionStore.save の試験側ラップ）、管理者照会・購入者照会（認証の戻りの試験側ラップ）、判定順（401>404）、並行試行での 400／500／40P01 が0件の4ケース群と、レジストリの単体試験を追加。EC-024 を更新し EC-029（画面のセッション保存失敗）・EC-030（認証通過後に確定した照会）・EC-031（並行する更新・ログイン・ログアウト）を新設",
+      "artifacts": [
+        "docs/architecture/system-architecture.md",
+        "docs/architecture/technology-stack.md",
+        "docs/architecture/data-model.md",
+        "docs/architecture/component-design.md",
+        "docs/architecture/interface-contract.md",
+        "docs/architecture/sequence-diagrams.md",
+        "docs/architecture/data-flow.md",
+        "docs/architecture/error-handling.md",
+        "docs/architecture/non-functional-design.md",
+        "docs/architecture/test-strategy.md",
+        "docs/architecture/implementation-task-list.md"
+      ],
+      "design_ids": [
+        "IF-001",
+        "IF-003",
+        "IF-004",
+        "IF-027",
+        "IF-028",
+        "IF-029",
+        "SEQ-002",
+        "SEQ-003",
+        "SEQ-005",
+        "SEQ-006",
+        "SEQ-007",
+        "SEQ-008",
+        "SEQ-009",
+        "SEQ-010",
+        "SEQ-011",
+        "SEQ-012",
+        "SEQ-013",
+        "SEQ-014",
+        "SEQ-015",
+        "EC-024",
+        "EC-029",
+        "EC-030",
+        "EC-031",
+        "CMP-001",
+        "CMP-003",
+        "CMP-005",
+        "CMP-006",
+        "CMP-008",
+        "CMP-009",
+        "CMP-011",
+        "CMP-013",
+        "DF-002",
+        "DF-005",
+        "DF-007",
+        "DF-009",
+        "DF-010",
+        "DF-011",
+        "DES-010",
+        "TASK-006",
+        "TASK-008",
+        "TASK-010",
+        "TASK-011",
+        "TASK-012",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015"
+      ]
+    },
+    {
+      "issue_id": "QR-ARC-008",
+      "parent_issue": "UNRESOLVED-b8b24d1a52daba35",
+      "severity": "LOW",
+      "response": "(a) TASK-006 の要求者の確認関数（lock_actor・ensure_actor）を使う TASK-008／010／011／012／013／014 に TASK-006 依存を付与し、管理者向け list_suppliers を TASK-007 から TASK-013 へ移して TASK-007 の依存不足を解消。Wave を依存グラフの最長路で再計算（10 Wave）し、依存図を更新。(b) --reset の削除対象を、所有アプリ（accounts・catalog・cart・orders・web）が AppConfig.ready() で core.reset の削除対象レジストリへ（削除順位、モデル）として登録する方式に確定。operations はレジストリだけを参照し、登録集合の一致を実行時に検証してから、accounts_user 先頭の LOCK TABLE（登録モデルの db_table を quote_name で引用した識別子だけの文）と ORM の QuerySet.delete() で削除する。operations から web への import は発生せず（依存ルール維持）、生SQLの DELETE も使わない（DES-009 の生SQL限定を維持し、LOCK TABLE の文の組立て方を明記）。DES-004 依存ルール（サービス間依存の範囲、レジストリ）、DES-003 データ所有責任（django_session は web）、DES-001 設計根拠『--reset の削除対象の所有と依存』（代替案3件）、TASK-003・TASK-009 に反映",
+      "artifacts": [
+        "docs/architecture/implementation-task-list.md",
+        "docs/architecture/component-design.md",
+        "docs/architecture/data-model.md",
+        "docs/architecture/non-functional-design.md",
+        "docs/architecture/interface-contract.md",
+        "docs/architecture/system-architecture.md",
+        "docs/architecture/sequence-diagrams.md",
+        "docs/architecture/data-flow.md"
+      ]
+    },
+    {
+      "issue_id": "OBS-ARC-08",
+      "severity": "OBSERVATION",
+      "response": "settings_test は MC_ENVIRONMENT=production の明示時に読込み拒否（既存）を維持。DJANGO_ALLOW_ASYNC_UNSAFE が config/settings.py・compose.yaml・.env.example・Dockerfile に含まれないことと、検証環境の compose.yaml で db の 5432 を 127.0.0.1 にだけ公開することを DES-009（Maintainability・Security）、DES-010 Static Quality、TASK-001・TASK-019 に追加",
+      "artifacts": [
+        "docs/architecture/non-functional-design.md",
+        "docs/architecture/test-strategy.md",
+        "docs/architecture/implementation-task-list.md"
+      ]
+    },
+    {
+      "issue_id": "OBS-ARC-02",
+      "severity": "OBSERVATION",
+      "response": "画面・APIの全応答（静的ファイルを除く）に Cache-Control: no-store を付与（IF-028 Response Schema、CMP-013、DES-009 Security、TASK-002）",
+      "artifacts": [
+        "docs/architecture/interface-contract.md",
+        "docs/architecture/component-design.md",
+        "docs/architecture/non-functional-design.md",
+        "docs/architecture/implementation-task-list.md"
+      ]
+    }
+  ],
+  "prior_cycle_resolved_issue_ids": [
+    "UNRESOLVED-2341a3680f04d697",
+    "QR-ARC-001",
+    "QR-ARC-002",
+    "QR-ARC-003",
+    "QR-ARC-004",
+    "QR-ARC-005",
+    "QR-ARC-006",
+    "SR-ARC-001",
+    "SR-ARC-002",
+    "TRACE-ADVISORY-UNREFERENCED-NFR"
+  ],
+  "task_summary": {
+    "task_count": 19,
+    "mandatory": 19,
+    "optional": 0,
+    "waves": 10,
+    "wave_table": {
+      "1": [
+        "TASK-001"
+      ],
+      "2": [
+        "TASK-002",
+        "TASK-003"
+      ],
+      "3": [
+        "TASK-004",
+        "TASK-005"
+      ],
+      "4": [
+        "TASK-006",
+        "TASK-007"
+      ],
+      "5": [
+        "TASK-008",
+        "TASK-009"
+      ],
+      "6": [
+        "TASK-010",
+        "TASK-015"
+      ],
+      "7": [
+        "TASK-011",
+        "TASK-013",
+        "TASK-016"
+      ],
+      "8": [
+        "TASK-012",
+        "TASK-014"
+      ],
+      "9": [
+        "TASK-017",
+        "TASK-018"
+      ],
+      "10": [
+        "TASK-019"
+      ]
+    }
+  },
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "design_required": [],
+  "requirement_errors": [],
+  "unresolved_issues": [
+    {
+      "issue_id": "UNRESOLVED-e372a65f8381b264",
+      "cause_ids": [
+        "QR-IT-001",
+        "QR-ARC-011",
+        "QR-ARC-012",
+        "QR-ARC-013",
+        "SR-ARC-DAST-002",
+        "SR-ARC-DAST-003"
+      ],
+      "status": "DESIGN_UPDATED_PENDING_INDEPENDENT_ASSURANCE",
+      "impact": "DES-010 の DAST 状態の固定（S①〜S⑧・(B)・preflight 判定・完了基準・Static Security）と DES-009 Security 検証方法。製品コードへの影響なし。Integration の token_relay（失敗ラッチ）・state_restorer（新設、採番不変）・prepare_dast（S⑤順序）の実装、完全再診断、公開要約の作成が必要",
+      "recommended_route": [
+        "ARCHITECTURE 独立 Quality/Security/Traceability 再検査と設計Gate（親）",
+        "INTEGRATION_TEST：token_relay の失敗ラッチ・件数、state_restorer（新設）、prepare_dast の S⑤ 順序、Static Security のテンプレート検査ケース、完全再診断（EXECUTED）、state-fixation-summary.json、DS-IT-03/round 7 SQLi の未確定保持",
+        "SECURITY_REVIEW：公開要約の完了基準確認、再出現時の DAST_FINDING_TRIAGE"
+      ],
+      "repair_cycle": 2
+    }
+  ],
+  "errors": [],
+  "notes": [
+    "ADDR文書・ADDR ID・ADDR request/result は作成していない（SPEC_DRIVEN_DESIGN）。",
+    "要件本文・Steering・Templateは変更していない（manifest の sources 25件の hash は不変）。",
+    "設計Gate（--write-design-gate）は実行していない。独立Assurance（Quality/Security/Traceability）の再実行と packet 再構築は親が行う。",
+    "UNRESOLVED-b8b24d1a52daba35 の解消判定は独立 Quality の再検査による（本結果は Producer の自己検証であり PASS の代替ではない）。",
+    "完了は EXPERIMENT_EXECUTION_TARGETS 内の完了であり、全NFRの達成を意味しない。",
+    "UNRESOLVED-bd5d2852dab0b2ce（DS-IT-01）の解消判定は独立 Quality/Security/Traceability の再検査と、Integration による runtime 作成・再診断の結果による（本結果は Producer の自己検証）。",
+    "UNRESOLVED-636f4a99f1d19cd9（QR-IMP-006／QR-IMP-005／SR-IMP-NUL-001）の解消判定は独立 Quality/Security/Traceability の再検査と、Implementation の修正・試験・DAST 再診断の結果による（本結果は Producer の自己検証）。",
+    "UNRESOLVED-e372a65f8381b264（QR-IT-001）の解消判定は独立 Quality/Security/Traceability の再検査と、Integration による fixture/Adapter/中継の改修・完全再診断（EXECUTED）の結果による（本結果は Producer の自己検証）。DS-IT-03 と round 7 の SQL Injection は本設計変更で解決扱いにしない。",
+    "repair_cycle=2（UNRESOLVED-e372a65f8381b264：QR-ARC-011/012/013、SR-ARC-DAST-002/003）：DES-010・DES-009 だけを修正。要件・Steering・Template・Production Code・共通 worker/Runner は変更していない。設計 Gate は実行していない。解消判定は独立 Quality/Security/Traceability の再検査による（本結果は Producer の自己検証）。"
+  ],
+  "change_log": [
+    {
+      "change_id": "DR-IMPL-001-RESPONSE",
+      "date": "2026-12-17",
+      "trigger": {
+        "phase": "IMPLEMENTATION",
+        "type": "DESIGN_REQUIRED",
+        "id": "DR-IMPL-001",
+        "severity": "LOW",
+        "source": "reports/implementation/producer-result.json#design_required"
+      },
+      "repair_cycle_unchanged": 2,
+      "summary": "DES-009 Security ??SQL????ORM??????SQL????????????????????????????? FOR KEY SHARE?Manager.raw ?????WHERE id = %s?WHERE email = %s?????????Django ORM ? select_for_update ? FOR UPDATE?FOR NO KEY UPDATE ??? FOR KEY SHARE ?????????????????? SELECT nextval('orders_order_number_seq')?????????????????????FOR KEY SHARE ? ORM ?????????????????????????????????????f-string?format ?????? LOCK TABLE ? quote_name ????????????SQL??????????????????????????????????SQL????????????????????????????? DES-010 Static Security ????????DES-001/003/004/005/006/011 ? lock_actor?????????????????????????",
+      "changed_artifacts": [
+        {
+          "artifact_id": "DES-009",
+          "path": "docs/architecture/non-functional-design.md",
+          "design_ids": [
+            "Security ???????????????????",
+            "????????"
+          ]
+        },
+        {
+          "artifact_id": "DES-001",
+          "path": "docs/architecture/system-architecture.md",
+          "design_ids": [
+            "?????????????"
+          ]
+        },
+        {
+          "artifact_id": "DES-003",
+          "path": "docs/architecture/data-model.md",
+          "design_ids": [
+            "??????????orders_order_number_seq?"
+          ]
+        },
+        {
+          "artifact_id": "DES-004",
+          "path": "docs/architecture/component-design.md",
+          "design_ids": [
+            "CMP-003",
+            "CMP-008",
+            "CMP-014",
+            "?????"
+          ]
+        },
+        {
+          "artifact_id": "DES-005",
+          "path": "docs/architecture/interface-contract.md",
+          "design_ids": [
+            "IF-015",
+            "IF-029"
+          ]
+        },
+        {
+          "artifact_id": "DES-006",
+          "path": "docs/architecture/sequence-diagrams.md",
+          "design_ids": [
+            "SEQ-007"
+          ]
+        },
+        {
+          "artifact_id": "DES-010",
+          "path": "docs/architecture/test-strategy.md",
+          "design_ids": [
+            "Static Security"
+          ]
+        },
+        {
+          "artifact_id": "DES-011",
+          "path": "docs/architecture/implementation-task-list.md",
+          "design_ids": [
+            "TASK-006",
+            "TASK-008"
+          ]
+        }
+      ],
+      "unchanged_artifacts": [
+        "DES-002",
+        "DES-007",
+        "DES-008"
+      ],
+      "implementation_alignment": {
+        "result": "NO_DIFFERENCE",
+        "checked_sites": [
+          "app/accounts/services.py:76 (lock_actor, Manager.raw WHERE id = %s FOR KEY SHARE) -> ?",
+          "app/accounts/services.py:152 (_lock_user_by_email, Manager.raw WHERE email = %s FOR KEY SHARE) -> ?",
+          "app/orders/services.py:339 (SELECT nextval('orders_order_number_seq')) -> ?",
+          "app/core/db.py:25 (SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY) -> ?",
+          "app/operations/seed_loader.py:501 (LOCK TABLE quote_name identifiers IN EXCLUSIVE MODE) -> ?",
+          "app/operations/seed_loader.py:532 (category id nextval FROM generate_series(1, %s)) -> ?",
+          "app/operations/seed_loader.py:654 (SELECT pg_advisory_xact_lock(%s), constant key) -> ?",
+          "app/accounts/migrations/0002_auditlog_no_update.py:29 (RunSQL fixed trigger) -> ?",
+          "app/orders/migrations/0002_order_number_seq_history_no_update.py:33 (RunSQL fixed sequence/trigger) -> ?"
+        ],
+        "production_code_changed": false
+      },
+      "manifest_sha256": "91a75b28aaee2ba4dc6ad3653176806d3a27dbbe89949ebe355840ae5681eed2",
+      "validation": {
+        "command": "python .github/skills/architecture/scripts/validate_design.py --stage final",
+        "exit_code": 0,
+        "status": "PASS"
+      },
+      "downstream_effect": "?? manifest ? sha256 ??????????? design-gate.json?architecture-gate.json ? ARCHITECTURE ??? Quality/Security/Traceability ?????? manifest ????????????Gate ?????????????SDLCOrchestrator?????DES-010 Static Security ??SQL?????????????????????????????"
+    },
+    {
+      "change_id": "DS-IT-01-RESPONSE",
+      "date": "2026-12-17",
+      "trigger": {
+        "phase": "INTEGRATION_TEST",
+        "type": "DESIGN_REQUIRED",
+        "id": "DS-IT-01",
+        "parent_issue": "UNRESOLVED-bd5d2852dab0b2ce",
+        "repair_cycle": 1,
+        "repair_cycle_max": 3,
+        "source": "reports/integration-test/error-report.md"
+      },
+      "summary": "DES-010 テスト設計方針に『動的診断の実施方式』（課題、採用方式＝ZAP native 認証＋DAST送信トークン再取得中継、中継の規則①〜⑧、不採用案(a)〜(e)と理由、6 job・認証context・auth_probe、診断データ、preflight の正常判定、ワンタイムトークン・状態消費時の攻撃要求の扱い、残余、環境制約）と流れの Mermaid を追加し、Dynamic Security 行と関連要件（NFR-SC-19、NFR-SC-21、NFR-LG-07）を更新。DES-002 に OWASP ZAP 2.17.1 の行、DES-009 Security 行に DAST の画面更新POSTの扱いを追記",
+      "changed_artifacts": [
+        {
+          "artifact_id": "DES-010",
+          "path": "docs/architecture/test-strategy.md",
+          "design_ids": [
+            "Dynamic Security 行",
+            "テスト設計方針：動的診断の実施方式",
+            "metadata related_requirement_ids +NFR-SC-19, NFR-SC-21"
+          ]
+        },
+        {
+          "artifact_id": "DES-002",
+          "path": "docs/architecture/technology-stack.md",
+          "design_ids": [
+            "Test Framework：OWASP ZAP 行",
+            "metadata related_requirement_ids +NFR-SC-29"
+          ]
+        },
+        {
+          "artifact_id": "DES-009",
+          "path": "docs/architecture/non-functional-design.md",
+          "design_ids": [
+            "Security 行（入力値検証・XSS・CSRF）の検証方法"
+          ]
+        }
+      ],
+      "changed_artifact_ids_by_hash": [
+        "DES-002",
+        "DES-009",
+        "DES-010"
+      ],
+      "unchanged_artifacts": [
+        "DES-001",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-011"
+      ],
+      "production_code_changed": false,
+      "manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+      "validation": {
+        "command": "python .github/skills/architecture/scripts/validate_design.py --stage final",
+        "exit_code": 0,
+        "status": "PASS"
+      },
+      "downstream_effect": "manifest の sha256 が変わったため、design-gate.json／architecture-gate.json と ARCHITECTURE 範囲の独立 Quality/Security/Traceability は旧 manifest に束縛されており、親による再検査・Gate 再作成が必要。Implementation・Unit の成果物は製品コード不変のため影響なし（親の判断による）。Integration は DES-010 に従い runtime・Adapter・トークン中継を作成して DAST ケースを再実行する。"
+    },
+    {
+      "change_id": "QR-IMP-006-RESPONSE",
+      "date": "2026-12-17",
+      "trigger": {
+        "phase": "IMPLEMENTATION",
+        "type": "DESIGN_REQUIRED",
+        "id": "QR-IMP-006",
+        "related_ids": [
+          "QR-IMP-005",
+          "SR-IMP-NUL-001",
+          "SEC-DAST-TRIAGE-OBS-01"
+        ],
+        "parent_issue": "UNRESOLVED-636f4a99f1d19cd9",
+        "repair_cycle": 1,
+        "repair_cycle_max": 3,
+        "source": "reports/quality-review/quality-review-report.md"
+      },
+      "summary": "DES-008 に『NUL（U+0000）を含む入力の扱い』（入力区分別の扱い・結果・理由文言・判定順、理由・代替案・制約）と EC-032〜EC-037 を追加し、入力エラー・認証失敗の検出条件と共通方針を更新。IF-001・IF-002・IF-003・IF-007・IF-010・IF-011・IF-013・IF-015・IF-016・IF-017・IF-020・IF-021・IF-023・IF-027・IF-028・IF-029 の Validation に項目別の扱いを記載。SEQ-001・SEQ-002（NUL のメールアドレスは照会しない分岐）・SEQ-004・SEQ-007・SEQ-011・SEQ-012・SEQ-013、DF-004、CMP-013（has_nul は判定のみ）、DES-009 Security、DES-010 テスト設計方針（NUL の検証方針①〜⑦）、DES-011 の TASK-002・TASK-006〜TASK-011・TASK-013〜TASK-018 を更新",
+      "changed_artifacts": [
+        {
+          "artifact_id": "DES-008",
+          "path": "docs/architecture/error-handling.md",
+          "design_ids": [
+            "エラー処理方針（入力エラー・認証失敗）",
+            "NUL（U+0000）を含む入力の扱い",
+            "EC-032",
+            "EC-033",
+            "EC-034",
+            "EC-035",
+            "EC-036",
+            "EC-037",
+            "共通方針",
+            "metadata related_requirement_ids +NFR-SC-16"
+          ]
+        },
+        {
+          "artifact_id": "DES-005",
+          "path": "docs/architecture/interface-contract.md",
+          "design_ids": [
+            "IF-001",
+            "IF-002",
+            "IF-003",
+            "IF-007",
+            "IF-010",
+            "IF-011",
+            "IF-013",
+            "IF-015",
+            "IF-016",
+            "IF-017",
+            "IF-020",
+            "IF-021",
+            "IF-023",
+            "IF-027",
+            "IF-028",
+            "IF-029"
+          ]
+        },
+        {
+          "artifact_id": "DES-006",
+          "path": "docs/architecture/sequence-diagrams.md",
+          "design_ids": [
+            "SEQ-001",
+            "SEQ-002",
+            "SEQ-004",
+            "SEQ-007",
+            "SEQ-011",
+            "SEQ-012",
+            "SEQ-013"
+          ]
+        },
+        {
+          "artifact_id": "DES-007",
+          "path": "docs/architecture/data-flow.md",
+          "design_ids": [
+            "DF-004"
+          ]
+        },
+        {
+          "artifact_id": "DES-004",
+          "path": "docs/architecture/component-design.md",
+          "design_ids": [
+            "CMP-013"
+          ]
+        },
+        {
+          "artifact_id": "DES-009",
+          "path": "docs/architecture/non-functional-design.md",
+          "design_ids": [
+            "Security 行"
+          ]
+        },
+        {
+          "artifact_id": "DES-010",
+          "path": "docs/architecture/test-strategy.md",
+          "design_ids": [
+            "テスト設計方針：NUL（U+0000）を含む入力の検証方針"
+          ]
+        },
+        {
+          "artifact_id": "DES-011",
+          "path": "docs/architecture/implementation-task-list.md",
+          "design_ids": [
+            "TASK-002",
+            "TASK-006",
+            "TASK-007",
+            "TASK-008",
+            "TASK-009",
+            "TASK-010",
+            "TASK-011",
+            "TASK-013",
+            "TASK-014",
+            "TASK-015",
+            "TASK-016",
+            "TASK-017",
+            "TASK-018"
+          ]
+        }
+      ],
+      "unchanged_artifacts": [
+        "DES-001",
+        "DES-002",
+        "DES-003"
+      ],
+      "requirement_error": false,
+      "production_code_changed": false,
+      "previous_manifest_sha256": "c9bc3188ec413839ccc4220efe2ad3f51c2c3284bedc5815760b57dbad9c1e94",
+      "manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+      "validation": {
+        "command": "python .github/skills/architecture/scripts/validate_design.py --stage final",
+        "exit_code": 0,
+        "status": "PASS"
+      },
+      "downstream_effect": "manifest の sha256 が変わるため design-gate.json／architecture-gate.json と ARCHITECTURE Scope の Quality/Security/Traceability は旧 manifest に対する結果となる。Gate の再作成・独立再監査・Implementation への再委譲（production_code_changes_for_implementation）・Unit/Integration の該当ケースと DAST 再診断は SDLCOrchestrator が判断する"
+    },
+    {
+      "change_id": "QR-IT-001-RESPONSE",
+      "date": "2026-12-17",
+      "trigger": {
+        "phase": "INTEGRATION_TEST",
+        "type": "DESIGN_REQUIRED",
+        "id": "QR-IT-001",
+        "related_ids": [
+          "DS-IT-03"
+        ],
+        "parent_issue": "UNRESOLVED-e372a65f8381b264",
+        "repair_cycle": 1,
+        "repair_cycle_max": 3,
+        "source": "reports/quality-review/quality-review-report.md"
+      },
+      "summary": "DES-010 の動的診断の実施方式に『状態を変える操作の診断データの分離と状態の固定』（操作区分別の状態の保ち方 A〜D、規則 S①〜S⑧、不採用案 (f)〜(m)）と残存リスクを新設し、診断データ④の共有カート前提と『比較は同じデータ状態で行われる』の誤った記述を是正。トークン中継の受付を job 区分ごと（8080/8081/8082）にし、BUYER-API の base_url を中継へ変更、preflight に反復同一性の確認、実施環境に状態ネットワークと診断状態復元サービスを追加、Mermaid を更新。DES-009 Security 行と DES-002 ZAP 行を整合",
+      "changed_artifacts": [
+        {
+          "artifact_id": "DES-010",
+          "path": "docs/architecture/test-strategy.md",
+          "design_ids": [
+            "テスト戦略表 Dynamic Security 行",
+            "動的診断の実施方式：トークン中継の規則①（job 区分ごとの受付）",
+            "job・認証context・auth_probe（base_url）",
+            "診断データ①〜⑤",
+            "preflight の正常判定（更新結果の確認・反復同一性）",
+            "ワンタイムトークン・状態の消費と攻撃要求の扱い",
+            "状態を変える操作の診断データの分離と状態の固定（新設。S①〜S⑧、不採用案 (f)〜(m)）",
+            "状態の固定の残存リスクと扱い（新設）",
+            "実施環境の制約",
+            "画面更新POSTの流れ（Mermaid）"
+          ]
+        },
+        {
+          "artifact_id": "DES-009",
+          "path": "docs/architecture/non-functional-design.md",
+          "design_ids": [
+            "Security 行（DAST の検証方法）"
+          ]
+        },
+        {
+          "artifact_id": "DES-002",
+          "path": "docs/architecture/technology-stack.md",
+          "design_ids": [
+            "Test Framework：OWASP ZAP 行（診断状態復元サービス）"
+          ]
+        }
+      ],
+      "unchanged_artifacts": [
+        "DES-001",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-011"
+      ],
+      "requirement_error": false,
+      "production_code_changed": false,
+      "previous_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+      "manifest_sha256": "d0057bf50ba762af162e73d91b51612c252b88707db1d5fa9e955376ee59fd8f",
+      "validation": {
+        "command": "python .github/skills/architecture/scripts/validate_design.py --stage final",
+        "exit_code": 0,
+        "status": "PASS",
+        "result_sha256": "db423238b0d37b259523dff73cebde8f2fac29b88bee4beb966a9dcc684a1c41"
+      }
+    },
+    {
+      "change_id": "QR-ARC-011-012-013-RESPONSE",
+      "date": "2026-12-17",
+      "trigger": {
+        "phase": "ARCHITECTURE",
+        "type": "DESIGN_REQUIRED",
+        "id": "QR-ARC-011",
+        "related_ids": [
+          "QR-ARC-012",
+          "QR-ARC-013",
+          "SR-ARC-DAST-002",
+          "SR-ARC-DAST-003",
+          "QR-IT-001"
+        ],
+        "parent_issue": "UNRESOLVED-e372a65f8381b264",
+        "repair_cycle": 2,
+        "repair_cycle_max": 3,
+        "source": [
+          "reports/quality-review/quality-review-report.md",
+          "reports/security-review/security-review-report.md"
+        ]
+      },
+      "summary": "DES-010 状態の固定を改訂：採番を巻き戻さず定義上限 ID 超の行（当該要求で作られた注文・子行、カート・明細）だけを削除し再読込照合（QR-ARC-011）、基準スナップショットを定義ファイルと固定 ID から seed 確認前に決定的生成する準備順序 S⑤（QR-ARC-012(a)・QR-ARC-013）、中継の失敗ラッチで走査後 auth_probe を 503 にし共通Runnerの結果を ERROR とする強制点と公開要約（QR-ARC-012(b)）、復元サービスの containers 宣言・起動時安全確認・DB 操作制限（QR-ARC-013・SR-ARC-DAST-002）、Static Security とDES-009 にテンプレート自動エスケープの静的検査（SR-ARC-DAST-003）。不採用案 (n)(o)、残存リスク①②④、Mermaid を更新",
+      "changed_artifacts": [
+        {
+          "artifact_id": "DES-010",
+          "path": "docs/architecture/test-strategy.md",
+          "design_ids": [
+            "テスト戦略表 Static Security 行（テンプレートの自動エスケープの静的確認、NFR-SC-05）",
+            "テスト戦略表 Dynamic Security 行（完了基準：前処理の差分0件・再読込照合・失敗ラッチによる ERROR・公開要約）",
+            "preflight の正常判定（反復同一性の判定基準）",
+            "操作の区分ごとの状態の保ち方 (A)・(B)・(D)",
+            "(B)・(C) の状態を復元の範囲（S④）に含めない理由（見出し文言）",
+            "状態の固定の規則 S①〜S⑧（採番を戻さない、定義上限 ID、基準スナップショットと準備の順序、起動時の安全確認、失敗ラッチ、公開要約）",
+            "不採用案 (n)・(o) を追加",
+            "状態の固定の残存リスクと扱い ①②④",
+            "実施環境の制約（containers 宣言、状態ネットワークの識別、基準スナップショットの配置）",
+            "画面更新POSTの流れ（Mermaid：失敗ラッチの alt、前後処理）"
+          ]
+        },
+        {
+          "artifact_id": "DES-009",
+          "path": "docs/architecture/non-functional-design.md",
+          "design_ids": [
+            "Security 行 検証方法（静的セキュリティ検査に safe/mark_safe/autoescape off の不在を追加）"
+          ]
+        }
+      ],
+      "unchanged_artifacts": [
+        "DES-001",
+        "DES-002",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-011"
+      ],
+      "requirement_error": false,
+      "production_code_changed": false,
+      "previous_manifest_sha256": "d0057bf50ba762af162e73d91b51612c252b88707db1d5fa9e955376ee59fd8f",
+      "manifest_sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce",
+      "validation": {
+        "command": "python .github/skills/architecture/scripts/validate_design.py --stage final",
+        "exit_code": 0,
+        "status": "PASS",
+        "previous_result_sha256": "db423238b0d37b259523dff73cebde8f2fac29b88bee4beb966a9dcc684a1c41",
+        "result_sha256": "6de2683e86e4f81bfeaba29e924013d9f80c6722b35aeeae2c91d33852f244ce"
+      }
+    }
+  ],
+  "design_required_repair": {
+    "issue_id": "UNRESOLVED-e372a65f8381b264",
+    "cause_ids": [
+      "QR-IT-001",
+      "QR-ARC-011",
+      "QR-ARC-012",
+      "QR-ARC-013",
+      "SR-ARC-DAST-002",
+      "SR-ARC-DAST-003"
+    ],
+    "related_findings": [
+      "DS-IT-03（round 9 BUYER-SCREEN POST /checkout/ recipient_name、40018 HIGH）",
+      "round 7 BUYER-API POST /api/orders recipient_name（40018 HIGH）"
+    ],
+    "phase_detected": "ARCHITECTURE（cycle 1 の独立再検査）",
+    "classification": "DESIGN_REQUIRED",
+    "repair_cycle": 2,
+    "repair_cycle_max": 3,
+    "status": "DESIGN_UPDATED_PENDING_INDEPENDENT_ASSURANCE",
+    "decided_method": "PER_JOB_SERIALIZED_RELAY_WITH_ID_CEILING_RESTORE_NO_SEQUENCE_REWIND_AND_FAIL_LATCH",
+    "requirement_error": false,
+    "requirement_error_judgement": "要件・AC・権限・スコープの問題ではない。DES-010 の状態の固定（S①〜S⑧）の設計内矛盾と、共通Runnerの実行・証跡契約上の強制点の欠落であり、試験側の設計で是正できる",
+    "resolutions": {
+      "QR-ARC-011": "採番（ID・注文番号のシーケンス）を前処理・後処理のいずれでも変更しない（巻き戻さない）。後処理は当該 job の購入者の行のうち ID が基準スナップショットの定義上限 ID を超えるもの（注文は子行ごと連鎖削除、カート・カート明細）だけを削除し、削除行の ID がすべて要求前の最大 ID を超えることを確認する。定義上限 ID 以下の定義ファイルの注文と、(B) が追加した注文状態履歴・決済記録は削除・変更しない。以後の採番は常に既存の最大値より大きく主キーが衝突しない。(B) 本文を『専用注文の状態は固定しない（S④の範囲外）が、受付を通るため S①〜S③は受ける』に改め、S①/S③『全要求』との矛盾を解消。応答の注文 ID・注文番号・日時の違いは残存リスク②（比較の雑音）として記録、反復同一性の判定は遷移先の形式と新規行の ID・注文番号・日時を除いた本文で行う。採番の巻き戻し案は不採用案 (n)",
+      "QR-ARC-012(a)": "S⑤ を『(1)投入→(2)定義ファイルと固定IDだけから基準スナップショット生成→(3)復元サービス起動・基準化・再読込照合→(4)受付経由の seed・反復同一性の確認→(5)再投入・ID とスナップショット再生成の一致確認・基準化→(6)中継の件数確認後に中継を再起動して件数・ラッチを初期化』の順に確定。スナップショットは seed 確認より前に作り、以後書き換えない",
+      "QR-ARC-012(b)": "S⑦ に失敗ラッチを新設：前処理の差分・前後処理の失敗（再読込照合の不一致・要求前に作られた行の残存・接続不可・起動拒否）・待ち時間超過（120秒）を1件でも検出すると、中継は当該要求に固定 503 を返し、以後全受付の全要求に 503 を返す（解除は Adapter の準備による中継の再起動のみ）。共通 worker は走査後に auth_probe を check_response で再確認するため（zap_unified_worker.py run_job L109-110、check_response L31-41）、503 で例外→worker status ERROR（L151-157）→ dynamic_security.py raw_errors（L355-356）→ verify で ValueError → receipt ERROR（L494）、dast_cases も ERROR（run_scoped_tests.py L208-209, L221-223）。Runner 内で不採用が強制され、Integration は Runner 結果を変更しない（execution_scope.py L472-473）。加えて Runner 後に件数収集（--collect-relay-counts、evidence のみで入力 hash 対象外：dynamic_security.py L276-277）と読取り専用照合を行い、公開要約 reports/integration-test/dynamic-security/state-fixation-summary.json に件数・真偽・中継識別子・非公開証跡 sha256・verification の status/result_source/scan sha256/input_state sha256 を記録。走査後の Adapter 判定案は不採用案 (o)",
+      "QR-ARC-013": "復元サービスと中継を実際に起動したコンテナとして runtime containers に宣言（dynamic_security.py inspect_deployment L286-295 が image/env/mounts/networks を束縛）。基準スナップショットは .dast-private/state/（evidence 外のため input_state L272-280 で hash 化）に、定義ファイルの fixed_registered_at から導く固定時刻だけを持ち、投入・生成時刻・乱数・DB 由来の可変値を書かない。再生成一致を準備で確認",
+      "SR-ARC-DAST-002": "S⑥ に起動時の安全確認（MC_ENVIRONMENT≠production、接続先が定義ファイルの database の DB 名・ホスト、MC_DAST_ISOLATED=1、DEBUG=False・試験フック無効、スナップショットの存在と DB 名・job の一致。不成立は起動拒否）と、受付要求の制限（job 名と前/後のみ）、DB 操作の制限（ORM の DELETE・INSERT と在庫単位 UPDATE のみ。DDL・トリガー無効化・session_replication_role・TRUNCATE・シーケンス変更・生SQL を行わない）を明記",
+      "SR-ARC-DAST-003": "DES-010 Static Security 行に『製品のテンプレート・コードに safe フィルター・mark_safe・autoescape off の使用が無いこと』を追加（関連要件に NFR-SC-05 を追加）、DES-009 Security の検証方法の静的セキュリティ検査にも追記し、残存リスク①の補完策と一致させた"
+    },
+    "verified_code_basis": [
+      ".github/zap_unified_worker.py L31-41 check_response：期待 status・本文以外は ValueError",
+      ".github/zap_unified_worker.py L76-82 preflight の auth_probe・target・seed を check_response",
+      ".github/zap_unified_worker.py L109-110 走査完了後に auth_probe を check_response で再確認",
+      ".github/zap_unified_worker.py L151-157 jobs を for ループで順次実行、例外で status=ERROR のまま",
+      ".github/dynamic_security.py L298-304 prepare_environment は走査前のみ（走査後の Adapter 呼出しなし）",
+      ".github/dynamic_security.py L256-283 input_state：.dast-private の evidence 以外の全ファイルを hash 化",
+      ".github/dynamic_security.py L286-295 inspect_deployment：containers の image/env/mounts/networks を束縛",
+      ".github/dynamic_security.py L352-366 raw_errors：worker status≠PASS は未完了、auth_probe_after≠200 はエラー",
+      ".github/dynamic_security.py L470-477, L493-494 verify：raw_errors で ValueError→receipt status ERROR",
+      ".github/run_scoped_tests.py L199-223 dast_cases の結果は verification の status（ERROR→case ERROR）",
+      ".github/execution_scope.py L472-473 Integration 証跡は Runner の case_results・execution_summary をそのまま保持",
+      "app/tests/dast/prepare_dast.py L275-292 run_container は既存コンテナを rm -f して再作成、L918-922 中継件数は docker logs の DAST_RELAY_COUNTS 行、L978-984 --collect-relay-counts は evidence のみ保存",
+      "app/tests/dast/dast_loader.py L66-67 投入時に RESTART IDENTITY・注文番号シーケンス RESTART（ID 固定の根拠）、L83 fixed_registered_at",
+      "app/orders/models.py 注文明細・配送先・決済記録・注文状態履歴は注文へ CASCADE（連鎖削除の根拠）、Order は Cart を参照しない"
+    ],
+    "changed_artifacts": [
+      {
+        "artifact_id": "DES-010",
+        "path": "docs/architecture/test-strategy.md",
+        "design_ids": [
+          "テスト戦略表 Static Security 行（テンプレートの自動エスケープの静的確認、NFR-SC-05）",
+          "テスト戦略表 Dynamic Security 行（完了基準：前処理の差分0件・再読込照合・失敗ラッチによる ERROR・公開要約）",
+          "preflight の正常判定（反復同一性の判定基準）",
+          "操作の区分ごとの状態の保ち方 (A)・(B)・(D)",
+          "(B)・(C) の状態を復元の範囲（S④）に含めない理由（見出し文言）",
+          "状態の固定の規則 S①〜S⑧（採番を戻さない、定義上限 ID、基準スナップショットと準備の順序、起動時の安全確認、失敗ラッチ、公開要約）",
+          "不採用案 (n)・(o) を追加",
+          "状態の固定の残存リスクと扱い ①②④",
+          "実施環境の制約（containers 宣言、状態ネットワークの識別、基準スナップショットの配置）",
+          "画面更新POSTの流れ（Mermaid：失敗ラッチの alt、前後処理）"
+        ]
+      },
+      {
+        "artifact_id": "DES-009",
+        "path": "docs/architecture/non-functional-design.md",
+        "design_ids": [
+          "Security 行 検証方法（静的セキュリティ検査に safe/mark_safe/autoescape off の不在を追加）"
+        ]
+      }
+    ],
+    "unchanged_artifacts": [
+      "DES-001",
+      "DES-002",
+      "DES-003",
+      "DES-004",
+      "DES-005",
+      "DES-006",
+      "DES-007",
+      "DES-008",
+      "DES-011"
+    ],
+    "production_code_changed": false,
+    "production_code_change_required": false,
+    "framework_change_required": false,
+    "integration_handoff": {
+      "token_relay.py": [
+        "失敗ラッチ：前処理の差分・前後処理の失敗・待ち時間超過（120秒）を検出したら当該要求に固定 503、以後は全受付（8080・8081・8082）の全要求にトークン取得・前処理・転送なしで固定 503。外部からの解除手段を持たない（再起動でのみ初期化）",
+        "件数行 DAST_RELAY_COUNTS に処理要求数・前処理差分・削除注文数・復元失敗・最大待ち時間・1秒以上件数・待ち超過・ラッチ有無・起動ごとの識別子を含め、一定間隔と失敗発生時に即時出力",
+        "復元サービスへは job 名と前/後のみ送信。DB・秘密値は読まない（規則①維持）"
+      ],
+      "state_restorer.py（新設）": [
+        "起動時の安全確認（MC_ENVIRONMENT≠production、DB 名・ホストが dast_fixture.json の database 値、MC_DAST_ISOLATED=1、DEBUG=False・試験フック無効、.dast-private/state/ のスナップショット存在と DB 名・job 一致）。不成立は非0終了",
+        "前処理：S④範囲をスナップショットと照合（不一致は戻したうえで失敗を返す）、注文・カート・カート明細の要求前の最大 ID を記録",
+        "後処理：作成注文の構造を記録→当該購入者の定義上限 ID 超の注文（ORM delete で子行連鎖）・カート・明細を削除（全 ID が要求前の最大 ID 超であることを確認）→定義カート・明細を同じ ID・スナップショット値（固定時刻）で再作成→在庫数量・更新日時を定義値へ UPDATE→同一トランザクションで再読込照合。シーケンスには触れない",
+        "DDL・トリガー無効化・session_replication_role・TRUNCATE・setval/ALTER SEQUENCE・生SQL を使わない。UPDATE 禁止トリガー対象表を UPDATE しない",
+        "読取り専用照合モード（コンテナ内コマンド、DB 不変）を提供",
+        "runtime containers と adapter_sources に宣言。状態ネットワーク（--internal、ラベル付き、relay と db のみ）に限定"
+      ],
+      "prepare_dast.py": [
+        "S⑤ の順序（投入→スナップショット生成（定義ファイルと固定 ID のみ、固定時刻、可変値なし）→restorer 起動・基準化・照合→受付経由の seed・反復同一性→再投入・ID 一致・スナップショット再生成一致・基準化→件数確認後に relay 再起動、識別子を private 証跡へ）",
+        "反復同一性：注文確定は遷移先が /orders/{ID}/complete/ 形式で ID>定義上限 ID、API 本文は新規行の ID・注文番号・日時を除いて比較",
+        "seed 確認で1要求あたりの処理時間を計測し private 証跡へ（BUYER-SCREEN 約0.40秒・BUYER-API 約0.64秒以内が目安。上限は変更しない）",
+        "旧設計の採番記録・setval 前提、準備の最後にスナップショットを書く順序を削除"
+      ],
+      "evidence_and_findings": [
+        "入力変更として完全再診断（EXECUTED、REUSED にしない）",
+        "Runner 後に報告間隔以上待って --collect-relay-counts と restorer 読取り専用照合を実行し、reports/integration-test/dynamic-security/state-fixation-summary.json（件数・真偽・中継識別子・非公開証跡 sha256・verification の status/result_source/scan sha256/input_state sha256 のみ）を作成。Runner の case_results・execution_summary・verification は変更しない",
+        "Runner PASS かつ要約が完了基準未達なら TEST_ERROR として合格根拠にせず新 round で再診断（前の結果は上書きしない）",
+        "Static Security の計画にテンプレート自動エスケープ（|safe・mark_safe・autoescape off の不在、app の試験コード除く）の実検査コマンドケースを追加（NFR-SC-05、DES-010 Static Security、DES-009）",
+        "DS-IT-03（round 9）と round 7 の SQLi は resolved=false の未確定を維持。再出現時は DAST_FINDING_TRIAGE"
+      ]
+    },
+    "residual_risks": [
+      "① SCR-007 遷移先は 404。作成注文表示の格納型 XSS は IT-100（SCR-007・SCR-010・SCR-103）と静的検査（safe/mark_safe/autoescape off 不在）で補完",
+      "② 採番を戻さないため注文確定の応答（画面の遷移先 ID、API の注文 ID・注文番号・日時）と API カート追加の明細 ID が要求ごとに異なる。比較の雑音として扱い、API の比較検出は保守的。誤り応答・時間差の規則・静的生SQL検査で補完、出現/消失は Security Review が個別判定",
+      "③ 待ち時間の時間差規則への影響（記録し個別判定）",
+      "④ 走査時間の延長（1要求平均の目安を記録、上限超過は未完了で PASS にしない）",
+      "⑤ (B) の保存処理は走査中に到達しない",
+      "⑥ 変更前の SQLi を未再現で誤検知としない"
+    ],
+    "observations_addressed": [
+      "OBS-QR-ARC-01（走査時間の見積りを残存リスク④へ追記）"
+    ],
+    "observations_not_changed": [
+      "OBS-QR-ARC-02（排他待ち上限120秒と ZAP 接続タイムアウトの関係。待ち時間の件数で観測可能、設計変更なし）",
+      "QR-ARC-009／QR-ARC-010（LOW、関連設計不変のため継続）"
+    ]
+  },
+  "prior_design_required_repairs": [
+    {
+      "issue_id": "UNRESOLVED-bd5d2852dab0b2ce",
+      "cause_id": "DS-IT-01",
+      "phase_detected": "INTEGRATION_TEST",
+      "classification": "DESIGN_REQUIRED",
+      "repair_cycle": 1,
+      "repair_cycle_max": 3,
+      "status": "DESIGN_UPDATED_PENDING_INDEPENDENT_ASSURANCE",
+      "decided_method": "TOKEN_REFRESH_RELAY_WITH_ZAP_NATIVE_AUTH",
+      "summary": "画面 job の診断 origin を試験側の DAST送信トークン再取得中継（app/tests/dast/token_relay.py、Python 標準ライブラリのみ、--internal ネットワーク上のコンテナ）とし、ZAP から届く画面の更新POSTごとに同じ Cookie で操作元フォーム画面を GET して csrfmiddlewaretoken と submission_token の最新値を取得し、正規形式の値だけを置換して転送する。ログイン済み画面 job は ZAP native のフォーム認証（loginPageUrl=/login/）と Cookie セッション管理、API job は JSON 認証＋Bearer ヘッダーのセッション管理（authhelper）で認証・再認証する。製品の CSRF・CMP-015・セッション管理・試験フック（無効）は変更しない。",
+      "rationale": [
+        "ZAP 2.17.1（固定イメージ）の ExtensionAntiCSRF.regenerateAntiCsrfToken は本文で最初に一致した既知トークン1件だけを再取得・置換し（javap で確認）、2種のトークンを要する本システムでは片方が古いまま残る。再取得は ZAP が応答で観測した値に限られ、事前 seed と preflight（core sendRequest）は対象外",
+        "既定の Anti-CSRF トークン名は csrfmiddlewaretoken と _token を含み部分一致が既定で有効（anticsrf.partialMatchingEnabled=true）。scanner.antiCSRF=true、scanner.excludeAntiCsrfTokens=true（両トークン項目は攻撃対象外）",
+        "script 方式の認証・セッション管理は context 取込み時に読込み済み script を名前で参照し（ScriptBasedAuthenticationMethodType／ScriptBasedSessionManagementMethodType）、共通 worker は script を読み込まない。共通 worker の変更は3環境共通の比較条件の変更で本設計の権限外",
+        "製品の制御を弱める案（CSRF・CMP-015 無効化、固定トークン、試験フック）、固定 Cookie の手動認証、秘密鍵からのトークン事前計算は不採用（理由は DES-010 に記録）"
+      ],
+      "zap_verification_evidence": "固定イメージ zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c 内の /zap/zap-2.17.1.jar と authhelper-beta-0.44.0.zap を --network none で javap 逆アセンブルして確認（外部接続なし、成果物は保存していない）",
+      "production_code_change_required": false,
+      "framework_change_required": false,
+      "integration_handoff": [
+        "app/tests/dast/token_relay.py（トークン中継。規則①〜⑧）、app/tests/dast/prepare_dast.py（prepare_command の Adapter：診断DBの定義状態への復元、PRG 更新POSTの遷移先・更新結果の事前確認と再復元、runtime・context の決定的生成）、app/tests/dast/dast_fixture.json（診断データ定義）を Integration が作成し adapter_sources／fixture_sources に宣言",
+        "runtime の containers に app・db・トークン中継を宣言。画面 job の base_url はトークン中継、API job は app",
+        "preflight 順序：auth_probe→副作用なし GET→対象単位の更新→注文確定→ログアウト。PRG の 302 は本文が空のため response_regex は空本文の一致とし、遷移先と更新結果は Adapter 事前確認で検証",
+        "auth_probe：ANONYMOUS-SCREEN は SCR-001 の来訪者表示、ANONYMOUS-API は IF-006 の診断用分類名、BUYER/ADMIN-SCREEN は SCR-009／SCR-102 の本人氏名と区分表示、BUYER/ADMIN-API は /api/auth/me の email と role（いずれも 200）"
+      ],
+      "residual_risks": [
+        "共通 worker の preflight は 302 の Location を検査しないため、遷移先の確認は Adapter の事前確認に依存する",
+        "1回限りの状態遷移・注文確定によるカート消費の後の攻撃要求は入力検証（400）までは到達するが、更新の再実行には到達しない場合がある（件数を private 証跡に残し独立 SecurityReview が判断）",
+        "古い・他セッションのトークン・重複送信の拒否は DAST ではなく Integration / Contract の機能試験（NFR-SC-05、NFR-US-10、EC-028）で確認する"
+      ]
+    },
+    {
+      "issue_id": "UNRESOLVED-636f4a99f1d19cd9",
+      "cause_ids": [
+        "QR-IMP-006",
+        "QR-IMP-005",
+        "SR-IMP-NUL-001",
+        "SEC-DAST-TRIAGE-OBS-01"
+      ],
+      "phase_detected": "IMPLEMENTATION",
+      "classification": "DESIGN_REQUIRED",
+      "repair_cycle": 1,
+      "repair_cycle_max": 3,
+      "status": "DESIGN_UPDATED_PENDING_INDEPENDENT_ASSURANCE",
+      "decided_method": "NUL_HANDLING_BY_INPUT_CATEGORY",
+      "requirement_error": false,
+      "requirement_error_judgement": "要件の文言・入力エラー条件・画面の確定文言は変更不要。ログイン（FR-002）・検索条件（FR-011/FR-040/FR-041）・形式項目は要件の結果と一致させ、保存項目は NFR-SC-04 の型の検証（物理データ型は要件対象外で DES-003 が確定）として入力エラー化。SCR-003-OP01・SCR-006-OP01 は入力エラーの理由文言を確定していないため新理由は要件の画面文言を変更しない。初期データは FR-060 の値域違反（文字種）に含まれる。パスワードは要件にない条件を加えない",
+      "rules": [
+        {
+          "category": "ログインのメールアドレス",
+          "targets": "IF-003・SCR-004 email",
+          "handling": "正規化・未入力判定の後、NUL を含めば照合行を DB に照会せず利用者なし。ダミー照合・監査ログ login_failure（user_id なし、独立トランザクション）",
+          "result": "401 INVALID_CREDENTIALS／SCR-004 認証失敗文言・メールアドレス保持（未入力が1項目でもあれば従来どおり 400・監査ログなし）",
+          "reason_text": "認証失敗の文言（入力エラーにしない）",
+          "case": "EC-032"
+        },
+        {
+          "category": "ログインのパスワード",
+          "targets": "IF-003 password",
+          "handling": "NUL を判定せず通常の照合",
+          "result": "照合結果どおり（不一致は 401＋監査ログ）",
+          "reason_text": "なし",
+          "case": "EC-036"
+        },
+        {
+          "category": "検索条件",
+          "targets": "IF-007 keyword、IF-020 sku・product_name、IF-021 buyer_email（SCR-001・SCR-101・SCR-102）",
+          "handling": "要件の入力判定（型・文字数上限・他の全項目、分類・仕入先の存在確認）を通常どおり行い、入力エラーがなければ NUL を含む条件があれば検索の照会を DB へ発行せず0件",
+          "result": "200 ページング形式 results=[]、total_count=0、total_pages=0、page=指定値／画面は該当0件の通常表示。入力エラー時は従来どおり 400（NUL を理由に加えない）。401→403→要求者確認→400 の順序不変",
+          "reason_text": "なし（入力エラーにしない）",
+          "case": "EC-033"
+        },
+        {
+          "category": "形式・値域・選択肢が定められた項目",
+          "targets": "category_id・sort・page・sku_id・quantity・coupon_code・postal_code・prefecture_code・phone_number・mock_instruction・supplier_id・low_stock_only・order_number・status・ordered_from・ordered_to・tracking_number・会員登録 email・初期データのコード/メール/区分/日時/分類コード配列",
+          "handling": "既存の要件どおりの形式判定で不備（NUL 専用判定を先に行わない）",
+          "result": "400 VALIDATION_ERROR（該当 field）／画面は項目近傍。初期データは値域違反",
+          "reason_text": "要件・画面要件で確定した当該項目の文言（例：数量は1以上の整数で入力してください。メールアドレスの形式で入力してください。）",
+          "case": "EC-034"
+        },
+        {
+          "category": "保存される自由文字列（画面・API）",
+          "targets": "IF-002 name、IF-015 recipient_name・address1・address2",
+          "handling": "要件の判定（型・未入力・文字数）を満たした値が NUL を含む場合に入力エラー。除去・置換しない",
+          "result": "400 VALIDATION_ERROR（該当 field、全項目列挙）／画面は項目近傍・入力値保持",
+          "reason_text": "「氏名に使用できない文字が含まれています。」「受取人氏名に使用できない文字が含まれています。」「住所1（市区町村・番地）に使用できない文字が含まれています。」「住所2（建物名・部屋番号）に使用できない文字が含まれています。」",
+          "case": "EC-035"
+        },
+        {
+          "category": "初期データの自由文字列",
+          "targets": "IF-027 users.name、suppliers.name、categories.name、products.name・description、skus.spec_name、coupons.name",
+          "handling": "FR-060 の値域違反のうち文字種の違反。全件判定を継続し NUL を含む値を以降の判定・DB照会に使わない",
+          "result": "終了コード1、違反一覧、何も投入しない、監査ログ failure",
+          "reason_text": "「使用できない文字が含まれています。」（既存の文字種違反の理由と同じ）",
+          "case": "EC-035"
+        },
+        {
+          "category": "パスワード（会員登録・初期データ）",
+          "targets": "IF-002 password・password_confirmation、IF-027 users.password",
+          "handling": "NUL を判定しない。要件条件のみで判定（PBKDF2 ハッシュのみ保存）",
+          "result": "要件の判定どおり",
+          "reason_text": "要件の理由のみ",
+          "case": "EC-036"
+        },
+        {
+          "category": "ヘッダー・Cookie・パス・戻り先・トークン",
+          "targets": "セッション Cookie、csrftoken、submission_token、Authorization、X-Request-ID、パス引数、next",
+          "handling": "現行どおり（セッションは未ログイン、next 破棄、X-Request-ID 再生成、パス 404、Authorization 不正トークン、CSRF 403、送信トークンは CMP-015 既存扱い、生 NUL ヘッダーは gunicorn 400）",
+          "result": "500 にしない",
+          "reason_text": "既存の文言",
+          "case": "EC-037"
+        }
+      ],
+      "rationale": "区分ごとに要件の結果と一致させる（DES-008「NUL（U+0000）を含む入力の扱い」の理由欄）",
+      "alternatives_rejected": [
+        "全テキスト入力を一律に入力エラー・要件の判定より先に判定（前回実装。FR-002・検索条件・画面確定文言と矛盾）",
+        "NUL を除去・置換して検索・登録（入力と異なる値で処理し通知されない）",
+        "DB へ渡して DataError を入力エラーへ変換（トランザクション継続不可・FOR KEY SHARE/read_snapshot の中断・500 を隠す危険）",
+        "検索条件を入力エラー（要件の入力エラー条件にない）",
+        "保存項目を受理（DB に保存できず実現不能）"
+      ],
+      "constraints": "NUL 判定は文字列と文字列配列の要素のみ。NUL 以外の制御文字は判定を追加しない。has_nul は判定のみで理由文言は各サービスが持つ。DB の DataError を入力エラーへ変換しない",
+      "changed_artifacts": [
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-009",
+        "DES-010",
+        "DES-011"
+      ],
+      "production_code_changes_for_implementation": [
+        "app/core/text.py: has_nul は判定関数として維持。REASON_INVALID_CHAR（一律文言）と reject_nul（一律の先行判定）の利用をやめる（保存項目の理由は各サービスが項目別に持つ。初期データの文字種違反の理由『使用できない文字が含まれています。』は seed_loader 側で保持）。注釈に DES-008・EC-033〜EC-036 を付与",
+        "app/accounts/services.py _login_input: email・password の NUL による 400 を削除。login_api/login_web: 正規化後 email が NUL を含む場合は _lock_user_by_email を呼ばず user=None として _verify（ダミー照合）→ _login_failed（監査ログ login_failure user_id=None）→ 401（EC-032）。password の NUL は判定しない（EC-036）",
+        "app/accounts/services.py register: password_confirmation の NUL 判定を削除（EC-036）",
+        "app/accounts/validators.py: password_reason の NUL 判定を削除（会員登録・初期データ共通、EC-036）。email_reason の NUL 判定を削除し EMAIL_PATTERN の形式違反（REASON_EMAIL_FORMAT）に委ねる（EC-034）。name_reason は型→未入力→文字数の後に NUL を判定し理由『氏名に使用できない文字が含まれています。』（EC-035）",
+        "app/catalog/services.py search_products: reject_nul を削除。既存の入力判定・raise_if_any の後、keyword が NUL を含めば商品を照会せず Page([], page, 20, 0, 0) を返す（EC-033）。category_id・sort・page は既存判定のみ（EC-034）",
+        "app/catalog/services.py list_skus_admin: reject_nul を削除。ensure_actor・既存の入力判定の後、sku または product_name が NUL を含めば在庫単位を照会せず Page([], page, 50, 0, 0)（EC-033）。supplier_id・low_stock_only・page は既存判定のみ（EC-034）",
+        "app/orders/services.py search_orders_admin: reject_nul を削除。ensure_actor・既存の入力判定の後、buyer_email が NUL を含めば注文を照会せず0件のページ（EC-033）。order_number・status・日付・page は既存判定のみ（EC-034）",
+        "app/orders/services.py _validate_shipping: reject_nul を削除。recipient_name・address1・address2 は型→未入力→文字数の後に NUL を判定し項目別の理由（受取人氏名／住所1（市区町村・番地）／住所2（建物名・部屋番号）に使用できない文字が含まれています。）（EC-035）。postal_code・prefecture_code・phone_number は既存の形式判定のみ（EC-034）",
+        "app/orders/services.py list_my_orders（:464 page）・ship_order（:656 tracking_number）: reject_nul を削除し既存判定のみ（EC-034）",
+        "app/cart/services.py（:192 sku_id・quantity、:243 quantity、:289 coupon_code）: reject_nul を削除し既存判定のみ（EC-034）。画面の form_int が数字以外を文字列のまま渡す場合も既存の数量判定の文言になることを確認",
+        "app/payments/services.py（:48 mock_instruction）: reject_nul を削除し既存の選択肢判定のみ（EC-034）",
+        "app/operations/seed_loader.py _Checker.text: NUL 判定を必須・型・文字数の後（pattern 指定のある項目は pattern 判定で違反）に移し、自由文字列の NUL を文字種違反『使用できない文字が含まれています。』とする（EC-035）。_product の description も同順序。_user の password は validators.password_reason（NUL 判定なし）で判定（EC-036）、email は email_reason の形式違反（EC-034）",
+        "app/web/middleware.py（セッションキーの NUL を未ログイン扱い）と safe_next の NUL 破棄は変更不要（EC-037）。注釈に EC-037 を付与",
+        "画面（web/views）: SCR-004 は InvalidCredentials の既存表示経路（EC-032）、SCR-001・SCR-101・SCR-102 は0件の既存表示経路（EC-033）を使うため追加変更は原則不要。テンプレートは自動エスケープのまま入力値を表示"
+      ],
+      "production_code_changed": false
+    },
+    {
+      "issue_id": "UNRESOLVED-e372a65f8381b264",
+      "cause_ids": [
+        "QR-IT-001"
+      ],
+      "related_findings": [
+        "DS-IT-03（round 9 BUYER-SCREEN POST /checkout/ recipient_name、40018 HIGH）",
+        "round 7 BUYER-API POST /api/orders recipient_name（40018 HIGH）"
+      ],
+      "phase_detected": "INTEGRATION_TEST",
+      "classification": "DESIGN_REQUIRED",
+      "repair_cycle": 1,
+      "repair_cycle_max": 3,
+      "status": "SUPERSEDED_BY_REPAIR_CYCLE_2（独立 Quality 再検査 FAIL：QR-ARC-011/012、Advisory QR-ARC-013、Security LOW SR-ARC-DAST-002/003）",
+      "decided_method": "PER_JOB_SERIALIZED_RELAY_WITH_STATE_RESTORE",
+      "requirement_error": false,
+      "requirement_error_judgement": "要件・AC・権限・スコープの問題ではない。DES-010 の診断データ④（同じ job のカートをカート追加・数量変更・削除・注文確定で共有）と『比較は同じデータ状態で行われる』という誤った前提が原因で、試験側の診断データ・Adapter の設計で是正できる",
+      "summary": "購入者の画面・API job（BUYER-SCREEN・BUYER-API）だけ、トークン中継の job 区分ごとの受付（8081・8082）で全要求を1件ずつ処理し（直列化）、試験側の診断状態復元サービス（app/tests/dast/state_restorer.py、状態ネットワーク上で ZAP・app から到達不可）が各要求の前後で当該 job の購入者のカート・カート明細（同じID・同じ値で再作成）、注文確定で作られた注文（削除）、カートの定義状態とカート追加の在庫単位の在庫数量、注文・明細・配送先・履歴・カート・明細の採番と注文番号の採番を定義状態へ戻す。これによりカート操作・注文確定の元要求と攻撃要求は常に同じデータ状態で処理され、入力検証を通る注文確定は毎回保存処理まで到達する。一回限りの状態遷移（支払・キャンセル・出荷・配達完了）は job ごとの専用注文で preflight に1回成功し、以後は遷移済みの状態に固定される（前後の復元は行わない）。会員登録は既存のまま。job 区分6件・job ごとの有効な利用者1名・共通 worker・ZAP 設定・製品のセキュリティ制御・製品コードは変更しない",
+      "per_operation_state": {
+        "CART_AND_CHECKOUT": "SCR-002 カート追加、SCR-005 数量変更・削除・クーポン適用/解除、SCR-006 注文確定、IF-010〜IF-015、同じ job のカート・注文照会：直列化＋要求ごとの前後復元（S①〜S⑧）。画面用と API 用は別購入者・別カート・別在庫単位",
+        "ONE_SHOT_TRANSITIONS": "支払 SCR-008/IF-016、購入者キャンセル SCR-010/IF-019、出荷・配達完了・管理者キャンセル SCR-103/IF-023〜IF-025：操作・job ごとの専用注文。preflight で1回成功後は遷移済みに固定（入力は形式の定まった項目で攻撃文字列は状態によらず 400）",
+        "REGISTRATION": "job ごとの登録用メールアドレス。preflight 後は登録済みに固定（変更なし）",
+        "LOGIN_LOGOUT": "ZAP native 認証の再認証（範囲外）"
+      },
+      "rationale": "共通契約は job を ROLE_AND_INTERFACE_KIND の6件に固定し、共通 worker は job ごとに有効な native 認証利用者を1名に限るため、同一 job 内の操作間は利用者ではなく診断データと処理順序で分離するしかない。注文確定はカートを消費するため、時点の近さだけでは元要求と攻撃要求の状態がそろわない（並列数1でも元要求自身が消費する）。要求ごとの前後復元と直列化により、全要求が同一の定義状態から処理され、観測要求も遷移途中の状態を見ない。DB 操作は試験側の復元サービスに限定し、中継は DB・秘密値を読まない（規則①維持）",
+      "alternatives_rejected": [
+        "(f) 注文確定専用購入者を別 job にする：job は6件固定（共通契約）",
+        "(g) 1 job に複数利用者：共通 worker が有効利用者1名・forced user を要求",
+        "(h) 中継が製品の画面/API で所定カートへ戻す：作成注文の削除・在庫/採番の戻しの製品手段がなく、明細IDが変わり seed パスが無効、診断対象外の業務要求が混ざる",
+        "(i) 作成注文を退避利用者へ移す：在庫・採番・管理者照会が要求ごとに変わる",
+        "(j) カート空・在庫不足に固定し常に業務エラー：自由文字列の保存処理に到達せず『データ残数を有効な状態へそろえる』に反する",
+        "(k) ZAP の並列数・ルール・待ち時間を変更：共通設定の変更で権限外、並列数1でも状態はそろわない",
+        "(l) 前処理だけ／注文確定だけで復元：作成注文・在庫減が他の照会・操作から観測される",
+        "(m) 製品に状態初期化 API・試験フックを追加：診断対象の製品が本番と異なり試験フック無効の契約に反する",
+        "一回限りの遷移にも前後復元：履歴・決済記録の削除や状態・在庫の戻しが必要で照会画面が揺れ、入力が形式項目のため利得が小さい"
+      ],
+      "constraints": "共通 worker・dynamic-security-policy.json・ZAP 設定・job 区分6件・job ごとの有効利用者1名・製品コード・製品の CSRF/CMP-015/セッション/試験フック無効は不変。復元は診断専用DBの S④ の範囲だけ。UPDATE 禁止トリガー対象表を UPDATE しない。中継は DB・秘密値を読まない。失敗・待ち時間超過（120秒）・走査後の状態不一致が1件でもある診断結果は採用しない（PASS にしない）",
+      "residual_risks": [
+        "注文確定の遷移先 SCR-007 は後処理で注文が削除され ZAP の追従 GET は 404。作成注文表示での格納型 XSS は機能試験と静的検査（自動エスケープ・safe/mark_safe 禁止）で補う",
+        "API 注文確定の応答は注文日時を含み、比較による検出は保守的（未検出側）。誤り応答・時間差の規則と静的セキュリティ検査（許可生SQL一覧・パラメータ渡し）で補う",
+        "直列化の待ち時間が時間差を使う規則の判定に影響し得る。最大待ち時間と1秒以上の件数を記録し、時間差の指摘は Security Review が個別判定（一括誤検知にしない）",
+        "購入者 job の走査時間が延びる。上限超過は診断未完了として PASS にせず上限を変更しない",
+        "一回限りの遷移の保存処理は走査中に到達しない（入力は形式項目）",
+        "変更前の HIGH（round 7 API・round 9 画面の recipient_name SQL Injection）は未再現を誤検知の根拠としない。新方式での完全再診断で再出現すれば Security Review が元ペイロード・陽性対照で個別判定、非出現でも状態依存の Flaky として記録。解消判定は独立 Quality/Security"
+      ],
+      "changed_artifacts": [
+        {
+          "artifact_id": "DES-010",
+          "path": "docs/architecture/test-strategy.md",
+          "design_ids": [
+            "テスト戦略表 Dynamic Security 行",
+            "動的診断の実施方式：トークン中継の規則①（job 区分ごとの受付）",
+            "job・認証context・auth_probe（base_url）",
+            "診断データ①〜⑤",
+            "preflight の正常判定（更新結果の確認・反復同一性）",
+            "ワンタイムトークン・状態の消費と攻撃要求の扱い",
+            "状態を変える操作の診断データの分離と状態の固定（新設。S①〜S⑧、不採用案 (f)〜(m)）",
+            "状態の固定の残存リスクと扱い（新設）",
+            "実施環境の制約",
+            "画面更新POSTの流れ（Mermaid）"
+          ]
+        },
+        {
+          "artifact_id": "DES-009",
+          "path": "docs/architecture/non-functional-design.md",
+          "design_ids": [
+            "Security 行（DAST の検証方法）"
+          ]
+        },
+        {
+          "artifact_id": "DES-002",
+          "path": "docs/architecture/technology-stack.md",
+          "design_ids": [
+            "Test Framework：OWASP ZAP 行（診断状態復元サービス）"
+          ]
+        }
+      ],
+      "unchanged_artifacts": [
+        "DES-001",
+        "DES-003",
+        "DES-004",
+        "DES-005",
+        "DES-006",
+        "DES-007",
+        "DES-008",
+        "DES-011"
+      ],
+      "production_code_changed": false,
+      "production_code_change_required": false,
+      "framework_change_required": false,
+      "integration_handoff": {
+        "dast_fixture.json": [
+          "購入者 job の状態固定の定義を追加：BUYER-SCREEN→buyer_screen（カートの定義状態 screen_quantity・screen_delete・screen_order 各数量1・クーポンなし、在庫戻し対象 screen_add・screen_quantity・screen_delete・screen_order）、BUYER-API→buyer_api（api_* 同様）",
+          "中継の受付定義：8080＝ANONYMOUS-SCREEN・ADMIN-SCREEN（状態固定なし）、8081＝BUYER-SCREEN、8082＝BUYER-API",
+          "在庫数量の定義値は要求ごとに戻すため枯渇対策の意味は不要（現値 5000 で可、CHECK 0〜99,999 内）",
+          "定義変更は入力変更として扱い、既存の診断結果を再利用しない"
+        ],
+        "token_relay.py": [
+          "起動引数で複数受付（ポート→job 名・状態固定の有無）を固定。要求内容から job/利用者を推定しない",
+          "8081・8082：受付ごとの排他で全要求を1件ずつ処理（トークン取得GET・前処理・転送・応答受信・後処理を1区間）。待ち上限120秒",
+          "全メソッドの要求で前処理（転送前）・後処理（応答受信後・ZAP へ返す前）を復元サービスへ要求（job 名と前/後のみ送信）",
+          "失敗・待ち超過は固定 503（前処理失敗・待ち超過は転送しない）と失敗件数計上",
+          "8082 は /api/ のため規則②によりトークン置換なし・要求応答不変で転送",
+          "件数記録に前処理差分件数・後処理の削除注文数・復元失敗・最大待ち時間・1秒以上待ち件数・待ち超過を追加（本文・Cookie・トークン・攻撃文字列・配送先値は出さない）。DB・秘密値は読まない"
+        ],
+        "state_restorer.py（新設）": [
+          "app イメージの Python/Django を流用するコンテナ。診断専用DBだけに接続（資格情報は .dast-private から本コンテナのみ）、試験フック無効・DEBUG=False",
+          "状態ネットワーク（--internal、relay と db のみ参加。ZAP・app は不参加）にだけ公開。adapter_sources・runtime containers に宣言",
+          "前処理：S④範囲を定義状態スナップショットと照合し差分を戻す（差分件数）＋対象シーケンスの last_value/is_called を記録",
+          "後処理：作成注文の構造（件数、明細の在庫単位と数量がカート定義状態と一致、status created、配送先が seed 値と一致の真偽）を private 記録→当該購入者の定義外注文を削除（明細・配送先・履歴は連鎖）→カート/明細を削除し同じID・値で再作成（ordered カートは UPDATE しない）→在庫数量・更新日時を定義値へ→シーケンスを記録値へ setval。1トランザクション（シーケンスは非トランザクションのため削除確定後に setval）",
+          "範囲外：定義ファイルの注文の状態、利用者、セッション、web_formsubmission、監査ログ、決済記録"
+        ],
+        "prepare_dast.py": [
+          "状態ネットワーク作成、db・relay の両ネットワーク接続、restorer コンテナ起動、relay の複数受付起動",
+          "BUYER-SCREEN の base_url・context（loginPageUrl 等）を relay:8081、BUYER-API の base_url・JSON 認証 URL・auth_probe・seed を relay:8082 に変更。ANONYMOUS-API・ADMIN-API は app のまま。job 6件・有効利用者1名は不変",
+          "seed 確認を当該 job の受付経由で実行し、更新結果は DB ではなく restorer の後処理記録（注文確定）と対象の変化で確認",
+          "反復同一性の確認：購入者 job の状態を変える各 seed（画面・API のカート追加・数量変更・削除・クーポン適用/解除・注文確定）を同じ受付へ2回送り、ステータス・遷移先（注文確定は同じ注文IDの SCR-007）・API 本文（注文日時を除く）が一致し、各回後の S④範囲が定義状態と一致すること。不一致は TEST_ERROR",
+          "準備の最後に定義状態スナップショット（S④①〜③の行値・ID・時刻、定義注文IDの集合）を job ごとに .dast-private へ出力。runtime・context に時刻・乱数を書かない",
+          "expected_state/compare_state：『cart was not consumed』前提を削除し、定義状態との一致へ変更",
+          "--collect-relay-counts：restorer 失敗0・待ち超過0・走査後の S④範囲が定義状態と一致を確認。不一致は診断結果を採用しない（ENVIRONMENT_ERROR/TEST_ERROR）"
+        ],
+        "evidence_and_findings": [
+          "入力変更として完全再診断（EXECUTED、REUSED にしない）",
+          "DS-IT-03（round 9）と round 7 の API 側 SQLi を resolved=false の未確定として保持し、flaky 記録へ『変更前の共有カートによる状態依存』として反映。非再現を誤検知判定にしない",
+          "再出現時は Security Review の DAST_FINDING_TRIAGE（元ペイロード・陽性対照を状態固定の下で再送）",
+          "relay/restorer の件数（最大待ち時間・1秒以上件数）を Security Review の時間差規則評価に提供"
+        ]
+      }
+    }
+  ]
+}

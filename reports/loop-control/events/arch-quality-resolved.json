@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "ARCHITECTURE",
+    "classification": "DESIGN_REQUIRED",
+    "artifact": "docs/architecture/test-strategy.md",
+    "requirement_reference": "FR-060",
+    "test_case": "",
+    "stable_error_type": "design_quality_findings"
+  },
+  "action": "RESOLVED",
+  "cycle": 2,
+  "run_id": "SDD-MC-20261217-001-arch-qr-2",
+  "validation_result": "reports/loop-control/checks/architecture-quality.json",
+  "repair": "cycle2: LoginStateSessionMiddleware??????actor?????lock_actor?EC-029?031?DES-010?????TASK-006??/10 Wave????????????Quality PASS(LOW QR-ARC-009 advisory)",
+  "impact": "??",
+  "recommended_route": "ARCHITECTURE"
+}

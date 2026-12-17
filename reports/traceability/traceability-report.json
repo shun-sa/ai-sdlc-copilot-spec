@@ -1,0 +1,103 @@
+{
+  "version": 3,
+  "status": "PASS",
+  "audit_scope": "FULL",
+  "method": "inline-annotation",
+  "source_baseline_sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce",
+  "trace_map": {
+    "path": "reports/traceability/trace-map.json",
+    "version": 3
+  },
+  "coverage": {
+    "expected_fr_to_implementation": {
+      "covered": 26,
+      "total": 26,
+      "rate": 100.0,
+      "unreachable": []
+    },
+    "requirement_to_addr": {
+      "covered": 0,
+      "total": 0,
+      "rate": null,
+      "status": "EXCLUDED_BY_PROFILE"
+    },
+    "requirement_to_design": {
+      "covered": 184,
+      "total": 184,
+      "rate": 100.0
+    },
+    "requirement_to_implementation": {
+      "covered": 184,
+      "total": 184,
+      "rate": 100.0
+    },
+    "requirement_to_unit_test": {
+      "covered": 68,
+      "total": 184,
+      "rate": 37.0
+    },
+    "requirement_to_integration_test": {
+      "covered": 142,
+      "total": 184,
+      "rate": 77.2
+    }
+  },
+  "expected_fr": [
+    "FR-001",
+    "FR-002",
+    "FR-003",
+    "FR-004",
+    "FR-010",
+    "FR-011",
+    "FR-012",
+    "FR-020",
+    "FR-021",
+    "FR-022",
+    "FR-023",
+    "FR-024",
+    "FR-025",
+    "FR-026",
+    "FR-030",
+    "FR-031",
+    "FR-032",
+    "FR-033",
+    "FR-034",
+    "FR-040",
+    "FR-041",
+    "FR-042",
+    "FR-043",
+    "FR-044",
+    "FR-045",
+    "FR-060"
+  ],
+  "excluded_fr": {},
+  "annotation_stats": {
+    "code": {
+      "files": 116,
+      "annotated_files": 116,
+      "trace_lines": 497,
+      "symbol_annotations": 332
+    },
+    "unit_test": {
+      "files": 17,
+      "annotated_files": 17,
+      "trace_lines": 299,
+      "symbol_annotations": 265
+    },
+    "integration_test": {
+      "files": 17,
+      "annotated_files": 17,
+      "trace_lines": 256,
+      "symbol_annotations": 169
+    }
+  },
+  "issues": [],
+  "workflow_unresolved": [],
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "excluded_checks": {
+    "C02": "EXCLUDED_BY_PROFILE",
+    "C03": "EXCLUDED_BY_PROFILE",
+    "C09": "EXCLUDED_BY_PROFILE"
+  },
+  "design_manifest_sha256": "688fd75659b0296722e131f1d9209570ccc9b9e85fa0e1eb959cbb13ccdd03ce"
+}

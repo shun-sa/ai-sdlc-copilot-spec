@@ -1,0 +1,45 @@
+{
+  "run_id": "SDD-MC-20261217-001",
+  "description": "単体試験の実施対象だけを共通Runnerの明示ノードで実行し、同じ実行を coverage.py の分岐計測で計測する",
+  "commands": [
+    [
+      "C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-copilot-spec\\.venv\\Scripts\\python.exe",
+      "-m",
+      "coverage",
+      "erase",
+      "--rcfile=app/tests/unit/coverage.ini"
+    ],
+    [
+      "C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-copilot-spec\\.venv\\Scripts\\python.exe",
+      "-m",
+      "coverage",
+      "run",
+      "--rcfile=app/tests/unit/coverage.ini",
+      ".github/run_scoped_tests.py",
+      "--repo-root",
+      ".",
+      "--kind",
+      "unit",
+      "--spec",
+      "reports/unit-test/scoped-command-spec.json"
+    ],
+    [
+      "C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-copilot-spec\\.venv\\Scripts\\python.exe",
+      "-m",
+      "coverage",
+      "json",
+      "--rcfile=app/tests/unit/coverage.ini",
+      "-o",
+      "reports/unit-test/coverage.json"
+    ],
+    [
+      "C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-copilot-spec\\.venv\\Scripts\\python.exe",
+      "app/tests/unit/adapter/coverage_summary.py",
+      "reports/unit-test/coverage.json",
+      "reports/unit-test/coverage-summary.json"
+    ]
+  ],
+  "coverage": "reports/unit-test/coverage.json",
+  "junit": "reports/unit-test/junit.xml",
+  "timeout_seconds": 1800
+}

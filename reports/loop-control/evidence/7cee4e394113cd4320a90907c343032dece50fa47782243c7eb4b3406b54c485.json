@@ -1,0 +1,608 @@
+{
+  "status": "SUCCESS",
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "condition_id": "SDD",
+  "phase": "REQUIREMENTS",
+  "repair_round": 2,
+  "summary": "repair cycle 2: 独立Quality ReviewのLOW指摘2件に対応。QR-REQ-003: 本ファイルの repair cycle 1 追記部分（約31フィールド）が非UTF-8書込みで「?」に化けていたため、input-mapping.md・self-check.md・design-handoff.md・NFR本文と同一内容をPython（json.dump, ensure_ascii=False）でUTF-8（BOMなし）に再記入（既存キーは削除なし、「?」の3連続の残数0件）。QR-REQ-004: 非機能要件 v1.6 の14章に NOQ-08（ASM-REQ-12、NFR-SC-13/14 の残存リスク受容）・NOQ-09（ASM-REQ-13、NFR-SC-05・VUL-06 の対策範囲）を既存形式で登録し、冒頭を「NOQ-01〜07 は実装に影響しない、NOQ-08・09 は仮決め内容で実装・試験する」に整合。NFR-SC-14・NFR-SC-05 の根拠にNOQ参照を付記。要求値・ID・ACは不変。チェックリスト v1.8（対象版整合、BLOCKED維持）。execution scope 再生成（NFR出典hashのみ、区分不変）・診断対象再生成（API 24・SCREEN 14）・構造Validator PASS。 [cycle 1] repair cycle 1: 独立Assuranceの指摘4件に対応。QR-REQ-001: UC-002 v1.4 で ALT-01 Step 2 の管理者向け表示にログイン中の氏名を追加し、AC-UC-002-003 Then (b) に管理者の氏名「運営 一郎」の判定を追加（関連Requirement IDにFR-004、Evidenceに表示された氏名を追加）。input-mapping・self-check SC-15・ASM-REQ-10 の記録を訂正。QR-REQ-002: DR-006 の関連FRに FR-011・FR-020・FR-026 を追記（data v1.5）。SR-REQ-001: NFR-SC-14 の根拠に登録済みメールアドレスの判明・試行回数制限なし／アカウントロックなし・管理者MFAなしの組合せによる残存リスクの受容（BCN-02の稼働確認に限る。ASM-REQ-12）を記録し NFR-SC-13 から参照。SR-REQ-002: NFR-SC-05・VUL-06 の他サイトからの要求の対策範囲にログイン前の会員登録・ログインを含め、Bearerヘッダーで認証するWeb APIを対象外とする理由を明記（ASM-REQ-13）。フレームワーク標準のCSRF保護の全POSTフォームへの適用を想定し、方式は設計で確定（DH-07）。新機能・要件IDの追加なし。execution scope を再生成（区分不変、NFR-SC-05の検証方法の記載のみ反映）、診断対象を再生成（API 24・SCREEN 14）。構造Validator PASS。人レビューは未実施のままチェックリストはBLOCKEDを維持。BLOCKEDの未決はなし。 [cycle 0] 準備済みの分割要件・UC・Steering・受領済みPJ指定を棚卸しし、入力対応記録・設計引継ぎ・Agent自己確認・診断対象を作成した。DR主行へ関連FR、SCR主行へ親FRを明記し、FR-004とUI-06の矛盾を仮決め（ASM-REQ-10）で解消した。各文書の未決事項28件に人レビュー未実施のための仮決め（ASM-REQ-01〜09）を記録し状態を確認中とした。FR/NFRの要求内容・数値・AC・IDは変更していない。FR/NFR文書の改訂に伴い試験実施範囲を再生成（区分不変）。人レビューは未実施のままでチェックリストはBLOCKEDを維持（追加の人承認Gateではない）。BLOCKEDの未決はなし。",
+  "artifacts": [
+    {
+      "path": "reports/requirements/input-mapping.md",
+      "sha256": "59a63f9b4896825bffd783262112d95e7dda53dea6cb392b0cf18d7bdb6e809b",
+      "kind": "INPUT_MAPPING"
+    },
+    {
+      "path": "reports/requirements/design-handoff.md",
+      "sha256": "73001673d46e05c8045921b25ce08abef9e2408637f806f5b3cbf0d44e9ef1b3",
+      "kind": "DESIGN_HANDOFF"
+    },
+    {
+      "path": "reports/requirements/self-check.md",
+      "sha256": "f666cd9f5f636f80dd2290a8851648dbf99f957904bd68ac207de6fd6e5f4b55",
+      "kind": "AGENT_SELF_CHECK"
+    },
+    {
+      "path": "reports/requirements/dynamic-security-targets.json",
+      "sha256": "e1c456f83eb9b2aa565f9216b0db56385b1b59ca6a31d61ab5c3cf5f25bd7a78",
+      "kind": "DYNAMIC_SECURITY_TARGETS",
+      "generated_by": "python .github/dynamic_security.py build-targets",
+      "targets": {
+        "API": 24,
+        "SCREEN": 14
+      }
+    },
+    {
+      "path": "reports/requirements/producer-result.json",
+      "kind": "PRODUCER_RESULT"
+    }
+  ],
+  "changed_files": [
+    {
+      "path": "docs/requirements/business_requirements.md",
+      "version": "1.2 -> 1.3",
+      "sha256": "b760fbac108a7547429d2f4f1b2f92187f0e47da7a9530187eb243cba54da9f6",
+      "change": "11章 BOQ-01〜04・06・07 に仮決めを付記（状態 確認中）、表前の空行、改訂履歴"
+    },
+    {
+      "path": "docs/requirements/functional_requirements.md",
+      "version": "1.2 -> 1.3",
+      "sha256": "7163484e372edd1fc302446a7fadd0f03c0685e5094c037b608116c8c280afdc",
+      "change": "12章 FOQ-01 に仮決めを付記（状態 確認中）、改訂履歴。FR本文は変更なし"
+    },
+    {
+      "path": "docs/requirements/non_functional_requirements.md",
+      "version": "1.3 -> 1.6",
+      "sha256": "21d4b57111229047c21ab9197e25d34082680b1c18d589bc855ca7c4dece73cf",
+      "change": "14章 NOQ-01〜07 に仮決めを付記（状態 確認中）、改訂履歴表の分断修正。NFR本文・目標値は変更なし。[cycle 1] v1.5: NFR-SC-14 の根拠に残存リスクの受容（ASM-REQ-12）を記録し NFR-SC-13 から参照。NFR-SC-05・VUL-06 の他サイトからの要求の対策範囲にログイン前の会員登録・ログインを含め、Web API を対象外とする理由を明記（ASM-REQ-13）。[cycle 2] v1.6: 14章に NOQ-08（ASM-REQ-12）・NOQ-09（ASM-REQ-13）を登録、14章冒頭を実装範囲に影響する未決事項の扱いと整合、NFR-SC-14・NFR-SC-05 の根拠に NOQ 参照を付記（QR-REQ-004。要求値・ID・AC 不変）"
+    },
+    {
+      "path": "docs/requirements/data_requirements.md",
+      "version": "1.3 -> 1.5",
+      "sha256": "0f363728a8ee1251a952ad68b4173b68725993702a655a68a0c92d0736a30db2",
+      "change": "2.1 DR-001〜DR-015 の意味・説明に関連FRを明記、12章 DOQ-01〜03 に仮決め、改訂履歴。[cycle 1] v1.5: DR-006 の関連FRに FR-011・FR-020・FR-026 を追記"
+    },
+    {
+      "path": "docs/requirements/external_interface_requirements.md",
+      "version": "1.3 -> 1.4",
+      "sha256": "94df203a372d201d5025efaca4e6d57e5a9f373d7a845250f7e7de99c0441420",
+      "change": "9章 XOQ-01〜06 に仮決め、表前の空行、改訂履歴"
+    },
+    {
+      "path": "docs/requirements/ui_report_requirements.md",
+      "version": "1.2 -> 1.3",
+      "sha256": "2acca86cff905dfabd9f2a65dd3f69516145ba1e9af62a9fb9bbe73bca1e0d67",
+      "change": "3章 SCR主行の利用目的に親FR（SCR-901は理由）、UI-05/UI-06にFR-003・FR-004対応、UI-06に管理者の氏名表示（ASM-REQ-10）、10章 SOQ-01〜05 に仮決め、改訂履歴"
+    },
+    {
+      "path": "docs/requirements/requirements_quality_checklist.md",
+      "version": "1.5 -> 1.8",
+      "sha256": "2b8762c0ede9596608ba71114d3e82f688067b1cfba0adc390a203c6807b063c",
+      "change": "対象版を更新、自己確認の別記録先を明記、改訂履歴表の分断修正。人レビュー未実施・BLOCKEDを維持。[cycle 1] v1.7: レビュー対象版を非機能要件1.5・データ要件1.5・UC-002 1.4へ整合、BLOCKEDを維持。[cycle 2] v1.8: レビュー対象版を非機能要件1.6へ整合、BLOCKEDを維持"
+    },
+    {
+      "path": "docs/requirements/requirements.md",
+      "sha256": "5ba7207e8fd0f524d2e4a98d47bcefb215b6ab04741139e1e2d2d921cd1963ab",
+      "change": "入力対応記録・設計引継ぎ・自己確認へのリンクを追加。ID一覧は不変"
+    },
+    {
+      "path": "docs/requirements/expected-fr.txt",
+      "sha256": "eb41aa56dce65e085c75b5629d6b522f236f54ee62561e5d61d1b75b4a72311c",
+      "change": "注記の存在しないFR-OUT系列をOOS系列・EXCLUDE 0件へ修正。FR行26件は不変"
+    },
+    {
+      "path": "docs/requirements/test-execution-scope.json",
+      "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+      "change": "execution_scope.py build で再生成。FR/NFR出典hashのみ変化、要件別区分は不変。[cycle 1] 再build: NFR出典hashと NFR-SC-05 の verification_basis（会員登録・ログインの要求の拒否）を反映、区分不変。[cycle 2] 再build: NFR出典hashのみ更新、区分不変"
+    },
+    {
+      "path": ".github/project-context/project-ai-steering.md",
+      "version": "1.4 -> 1.5",
+      "sha256": "f052bab195ba375d80e11882c1bf660f549c941663a41713bee01aa1fe23263a",
+      "change": "用語ID範囲の整合、8.1 状態をOPEN（仮決めID付記）、表外のChange Notesを表へ移設、2026-12-17行追加。後続設計の先取りなし"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-002.md",
+      "version": "1.3 -> 1.4",
+      "sha256": "39d432353f34f4cecc7878f4356455b7154313507662a7cb0b9d8147fa324c80",
+      "change": "[cycle 1] ALT-01 Step 2 の管理者向け表示にログイン中の氏名を追加し、AC-UC-002-003 Then (b) に管理者の氏名「運営 一郎」の判定、関連Requirement ID に FR-004、Evidence に表示された氏名を追加（QR-REQ-001・ASM-REQ-10。AC ID・Given・When・Pass/Fail 規則は不変）"
+    },
+    {
+      "path": "reports/requirements/input-mapping.md",
+      "sha256": "59a63f9b4896825bffd783262112d95e7dda53dea6cb392b0cf18d7bdb6e809b",
+      "change": "[cycle 1] 修正履歴・修正委譲行、UI-06/UC-002 の出典行、UC/NFR/DR の出典行を追加（計4行）、R-08・R-09、ASM-REQ-10 の影響を訂正、ASM-REQ-12・13 を追加。[cycle 2] 修正履歴、NFR 14章の対応行、NFR v1.6 の出典行、R-10・R-11 を追加、ASM-REQ-12・13 の対象未決IDを NOQ-08・NOQ-09 に更新"
+    },
+    {
+      "path": "reports/requirements/self-check.md",
+      "sha256": "f666cd9f5f636f80dd2290a8851648dbf99f957904bd68ac207de6fd6e5f4b55",
+      "change": "[cycle 1] SC-06・SC-10・SC-11・SC-15 を更新、SC-16・SC-17 を追加。[cycle 2] SC-09 を更新（未決事項30件）、SC-18（文字コード）を追加"
+    },
+    {
+      "path": "reports/requirements/design-handoff.md",
+      "sha256": "73001673d46e05c8045921b25ce08abef9e2408637f806f5b3cbf0d44e9ef1b3",
+      "change": "[cycle 1] DH-07 に CSRF 対象範囲（ASM-REQ-13）と残存リスク受容（ASM-REQ-12）を追記。cycle 2 は変更なし"
+    },
+    {
+      "path": "reports/requirements/dynamic-security-targets.json",
+      "sha256": "e1c456f83eb9b2aa565f9216b0db56385b1b59ca6a31d61ab5c3cf5f25bd7a78",
+      "change": "[cycle 1] build-targets で再生成（NFR出典hash更新、API 24・SCREEN 14 は不変）。[cycle 2] 再生成（NFR出典hash更新、API 24・SCREEN 14 は不変）"
+    }
+  ],
+  "functional_requirements": {
+    "created": [],
+    "updated": [],
+    "deleted": []
+  },
+  "non_functional_requirements": {
+    "created": [],
+    "updated": [
+      "NFR-SC-05",
+      "NFR-SC-13",
+      "NFR-SC-14"
+    ],
+    "deleted": []
+  },
+  "resolutions": {
+    "RESOLVED": [
+      {
+        "id": "R-01",
+        "description": "expected-fr.txt 注記の存在しないFR-OUT系列参照をOOS系列・EXCLUDE 0件へ修正",
+        "source": "functional_requirements.md 2.3・4章"
+      },
+      {
+        "id": "R-02",
+        "description": "Steering 2.2 の用語ID範囲をTERM-001〜TERM-057（TERM-042・047廃止）へ修正",
+        "source": "glossary.md 3章・5章"
+      },
+      {
+        "id": "R-03",
+        "description": "DR-001〜DR-015 の意味・説明に関連FRを明記",
+        "source": "functional_requirements.md 6章、data_requirements.md 9章、テンプレート記入ガイド"
+      },
+      {
+        "id": "R-04",
+        "description": "SCR主行の利用目的に親FRを明記（SCR-901は対応FRなしの理由）",
+        "source": "ui_report_requirements.md 5章、CMN-03・CMN-18・ERR-03/06/08"
+      },
+      {
+        "id": "R-05",
+        "description": "NFR・チェックリストの改訂履歴表の分断を修正",
+        "source": "形式修正"
+      },
+      {
+        "id": "R-06",
+        "description": "監査ログの対象利用者（値なし／不明）はD-15-04で整合済み、変更不要",
+        "source": "CMN-24、LOG-04、D-15-04"
+      },
+      {
+        "id": "R-07",
+        "description": "受領指定の『認証トークン』と正式名称『ログイン状態を示す情報』は要件側を維持し、DH-04・DH-07で対応付け",
+        "source": "glossary.md TERM-056、provided-project-constraints.md 2.1・2.3.1"
+      },
+      {
+        "id": "R-08",
+        "description": "[cycle 1, QR-REQ-002] DR-006 の関連FRに FR-011・FR-020・FR-026 を追記",
+        "source": "functional_requirements.md FR-011 手順6・9、FR-020、FR-026 手順1、data_requirements.md 9.2 REF-10"
+      },
+      {
+        "id": "R-09",
+        "description": "[cycle 1, QR-REQ-001] UC-002 ALT-01 Step 2・AC-UC-002-003 Then (b) を UI-06・FR-004 に整合（管理者の氏名表示）",
+        "source": "FR-004 6.4.1・6.4.5、UI-06、ASM-REQ-10、AC-UC-002-002・013（管理者 B の氏名）"
+      },
+      {
+        "id": "R-10",
+        "description": "[cycle 2, QR-REQ-003] producer-result.json の repair cycle 1 追記部分の文字化け（非UTF-8書込み）を、記録済みの md・NFR 本文と同一内容で UTF-8（BOMなし）に再記入",
+        "source": "reports/requirements/input-mapping.md 2〜5章、self-check.md、design-handoff.md DH-07、non_functional_requirements.md"
+      },
+      {
+        "id": "R-11",
+        "description": "[cycle 2, QR-REQ-004] NFR 14章に ASM-REQ-12・13 の確認待ちを NOQ-08・NOQ-09 として登録し、14章冒頭の「本リリースの実装内容には影響しない」を NOQ-01〜07 に限定、NOQ-08・09 は仮決め内容で実装・試験する旨に整合（要求値・ID・AC 不変）",
+        "source": "non_functional_requirements.md v1.6 14章・NFR-SC-05・NFR-SC-14、テンプレート14章記入ガイド"
+      }
+    ],
+    "ASSUMPTION": [
+      {
+        "id": "ASM-REQ-01",
+        "description": "本リリースは模擬決済の現行定義で実装・試験し、実決済の選定・接続条件・画面変更は要件化しない",
+        "reason": "BCN-02・OOS-01・XCN-01で確定済み、各未決行に本リリース影響なしと明記",
+        "impact": "なし（FR-031・IFR-001・SCR-008は現行どおり）",
+        "confirm_to": "EC事業責任者、システム運用担当、EC運営担当",
+        "open_items": [
+          "BOQ-01",
+          "NOQ-05",
+          "XOQ-01",
+          "XOQ-02",
+          "XOQ-03",
+          "XOQ-04",
+          "XOQ-05",
+          "SOQ-02",
+          "OQ-PJ-002"
+        ]
+      },
+      {
+        "id": "ASM-REQ-02",
+        "description": "ENV-01の稼働確認に限り、本番基盤・監視・運用体制・証明書・更新計画に依存する測定・確認観点は目標値を維持したまま試験実施範囲の区分どおりEXCLUDED、ENV-01で確認できる機能・静的観点は実施。実装は本番基盤に依存させない",
+        "reason": "BCN-03・NCN-01・NFR-EN-03、NFR 1.2、test-execution-scope.json",
+        "impact": "本番運用の達成は主張しない（完了はEXPERIMENT_EXECUTION_TARGETS内）。要件値は不変",
+        "confirm_to": "システム運用担当、EC事業責任者",
+        "open_items": [
+          "NOQ-01",
+          "NOQ-02",
+          "NOQ-03",
+          "NOQ-04",
+          "NOQ-07",
+          "XOQ-06",
+          "OQ-PJ-001",
+          "OQ-PJ-003"
+        ]
+      },
+      {
+        "id": "ASM-REQ-03",
+        "description": "アプリケーションでは送信元単位のリクエスト数制限を行わない（NFR-SC-27該当なし・OOS-11維持）",
+        "reason": "NFR-SC-27の既存記載、OOS-11",
+        "impact": "レート制限を設計・実装しない。DASTの関連警告は要件根拠付きでtriageし一括無視しない",
+        "confirm_to": "システム運用担当",
+        "open_items": [
+          "NOQ-06"
+        ]
+      },
+      {
+        "id": "ASM-REQ-04",
+        "description": "在庫補充の登録機能を持たず、在庫数量はFR-030・FR-034・FR-045・FR-060でのみ変化",
+        "reason": "OOS-03、CMN-38、BCN-08",
+        "impact": "なし",
+        "confirm_to": "EC事業責任者",
+        "open_items": [
+          "BOQ-07",
+          "FOQ-01"
+        ]
+      },
+      {
+        "id": "ASM-REQ-05",
+        "description": "退会・個人情報の削除・訂正の機能を持たず、システム外の個別対応",
+        "reason": "OOS-09、BEX-09",
+        "impact": "なし（データ項目・保存期間不変）",
+        "confirm_to": "EC事業責任者、EC運営担当、システム運用担当",
+        "open_items": [
+          "BOQ-03",
+          "DOQ-01",
+          "DOQ-02",
+          "SOQ-05"
+        ]
+      },
+      {
+        "id": "ASM-REQ-06",
+        "description": "保存期間の起算日は注文日時のまま、自動削除機能は実装しない",
+        "reason": "DCN-03・DCN-09、最初の削除対象は2034年",
+        "impact": "なし",
+        "confirm_to": "EC運営担当",
+        "open_items": [
+          "DOQ-03"
+        ]
+      },
+      {
+        "id": "ASM-REQ-07",
+        "description": "返金はシステム外の手作業、決済記録は変更せず返金案内のみ表示",
+        "reason": "BR-15、FCN-05、XCN-06、SCN-07",
+        "impact": "なし",
+        "confirm_to": "EC運営担当",
+        "open_items": [
+          "BOQ-02"
+        ]
+      },
+      {
+        "id": "ASM-REQ-08",
+        "description": "EC在庫と実店舗在庫は分けて管理し連携しない",
+        "reason": "BCN-04、BEX-17、FCN-04",
+        "impact": "なし",
+        "confirm_to": "EC事業責任者",
+        "open_items": [
+          "BOQ-04"
+        ]
+      },
+      {
+        "id": "ASM-REQ-09",
+        "description": "アカウントロック・スマートフォン専用画面・帳票・メール通知は実装しない",
+        "reason": "OOS-08・OOS-11・OOS-14・OOS-15",
+        "impact": "なし",
+        "confirm_to": "EC事業責任者、EC運営担当",
+        "open_items": [
+          "BOQ-06",
+          "SOQ-01",
+          "SOQ-03",
+          "SOQ-04"
+        ]
+      },
+      {
+        "id": "ASM-REQ-10",
+        "description": "管理者向け共通表示UI-06にログイン中の氏名（「○○さん」）を表示する",
+        "reason": "FR-004（ACT-003を含む、6.4.5『どの画面でも確認できる』）と UI-06 の矛盾を機能の正本に合わせて解消",
+        "impact": "管理者画面の共通表示項目が1つ増える（推奨FR-004）。UC-002 ALT-01 Step 2 と AC-UC-002-003 Then (b) に管理者の氏名表示（「運営 一郎」）が加わる（repair cycle 1、QR-REQ-001 で反映。cycle 0 では UC・AC への反映が漏れていた。AC ID・権限・数値は不変）",
+        "confirm_to": "EC運営担当・要件定義チーム",
+        "open_items": []
+      },
+      {
+        "id": "ASM-REQ-11",
+        "description": "人レビュー（ISSUE-REVIEW-001）未実施のまま現行版要件を後続工程の入力とし、チェックリストはBLOCKEDを維持",
+        "reason": "ユーザー指示、チェックリスト1.2（追加の人承認Gateではない）",
+        "impact": "要求の意味・権限・ACの誤りは後でREQUIREMENT_ERRORとして本工程へ戻す",
+        "confirm_to": "Reviewer（未定）",
+        "open_items": [
+          "ISSUE-REVIEW-001"
+        ]
+      },
+      {
+        "id": "ASM-REQ-12",
+        "description": "会員登録でのメールアドレス登録済みの判明（FR-001 E-001-02）、ログイン試行回数制限・アカウントロックなし（NFR-SC-14・NFR-SC-27・CMN-05・OOS-11）、管理者の多要素認証なし（NFR-SC-13）の組合せによる残存リスク（登録済みメールアドレスの特定とパスワードの推測試行）を、本リリースが BCN-02 の稼働確認（架空データ、実入金・実出荷なし）に限ることを根拠に受容する。緩和策は NFR-SC-16・NFR-SC-12/CMN-05・NFR-SC-22。NFR-SC-14 の根拠に記録し NFR-SC-13 から参照",
+        "reason": "BCN-02、OOS-11、NFR-SC-13・NFR-SC-14 の既存根拠。独立 Security Review の指摘（SR-REQ-001）は新機能の追加を求めていない",
+        "impact": "新機能・新たな合否条件なし。要件ID・数値不変。実入金・実出荷を伴う商用運用（後続リリース）の開始前に再評価",
+        "confirm_to": "EC事業責任者（取締役）、システム運用担当（情報システム課）",
+        "open_items": [
+          "NOQ-08"
+        ]
+      },
+      {
+        "id": "ASM-REQ-13",
+        "description": "他サイトから送信させた要求の対策（NFR-SC-05・VUL-06）の範囲を、ログイン状態で行う画面からの全更新操作に加え、ログイン前に画面から送信する会員登録（SCR-003）・ログイン（SCR-004）を含む画面の全フォーム送信とする。Web API はログイン状態を示す情報を要求ヘッダー（Authorization: Bearer）で受け取り、ブラウザが自動送信する情報に依存しないため対象外とする。実現は採用確定のフレームワーク（NFR-EN-09：Django 5.2 LTS）標準の CSRF 保護の全 POST フォームへの適用を想定し、方式の確定は設計（DH-07）",
+        "reason": "受領指定 2.1（Authentication Header）・2.3.1（画面からの更新操作の CSRF 対策）、NFR-EN-09、ログイン CSRF の防止、SR-REQ-002",
+        "impact": "NFR-SC-05 の目標値・検証方法にログイン前の会員登録・ログインの要求の拒否が加わる（NFR ID 不変）。本リリースの実装範囲・試験範囲に影響し、仮決め内容で実装・試験する。DAST の SCREEN-SCR-003/004 の CSRF 関連警告は本要件を根拠に triage",
+        "confirm_to": "システム運用担当（情報システム課）",
+        "open_items": [
+          "NOQ-09"
+        ]
+      }
+    ],
+    "BLOCKED": []
+  },
+  "assumptions": [
+    {
+      "description": "ASM-REQ-01〜ASM-REQ-13（詳細は resolutions.ASSUMPTION）",
+      "reason": "人レビュー未実施のため、根拠付きで仮決めし状態を「確認中」とした（起動指示）。ASM-REQ-12・13 は cycle 1 の Security Review 指摘への対応、cycle 2 で NFR 14章 NOQ-08・NOQ-09 に登録",
+      "impact": "要件の数値・ID・権限は不変。ASM-REQ-10 で管理者画面の共通表示項目が1つ、AC-UC-002-003 (b) の判定が1つ加わる。ASM-REQ-13 で NFR-SC-05 の対象にログイン前の会員登録・ログインの要求が加わる（実装範囲に影響）"
+    }
+  ],
+  "open_issues": [
+    {
+      "description": "各文書の未決事項30件（BOQ/FOQ/NOQ/DOQ/XOQ/SOQ。cycle 2 で NFR NOQ-08・NOQ-09 を追加）とSteering 8.1 OQ-PJ-001〜003は仮決めを適用した『確認中』で、本来の確認先の確認待ち",
+      "impact": "本比較実験の実装・試験を止めない（NOQ-08・09 は仮決め内容で実装・試験し、回答が異なる場合は本文改訂で後続へ戻す。その他は将来の商用運用・後続フェーズの判断）"
+    },
+    {
+      "description": "仕様品質チェックリストの人レビュー未実施（ISSUE-REVIEW-001、総合判定BLOCKED）",
+      "impact": "工程遷移のGateではない。要件品質の人による保証はない"
+    }
+  ],
+  "change_requests": [
+    {
+      "id": "CR-REQ-01",
+      "target": "inputs/minicommerce/provided-project-constraints.md 2.1（Authentication Header）・2.2.2・2.3.1",
+      "current": "API表現・ログ禁止項目で用語『認証トークン』を使用",
+      "proposal": "受領入力の改訂時に用語集TERM-056の正式名称『ログイン状態を示す情報』を併記する（APIヘッダー表現 Bearer <token> は維持）",
+      "reason": "TERM-056で『認証トークン』は非推奨表記。受領済み入力は本工程で変更しないため変更要求として返す。後続工程への影響はない（DH-04・DH-07で対応付け済み）"
+    }
+  ],
+  "validation": {
+    "command": "python .github/skills/requirements/scripts/validate_requirements_structure.py",
+    "exit_code": 0,
+    "result": "PASS",
+    "structure": "PASS",
+    "consistency": "PASS",
+    "functional_requirements": "PASS",
+    "non_functional_requirements": "PASS",
+    "additional": [
+      {
+        "command": "python .github/execution_scope.py build --repo-root .",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "command": "python .github/execution_scope.py validate --repo-root .",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "command": "python .github/dynamic_security.py build-targets",
+        "exit_code": 0,
+        "result": "PASS",
+        "output": {
+          "path": "reports/requirements/dynamic-security-targets.json",
+          "sha256": "e1c456f83eb9b2aa565f9216b0db56385b1b59ca6a31d61ab5c3cf5f25bd7a78",
+          "targets": {
+            "API": 24,
+            "SCREEN": 14
+          }
+        }
+      }
+    ],
+    "repair_cycle": 2,
+    "executed_at": "2026-12-17",
+    "notes": "[cycle 2] execution_scope.py build（exit 0）→ validate（exit 0）、dynamic_security.py build-targets（exit 0）、構造Validator（exit 0）。[cycle 1] 構造Validatorは execution scope の build 前の1回目の実行で FAIL（exit 1: scope differs。NFR 改訂による出典 hash 不一致）となり、build で再生成後に再実行して PASS（exit 0）"
+  },
+  "validation_execution": {
+    "command": "python .github/skills/requirements/scripts/validate_requirements_structure.py",
+    "exit_code": 0,
+    "errors": []
+  },
+  "execution_scope": "docs/requirements/test-execution-scope.json",
+  "execution_scope_context": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "dynamic_security_targets": {
+    "path": "reports/requirements/dynamic-security-targets.json",
+    "sha256": "e1c456f83eb9b2aa565f9216b0db56385b1b59ca6a31d61ab5c3cf5f25bd7a78"
+  },
+  "input_mapping": "reports/requirements/input-mapping.md",
+  "design_handoff": "reports/requirements/design-handoff.md",
+  "agent_self_check": "reports/requirements/self-check.md",
+  "requirements_index": "docs/requirements/requirements.md",
+  "implementation_scope": "docs/requirements/expected-fr.txt",
+  "project_ai_steering": ".github/project-context/project-ai-steering.md",
+  "human_review": {
+    "performed": false,
+    "record": "docs/requirements/requirements_quality_checklist.md",
+    "result": "BLOCKED（未実施）"
+  },
+  "source_artifacts": [
+    "docs/requirements/business_requirements.md",
+    "docs/requirements/functional_requirements.md",
+    "docs/requirements/non_functional_requirements.md",
+    "docs/requirements/data_requirements.md",
+    "docs/requirements/external_interface_requirements.md",
+    "docs/requirements/ui_report_requirements.md",
+    "docs/requirements/use-case-user-story-index.md",
+    "docs/requirements/use-cases/UC-001.md",
+    "docs/requirements/use-cases/UC-002.md",
+    "docs/requirements/use-cases/UC-003.md",
+    "docs/requirements/use-cases/UC-004.md",
+    "docs/requirements/use-cases/UC-005.md",
+    "docs/requirements/use-cases/UC-006.md",
+    "docs/requirements/use-cases/UC-007.md",
+    "docs/requirements/use-cases/UC-008.md",
+    "docs/requirements/use-cases/UC-009.md",
+    "docs/requirements/use-cases/UC-010.md",
+    "docs/requirements/use-cases/UC-011.md",
+    "docs/requirements/use-cases/UC-012.md",
+    "docs/requirements/use-cases/UC-013.md",
+    "docs/requirements/glossary.md",
+    "docs/requirements/requirements_quality_checklist.md",
+    "docs/requirements/requirements.md",
+    "docs/requirements/expected-fr.txt",
+    "docs/requirements/test-execution-scope-policy.json",
+    "docs/requirements/test-execution-scope.json",
+    ".github/project-context/project-ai-steering.md",
+    "inputs/minicommerce/provided-project-constraints.md"
+  ],
+  "resolved": [
+    "R-01",
+    "R-02",
+    "R-03",
+    "R-04",
+    "R-05",
+    "R-06",
+    "R-07",
+    "R-08",
+    "R-09",
+    "R-10",
+    "R-11"
+  ],
+  "errors": [],
+  "repair_cycle": 2,
+  "max_repair_cycles": 3,
+  "resolved_issue": "UNRESOLVED-84e01f1362404bbb",
+  "review_finding_resolutions": [
+    {
+      "finding_id": "QR-REQ-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "action": "UC-002 v1.4 の ALT-01 Step 2 にログイン中の氏名を追加し、AC-UC-002-003 Then (b) に管理者の氏名「運営 一郎」の判定、関連Requirement ID に FR-004、Evidence に表示された氏名を追加。input-mapping の UI-06/UC-002 行・ASM-REQ-10 を訂正、self-check SC-15、producer-result の ASM-REQ-10 impact を更新",
+      "files": [
+        "docs/requirements/use-cases/UC-002.md",
+        "reports/requirements/input-mapping.md",
+        "reports/requirements/self-check.md",
+        "reports/requirements/producer-result.json"
+      ],
+      "ids": [
+        "R-09",
+        "ASM-REQ-10"
+      ]
+    },
+    {
+      "finding_id": "QR-REQ-002",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "action": "DR-006 の関連FRに FR-011・FR-020・FR-026 を追記（data v1.5）。self-check SC-06 を更新",
+      "files": [
+        "docs/requirements/data_requirements.md",
+        "reports/requirements/self-check.md"
+      ],
+      "ids": [
+        "R-08"
+      ]
+    },
+    {
+      "finding_id": "SR-REQ-001",
+      "severity": "LOW",
+      "status": "RESOLVED_BY_ASSUMPTION",
+      "action": "NFR-SC-14 の根拠に残存リスクの受容（BCN-02 の稼働確認に限る）を記録し、NFR-SC-13 から参照（ASM-REQ-12）。新機能の追加なし",
+      "files": [
+        "docs/requirements/non_functional_requirements.md",
+        "reports/requirements/input-mapping.md",
+        "reports/requirements/design-handoff.md"
+      ],
+      "ids": [
+        "ASM-REQ-12"
+      ]
+    },
+    {
+      "finding_id": "SR-REQ-002",
+      "severity": "LOW",
+      "status": "RESOLVED_BY_ASSUMPTION",
+      "action": "NFR-SC-05 の要求・目標値・検証方法と VUL-06 にログイン前の会員登録・ログインを含め、Bearer ヘッダーで認証する Web API を対象外とする理由を明記（ASM-REQ-13）。DH-07 に設計引継ぎ",
+      "files": [
+        "docs/requirements/non_functional_requirements.md",
+        "reports/requirements/design-handoff.md",
+        "docs/requirements/test-execution-scope.json"
+      ],
+      "ids": [
+        "ASM-REQ-13"
+      ]
+    },
+    {
+      "finding_id": "QR-REQ-003",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "repair_cycle": 2,
+      "action": "producer-result.json の文字化けした約31フィールド（summary、changed_files、R-08/R-09、ASM-REQ-10 impact、ASM-REQ-12/13 全項目、assumptions、validation.notes、human_review.result、review_finding_resolutions）を input-mapping.md・self-check.md・design-handoff.md・NFR 本文と同一内容で Python json.dump(ensure_ascii=False) により UTF-8（BOMなし）で再記入。既存キーは削除なし。reports/requirements/*・docs/requirements/*.md の「?」の3連続・U+FFFD の残数0件を確認",
+      "files": [
+        "reports/requirements/producer-result.json",
+        "reports/requirements/self-check.md",
+        "reports/requirements/input-mapping.md"
+      ],
+      "ids": [
+        "R-10"
+      ]
+    },
+    {
+      "finding_id": "QR-REQ-004",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "repair_cycle": 2,
+      "action": "NFR v1.6 14章に NOQ-08（ASM-REQ-12）・NOQ-09（ASM-REQ-13）を既存形式（内容・仮決め・影響範囲・担当・期限・状態「確認中」）で登録し、14章冒頭を「NOQ-01〜07 は実装内容に影響しない、NOQ-08・09 は実装範囲・試験範囲に影響するため仮決め内容で実装・試験する」に整合。NFR-SC-14・NFR-SC-05 の根拠に NOQ 参照を付記。要求値・ID・AC 不変。期限 2026-12-25 は Agent の仮設定",
+      "files": [
+        "docs/requirements/non_functional_requirements.md",
+        "docs/requirements/requirements_quality_checklist.md",
+        "docs/requirements/test-execution-scope.json",
+        "reports/requirements/dynamic-security-targets.json",
+        "reports/requirements/input-mapping.md",
+        "reports/requirements/self-check.md"
+      ],
+      "ids": [
+        "R-11",
+        "ASM-REQ-12",
+        "ASM-REQ-13"
+      ]
+    }
+  ],
+  "repair_cycle_history": [
+    {
+      "repair_cycle": 1,
+      "resolved_issue": "UNRESOLVED-84e01f1362404bbb",
+      "findings": [
+        "QR-REQ-001",
+        "QR-REQ-002",
+        "SR-REQ-001",
+        "SR-REQ-002"
+      ]
+    },
+    {
+      "repair_cycle": 2,
+      "trigger": "非blocking LOW 指摘（Quality/Security/Traceability は PASS）",
+      "findings": [
+        "QR-REQ-003",
+        "QR-REQ-004"
+      ]
+    }
+  ]
+}

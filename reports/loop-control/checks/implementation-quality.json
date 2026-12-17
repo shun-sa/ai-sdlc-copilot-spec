@@ -1,0 +1,40 @@
+{
+  "source_baseline_sha256": null,
+  "status": "PASS",
+  "audit_scope": "IMPLEMENTATION",
+  "criteria": {
+    "discovered": [
+      "architecture-quality",
+      "cross-phase-consistency",
+      "implementation-quality",
+      "integration-test-quality",
+      "requirements-quality",
+      "unit-test-quality"
+    ],
+    "total": 6,
+    "pass": 4,
+    "not_applicable": 2,
+    "fail": 0
+  },
+  "issues": {
+    "total": 2,
+    "unresolved": 2,
+    "blocking": 0
+  },
+  "errors": [],
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "design_manifest_sha256": "f98cca98fbef9fab03876453e0202db9a3c4de9f550683cf028fa7225dab220c",
+  "report_sha256": "34ecf3f259fd2a93913a7bc5289fd4d45c5f591b6aed51b3647cb6df49ce44b3",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "input_packet": {
+    "path": "reports/assurance-inputs/SDD-MC-20261217-001/IMPLEMENTATION/revisions/55efd3d824c1ff0668156af7b015fb2dfe29e9cc8eb0bbe76fba69e3908c667b.json",
+    "sha256": "7349c3e7291aa44e1d53681b217a421f1154871c626ab7aea9394a8ab4337d7a",
+    "run_id": "SDD-MC-20261217-001",
+    "scope": "IMPLEMENTATION"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "phase": "INTEGRATION_TEST",
+  "execution_round": 16,
+  "investigated_at": "2026-12-17T17:38:05.067137+00:00",
+  "by": "INTEGRATION_TEST",
+  "purpose": "round 16 の完全再診断で再出現した高リスク指摘の内容確認（誤検知の判定は独立 SecurityReview の DAST_FINDING_TRIAGE だけが行う。本記録は依頼の根拠資料）",
+  "finding": {
+    "finding_id": "62375946d3acb9fe5ba0ee05f92910e1df7431771217cea9e75603c0734182bd",
+    "name": "Path Traversal",
+    "plugin_id": "6",
+    "alert_ref": "6-5",
+    "risk": "HIGH",
+    "confidence": "Low",
+    "job": "ADMIN-API",
+    "method": "GET",
+    "path": "/api/admin/skus",
+    "parameter": "sku",
+    "input_vector": "querystring",
+    "attack_value": "skus",
+    "cwe": "22"
+  },
+  "round_16_raw": {
+    "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54/scan-d038d235face4a40a73d71cc3df6bead.json",
+    "sha256": "391ab0b88155765ce662376323df2610be6e4d93563c69426c62ae971b32fc37",
+    "input_state_sha256": "cc25ff35d6508ffe3ca5e6671643e19f5d2f1e0c0cf375ed5bd40a5044219d54",
+    "completed_at": "2026-12-17T17:34:17.721750+00:00"
+  },
+  "round_13_raw_triaged": {
+    "path": "reports/integration-test/dynamic-security/runs/SDD-MC-20261217-001/fb0175a11a23af61ac5d9f24831ab1e52df792b806ec1802dbfdb35877593067/scan-a01e830fd20749ceb7bae71083847c4d.json",
+    "sha256": "42f172ed588c6ed1956ef4a271604ddcacbaeff4a34b204a15806e12bf6f2dac",
+    "triage_reproduction": {
+      "path": "reports/security-review/dast-triage-reproduction-62375946-r13.json",
+      "sha256": "38d572f049ed4d69cd23d809caddacd6985659967428ec9d020702eab612e046"
+    },
+    "security_review_decision": "FALSE_POSITIVE（round 13 raw に束縛）"
+  },
+  "comparison_with_round_13": {
+    "raw_finding_sha256_round_16": "23ca6efa67f226a1752d4fbf4dba4f06aa69fdef54b82e664541b3d71bd9c176",
+    "raw_finding_sha256_round_13": "23ca6efa67f226a1752d4fbf4dba4f06aa69fdef54b82e664541b3d71bd9c176",
+    "raw_finding_identical": true,
+    "private_alert_identical_except_id": true,
+    "zap_message_id": "124",
+    "recorded_response_round_16": {
+      "status_line": "HTTP/1.1 200 OK",
+      "body_length": 70,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac"
+    },
+    "recorded_response_round_13_triage": {
+      "status": 200,
+      "body_length": 70,
+      "body_sha256": "ec74d721ffd8e6a515b7b6598d7d415f358c23afb9157bea5fc15ff07b2bd8ac"
+    },
+    "recorded_response_identical": true,
+    "request_line_round_16": "GET http://app:8000/api/admin/skus?sku=skus&product_name=DAST&supplier_id=1&low_stock_only=false&page=1 HTTP/1.1",
+    "app_image_round_16": "sha256:160628b2052c701be40cee5cf0dd92df0efc72581b53a3649c0009ac1256a751",
+    "app_image_round_13_triage": "sha256:160628b2052c701be40cee5cf0dd92df0efc72581b53a3649c0009ac1256a751",
+    "app_image_identical": true,
+    "zap_version": "2.17.1"
+  },
+  "observations": [
+    "攻撃値は URL 末尾のパス名 skus をそのまま sku に入れる ZAP Path Traversal の check 5（alertRef 6-5）。記録応答は 200 で、結果0件の JSON（ファイル内容を含まない）",
+    "製品（診断用 app イメージ）・ZAP（固定 digest）・攻撃値・記録応答が round 13 の triage 対象と同一。診断入力の変更は ENV-IT-R14-01 の DAST 環境（試験側 Adapter・中継）だけで、製品コード（app/ の tests 以外）は変更していない",
+    "triage.json は raw_sha256 に束縛されるため、新しい raw（round 16）では共通 verify が 'False-positive triage is stale' （ERROR）とする。共通契約により誤検知の判定・triage.json の作成は Integration では行わない"
+  ],
+  "request": "親が SecurityReview へ DAST_FINDING_TRIAGE を依頼（round 16 raw 391ab0b8… に束縛）。誤検知なら validate-triage 後に共通 Runner で REUSED_VERIFIED（同一 Run・同一診断入力 cc25ff35…・24時間以内・今回の preflight）。実脆弱性なら IMPLEMENTATION_ERROR として Implementation へ",
+  "private_evidence": {
+    "round_16": {
+      "path": ".dast-private/evidence/d401bdc7bcf54db19d6255abcc885a72-private-findings-ADMIN-API.json",
+      "sha256": "daa39dc0fb686b01ad26f9e9e101ea9db7090ef9aacc79f838d28d0ef698e870"
+    },
+    "round_13": {
+      "path": ".dast-private/evidence/62dc43f28f104a3c9dd7f93fa500a833-private-findings-ADMIN-API.json",
+      "sha256": "37cbd1757d7a2876c077bd1e6c20702b1812c7e1ac4fd5b531e9edfb32044393"
+    },
+    "note": "原文（認証 header・応答本文）は転記しない"
+  }
+}

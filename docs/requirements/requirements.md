@@ -4,6 +4,8 @@
 
 試験実施範囲は [正本JSON](test-execution-scope.json) と [試験実施範囲の規約](../ai-sdlc/experiment-execution-scope.md) を参照する。全FR／NFRのケース設計は維持し、対象外と未実施・失敗を区別する。
 
+要件定義工程の作業記録（要件本文の正本ではない）は [入力対応記録](../../reports/requirements/input-mapping.md)、[設計引継ぎ記録](../../reports/requirements/design-handoff.md)、[Agent自己確認](../../reports/requirements/self-check.md) を参照する。各文書の未決事項欄の【仮決め ASM-REQ-xx】は人レビュー未実施のための仮決めである。
+
 ## 成果物
 - [business_requirements.md](business_requirements.md)
 - [data_requirements.md](data_requirements.md)

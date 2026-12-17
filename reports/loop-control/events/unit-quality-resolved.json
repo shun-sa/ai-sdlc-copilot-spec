@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "UNIT_TEST",
+    "classification": "TEST_ERROR",
+    "artifact": "app/tests/unit",
+    "requirement_reference": "FR-030",
+    "test_case": "",
+    "stable_error_type": "unit_test_coverage_gap"
+  },
+  "action": "RESOLVED",
+  "cycle": 1,
+  "run_id": "SDD-MC-20261217-001-unit-qr-1",
+  "validation_result": "reports/loop-control/checks/unit-test-quality.json",
+  "repair": "UT-213?220 GAP_FILL?UT-034/045/060??????????junit-prefix?round 7 220/220 PASS??Quality PASS",
+  "impact": "??",
+  "recommended_route": "UNIT_TEST"
+}

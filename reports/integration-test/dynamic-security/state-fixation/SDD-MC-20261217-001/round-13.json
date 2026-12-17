@@ -1,0 +1,150 @@
+{
+  "completion_criteria": {
+    "failure_latch_not_set": true,
+    "final_read_only_verification_match": true,
+    "latched_rejections_zero": true,
+    "lock_timeouts_zero": true,
+    "pre_diffs_zero": true,
+    "relay_id_matches_prepare_restart": true,
+    "restore_failures_zero": true
+  },
+  "completion_criteria_met": true,
+  "design_reference": "docs/architecture/test-strategy.md DES-010 動的診断の実施方式 状態の固定 S⑦・S⑧",
+  "execution_round": 13,
+  "generated_by": "app/tests/dast/prepare_dast.py --collect-relay-counts",
+  "prepare_evidence": {
+    "path": ".dast-private/evidence/prepare-check-20261218T002605-0ec9f0ad.json",
+    "sha256": "ca87b2b63ca8d7d2f27c7d9deb44c939051c7b8d1d0d976983b885d6bb1e8234"
+  },
+  "prepare_per_request_timing": {
+    "8081": {
+      "average_processing_seconds": 0.0657,
+      "processing_max_seconds": 0.1853,
+      "serialized_requests": 57,
+      "wait_max_seconds": 0.0
+    },
+    "8082": {
+      "average_processing_seconds": 0.0548,
+      "processing_max_seconds": 0.1675,
+      "serialized_requests": 31,
+      "wait_max_seconds": 0.0
+    }
+  },
+  "private_evidence": {
+    "path": ".dast-private/evidence/state-fixation-collect-20261218T005148-21dc7427.json",
+    "sha256": "3ff3e6a26150df9c057faf5f73e17712337102d7c1ec84eeea65eb35dafc6fe5"
+  },
+  "read_only_verification": {
+    "baseline_sha256": "6713028a9ada10ece9c6c569293701f0e26aa799221cc55c83dc0a511f7ee523",
+    "differences": {
+      "BUYER-API": [],
+      "BUYER-SCREEN": []
+    },
+    "match": true
+  },
+  "relay_counts": {
+    "latch_kind": null,
+    "latched": false,
+    "listeners": {
+      "8080": {
+        "client_disconnects": 0,
+        "cookie_completed": 1876,
+        "csrf_replaced": 3290,
+        "deleted_orders": 0,
+        "fallback_source_used": 19,
+        "form_posts": 3290,
+        "irregular_value_kept": 0,
+        "latched_rejections": 0,
+        "lock_timeouts": 0,
+        "pre_diffs": 0,
+        "processing_max_seconds": 0.0,
+        "processing_seconds_total": 0.0,
+        "requests": 13719,
+        "restore_failures": 0,
+        "serialized_requests": 0,
+        "submission_replaced": 3290,
+        "token_fetch_failed": 0,
+        "upstream_errors": 0,
+        "wait_max_seconds": 0.0,
+        "wait_over_1s": 0
+      },
+      "8081": {
+        "client_disconnects": 0,
+        "cookie_completed": 0,
+        "csrf_replaced": 4399,
+        "deleted_orders": 536,
+        "fallback_source_used": 221,
+        "form_posts": 4399,
+        "irregular_value_kept": 0,
+        "latched_rejections": 0,
+        "lock_timeouts": 0,
+        "pre_diffs": 0,
+        "processing_max_seconds": 0.225,
+        "processing_seconds_total": 752.7775,
+        "requests": 9795,
+        "restore_failures": 0,
+        "serialized_requests": 9795,
+        "submission_replaced": 4399,
+        "token_fetch_failed": 0,
+        "upstream_errors": 0,
+        "wait_max_seconds": 2.6451,
+        "wait_over_1s": 2072
+      },
+      "8082": {
+        "client_disconnects": 0,
+        "cookie_completed": 0,
+        "csrf_replaced": 0,
+        "deleted_orders": 534,
+        "fallback_source_used": 0,
+        "form_posts": 0,
+        "irregular_value_kept": 0,
+        "latched_rejections": 0,
+        "lock_timeouts": 0,
+        "pre_diffs": 0,
+        "processing_max_seconds": 0.1723,
+        "processing_seconds_total": 210.7086,
+        "requests": 4787,
+        "restore_failures": 0,
+        "serialized_requests": 4787,
+        "submission_replaced": 0,
+        "token_fetch_failed": 0,
+        "upstream_errors": 0,
+        "wait_max_seconds": 0.9439,
+        "wait_over_1s": 0
+      }
+    },
+    "relay_id": "64228ecdb270406b9e0a9ede1a4cb905"
+  },
+  "relay_id": "64228ecdb270406b9e0a9ede1a4cb905",
+  "relay_id_after_prepare_restart": "64228ecdb270406b9e0a9ede1a4cb905",
+  "restorer_post_processing": {
+    "BUYER-API": {
+      "deleted_orders": 534,
+      "orders_created_structure_ok": 31,
+      "orders_created_total": 534,
+      "post_failures": 0,
+      "post_records": 4787,
+      "pre_diffs": 0
+    },
+    "BUYER-SCREEN": {
+      "deleted_orders": 536,
+      "orders_created_structure_ok": 40,
+      "orders_created_total": 536,
+      "post_failures": 0,
+      "post_records": 9795,
+      "pre_diffs": 0
+    }
+  },
+  "run_id": "SDD-MC-20261217-001",
+  "schema_version": 1,
+  "verification": {
+    "diagnosis_executed": true,
+    "input_state_sha256": "fb0175a11a23af61ac5d9f24831ab1e52df792b806ec1802dbfdb35877593067",
+    "path": "reports/integration-test/dynamic-security/verification.json",
+    "result_source": "EXECUTED",
+    "scan_sha256": "42f172ed588c6ed1956ef4a271604ddcacbaeff4a34b204a15806e12bf6f2dac",
+    "sha256": "0c9a9c5e2c20f005b2d87212bf9f0b08463d72eba9d463b98df8e81c7569b710",
+    "status": "FAIL"
+  },
+  "workflow_profile": "SPEC_DRIVEN_DESIGN"
+}

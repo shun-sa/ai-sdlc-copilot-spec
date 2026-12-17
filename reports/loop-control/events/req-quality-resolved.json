@@ -1,0 +1,10 @@
+{
+  "signature": {"origin_phase": "REQUIREMENTS", "classification": "REQUIREMENT_ERROR", "artifact": "docs/requirements/use-cases/UC-002.md", "requirement_reference": "FR-004", "test_case": "", "stable_error_type": "requirements_quality_inconsistency"},
+  "action": "RESOLVED",
+  "cycle": 1,
+  "run_id": "SDD-MC-20261217-001-req-qr-2",
+  "validation_result": "reports/loop-control/checks/requirements-quality.json",
+  "repair": "cycle1: UC-002 ALT-01/AC-UC-002-003をUI-06/FR-004へ整合、DR-006関連FR追記、NFR-SC-05/14明記。cycle2: producer-result.json UTF-8修正、NFR14章NOQ-08/09登録。再Quality Review PASS",
+  "impact": "解消",
+  "recommended_route": "REQUIREMENTS"
+}

@@ -1,0 +1,17 @@
+{
+  "check_id": "producer",
+  "status": "SUCCESS",
+  "phase": "REQUIREMENTS",
+  "run_id": "SDD-MC-20261217-001",
+  "workflow_profile": "SPEC_DRIVEN_DESIGN",
+  "source": "reports/requirements/producer-result.json",
+  "source_sha256": "7cee4e394113cd4320a90907c343032dece50fa47782243c7eb4b3406b54c485",
+  "repair_cycle": 2,
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "5a020e05503ebd75e96c6a592919ba95ce61e12a97e0e486421b91dfab302119",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "errors": []
+}
